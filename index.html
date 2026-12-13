@@ -254,6 +254,25 @@ main{min-width:0}
 .nimg img{width:100%;height:100%;object-fit:cover}
 .nimg.noph{background:color-mix(in srgb,var(--cc) 22%,var(--chip));color:var(--cc)}.nimg.noph svg.i{width:34px;height:34px}
 @media(max-width:480px){.nimg{width:88px;height:88px}.ntitle{font-size:15.5px}}
+.wjump{display:flex;gap:8px;overflow-x:auto;margin:14px 0 4px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.wjump a{flex:none;padding:7px 14px;border-radius:999px;background:var(--chip);font-weight:600;font-size:14px}
+@media(max-width:767px){.wjump{top:56px}}
+.wsec{margin-top:26px;scroll-margin-top:110px}
+.wsec>h2{font:700 20px 'Space Grotesk',sans-serif;margin:0 0 10px;display:flex;align-items:center}
+.wsec>h2 .sp{flex:1}.wsec>h2 a{font:600 14px Inter,sans-serif;color:var(--link)}
+.walert{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;margin-bottom:8px;background:color-mix(in srgb,#f5a524 14%,transparent)}
+.walert.lv-high{background:color-mix(in srgb,#e5484d 16%,transparent)}
+.walert p{margin:3px 0 0;font-size:14.5px;line-height:1.45}
+.wroad{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.wrtop{display:flex;align-items:center;gap:8px}.wrtop b{flex:1}
+.wroad .sdot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.wst{font-size:12.5px;font-weight:700;color:var(--c)}
+.wroad a{font-size:14px;line-height:1.4}.wroad a:hover{text-decoration:underline}.wroad small{color:var(--soft);font-size:12.5px}
+.sos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sosn{display:grid;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--el)}
+.sosn b{font:700 26px 'Space Grotesk',sans-serif;color:#e5484d}.sosn span{font-weight:600;font-size:14px}.sosn small{color:var(--soft);font-size:12px;line-height:1.35}
+.tips{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.tips li{margin:4px 0}
+.hasalert{position:relative}.hasalert::after{content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--bg)}
 .tava{width:26px;height:26px;border-radius:50%;background:var(--cc);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none}
 [aria-current=page] .tava{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .phead{display:flex;align-items:center;gap:18px}
@@ -569,10 +588,16 @@ main{min-width:0}
     <section class="view" id="v-reels" aria-label="Reels"><div class="reels" id="reels"></div></section>
 
     <section class="view" id="v-weather" aria-label="Weather"><div class="page">
-      <h1 class="ptitle">Weather</h1>
-      <p class="soft" style="margin:0">Every district, next five days. Tap a place to see it on the map. Forecast by Open-Meteo; official warnings are in Reports.</p>
-      <div class="chips" id="wchips" role="group" aria-label="Regions" style="margin-top:12px"></div>
-      <div class="wgrid" id="wgrid"></div>
+      <h1 class="ptitle">Weather &amp; safety</h1>
+      <p class="soft" style="margin:0">Alerts, roads, weather, hazards and emergency numbers for Jammu, Kashmir and Ladakh in one place.</p>
+      <nav class="wjump" aria-label="Jump to"><a href="#walerts" data-jump>Alerts</a><a href="#wroads" data-jump>Roads</a><a href="#wwx" data-jump>Weather</a><a href="#whaz" data-jump>Hazards</a><a href="#wsos" data-jump>Emergency</a></nav>
+      <section id="walerts" class="wsec"></section>
+      <section id="wroads" class="wsec"></section>
+      <section id="wwx" class="wsec"><h2>Weather</h2><p class="soft" style="margin:0">Every district, next five days. Tap a place to see it on the map. Forecast by Open-Meteo.</p>
+        <div class="chips" id="wchips" role="group" aria-label="Regions" style="margin-top:12px"></div>
+        <div class="wgrid" id="wgrid"></div></section>
+      <section id="whaz" class="wsec"></section>
+      <section id="wsos" class="wsec"></section>
     </div></section>
 
     <section class="view" id="v-insights" aria-label="Global lens"><div class="page" style="max-width:760px">
@@ -986,8 +1011,31 @@ function renderExplore(){
 function closePost(){$('pov').classList.remove('on');document.body.style.overflow=''}
 
 /* ---------- weather ---------- */
+const HAZ_RE=/avalanche|landslide|land slide|mudslide|flood|cloudburst|earthquake|tremor|\bfire\b|blaze|gutted|snowbound|stranded|rescue|evacuat|cold wave|heavy snow|blizzard|shooting stones|road closed|closed for traffic|imd|met office|advisory|weather warning|orange alert|red alert|yellow alert|carbon monoxide|suffocat|asphyxia|drown/i;
+const SOS=[['112','All emergencies','Police, fire and ambulance through one number'],['100','Police',''],['101','Fire and rescue',''],['108','Ambulance','Free emergency ambulance'],['1077','District disaster control room','Floods, snow, landslides; free from any phone'],['181','Women helpline',''],['1098','Child helpline','']];
+// drop headlines about the same event as one already kept (most shared words)
+function dedupe(){const kept=[],stop=new Set(['the','and','for','from','with','over','amid','along','in','of','on','to','at','as','j-k','jk','j&k','kashmir','srinagar']);const words=s=>new Set(s.title.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w)));return s=>{const w=words(s);for(const k of kept){let c=0;w.forEach(x=>{if(k.has(x))c++});if(c>=3||c/Math.min(w.size,k.size)>=.45)return false}kept.push(w);return true}}
+function renderSafety(){
+  const now=Date.now(),A=data.alerts||[];
+  $('walerts').innerHTML=`<h2>Alerts now</h2>${A.length?A.map(a=>`<div class="walert lv-${esc(a.level)}"><span class="ava" style="--cc:${a.level==='high'?'#e5484d':'#f5a524'};width:30px;height:30px">${ic('alerts')}</span><p>${esc(a.text)}</p></div>`).join(''):'<p class="soft" style="margin:0">No active alerts right now.</p>'}`;
+  const hw=(data.reports||[]).filter(r=>r.cat==='roads');
+  $('wroads').innerHTML=`<h2>Roads<span class="sp"></span><a href="#/map">Map</a></h2>${data.roads.map(r=>{const[n,c]=stInfo[r.status]||stInfo.unknown;return`<div class="wroad" style="--c:${c}"><div class="wrtop"><span class="sdot"></span><b>${esc(r.name)}</b><span class="wst">${esc(n)}</span></div>${r.headline?`<a href="${esc(safeUrl(r.link))}" target="_blank" rel="noopener">${esc(r.headline)}</a><small>${esc(r.source)} · ${esc(ago(r.when))}</small>`:'<small>Nothing reported in the last few days.</small>'}</div>`}).join('')}
+    ${hw.length?hw.map(repRow).join(''):''}<p class="soft" style="font-size:12.5px;margin:8px 0 0">Road status is read from news reports. Confirm with traffic police before you travel, especially on Zojila, Mughal Road and Sinthan.</p>`;
+  const H=data.stories.filter(s=>s.label!=='unverified'&&now-new Date(s.latest)<72*36e5&&HAZ_RE.test(s.title)&&(['weather','roads','life','news'].includes(normCat(s.cat))))
+    .sort((a,b)=>b.sources.length-a.sources.length||new Date(b.latest)-new Date(a.latest)).filter(dedupe()).slice(0,8).sort((a,b)=>new Date(b.latest)-new Date(a.latest));
+  H.forEach(s=>byLink[s.link]=s);
+  const off=(data.reports||[]).filter(r=>r.cat==='weather');
+  $('whaz').innerHTML=`<h2>Hazards and disasters</h2><p class="soft" style="margin:0 0 4px">Snow, floods, landslides, fires and rescues reported in the last three days.</p>
+    ${H.length?`<div class="nlist">${H.map(rowHTML).join('')}</div>`:'<p class="soft">Nothing reported in the last three days.</p>'}
+    ${off.length?`<p class="h4" style="margin:14px 0 4px">Official forecasts and warnings</p>${off.map(repRow).join('')}`:''}`;
+  $('wsos').innerHTML=`<h2>Emergency numbers</h2><div class="sos">${SOS.map(([n,l,d])=>`<a class="sosn" href="tel:${n}"><b>${n}</b><span>${esc(l)}</span>${d?`<small>${esc(d)}</small>`:''}</a>`).join('')}</div>
+    <p class="soft" style="font-size:12.5px;margin:10px 0 0">National helplines that work across Jammu, Kashmir and Ladakh. Tap a number to call. For your district control room's direct line, see your district's official website.</p>
+    <div class="card" style="margin-top:12px"><b>Stay safe in winter</b><ul class="tips"><li>Never sleep with a gas heater, bukhari or kangri burning in a closed room. Keep a window open a little: the fumes can kill without warning.</li><li>Avoid avalanche-prone slopes and roads after heavy snow, and follow official warnings.</li><li>Before a journey, check road status and carry water, food, warm clothes and a charged phone.</li><li>Wrap outdoor water pipes and keep a torch and spare batteries at home.</li></ul></div>`;
+  alertDot();
+}
+function alertDot(){const hi=(data.alerts||[]).some(a=>a.level==='high');document.querySelectorAll('[data-go=weather],[data-nav=weather]').forEach(b=>b.classList.toggle('hasalert',hi))}
 function renderWeather(){
-  const groups=['Kashmir','Jammu','Hill stations','Ladakh'].filter(g=>data.weather.some(w=>w.group===g));
+  renderSafety();  const groups=['Kashmir','Jammu','Hill stations','Ladakh'].filter(g=>data.weather.some(w=>w.group===g));
   if(!groups.includes(wgroup))wgroup=groups[0];
   $('wchips').innerHTML=groups.map(g=>`<button class="chip" type="button" data-g="${esc(g)}" aria-pressed="${g===wgroup}">${esc(g)} <i>${data.weather.filter(w=>w.group===g).length}</i></button>`).join('');
   $('wgrid').innerHTML=data.weather.filter(w=>w.group===wgroup).map(w=>`<button class="wcard" type="button" data-place="${esc(w.place)}" style="--t:${tCol(w.temp)}">
@@ -1455,7 +1503,7 @@ function showPlace(name){
 }
 
 /* ---------- navigation ---------- */
-const NAV=[['home','Home'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather'],['reports','Reports'],['saved','Saved'],['account','Account'],['map','Map',1]];
+const NAV=[['home','Home'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather & safety'],['reports','Reports'],['saved','Saved'],['account','Account'],['map','Map',1]];
 $('sidenav').innerHTML=NAV.filter(n=>!n[2]).map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
 $('tabbar').innerHTML=['home','explore','insights','reels','account'].map(k=>NAV.find(n=>n[0]===k)).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
 function route(){
@@ -1482,7 +1530,7 @@ addEventListener('hashchange',route);
 function render(d){
   d.stories.forEach(s=>s.cat=normCat(s.cat));data=d;
   $('upd1').textContent='Updated '+agoLong(d.updated);
-  buildStories();renderBrief();renderFeed(true);renderRight();route();
+  buildStories();renderBrief();renderFeed(true);renderRight();alertDot();route();
 }
 async function load(){
   document.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=true);
@@ -1506,6 +1554,7 @@ async function load(){
 document.addEventListener('click',e=>{
   const t=e.target;
   const r=t.closest('[data-refresh]');if(r){load();return}
+  const jp=t.closest('[data-jump]');if(jp){e.preventDefault();const el=document.querySelector(jp.getAttribute('href'));if(el)el.scrollIntoView({behavior:'smooth'});return}
   const go=t.closest('[data-go]');if(go){location.hash='#/'+go.dataset.go;return}
   const ch=t.closest('#chips [data-c]');if(ch){cls=ch.dataset.c;renderFeed(true);return}
   const xc=t.closest('#xchips [data-c]');if(xc){xcls=xc.dataset.c;renderExplore();return}
