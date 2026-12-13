@@ -240,6 +240,54 @@ main{min-width:0}
 .reel .racts button,.reel .racts a{display:grid;justify-items:center;gap:3px;color:#fff}
 .reel .racts svg.i{width:28px;height:28px;stroke:#fff}
 .reels-empty{height:100%;display:grid;place-items:center;color:#aaa;padding:30px;text-align:center}
+/* account */
+.ttl{display:flex;align-items:center;gap:12px}.ttl .ptitle{flex:1}
+.acctbtn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:var(--chip);font-weight:600;font-size:14px}
+.acctbtn:hover{background:var(--hover)}
+.acctbtn .ava{width:24px;height:24px;font-size:10px}
+.acct{display:grid;gap:18px}
+.acct h1{font:700 24px 'Space Grotesk',sans-serif;margin:0}
+.acct h2{font:700 17px 'Space Grotesk',sans-serif;margin:0 0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:grid;gap:6px;align-content:start}
+.opt[aria-pressed=true]{border-color:var(--link);background:color-mix(in srgb,var(--link) 8%,transparent)}
+.opt b{font-size:16px;display:flex;align-items:center;gap:8px}
+.opt span{font-size:13.5px;color:var(--soft);line-height:1.45}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--el);display:grid;gap:12px}
+.fld{display:grid;gap:5px;font-size:13.5px;font-weight:600}
+.fld input,.fld select,.fld textarea{font:inherit;font-weight:400;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.fld textarea{min-height:140px;resize:vertical}
+.fld small{font-weight:400;color:var(--soft);font-size:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.btn{min-height:42px;padding:0 18px;border-radius:10px;font-weight:700;font-size:14.5px;background:var(--link);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:disabled{opacity:.55}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn.red{background:#c62828}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.linkbtn{color:var(--link);font-weight:600;font-size:13.5px}
+.msg{font-size:13.5px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--link) 12%,transparent)}
+.msg.err{background:color-mix(in srgb,#ff4d4d 15%,transparent)}
+.msg:empty{display:none}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--chip)}
+.st.verified,.st.published{background:color-mix(in srgb,#2fbf71 20%,transparent);color:#1f9d57}
+.st.pending{background:color-mix(in srgb,#f5a524 20%,transparent);color:#b37400}
+.st.rejected,.st.suspended{background:color-mix(in srgb,#ff4d4d 18%,transparent);color:#c62828}
+.st.admin{background:color-mix(in srgb,#9b6bff 20%,transparent);color:#7c4ddb}
+.tpick{display:flex;flex-wrap:wrap;gap:8px}
+.tpick button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600}
+.tpick button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:#fff}
+.qitem{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px;font-size:14px}
+.qitem dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:13px}
+.qitem dt{color:var(--soft)}.qitem dd{margin:0;word-break:break-word}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;font-weight:400}
+.check input{margin-top:3px;width:16px;height:16px;flex:none}
+.agr{display:grid;gap:4px}
+.agr details{border-top:1px solid var(--line);padding:10px 0}
+.agr summary{cursor:pointer;font-weight:600;font-size:14.5px;line-height:1.4}
+.agr summary small{display:block;font-weight:400;color:var(--soft);font-size:12px;margin-top:2px}
+.agr p{white-space:pre-line;font-size:14px;line-height:1.55;margin:8px 0 0}
 .sent{height:40px}
 .empty{padding:28px 18px;text-align:center;color:var(--soft)}
 
@@ -492,7 +540,7 @@ main{min-width:0}
     </div></section>
 
     <section class="view" id="v-insights" aria-label="Global lens"><div class="page" style="max-width:760px">
-      <h1 class="ptitle">Global lens</h1>
+      <div class="ttl"><h1 class="ptitle">Global lens</h1><a class="acctbtn" href="#/account" id="acctbtn">Sign in</a></div>
       <p class="soft" style="margin:0">Jobs, startups and education in Kashmir, set against what is changing around the world.</p>
       <div class="seg" role="group" aria-label="Topic"><button type="button" data-cls="jobs">Jobs</button><button type="button" data-cls="startups">Startups &amp; self-employment</button><button type="button" data-cls="education">Education</button></div>
       <div id="brief"></div>
@@ -506,8 +554,13 @@ main{min-width:0}
 
     <section class="view" id="v-saved" aria-label="Saved"><div class="page" style="max-width:520px">
       <h1 class="ptitle">Saved</h1>
-      <p class="soft" style="margin:0 0 12px">Posts you saved stay on this device.</p>
+      <p class="soft" style="margin:0 0 12px" id="savednote">Posts you saved stay on this device. <a href="#/account" style="color:var(--link)">Sign in</a> to keep them on all your devices.</p>
       <div class="feed" id="savedfeed"></div>
+    </div></section>
+
+    <section class="view" id="v-account" aria-label="Account"><div class="page" style="max-width:680px">
+      <a class="back" href="#/insights"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Global lens</a>
+      <div id="acct"></div>
     </div></section>
   </main>
 </div>
@@ -554,7 +607,7 @@ const ic=(n,cls)=>`<svg class="i${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidd
 const tick='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z" fill="var(--link)"/><path d="M8 12.2l2.6 2.6L16 9.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const CLS=[['all','All'],['news','News'],['weather','Weather'],['roads','Roads'],['agri','Agri'],['education','Education'],['employment','Employment'],['life','Daily life']];
-const clsName=k=>(CLS.find(c=>c[0]===k)||[k,k])[1];
+const clsName=k=>k==='foryou'?'For you':(CLS.find(c=>c[0]===k)||[k,k])[1];
 const cc=k=>`var(--c-${k})`;
 const normCat=c=>c==='farming'?'agri':c==='civic'?'life':c;
 
@@ -650,7 +703,7 @@ function postHTML(s){
 }
 const byLink={};
 function feedList(k){
-  const base=data.stories.filter(s=>s.label!=='unverified'&&(k==='all'||normCat(s.cat)===k));
+  const base=data.stories.filter(s=>s.label!=='unverified'&&(k==='all'||(k==='foryou'?matchesMine(s):normCat(s.cat)===k)));
   const hrs=s=>(Date.now()-new Date(s.latest))/36e5;
   return base.sort((a,b)=>(b.score-hrs(b)*.8+(b.image?8:0))-(a.score-hrs(a)*.8+(a.image?8:0)));
 }
@@ -679,7 +732,7 @@ function modReports(k){
 }
 function modules(k,i){
   // which module to slot in after post i
-  if(k==='all'){if(i===2)return modWeather();if(i===5)return modRoads();if(i===8)return modBrief('employment');if(i===12)return modBrief('education');return''}
+  if(k==='all'){if(i===2)return modWeather();if(i===3)return modAgency();if(i===5)return modRoads();if(i===8)return modBrief('employment');if(i===12)return modBrief('education');return''}
   if(i!==0)return'';
   if(k==='weather')return modWeather()+modReports('weather');
   if(k==='roads')return modRoads()+modReports('roads');
@@ -688,8 +741,9 @@ function modules(k,i){
   return'';
 }
 function renderChips(el,cur){
-  const n=k=>k==='all'?data.stories.filter(s=>s.label!=='unverified').length:data.stories.filter(s=>s.label!=='unverified'&&normCat(s.cat)===k).length;
-  el.innerHTML=CLS.map(([k,name])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${k===cur}">${esc(name)} <i>${n(k)}</i></button>`).join('');
+  const n=k=>k==='foryou'?feedList('foryou').length:k==='all'?data.stories.filter(s=>s.label!=='unverified').length:data.stories.filter(s=>s.label!=='unverified'&&normCat(s.cat)===k).length;
+  const list=myTopics().length?[CLS[0],['foryou','For you'],...CLS.slice(1)]:CLS;if(cur==='foryou'&&!myTopics().length)cur=cls='all';
+  el.innerHTML=list.map(([k,name])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${k===cur}">${esc(name)} <i>${n(k)}</i></button>`).join('');
 }
 function renderFeed(reset){
   if(reset)shown=12;
@@ -912,7 +966,7 @@ function renderJobs(){
 }
 function renderInsights(){
   if(!['jobs','startups','education'].includes(icls))icls=icls==='employment'?'startups':'jobs';
-  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cls===icls));
+  document.querySelectorAll('#v-insights .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cls===icls));
   if(icls==='jobs'){renderJobs();return}
   if(!ins){$('brief').innerHTML='<p class="empty">The analysis could not load. Check your connection and refresh.</p>';return}
   const bk=icls==='startups'?'employment':'education';
@@ -949,8 +1003,211 @@ function renderReports(){
     return`<div class="rsec"><h2><span class="ava" style="--cc:${cc(k)}">${ic(k)}</span>${esc(clsName(k))}</h2>${L.map(repRow).join('')}</div>`}).join('');
 }
 function renderSaved(){
+  $('savednote').innerHTML=user?'Saved to your account, on every device you sign in on.':'Posts you saved stay on this device. <a href="#/account" style="color:var(--link)">Sign in</a> to keep them on all your devices.';
   const L=Object.values(saved).sort((a,b)=>(b._t||0)-(a._t||0));
   $('savedfeed').innerHTML=L.length?L.map(postHTML).join(''):'<p class="empty">Tap the bookmark on any post to save it here.</p>';
+}
+
+/* ---------- accounts (Supabase): readers, news agencies, admin ---------- */
+// The publishable key is meant to be public; Row Level Security in supabase/schema.sql protects the data.
+const SB_URL='https://umhkufxuwqychbvcygoj.supabase.co',SB_KEY='sb_publishable_3r-lD32nmiQt80_K6Rma3A_DEjr7MX6';
+const SB_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js',SB_SRI='sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5';
+let sb=null,sbLoading=null,user=null,profile=null,agency=null,acctMode='reader',authTab='in',acctMsg=['',''],adminData=null,myReports=null,agencyNews=[];
+function loadSb(){
+  if(sb)return Promise.resolve(sb);
+  if(sbLoading)return sbLoading;
+  sbLoading=new Promise((res,rej)=>{const s=document.createElement('script');s.src=SB_JS;s.integrity=SB_SRI;s.crossOrigin='anonymous';
+    s.onload=()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
+      sb.auth.onAuthStateChange((ev,ses)=>{const was=user&&user.id;user=ses?ses.user:null;if((user&&user.id)!==was)setTimeout(afterAuth,0)});
+      sb.auth.getSession().then(({data:d})=>{user=d.session?d.session.user:null;afterAuth()}).finally(()=>res(sb))};
+    s.onerror=()=>{sbLoading=null;rej(new Error('Could not load the sign-in service. Check your connection.'))};document.head.appendChild(s)});
+  return sbLoading;
+}
+const hadSession=()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'))}catch(e){return false}};
+if(hadSession()||/[?&]code=/.test(location.search))loadSb().catch(()=>{});
+async function afterAuth(){
+  profile=null;agency=null;adminData=null;myReports=null;
+  if(user){
+    const p=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();profile=p.data||{topics:[],role:'viewer'};
+    const a=await sb.from('agencies').select('*').eq('owner',user.id).maybeSingle();agency=a.data||null;
+    await syncSaved();
+    if(/[?&]code=/.test(location.search))history.replaceState(null,'',location.pathname+'#/account');
+  }
+  updateAcctBtn();if(data){renderFeed(false)}
+  if(view==='account')renderAccount();if(view==='saved')renderSaved();
+}
+function updateAcctBtn(){const b=$('acctbtn');if(!b)return;b.innerHTML=user?`<span class="ava" style="--cc:${srcCol(user.email)}">${esc(user.email[0].toUpperCase())}</span>Account`:'Sign in'}
+async function syncSaved(){
+  if(!user)return;
+  const r=await sb.from('saved').select('link,story,saved_at');if(r.error)return;
+  const server={};r.data.forEach(x=>server[x.link]=x);
+  const up=Object.values(saved).filter(s=>!server[s.link]).map(s=>({user_id:user.id,link:s.link,story:s,saved_at:new Date(s._t||Date.now()).toISOString()}));
+  if(up.length)await sb.from('saved').upsert(up);
+  r.data.forEach(x=>{if(!saved[x.link])saved[x.link]=Object.assign({},x.story,{_t:new Date(x.saved_at).getTime()})});
+  saveSaved();
+}
+function cloudSave(link){
+  if(!user||!sb)return;
+  if(saved[link])sb.from('saved').upsert({user_id:user.id,link,story:saved[link]}).then(()=>{});
+  else sb.from('saved').delete().eq('user_id',user.id).eq('link',link).then(()=>{});
+}
+/* personalisation: topics a reader follows */
+const myTopics=()=>(profile&&profile.topics)||[];
+function matchesMine(s){return myTopics().some(t=>t.startsWith('place-')?s.title.toLowerCase().includes(t.slice(6).toLowerCase()):topicRe[t]?topicRe[t].test(s.title):normCat(s.cat)===t)}
+
+function acctField(id,label,attrs,hint){return`<label class="fld">${esc(label)}<input id="${id}" ${attrs||''}>${hint?`<small>${esc(hint)}</small>`:''}</label>`}
+function renderAccount(){
+  const el=$('acct');
+  if(!sb){el.innerHTML='<p class="soft">Loading sign-in…</p>';loadSb().then(renderAccount).catch(e=>{el.innerHTML=`<p class="msg err">${esc(e.message)}</p>`});return}
+  const msg=`<p class="msg${acctMsg[1]?' err':''}" id="amsg" role="status">${esc(acctMsg[0])}</p>`;
+  if(!user){
+    el.innerHTML=`<div class="acct"><div><h1>Sign in to ChinarNet</h1><p class="soft" style="margin:4px 0 0">Choose how you use ChinarNet.</p></div>
+      <div class="opts"><button type="button" class="opt" data-mode="reader" aria-pressed="${acctMode==='reader'}"><b>${ic('saved')}Reader</b><span>Save stories on all your devices and follow the topics and places you care about. Free.</span></button>
+        <button type="button" class="opt" data-mode="agency" aria-pressed="${acctMode==='agency'}"><b>${ic('news')}News agency</b><span>Publish your reports on ChinarNet. Only for legally registered organisations, verified by us, with a fee.</span></button></div>
+      ${acctMode==='agency'?`<div class="card"><b>How agency accounts work</b><ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.6"><li>Create an account with your organisation's email.</li><li>Fill in your legal registration details and upload proof (certificate of registration, GST or Udyam, and press registration if you have one).</li><li>We check the details. This can take a few working days.</li><li>Once verified, you pay the fee. Then you can submit reports. Each report is checked before it appears.</li></ol></div>`:''}
+      <form class="card" id="authform" novalidate><div class="seg" style="margin:0"><button type="button" data-tab="in" aria-pressed="${authTab==='in'}">Sign in</button><button type="button" data-tab="up" aria-pressed="${authTab==='up'}">Create account</button></div>
+        ${acctField('aemail','Email','type="email" autocomplete="email" required')}
+        ${acctField('apass','Password','type="password" minlength="8" required autocomplete="'+(authTab==='up'?'new-password':'current-password')+'"',authTab==='up'?'At least 8 characters.':'')}
+        ${msg}<div class="btns"><button class="btn" type="submit">${authTab==='up'?'Create account':'Sign in'}</button>${authTab==='in'?'<button type="button" class="linkbtn" data-forgot>Forgot password?</button>':''}</div></form>
+      <p class="soft" style="font-size:12.5px">We store your email, saved stories and chosen topics. Agency details and documents are seen only by the ChinarNet editor. We never sell your data.</p></div>`;
+    return;
+  }
+  const role=profile&&profile.role||'viewer';
+  const allTopics=[...CLS.slice(1).map(c=>[c[0],c[1]]),...TOPICS.map(t=>[t[0],t[1]])];
+  let html=`<div class="acct"><div class="card"><div class="btns" style="justify-content:space-between"><div><b>${esc(user.email)}</b><div style="margin-top:4px"><span class="st ${role==='admin'?'admin':''}">${role==='admin'?'Admin':role==='agency'?'Verified agency':'Reader'}</span></div></div><button type="button" class="btn ghost" data-signout>Sign out</button></div>${msg}</div>
+    <div class="card"><h2>Topics you follow</h2><p class="soft" style="margin:0;font-size:13.5px">Pick what matters to you. Home gets a "For you" filter with these.</p>
+      <div class="tpick">${allTopics.map(([id,n])=>`<button type="button" data-topic="${esc(id)}" aria-pressed="${myTopics().includes(id)}">${esc(n)}</button>`).join('')}</div>
+      <p class="soft" style="margin:0;font-size:13px">${Object.keys(saved).length} saved stor${Object.keys(saved).length===1?'y':'ies'}, kept in sync on every device you sign in on.</p></div>`;
+  html+=agencySection();
+  if(role==='admin')html+=`<div class="card" id="adminbox"><h2>Admin: review queue</h2><p class="soft">Loading…</p></div>`;
+  el.innerHTML=html+'</div>';
+  if(role==='admin')loadAdmin();
+  if(agency&&agency.status==='verified')loadMyReports();
+}
+function agencySection(){
+  const canPost=agency&&agency.status==='verified'&&agency.paid_until&&new Date(agency.paid_until)>=new Date(new Date().toDateString());
+  if(!agency&&acctMode!=='agency')return`<div class="card"><h2>Are you a news agency?</h2><p class="soft" style="margin:0;font-size:14px">Registered news organisations can apply to publish reports on ChinarNet.</p><div><button type="button" class="btn ghost" data-mode="agency">Register a news agency</button></div></div>`;
+  if(!agency||agency.status==='rejected')return agencyForm();
+  const st=`<span class="st ${esc(agency.status)}">${esc({pending:'Under review',verified:'Verified',suspended:'Suspended'}[agency.status]||agency.status)}</span>`;
+  let h=`<div class="card"><h2>${esc(agency.legal_name)}</h2><div>${st}</div>`;
+  if(agency.status==='pending')h+=`<p style="margin:0;font-size:14px">Thanks for registering. We are checking your details and documents. You will see the result here, usually within a few working days.</p>`;
+  if(agency.status==='suspended')h+=`<p style="margin:0;font-size:14px">This account is suspended.${agency.review_note?' Note: '+esc(agency.review_note):''}</p>`;
+  if(agency.status==='verified'&&!canPost)h+=`<p style="margin:0;font-size:14px">Your registration is verified. The next step is the agency fee; the ChinarNet editor will contact you on ${esc(agency.phone)} with the amount and how to pay. Posting opens as soon as it is received.${agency.paid_until?` Your last paid period ended on ${esc(shortDate(agency.paid_until))}.`:''}</p>`;
+  if(canPost)h+=`<p class="soft" style="margin:0;font-size:13.5px">Paid until ${esc(shortDate(agency.paid_until))}. Every report is checked before it appears.</p>
+    <form id="repform" class="card" style="padding:0;border:0;background:none" novalidate>
+      ${acctField('rtitle','Headline','maxlength="200" required')}
+      <label class="fld">Report<textarea id="rbody" maxlength="6000" required></textarea><small>Facts only: who, what, where, when, and your source. 40 to 6,000 characters.</small></label>
+      <div class="row2"><label class="fld">Section<select id="rcat">${CLS.slice(1).map(c=>`<option value="${c[0]}">${esc(c[1])}</option>`).join('')}</select></label>${acctField('rplace','Place','maxlength="60"')}</div>
+      <label class="fld">Photo (optional)<input id="rimg" type="file" accept="image/jpeg,image/png,image/webp"><small>Your own photo only. Up to 3 MB.</small></label>
+      <div class="btns"><button class="btn" type="submit">Submit for review</button></div></form>
+    <div id="myreps"></div>`;
+  return h+'</div>';
+}
+function agencyForm(){
+  const a=agency||{};const types=['Proprietorship','Partnership','LLP','Private Limited','Public Limited','Trust or Society','Other'];
+  return`<form class="card" id="agform" novalidate><h2>${agency?'Update your agency registration':'Register your news agency'}</h2>
+    ${agency&&agency.review_note?`<p class="msg err">Not approved: ${esc(agency.review_note)}. Correct the details and submit again.</p>`:''}
+    ${acctField('glegal','Legal name of the organisation',`maxlength="160" required value="${esc(a.legal_name||'')}"`,'Exactly as on your registration certificate.')}
+    <div class="row2"><label class="fld">Type of entity<select id="gtype">${types.map(t=>`<option${a.entity_type===t?' selected':''}>${t}</option>`).join('')}</select></label>
+      ${acctField('greg','Registration number',`maxlength="60" required value="${esc(a.registration_no||'')}"`,'Company CIN, LLP ID, Udyam, society or trust number.')}</div>
+    <div class="row2">${acctField('ggst','GSTIN (if registered)',`maxlength="15" value="${esc(a.gstin||'')}"`)}${acctField('gpub','Press registration (if any)',`maxlength="80" value="${esc(a.publication_reg||'')}"`,'PRGI/RNI number, or MIB digital media registration.')}</div>
+    ${acctField('gaddr','Registered address',`maxlength="400" required value="${esc(a.address||'')}"`)}
+    <div class="row2">${acctField('gdist','District',`maxlength="60" value="${esc(a.district||'')}"`)}${acctField('gphone','Phone',`type="tel" maxlength="20" required value="${esc(a.phone||'')}"`)}</div>
+    ${acctField('gweb','Website or social page',`type="url" maxlength="200" value="${esc(a.website||'')}"`)}
+    <label class="fld">Proof of registration<input id="gdocs" type="file" accept="application/pdf,image/jpeg,image/png" multiple><small>Up to 3 files, PDF or photo, 5 MB each. ${a.docs&&a.docs.length?a.docs.length+' already uploaded.':''}</small></label>
+    <label class="check"><input type="checkbox" id="gok"> I confirm these details are true, that this organisation is legally registered, and that we will publish only factual reports that follow the Norms of Journalistic Conduct. ChinarNet may refuse or remove any report.</label>
+    <p class="msg" id="gmsg" role="status"></p><div class="btns"><button class="btn" type="submit">${agency?'Resubmit for review':'Submit for verification'}</button></div></form>`;
+}
+async function loadMyReports(){
+  const r=await sb.from('agency_reports').select('id,title,status,review_note,created_at').eq('agency_id',agency.id).order('created_at',{ascending:false}).limit(20);
+  const el=$('myreps');if(!el||r.error)return;
+  el.innerHTML=r.data.length?`<h2 style="margin-top:6px">Your reports</h2>${r.data.map(x=>`<div class="qitem"><div class="btns" style="justify-content:space-between"><b>${esc(x.title)}</b><span class="st ${esc(x.status)}">${esc(x.status==='pending'?'Waiting for review':x.status)}</span></div>${x.review_note?`<small class="soft">${esc(x.review_note)}</small>`:''}</div>`).join('')}`:'';
+}
+async function loadAdmin(){
+  const box=$('adminbox');if(!box)return;
+  const [ag,rp]=await Promise.all([sb.from('agencies').select('*').order('created_at',{ascending:false}),sb.from('agency_reports').select('*,agencies(legal_name)').eq('status','pending').order('created_at')]);
+  if(ag.error||rp.error){box.innerHTML=`<h2>Admin</h2><p class="msg err">${esc((ag.error||rp.error).message)}</p>`;return}
+  const docLinks=async a=>{const out=[];for(const p of a.docs||[]){const s=await sb.storage.from('agency-docs').createSignedUrl(p,600);if(s.data)out.push(`<a class="linkbtn" href="${esc(s.data.signedUrl)}" target="_blank" rel="noopener">${esc(p.split('/').pop())}</a>`)}return out.join(' · ')||'none'};
+  const pend=ag.data.filter(a=>a.status==='pending'),others=ag.data.filter(a=>a.status!=='pending');
+  const card=async a=>`<div class="qitem" data-agency="${esc(a.id)}"><div class="btns" style="justify-content:space-between"><b>${esc(a.legal_name)}</b><span class="st ${esc(a.status)}">${esc(a.status)}</span></div>
+    <dl><dt>Type</dt><dd>${esc(a.entity_type)}</dd><dt>Reg. no.</dt><dd>${esc(a.registration_no)}</dd><dt>GSTIN</dt><dd>${esc(a.gstin||'–')}</dd><dt>Press reg.</dt><dd>${esc(a.publication_reg||'–')}</dd><dt>Address</dt><dd>${esc(a.address)}${a.district?', '+esc(a.district):''}</dd><dt>Phone</dt><dd>${esc(a.phone)}</dd><dt>Website</dt><dd>${esc(a.website||'–')}</dd><dt>Documents</dt><dd>${await docLinks(a)}</dd><dt>Paid until</dt><dd>${esc(a.paid_until||'not paid')}</dd></dl>
+    <div class="row2"><label class="fld">Paid until<input type="date" data-paid value="${esc(a.paid_until||'')}"></label><label class="fld">Note to agency<input data-note maxlength="300" value="${esc(a.review_note||'')}"></label></div>
+    <div class="btns"><button type="button" class="btn" data-review="verified">Verify / save payment</button><button type="button" class="btn red" data-review="rejected">Reject</button>${a.status==='verified'?'<button type="button" class="btn ghost" data-review="suspended">Suspend</button>':''}</div></div>`;
+  const pc=[];for(const a of pend)pc.push(await card(a));const oc=[];for(const a of others)oc.push(await card(a));
+  box.innerHTML=`<h2>Admin: review queue</h2>
+    <p class="soft" style="margin:0;font-size:13px">Before verifying, check the registration number on the official register (MCA for companies and LLPs, Udyam, GST portal) and that the documents match.</p>
+    <b>Agencies waiting (${pend.length})</b>${pc.join('')||'<p class="soft" style="margin:0">None.</p>'}
+    <b>Reports waiting (${rp.data.length})</b>${rp.data.map(r=>`<div class="qitem" data-report="${esc(r.id)}"><b>${esc(r.title)}</b><small class="soft">${esc(r.agencies?r.agencies.legal_name:'')} · ${esc(clsName(r.cat))}${r.place?' · '+esc(r.place):''} · ${esc(ago(r.created_at))}</small><p style="margin:0;white-space:pre-line">${esc(r.body)}</p>${r.image_path?`<a class="linkbtn" href="${esc(SB_URL+'/storage/v1/object/public/report-images/'+r.image_path)}" target="_blank" rel="noopener">View photo</a>`:''}
+      <label class="fld">Note (shown to the agency)<input data-note maxlength="300"></label><div class="btns"><button type="button" class="btn" data-moderate="published">Publish</button><button type="button" class="btn red" data-moderate="rejected">Reject</button></div></div>`).join('')||'<p class="soft" style="margin:0">None.</p>'}
+    ${oc.length?`<details><summary style="cursor:pointer;font-weight:600">All other agencies (${oc.length})</summary>${oc.join('')}</details>`:''}`;
+}
+const setMsg=(id,t,err)=>{const m=$(id);if(m){m.textContent=t;m.classList.toggle('err',!!err)}};
+document.addEventListener('submit',async e=>{
+  const f=e.target;
+  if(f.id==='authform'){e.preventDefault();
+    const em=$('aemail').value.trim(),pw=$('apass').value;
+    if(!/^\S+@\S+\.\S+$/.test(em)){setMsg('amsg','Enter a valid email.',1);return}
+    if(pw.length<8){setMsg('amsg','The password needs at least 8 characters.',1);return}
+    const b=f.querySelector('[type=submit]');b.disabled=true;setMsg('amsg','Please wait…');
+    const redirect=location.origin+location.pathname;
+    const r=authTab==='up'?await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:redirect}}):await sb.auth.signInWithPassword({email:em,password:pw});
+    b.disabled=false;
+    if(r.error){setMsg('amsg',r.error.message,1);return}
+    if(authTab==='up'&&!r.data.session){acctMsg=['Check your email and click the link to confirm your account. Then come back and sign in.',''];authTab='in';renderAccount();return}
+    acctMsg=['',''];
+  }
+  if(f.id==='agform'){e.preventDefault();
+    const v=id=>$(id).value.trim(),files=[...$('gdocs').files];
+    const gst=v('ggst').toUpperCase().replace(/\s/g,'');
+    if(!v('glegal')||!v('greg')||!v('gaddr')||!v('gphone')){setMsg('gmsg','Fill in the legal name, registration number, address and phone.',1);return}
+    if(gst&&!/^[0-9]{2}[A-Z0-9]{13}$/.test(gst)){setMsg('gmsg','That GSTIN does not look right. It has 15 characters, starting with 2 digits.',1);return}
+    if(!files.length&&!(agency&&agency.docs&&agency.docs.length)){setMsg('gmsg','Upload at least one proof of registration.',1);return}
+    if(files.length>3||files.some(x=>x.size>5242880)){setMsg('gmsg','Up to 3 files, each under 5 MB.',1);return}
+    if(!$('gok').checked){setMsg('gmsg','Tick the confirmation box.',1);return}
+    const b=f.querySelector('[type=submit]');b.disabled=true;setMsg('gmsg','Uploading…');
+    const docs=agency&&agency.docs?[...agency.docs]:[];
+    for(const x of files){const p=`${user.id}/${Date.now()}-${x.name.replace(/[^\w.-]+/g,'_').slice(-80)}`;const u=await sb.storage.from('agency-docs').upload(p,x,{contentType:x.type});if(u.error){b.disabled=false;setMsg('gmsg','Upload failed: '+u.error.message,1);return}docs.push(p)}
+    const row={legal_name:v('glegal'),entity_type:$('gtype').value,registration_no:v('greg'),gstin:gst||null,publication_reg:v('gpub')||null,address:v('gaddr'),district:v('gdist')||null,phone:v('gphone'),website:v('gweb')||null,docs};
+    const r=agency?await sb.from('agencies').update(row).eq('id',agency.id).select().maybeSingle():await sb.from('agencies').insert(Object.assign({owner:user.id},row)).select().maybeSingle();
+    b.disabled=false;
+    if(r.error){setMsg('gmsg',r.error.message,1);return}
+    agency=r.data||agency;acctMsg=['Submitted. We will review your registration.',''];renderAccount();
+  }
+  if(f.id==='repform'){e.preventDefault();
+    const t=$('rtitle').value.trim(),body=$('rbody').value.trim(),img=$('rimg').files[0];
+    if(t.length<10||body.length<40){alert('Add a headline (10+ characters) and a report (40+ characters).');return}
+    if(img&&img.size>3145728){alert('The photo must be under 3 MB.');return}
+    const b=f.querySelector('[type=submit]');b.disabled=true;
+    let image_path=null;
+    if(img){const p=`${user.id}/${Date.now()}-${img.name.replace(/[^\w.-]+/g,'_').slice(-60)}`;const u=await sb.storage.from('report-images').upload(p,img,{contentType:img.type});if(u.error){b.disabled=false;alert('Photo upload failed: '+u.error.message);return}image_path=p}
+    const r=await sb.from('agency_reports').insert({agency_id:agency.id,title:t,body,cat:$('rcat').value,place:$('rplace').value.trim()||null,image_path});
+    b.disabled=false;if(r.error){alert(r.error.message);return}
+    toast('Submitted for review');f.reset();loadMyReports();
+  }
+});
+document.addEventListener('click',async e=>{
+  const t=e.target;if(!t.closest('#v-account'))return;
+  const m=t.closest('[data-mode]');if(m){acctMode=m.dataset.mode;acctMsg=['',''];renderAccount();return}
+  const tb=t.closest('[data-tab]');if(tb){authTab=tb.dataset.tab;acctMsg=['',''];renderAccount();return}
+  if(t.closest('[data-forgot]')){const em=$('aemail').value.trim();if(!em){setMsg('amsg','Type your email first, then tap Forgot password.',1);return}
+    const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'#/account'});setMsg('amsg',r.error?r.error.message:'If that email has an account, a reset link is on its way.',!!r.error);return}
+  if(t.closest('[data-signout]')){await sb.auth.signOut();acctMsg=['You are signed out.',''];return}
+  const tp=t.closest('[data-topic]');if(tp){const id=tp.dataset.topic,cur=new Set(myTopics());cur.has(id)?cur.delete(id):cur.add(id);
+    const topics=[...cur];tp.setAttribute('aria-pressed',cur.has(id));profile.topics=topics;const r=await sb.from('profiles').update({topics}).eq('id',user.id);if(r.error)toast('Could not save: '+r.error.message);else if(data)renderFeed(true);return}
+  const rv=t.closest('[data-review]');if(rv){const q=rv.closest('[data-agency]'),st=rv.dataset.review,paid=q.querySelector('[data-paid]').value||null,note=q.querySelector('[data-note]').value.trim()||null;
+    if(st==='rejected'&&!note){alert('Write a note so the agency knows what to fix.');return}
+    rv.disabled=true;const r=await sb.rpc('review_agency',{agency:q.dataset.agency,new_status:st,note,paid});if(r.error){rv.disabled=false;alert(r.error.message);return}toast('Saved');loadAdmin();return}
+  const md=t.closest('[data-moderate]');if(md){const q=md.closest('[data-report]'),note=q.querySelector('[data-note]').value.trim()||null;
+    md.disabled=true;const r=await sb.rpc('moderate_report',{report:q.dataset.report,new_status:md.dataset.moderate,note});if(r.error){md.disabled=false;alert(r.error.message);return}toast(md.dataset.moderate==='published'?'Published':'Rejected');loadAdmin();loadAgencyNews();return}
+});
+/* published reports from verified agencies, shown on the home feed (no library needed) */
+function loadAgencyNews(){
+  fetch(SB_URL+'/rest/v1/published_reports?select=*&order=published_at.desc&limit=8',{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():[]).then(j=>{agencyNews=Array.isArray(j)?j:[];if(data&&agencyNews.length)renderFeedKeep()}).catch(()=>{});
+}
+function modAgency(){
+  if(!agencyNews.length)return'';
+  return`<section class="mod"><h3><span class="ava" style="--cc:${cc('news')};width:28px;height:28px">${ic('news')}</span>From verified agencies</h3><div class="agr">${agencyNews.map(r=>`<details><summary>${esc(r.title)}<small>${esc(r.agency)} · verified agency · ${esc(clsName(r.cat))}${r.place?' · '+esc(r.place):''} · ${esc(ago(r.published_at))}</small></summary>${r.image_path?`<img src="${esc(SB_URL+'/storage/v1/object/public/report-images/'+encodeURI(r.image_path))}" alt="" loading="lazy" style="width:100%;border-radius:10px;margin-top:8px">`:''}<p>${esc(r.body)}</p></details>`).join('')}</div>
+    <p class="soft" style="font-size:12px;margin:8px 0 0">Submitted by registered news agencies we have verified, and checked before publishing.</p></section>`;
 }
 
 /* ---------- map ---------- */
@@ -1013,7 +1270,7 @@ function showPlace(name){
 }
 
 /* ---------- navigation ---------- */
-const NAV=[['home','Home'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather'],['reports','Reports'],['saved','Saved'],['map','Map',1]];
+const NAV=[['home','Home'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather'],['reports','Reports'],['saved','Saved'],['map','Map',1],['account','Account',1]];
 $('sidenav').innerHTML=NAV.filter(n=>!n[2]).map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
 $('tabbar').innerHTML=NAV.slice(0,5).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
 function route(){
@@ -1025,6 +1282,7 @@ function route(){
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(!data){if(view==='insights')renderInsights();return}
   if(view==='reels')renderReels();else stopAllReels();
+  if(view==='account')renderAccount();
   if(view==='explore')renderExplore();
   if(view==='weather')renderWeather();
   if(view==='insights')renderInsights();
@@ -1045,6 +1303,7 @@ async function load(){
   document.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=true);
   if(!roadsGeo)fetch('roads.geojson').then(r=>r.ok?r.json():null).then(g=>{if(g){roadsGeo=g;if(view==='map')drawMap()}}).catch(()=>{});
   if(!lib)fetch('img/library.json').then(r=>r.ok?r.json():null).then(j=>{if(j){lib=j;if(data){buildStories();renderFeedKeep();if(view==='explore')renderExplore()}}}).catch(()=>{});
+  loadAgencyNews();
   fetch('insights.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){ins=j;if(data){renderFeed(false);if(view==='insights')renderInsights()}}}).catch(()=>{});
   try{
     const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
@@ -1086,7 +1345,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-dbl]');if(
 function toggleSave(post){
   const link=post.dataset.link,s=byLink[link]||saved[link];if(!s)return;
   if(saved[link]){delete saved[link];toast('Removed from saved')}else{saved[link]=Object.assign({},s,{_t:Date.now()});toast('Saved')}
-  saveSaved();
+  saveSaved();cloudSave(link);
   document.querySelectorAll(`.post[data-link="${CSS.escape(link)}"] [data-save]`).forEach(b=>{const on=!!saved[link];b.classList.toggle('saved',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Remove from saved':'Save')});
   if(view==='saved')renderSaved();
 }
