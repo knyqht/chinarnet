@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valley Brief</title>
+<meta name="claude:search" content="A Kashmir situation briefing app that gathers news from dozens of outlets, merges duplicate reports, rates each story as official, confirmed by several sources, reported by one trusted source or unverified, and filters out low-quality items. It also shows weather forecasts for valley towns, road status for the Srinagar-Jammu highway, Mughal Road and Zojila, cold and snow alerts, farming news and mandi prices. A news aggregator and sitrep dashboard in deep lake blue with chinar red alerts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a161d);--ink:light-dark(#12202a,#e6eef2);--soft:light-dark(#566872,#9fb2bc);
+--line:light-dark(#dde6ea,#1e3340);--card:light-dark(#f4f8fa,#10222c);
+--lake:#0c3446;--chinar:#c8361d;--amber:light-dark(#9a5b00,#f2b24c);--ok:light-dark(#0f7a5c,#3fcf9c);
+--off:light-dark(#0c5c7a,#5cc3ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(22px,3vw,28px);margin-bottom:14px}
+a{color:inherit}
+button,input,select{font:inherit}
+.band{padding:clamp(20px,3.5vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--lake);color:#fff;padding-bottom:28px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(34px,5vw,48px);letter-spacing:-.01em}
+.top p{margin:6px 0 0;color:#c4dbe5;max-width:60ch}
+.upd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#c4dbe5}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:var(--lake);font-weight:600;cursor:pointer}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f2b24c;outline-offset:2px}
+.alerts{background:var(--lake);padding-top:0}
+.alerts ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.alerts li{background:#ffffff14;border-left:4px solid #f2b24c;color:#fff;padding:12px 14px;border-radius:6px;font-weight:500}
+.alerts li.high{border-color:#ff6a4d;background:#c8361d40}
+.offline{background:#f2b24c;color:#1a1200;padding:10px 16px;text-align:center;font-weight:600;display:none}
+.offline.on{display:block}
+.wx{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.wx article{flex:0 0 clamp(200px,24%,260px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.wx .now{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.wx .now b{font:700 34px 'Inter Tight',sans-serif}
+.wx .now span{color:var(--soft);font-size:14px}
+.wx svg{width:36px;height:36px;flex:none}
+.wx table{width:100%;border-collapse:collapse;font-size:14px}
+.wx td{padding:3px 0;border-top:1px solid var(--line)}
+.wx td:last-child{text-align:right;color:var(--soft)}
+.snow{color:var(--off);font-weight:600}
+.roads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.road{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.road h3{font-size:17px;margin-bottom:6px}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;margin-bottom:6px}
+.st::before{content:'';width:10px;height:10px;border-radius:50%;background:currentColor}
+.st.open{color:var(--ok)}.st.closed{color:var(--chinar)}.st.news,.st.unknown{color:var(--soft)}
+.road p{margin:0;font-size:14px}
+.road small,.meta{color:var(--soft);font-size:13px}
+.feedhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:500}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab i{font-style:normal;opacity:.65;margin-left:4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools input[type=search]{min-height:44px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(100%,260px)}
+.tools label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px;cursor:pointer}
+.tools input[type=checkbox]{width:20px;height:20px;accent-color:var(--lake)}
+.stories{display:grid;gap:0;border-top:1px solid var(--line)}
+.story{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.story a.h{font-weight:600;font-size:17px;text-decoration:none;line-height:1.35}
+.story a.h:hover{text-decoration:underline}
+.badge{justify-self:start;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid currentColor}
+.b-official{color:var(--off)}.b-corroborated{color:var(--ok)}.b-reported{color:var(--soft)}.b-unverified{color:var(--amber)}
+.empty{padding:24px;border:2px dashed var(--line);border-radius:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}
+table.p{width:100%;border-collapse:collapse;font-size:15px}
+table.p th,table.p td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+table.p th{font-size:13px;color:var(--soft);font-weight:600}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar div{height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--lake)}
+.bar.red div i{background:var(--chinar)}
+.bar b{text-align:right}
+.big{font:700 clamp(30px,4vw,40px)/1 'Inter Tight',sans-serif;margin:0 0 4px}
+dl{margin:0;display:grid;gap:12px}
+dt{font-weight:600}dd{margin:2px 0 0;color:var(--soft);font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 3em}.bar div{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<div class="offline" id="offline"></div>
+
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>Valley Brief</h1>
+    <p>Kashmir in one place: news checked against several sources, plus weather, roads and farming updates.</p>
+  </div>
+  <div class="upd"><span id="updated">Loading updates</span><button class="btn" id="refresh" type="button">Refresh</button></div>
+</div></header>
+<section class="band alerts" aria-label="Alerts"><div class="wrap"><ul id="alerts"></ul></div></section>
+
+<section class="band" aria-labelledby="wxh"><div class="wrap">
+  <h2 id="wxh">Weather, next four days</h2>
+  <div class="wx" id="wx"></div>
+  <p class="meta" style="margin:8px 0 0">Forecast from Open-Meteo. For official warnings, follow MeT Centre Srinagar.</p>
+</div></section>
+
+<section class="band" style="padding-top:0" aria-labelledby="rdh"><div class="wrap">
+  <h2 id="rdh">Roads</h2>
+  <div class="roads" id="roads"></div>
+  <p class="meta" style="margin:8px 0 0">Status is read from the latest news headlines, not from traffic police directly. Always confirm before you travel.</p>
+</div></section>
+
+<section class="band" style="padding-top:0" aria-labelledby="fh"><div class="wrap">
+  <div class="feedhead">
+    <h2 id="fh" style="margin:0">Updates</h2>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search updates" aria-label="Search updates">
+      <label><input type="checkbox" id="showUnv"> Show unverified</label>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="stories" id="stories" role="tabpanel"></div>
+</div></section>
+
+<section class="band" style="background:var(--card)" aria-labelledby="ph"><div class="wrap">
+  <h2 id="ph">Mandi prices</h2>
+  <div id="prices"></div>
+</div></section>
+
+<section class="band" aria-labelledby="hh"><div class="wrap two">
+  <div>
+    <h2 id="hh">How this update was checked</h2>
+    <p class="big" id="checked"></p>
+    <p class="meta" id="checkedSub" style="margin:0 0 16px"></p>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div>
+    <h2>What the labels mean</h2>
+    <dl>
+      <dt><span class="badge b-official">Official source</span></dt><dd>Reported by a government broadcaster such as All India Radio or PIB.</dd>
+      <dt><span class="badge b-corroborated">Confirmed by several sources</span></dt><dd>At least two trusted outlets independently reported the same story.</dd>
+      <dt><span class="badge b-reported">One trusted source</span></dt><dd>An established Kashmir or national outlet reported it. Not yet confirmed elsewhere.</dd>
+      <dt><span class="badge b-unverified">Unverified</span></dt><dd>Only from sources without a track record yet. Hidden unless you choose to see them.</dd>
+    </dl>
+    <p class="meta" style="margin-top:14px">Reports on violence or security that come from a single unofficial source are held back until they are confirmed.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Valley Brief prototype. Headlines link to the original publishers. Summaries and labels are automatic and can be wrong, so check the source before acting on anything.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/6e4);if(!isFinite(m))return'';if(m<60)return Math.max(m,1)+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';return Math.round(h/24)+' d ago'};
+const codeText=c=>c===0?'Clear':c<=1?'Mostly clear':c===2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Thunderstorm';
+const icon=c=>{
+  const sun='<circle cx="18" cy="18" r="7" fill="#f2b24c"/>';
+  const cloud='<path d="M10 27h16a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0-1 10z" fill="#9fb2bc"/>';
+  if(c<=1)return`<svg viewBox="0 0 36 36" aria-hidden="true">${sun}</svg>`;
+  if(c<=48)return`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="13" cy="13" r="6" fill="#f2b24c"/>${cloud}</svg>`;
+  if((c>=71&&c<=77)||c===85||c===86)return`<svg viewBox="0 0 36 36" aria-hidden="true">${cloud}<g fill="#5cc3ea"><circle cx="13" cy="32" r="2"/><circle cx="20" cy="33" r="2"/><circle cx="27" cy="31" r="2"/></g></svg>`;
+  return`<svg viewBox="0 0 36 36" aria-hidden="true">${cloud}<g stroke="#0c5c7a" stroke-width="2" stroke-linecap="round"><path d="M13 30l-2 4M20 30l-2 4M27 30l-2 4"/></g></svg>`;
+};
+const dayName=(s,i)=>{if(i===0)return'Today';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'short'})};
+const tabsDef=[['top','Top'],['roads','Roads and travel'],['weather','Weather'],['farming','Farming'],['civic','Daily life'],['news','Other news']];
+const labelText=(s)=>({official:'Official source',corroborated:`Confirmed by ${s.sources.filter(x=>x.tier!=='other').length} sources`,reported:'One trusted source',unverified:'Unverified'})[s.label];
+let data=null,tab='top';
+try{const t=localStorage.getItem('vb-tab');if(t)tab=t}catch(e){}
+
+function renderStories(){
+  const q=$('q').value.trim().toLowerCase(),unv=$('showUnv').checked;
+  const base=data.stories.filter(s=>unv||s.label!=='unverified');
+  const count=k=>k==='top'?base.length:base.filter(s=>s.cat===k).length;
+  $('tabs').innerHTML=tabsDef.map(([k,n])=>`<button class="tab" role="tab" type="button" data-k="${k}" aria-selected="${k===tab}">${n}<i>${count(k)}</i></button>`).join('');
+  const selTab=document.querySelector('.tab[aria-selected=true]');
+  if(selTab)$('tabs').scrollLeft=selTab.offsetLeft-$('tabs').offsetLeft-16;
+  let list=tab==='top'?base.slice():base.filter(s=>s.cat===tab);
+  if(q)list=list.filter(s=>(s.title+' '+s.sources.map(x=>x.name).join(' ')).toLowerCase().includes(q));
+  const hrs=s=>(Date.now()-new Date(s.latest))/36e5;
+  list.sort((a,b)=>(b.score-hrs(b)*0.8)-(a.score-hrs(a)*0.8));
+  if(tab==='top')list=list.slice(0,40);
+  $('stories').innerHTML=list.length?list.map(s=>{
+    const others=s.sources.slice(1).map(x=>x.name);
+    return`<article class="story"><span class="badge b-${esc(s.label)}">${esc(labelText(s))}</span>
+      <a class="h" href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.title)}</a>
+      <div class="meta">${esc(s.sources[0].name)} · ${esc(ago(s.latest))}${others.length?` · also reported by ${esc(others.slice(0,4).join(', '))}${others.length>4?` and ${others.length-4} more`:''}`:''}</div></article>`}).join('')
+    :`<p class="empty">No updates match${q?` "${esc(q)}"`:''} in this section right now.</p>`;
+}
+
+function render(d){
+  data=d;
+  $('updated').textContent='Updated '+ago(d.updated)+' · '+new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+  $('alerts').innerHTML=d.alerts.length?d.alerts.map(a=>`<li class="${esc(a.level)}">${esc(a.text)}</li>`).join(''):'<li>No weather or road alerts right now.</li>';
+  $('wx').innerHTML=d.weather.map(w=>`<article><h3>${esc(w.place)}</h3>
+    <div class="now">${icon(w.code)}<b>${Math.round(w.temp)}°</b><span>${esc(codeText(w.code))}<br>wind ${Math.round(w.wind)} km/h</span></div>
+    <table>${w.days.map((x,i)=>`<tr><td>${esc(dayName(x.date,i))}</td><td>${x.snow>=0.5?`<span class="snow">${Math.round(x.snow*10)/10} cm snow</span> · `:x.rain>=1?`${Math.round(x.rain)} mm · `:''}${Math.round(x.min)}° / ${Math.round(x.max)}°</td></tr>`).join('')}</table></article>`).join('');
+  const stText={open:'Open',closed:'Closed or disrupted',news:'In the news',unknown:'No recent report'};
+  $('roads').innerHTML=d.roads.map(r=>`<article class="road"><h3>${esc(r.name)}</h3><span class="st ${esc(r.status)}">${esc(stText[r.status]||r.status)}</span>
+    ${r.headline?`<p><a href="${esc(safeUrl(r.link))}" target="_blank" rel="noopener">${esc(r.headline)}</a></p><small>${esc(r.source)} · ${esc(ago(r.when))}</small>`:'<p class="meta">Nothing reported in the last few days.</p>'}</article>`).join('');
+  const off=d.prices.official||[],ed=d.prices.editor||[];
+  let ph='';
+  if(off.length)ph+=`<div class="scroll"><table class="p"><thead><tr><th>Market</th><th>Commodity</th><th>Modal price (₹/quintal)</th><th>Date</th></tr></thead><tbody>${off.map(p=>`<tr><td>${esc(p.market)}</td><td>${esc(p.commodity)}${p.variety?` (${esc(p.variety)})`:''}</td><td>${esc(p.modal)}</td><td>${esc(p.date)}</td></tr>`).join('')}</tbody></table></div><p class="meta">From the government's Agmarknet data.</p>`;
+  if(ed.length)ph+=`<div class="scroll"><table class="p"><thead><tr><th>Item</th><th>Market</th><th>Price</th><th>Date</th></tr></thead><tbody>${ed.map(p=>`<tr><td>${esc(p.item)}</td><td>${esc(p.market)}</td><td>${esc(p.price)}</td><td>${esc(p.date)}</td></tr>`).join('')}</tbody></table></div><p class="meta">Collected by the Valley Brief editor from mandi contacts.</p>`;
+  if(!ph)ph=`<p class="empty">No J&amp;K mandi prices today. The government feed rarely includes Kashmir markets, so rates from Sopore, Shopian, Narwal and Parimpora will appear here once the editor adds them.</p>`;
+  $('prices').innerHTML=ph;
+  const st=d.stats,f=Math.max(st.fetched,1);
+  $('checked').textContent=`${st.fetched} reports checked`;
+  $('checkedSub').textContent=`From ${st.sources} sources, turned into ${st.stories} stories.`;
+  const rows=[['Kept as stories',st.stories,''],['Duplicates merged',st.duplicates,''],['Low quality removed',st.lowQuality,'red'],['Held for confirmation',st.held,'red']];
+  $('bars').innerHTML=rows.map(([n,v,c])=>`<div class="bar ${c}"><span>${n}</span><div><i style="width:${Math.min(100,v/f*100)}%"></i></div><b>${v}</b></div>`).join('');
+  renderStories();
+}
+
+async function load(){
+  $('refresh').disabled=true;
+  try{
+    const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    try{localStorage.setItem('vb-data',JSON.stringify(d))}catch(e){}
+    $('offline').className='offline';
+    render(d);
+  }catch(e){
+    let c=null;try{c=JSON.parse(localStorage.getItem('vb-data'))}catch(_){}
+    if(c){render(c);$('offline').textContent='No connection. Showing the updates saved on this phone from '+ago(c.updated)+'.';$('offline').className='offline on'}
+    else{$('updated').textContent='Could not load updates. Check your connection and refresh.'}
+  }
+  $('refresh').disabled=false;
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.k;try{localStorage.setItem('vb-tab',tab)}catch(_){}renderStories()});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=tabsDef.findIndex(t=>t[0]===tab);tab=tabsDef[(i+(e.key==='ArrowRight'?1:tabsDef.length-1))%tabsDef.length][0];renderStories();document.querySelector(`.tab[data-k="${tab}"]`).focus()});
+$('q').addEventListener('input',()=>data&&renderStories());
+$('showUnv').addEventListener('change',()=>data&&renderStories());
+$('refresh').addEventListener('click',load);
+load();
+}
+</script>
+</body>
+</html>
