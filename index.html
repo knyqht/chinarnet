@@ -187,6 +187,18 @@ main{min-width:0}
 .stack{display:flex}.stack .ava{width:22px;height:22px;font-size:8.5px;border:2px solid var(--bg);margin-left:-6px}.stack .ava:first-child{margin-left:0}
 .tile .tt{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;font:600 clamp(10.5px,2.4vw,13px)/1.25 Inter,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.82));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* JKSSB list */
+.jcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.jcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--el);--jc:#2fbf71}
+.jcard.k-extended,.jcard.k-rescheduled{--jc:#f5a524}.jcard.k-edit{--jc:#4f8cff}.jcard.k-correction{--jc:#e05fa8}.jcard.k-apply{--jc:#14b8a6}
+.jtop{display:flex;align-items:center;justify-content:space-between}
+.jchip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--jc) 18%,transparent);color:var(--jc)}
+.jtop small{font-size:12px;color:var(--soft)}
+.jcard>b{font-size:15.5px;line-height:1.35}
+.jcard>small{font-size:12px}
+.jcard p{margin:2px 0 0;font-size:14px;line-height:1.5}
+.jtl{list-style:none;margin:2px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);display:grid;gap:3px;font-size:12.5px;color:var(--soft)}
+.jtl span{display:inline-block;width:56px;font-weight:600}
+.jsrc{font-size:12.5px;color:var(--soft);text-decoration:underline;justify-self:start;margin-top:2px}
 .jlist{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .jrow{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
 .jrow:last-child{border-bottom:0}.jrow:hover{background:var(--hover)}
@@ -887,8 +899,12 @@ function renderJobs(){
   const eb=ins&&ins.briefs.find(x=>x.cls==='employment');
   news.forEach(s=>byLink[s.link]=s);
   $('brief').innerHTML=`<div class="brief" style="--cc:${cc('employment')}">
-    <div><p class="h4">Latest from JKSSB · the official recruitment board</p>${J.length?`<div class="jlist">${J.map(j=>`<a class="jrow" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener"><span class="jd">${j.date?`<b>${esc(new Date(j.date).getDate())}</b>${esc(new Date(j.date).toLocaleString('en-IN',{month:'short'}))}`:'<b>·</b>'}</span><span>${esc(j.title)}</span><em>PDF</em></a>`).join('')}</div>`:'<p class="soft">JKSSB notices could not be read this time. Check jkssb.nic.in directly.</p>'}</div>
-    ${news.length?`<div class="hl"><p class="h4">Recruitment news</p>${news.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><small>${esc(s.sources[0].name)}${s.sources.length>1?` + ${s.sources.length-1} more`:''} · ${esc(ago(s.latest))}</small></a>`).join('')}</div>`:''}
+    <div><p class="h4">Jobs you can apply for · JKSSB</p>${J.length&&J[0].updates?`<div class="jcards">${J.map(j=>{const u=j.updates[0],dt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'});return`<article class="jcard k-${esc(u.kind)}">
+      <div class="jtop"><span class="jchip">${esc(u.label)}</span><small>${esc(dt(u.date))}</small></div>
+      <b>${esc(j.posts)}</b>${j.advert?`<small class="soft">Advert No. ${esc(j.advert)} · JKSSB</small>`:''}
+      <p>${esc(u.kind==='new'?`JKSSB has advertised ${j.posts}. Apply online at jkssb.nic.in; the notice gives the number of posts, eligibility, fee and last date.`:u.text)}</p>
+      ${j.updates.length>1?`<ul class="jtl">${j.updates.slice(1).map(x=>`<li><span>${esc(dt(x.date))}</span>${esc(x.label)}</li>`).join('')}</ul>`:''}
+      <a class="jsrc" href="${esc(safeUrl(u.url))}" target="_blank" rel="noopener">Official notice</a></article>`}).join('')}</div>`:'<p class="soft">No open JKSSB applications found right now. Check jkssb.nic.in directly.</p>'}</div>    ${news.length?`<div class="hl"><p class="h4">Recruitment news</p>${news.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><small>${esc(s.sources[0].name)}${s.sources.length>1?` + ${s.sources.length-1} more`:''} · ${esc(ago(s.latest))}</small></a>`).join('')}</div>`:''}
     ${eb?`<div><p class="h4">The picture in numbers</p><div class="kgrid">${eb.kashmir.map(f=>`<div class="kfig"><b>${esc(f.value)}</b><span>${esc(f.label)}</span><small>${esc(f.note)}</small><a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener">${esc(f.source)}</a></div>`).join('')}</div></div>`:''}
     ${off.length?`<div><p class="h4">Official links</p>${off.map(repRow).join('')}</div>`:''}
     <p class="soft" style="font-size:12.5px">Always confirm dates, eligibility and fees in the official PDF before applying. ChinarNet never asks for payment for jobs.</p>

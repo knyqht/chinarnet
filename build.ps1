@@ -581,27 +581,61 @@ foreach ($vc in ($videoCandidates | Sort-Object score -Descending)) {
   $videoOut.Add($vc)
 }
 
-# ---------- 9c. JKSSB notices (official recruitment board) ----------
+# ---------- 9c. JKSSB job applications, as short briefs ----------
+# Only notices about applying (new adverts, deadlines, edit windows, corrections), grouped by advert.
+function Get-JobPosts([string]$t) {
+  $m = [regex]::Match($t, '(?i)\bfor (?:the )?(?:posts? of )?(.+?)(?:,?\s*(?:advertised|vide|Jammu\s*&\s*Kashmir\.?$)|\.?$)')
+  if (-not $m.Success) { return $null }
+  $p = $m.Groups[1].Value.Trim(' ', ',', '.')
+  $p = $p -replace '(?i)^(?:submission of )?(?:online )?application forms? for (?:the )?(?:various )?', ''
+  $p = $p -replace '(?i)belonging to |relating to ', 'in ' -replace '(?i)various department\(s\)', 'various departments' -replace '(?i)different department\(s\)', 'different departments' -replace '(?i),?\s*Jammu\s*&\s*Kashmir$', ''
+  if ($p -match '(?i)^(?:various )?posts$|^the posts$' -or $p.Length -lt 6) { return $null }
+  if ($p.Length -gt 140) { $p = $p.Substring(0, 130).TrimEnd() + [char]0x2026 }
+  return $p
+}
 $jobsOut = New-Object System.Collections.Generic.List[object]
 try {
   $jhtml = [regex]::Replace((Get-Text 'https://jkssb.nic.in/whatsnew.html'), '<!--.*?-->', '', 'Singleline')
+  $adverts = [ordered]@{}
   $jseen = @{}
+  $scanned = 0
   foreach ($jm in [regex]::Matches($jhtml, '<a[^>]+href=["'']([^"'']+?\.pdf)["''][^>]*>(.*?)</a>', 'Singleline,IgnoreCase')) {
-    if ($jobsOut.Count -ge 14) { break }
+    if (++$scanned -gt 120) { break }
     $jh = $jm.Groups[1].Value.Trim()
     $jt = ([Net.WebUtility]::HtmlDecode(($jm.Groups[2].Value -replace '<[^>]+>', ' ')) -replace '\s+', ' ').Trim()
-    if ($jt.Length -lt 12 -or $jt -imatch '^(recruitment calendar|check here|click here)$' -or $jh -match '/\.pdf$') { continue }
+    if ($jt -notmatch '(?i)advertis|application form|vacanc|recruitment of') { continue }
+    if ($jt -match '(?i)admit card|answer key|selection list|select list|result|shortlist|document verification|medical|instruction|exam centre|interview|provisional|final notice|syllabus|skill test|typing test|merit') { continue }
     $ju = 'https://jkssb.nic.in/' + ($jh -replace '^(\.\./|/)+', '')
     if ($jseen.ContainsKey($ju)) { continue }
     $jseen[$ju] = $true
     $jd = $null
-    $dm = [regex]::Match($jh, '_(\d{2})(\d{2})(\d{4})(?:\d*)\.pdf$')
-    if ($dm.Success) { try { $jd = (Get-Date -Year ([int]$dm.Groups[3].Value) -Month ([int]$dm.Groups[2].Value) -Day ([int]$dm.Groups[1].Value)).ToString('yyyy-MM-dd') } catch { } }
-    if ($jt.Length -gt 220) { $jt = $jt.Substring(0, 210).TrimEnd() + [char]0x2026 }
-    $jobsOut.Add([pscustomobject]@{ title = $jt; url = $ju; date = $jd; org = 'JKSSB' })
+    $dm = [regex]::Match($jh, '_(\d{2})(\d{2})(\d{4})\d*\.pdf$')
+    if ($dm.Success) { try { $jd = Get-Date -Year ([int]$dm.Groups[3].Value) -Month ([int]$dm.Groups[2].Value) -Day ([int]$dm.Groups[1].Value) } catch { } }
+    if (-not $jd -or ($now.DateTime - $jd).TotalDays -gt 100) { continue }
+    $am = [regex]::Match($jt, '(?i)No\.?\s*(\d{1,2})\s*of\s*(\d{4})')
+    if (-not $am.Success) { $am = [regex]::Match($jh, '(?i)_(\d{2})OF(\d{4})_') }
+    $key = if ($am.Success) { '{0} of {1}' -f [int]$am.Groups[1].Value, $am.Groups[2].Value } else { $ju }
+    $posts = Get-JobPosts $jt
+    $ref = if ($am.Success) { "Advert No. $key" } else { 'this advert' }
+    if ($jt -match '(?i)extension') { $kind = 'extended'; $label = 'Deadline extended'; $text = "The last date to apply online for $ref has been extended." }
+    elseif ($jt -match '(?i)re-?schedul') { $kind = 'rescheduled'; $label = 'New dates'; $text = "The dates for submitting application forms under $ref have been changed." }
+    elseif ($jt -match '(?i)edit option') { $kind = 'edit'; $label = 'Edit your form'; $text = "Candidates who applied under $ref can now correct their online application forms." }
+    elseif ($jt -match '(?i)corrigendum') { $kind = 'correction'; $label = 'Correction'; $text = "JKSSB has corrected details in $ref. Check the changes before you apply." }
+    elseif ($jt -match '(?i)submission of online application') { $kind = 'apply'; $label = 'Applications open'; $text = "Online application forms are open for posts under $ref." }
+    elseif ($jt -match '(?i)advertis') { $kind = 'new'; $label = 'New jobs'; $text = 'JKSSB has advertised new posts. Apply online at jkssb.nic.in; the notice gives the number of posts, eligibility, fee and last date.' }
+    else { continue }
+    if (-not $adverts.Contains($key)) {
+      $adverts[$key] = [pscustomobject]@{ advert = $(if ($am.Success) { $key } else { $null }); posts = $posts; updates = (New-Object System.Collections.Generic.List[object]); latest = $jd.ToString('yyyy-MM-dd') }
+    }
+    $ad = $adverts[$key]
+    if (-not $ad.posts -and $posts) { $ad.posts = $posts }
+    $ad.updates.Add([pscustomobject]@{ kind = $kind; label = $label; text = $text; date = $jd.ToString('yyyy-MM-dd'); url = $ju })
+  }
+  foreach ($ad in ($adverts.Values | Sort-Object latest -Descending | Select-Object -First 10)) {
+    if (-not $ad.posts) { $ad.posts = $(if ($ad.advert) { "Posts under Advert No. $($ad.advert)" } else { 'Government posts' }) }
+    $jobsOut.Add([pscustomobject]@{ org = 'JKSSB'; advert = $ad.advert; posts = $ad.posts; latest = $ad.latest; updates = $ad.updates.ToArray() })
   }
 } catch { $fetchErrors.Add("JKSSB: $($_.Exception.Message)") }
-
 # ---------- 10. Write data.json ----------
 
 $allSources = @($stories | ForEach-Object { $_.sources } | ForEach-Object { $_.name } | Sort-Object -Unique)
