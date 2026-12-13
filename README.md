@@ -12,6 +12,7 @@ A free Kashmir news app laid out like a photo feed: news checked against several
 | `insights.json` | The Global lens analysis. Edit this one yourself (see below) |
 | `roads.geojson` | The road lines drawn on the map |
 | `icons/` | Logo, app icons and the link-preview image |
+| `img/` | Free Kashmir photos from Wikimedia Commons, used as "representative photos" on stories without their own. `library.json` lists each photo's photographer and licence, which the app shows on the photo. Keep those credits if you add or swap photos |
 | `.github/workflows/update.yml` | Tells GitHub to run `build.ps1` every 30 minutes for free |
 
 ## Updating the Global lens analysis
