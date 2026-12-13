@@ -103,6 +103,10 @@ main{min-width:0}
 .ava.rg{padding:2px;background:var(--ring)}.ava.rg>span{width:100%;height:100%;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;background:var(--cc)}
 .ph .who{flex:1;min-width:0;line-height:1.25}
 .ph .who b{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.ava{position:relative;overflow:hidden}
+.ava>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:12%;border-radius:50%}
+.ava.haslogo{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ava.sm{width:20px;height:20px;font-size:8px}
 .tick{width:14px;height:14px;flex:none}
 .ph .who small{display:block;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph time{font-size:12.5px;color:var(--soft)}
@@ -153,21 +157,21 @@ main{min-width:0}
 .cover h2{margin:0;font:700 clamp(21px,5.6vw,27px)/1.17 'Space Grotesk',sans-serif;text-shadow:0 1px 14px rgba(0,0,0,.45);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .cbar{display:flex;height:28px;border-radius:3px;overflow:hidden;font:700 11.5px Inter,sans-serif}
 .cbar span{display:grid;place-items:center;min-width:0;white-space:nowrap;overflow:hidden}
-.cv-official{background:#1a6fa3;color:#fff}.cv-local{background:#f4f4f4;color:#111}.cv-national{background:#8f5ad8;color:#fff}.cv-other{background:#5d6670;color:#fff}
+.cv-official{background:#1a6fa3;color:#fff}.cv-local{background:#f4f4f4;color:#111;box-shadow:inset 0 0 0 1px #d6d6d6}.cv-national{background:#8f5ad8;color:#fff}.cv-other{background:#5d6670;color:#fff}
 .cbar-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;opacity:.85}
 .cbar-key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.inner{position:absolute;inset:0;padding:22px 20px;overflow-y:auto;background:radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,var(--cc) 40%,transparent),transparent 70%),#0d151e;scrollbar-width:thin}
-.inner h3{margin:0 0 4px;font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--cc) 55%,#fff)}
+.inner{position:absolute;inset:0;padding:22px 20px;overflow-y:auto;background:#fff;color:#111;scrollbar-width:thin}
+.inner h3{margin:0 0 4px;font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--cc) 70%,#000)}
 .inner .hl{margin:0 0 16px;font:700 18px/1.25 'Space Grotesk',sans-serif}
 .say{border-left:3px solid var(--sc,#888);padding:2px 0 2px 12px;margin:0 0 16px}
 .say b{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:3px}
-.say p{margin:0;font-size:14.5px;line-height:1.5;color:#e7ecf0}
-.say p.q{font-style:italic;color:#c5ced6}
-.srow{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.say p{margin:0;font-size:14.5px;line-height:1.5;color:#222}
+.say p.q{font-style:italic;color:#555}
+.srow{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #ececec}
 .srow .ava{width:32px;height:32px;font-size:11.5px}
 .srow div{flex:1;min-width:0}
 .srow b{font-size:13.5px}.srow small{font-size:11.5px;opacity:.7;margin-left:6px}
-.srow a{display:block;font-size:14px;line-height:1.35;margin-top:2px;color:#dfe9f1}
+.srow a{display:block;font-size:14px;line-height:1.35;margin-top:2px;color:#1d2b36}
 .srow a:hover{text-decoration:underline}
 .tier{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
 .car .nv{position:absolute;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.88);color:#111;display:none;place-items:center;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -213,6 +217,28 @@ main{min-width:0}
 
 /* explore */
 .search{width:100%;min-height:42px;border-radius:10px;border:0;background:var(--chip);padding:0 14px;font-size:16px;margin:10px 0 14px}
+.tgroup{margin:0 0 22px}
+.tgroup h2{font:700 13px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.tlist{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:767px){.tlist{grid-template-columns:1fr}}
+.trow{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);border-radius:8px;min-width:0}
+.trow:hover{background:var(--hover)}
+.tth{position:relative;width:62px;height:62px;flex:none;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--cc) 30%,var(--bg2))}
+.tth img{width:100%;height:100%;object-fit:cover;display:block}
+.tic{position:absolute;right:3px;bottom:3px;width:22px;height:22px;border-radius:50%;background:var(--cc);display:grid;place-items:center;border:2px solid var(--bg)}
+.tic svg.i{width:12px;height:12px;color:#fff;stroke:#fff}
+.tbody{flex:1;min-width:0;display:grid;gap:1px}
+.tbody b{font-size:15px;font-weight:600}
+.tbody small{font-size:12.5px;color:var(--soft)}.tbody em{font-style:normal;color:var(--green,#2fbf71);font-weight:600}
+.tlast{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .chev{width:18px;height:18px;color:var(--soft);flex:none}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:14px;color:var(--link);margin:0 0 12px}
+.back svg.i{width:18px;height:18px}
+.thead{display:flex;align-items:center;gap:16px;margin:0 0 18px}
+.thead .ava{width:72px;height:72px;background:var(--cc)}.thead .ava svg.i{width:32px;height:32px;stroke:#fff}
+.thead small{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);font-weight:700}
+.thead h1{margin:2px 0;font:700 24px 'Space Grotesk',sans-serif}
+.thead .soft{font-size:13.5px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .tile{position:relative;aspect-ratio:1;overflow:hidden;background:var(--bg2);display:block;text-align:left}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
@@ -383,9 +409,10 @@ main{min-width:0}
     </section>
 
     <section class="view" id="v-explore" aria-label="Explore"><div class="page">
-      <h1 class="ptitle">Explore</h1>
+      <h1 class="ptitle" id="xtitle">Explore</h1>
+      <div id="xhead"></div>
       <input class="search" type="search" id="q" placeholder="Search a place, topic or source" aria-label="Search">
-      <div class="chips" id="xchips" role="group" aria-label="Sections"></div>
+      <div id="xlist"></div>
       <div class="grid3" id="xgrid"></div>
     </div></section>
 
@@ -524,13 +551,14 @@ function libPhoto(s){
 }
 function photoOf(s){return s.image&&s.image.url?{url:s.image.url,credit:'Photo: '+s.image.credit,page:s.image.link,rep:false}:libPhoto(s)}
 function imgFail(el){const fb=el.dataset.fb;el.removeAttribute('data-fb');if(fb){el.src=fb;const c=el.parentNode.querySelector('.cr');if(c)c.innerHTML=el.dataset.fbc}else el.style.display='none'}
+const srcAva=(x,c)=>`<span class="ava${c?' '+c:''}${x.logo?' haslogo':''}" style="--cc:${srcCol(x.name)}">${esc(initials(x.name))}${x.logo?`<img src="logos/${encodeURIComponent(x.logo)}.png" alt="" loading="lazy" onerror="this.parentNode.classList.remove('haslogo');this.remove()">`:''}</span>`;
 const TIERS=[['official','Official'],['local','Kashmir media'],['national','National'],['other','Other']];
 function coverage(s){
   const n=s.sources.length,seg=TIERS.map(([t,name])=>({t,name,c:s.sources.filter(x=>(x.tier||'other')===t).length})).filter(x=>x.c);
   const short={official:'Official',local:'Kashmir',national:'National',other:'Other'};
   return`<div class="cbar" role="img" aria-label="${esc(seg.map(x=>`${x.name} ${Math.round(x.c/n*100)}%`).join(', '))}">${seg.map(x=>{const p=Math.round(x.c/n*100);return`<span class="cv-${x.t}" style="flex:${x.c}">${p>=24?`${short[x.t]} ${p}%`:p>=12?p+'%':''}</span>`}).join('')}</div>`;
 }
-const tierTag=t=>{const[c,n]={official:['#1a6fa3','Official'],local:['#f4f4f4','Kashmir'],national:['#8f5ad8','National'],other:['#5d6670','Other']}[t||'other'];return`<span class="tier" style="background:${c};color:${t==='local'?'#111':'#fff'}">${n}</span>`};
+const tierTag=t=>{const[c,n]={official:['#1a6fa3','Official'],local:['#e8ecef','Kashmir'],national:['#8f5ad8','National'],other:['#5d6670','Other']}[t||'other'];return`<span class="tier" style="background:${c};color:${t==='local'?'#111':'#fff'}">${n}</span>`};
 const sameHead=(a,b)=>String(a).toLowerCase().replace(/[^a-z0-9]/g,'')===String(b).toLowerCase().replace(/[^a-z0-9]/g,'');
 function postHTML(s){
   const k=normCat(s.cat),src=s.sources[0].name,pl=placeOf(s.title),isSaved=!!saved[s.link],n=s.sources.length;
@@ -543,13 +571,13 @@ function postHTML(s){
     <div class="bot"><div class="tags"><span class="tc">${esc(clsName(k))}</span>${pl?`<span>${esc(pl)}</span>`:''}<span class="tn">${n} source${n>1?'s':''}</span></div>
       <h2>${esc(s.title)}</h2>${coverage(s)}</div></div>`);
   if(says.length)slides.push(`<div class="sl"><div class="inner"><h3>What the sources say</h3><p class="hl">${esc(s.title)}</p>
-    ${says.map(x=>`<div class="say" style="--sc:${srcCol(x.name)}"><b>${esc(x.name)}${tierTag(x.tier)}</b>${x.lede?`<p>${esc(x.lede)}</p>`:`<p class="q">“${esc(x.title)}”</p>`}</div>`).join('')}</div></div>`);
+    ${says.map(x=>`<div class="say" style="--sc:${srcCol(x.name)}"><b>${srcAva(x,'sm')}${esc(x.name)}${tierTag(x.tier)}</b>${x.lede?`<p>${esc(x.lede)}</p>`:`<p class="q">“${esc(x.title)}”</p>`}</div>`).join('')}</div></div>`);
   if(n>1||says.length)slides.push(`<div class="sl"><div class="inner"><h3>Sources · ${n}</h3><div class="cbar-key" style="margin:6px 0 10px">${TIERS.filter(([t])=>s.sources.some(x=>(x.tier||'other')===t)).map(([t,name])=>`<span><i class="cv-${t}"></i>${esc(name)}</span>`).join('')}</div>${coverage(s)}
-    <div style="margin-top:8px">${s.sources.map(x=>`<div class="srow"><span class="ava" style="--cc:${srcCol(x.name)}">${esc(initials(x.name))}</span><div><b>${esc(x.name)}</b>${tierTag(x.tier)}<a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${esc(x.title||'Read the report')}</a></div></div>`).join('')}</div></div></div>`);
+    <div style="margin-top:8px">${s.sources.map(x=>`<div class="srow">${srcAva(x)}<div><b>${esc(x.name)}</b>${tierTag(x.tier)}<a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${esc(x.title||'Read the report')}</a></div></div>`).join('')}</div></div></div>`);
   const multi=slides.length>1,chev=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'}"/></svg>`;
   const lead=withLede[0];
   return`<article class="post" data-link="${esc(s.link)}" style="--cc:${cc(k)}">
-    <div class="ph"><span class="ava" style="--cc:${srcCol(src)}">${esc(initials(src))}</span>
+    <div class="ph">${srcAva(s.sources[0])}
       <div class="who"><b>${esc(src)}${s.label==='official'||s.label==='corroborated'?tick:''}</b><small>${esc(clsName(k))}${pl?' · '+esc(pl):''}${n>1?` · ${n} sources`:''}</small></div><time datetime="${esc(s.latest)}">${esc(ago(s.latest))}</time></div>
     <div class="car" style="--cc:${cc(k)}" data-dbl><div class="track" tabindex="0" aria-label="${esc(s.title)}">${slides.join('')}</div>
       ${multi?`<button type="button" class="nv pv" data-nv="-1" aria-label="Previous" hidden>${chev(0)}</button><button type="button" class="nv nx" data-nv="1" aria-label="Next">${chev(1)}</button>`:''}
@@ -559,8 +587,8 @@ function postHTML(s){
       <button type="button" data-share aria-label="Share">${ic('share')}</button>
       <a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener" aria-label="Open the full story">${ic('open')}</a><span class="sp"></span>
       <span class="badge b-${esc(s.label)}">${esc(labelText(s))}</span></div>
-    <div class="cap">${lead?`<p class="ovw"><b>ChinarNet</b>${esc(lead.lede)} <span class="via">(${esc(lead.name)})</span></p>`:`<p class="ovw"><b>ChinarNet</b><a class="h" href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.title)}</a></p>`}
-      <div class="srcline"><span class="stack">${s.sources.slice(0,4).map(x=>`<span class="ava" style="--cc:${srcCol(x.name)}">${esc(initials(x.name))}</span>`).join('')}</span><span>${esc(s.sources.slice(0,2).map(x=>x.name).join(', '))}${n>2?` and ${n-2} more`:''}</span></div>
+    <div class="cap">
+      <div class="srcline"><span class="stack">${s.sources.slice(0,4).map(x=>srcAva(x)).join('')}</span><span>${esc(s.sources.slice(0,2).map(x=>x.name).join(', '))}${n>2?` and ${n-2} more`:''}</span></div>
       <div class="ago">${esc(agoLong(s.latest))}</div></div></article>`;
 }
 const byLink={};
@@ -673,16 +701,76 @@ function renderRight(){
     <p class="foot">Labels: Official = government source · Confirmed = 2+ trusted outlets · One source = one trusted outlet. Security reports from a single unofficial source are held back. Photos belong to the publishers credited. Map: Esri, NASA GIBS, OpenStreetMap. Weather: Open-Meteo.</p>`;
 }
 
-/* ---------- explore ---------- */
-function renderExplore(){
-  renderChips($('xchips'),xcls);
-  const q=$('q').value.trim().toLowerCase();
-  let L=feedList(xcls);
-  if(q)L=data.stories.filter(s=>(xcls==='all'||normCat(s.cat)===xcls)&&(s.title+' '+s.sources.map(x=>x.name).join(' ')).toLowerCase().includes(q));
-  L.forEach(s=>byLink[s.link]=s);
-  $('xgrid').innerHTML=L.slice(0,90).map(s=>{const k=normCat(s.cat),ph=photoOf(s),fb=ph&&!ph.rep?libPhoto(s):null;return`<button class="tile" type="button" data-open="${esc(s.link)}" style="--cc:${cc(k)}" aria-label="${esc(s.title)}">${ph?`<img src="${esc(safeUrl(ph.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"${fb?` data-fb="${esc(fb.url)}"`:''}><span class="tt">${esc(s.title)}</span>`:`<span class="txt">${txtInner(s)}</span>`}<span class="tag" aria-hidden="true"></span></button>`}).join('')||`<p class="empty" style="grid-column:1/-1">Nothing matches "${esc(q)}".</p>`;
+/* ---------- explore: topic categories ---------- */
+const TOPICS=[
+  ['politics','Politics & government','news','assembly|minister|\bparty\b|election|bypoll|\bmlas?\b|\bmps?\b|omar abdullah|congress|\bpdp\b|\bbjp\b|national conference|apni party|statehood|delimitation|\blg\b|lieutenant governor|cabinet'],
+  ['security','Security','alerts','militant|terror|encounter|infiltrat|\barmy\b|crpf|\bbsf\b|search operation|cordon|\bied\b|ceasefire|\bloc\b|border'],
+  ['courts','Courts & crime','reports','court|lok adalat|chargesheet|arrest|fraud|\beow\b|\bacb\b|ndps|drug|peddler|crime|police|\bfir\b|bail|judgment'],
+  ['health','Health','life','hospital|health|doctor|skims|\bgmc\b|patient|disease|surgery|medical|vaccin|\bdrug controller|ambulance'],
+  ['tourism','Tourism','global','touris|gulmarg|pahalgam|sonamarg|hotel|houseboat|\bski|trek|visitor'],
+  ['snow','Snow & cold','weather','snow|\bcold\b|minus|sub-zero|chillai|frost|avalanche|\bfog\b|freez|temperature'],
+  ['power','Power & water','life','power|electricity|kpdcl|jpdcl|water supply|outage|curtail|transformer|\bphe\b|jal shakti'],
+  ['exams','Exams & results','education','exam|result|jkbose|admission|class 1[02]|\bneet\b|\bjee\b|syllabus|date sheet|scholarship'],
+  ['jobs','Jobs & recruitment','employment','jkssb|jkpsc|recruit|vacanc|\bjobs?\b|placement|selection list|job fair|apprentice'],
+  ['business','Business & startups','employment','business|startup|start-up|entrepreneur|traders?\b|industr|\bloan|\bbank|\bgst\b|export|investment|mission yuva|jkedi'],
+  ['horti','Apple & horticulture','agri','apple|orchard|horticult|saffron|walnut|fruit|cherry|almond|high.density'],
+  ['environment','Environment & wildlife','agri','forest|wildlife|wular|dal lake|pollution|climate|\briver|\blake|leopard|\bbear\b|flood|glacier|jhelum'],
+  ['sports','Sports','news','cricket|football|sports|tournament|championship|athlete|medal|stadium'],
+  ['culture','Culture & faith','life','festival|shrine|\burs\b|mosque|masjid|temple|amarnath|vaishno|heritage|handicraft|pashmina|papier|poet|music'],
+];
+const topicRe={};TOPICS.forEach(t=>topicRe[t[0]]=new RegExp(t[3],'i'));
+function topicStories(id){
+  const all=data.stories.filter(s=>s.label!=='unverified');
+  const byScore=L=>{const h=s=>(Date.now()-new Date(s.latest))/36e5;return L.sort((a,b)=>(b.score-h(b)*.8)-(a.score-h(a)*.8))};
+  if(CLS.some(c=>c[0]===id&&id!=='all'))return feedList(id);
+  if(id.startsWith('place-')){const p=id.slice(6).toLowerCase();return byScore(all.filter(s=>s.title.toLowerCase().includes(p)))}
+  const re=topicRe[id];return re?byScore(all.filter(s=>re.test(s.title))):[];
 }
-function openPost(link){
+function topicMeta(id){
+  if(id.startsWith('place-'))return{name:id.slice(6),k:'map',group:'Place'};
+  const c=CLS.find(c=>c[0]===id);if(c)return{name:c[1],k:id,group:'Section'};
+  const t=TOPICS.find(t=>t[0]===id);return t?{name:t[1],k:t[2],group:'Topic'}:null;
+}
+function topicThumb(L){
+  const s=L.find(s=>s.image&&s.image.url)||L[0];if(!s)return'';
+  const ph=photoOf(s),fb=ph&&!ph.rep?libPhoto(s):null;
+  return ph?`<img src="${esc(safeUrl(ph.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"${fb?` data-fb="${esc(fb.url)}"`:''}>`:'';
+}
+function topicRow(id){
+  const m=topicMeta(id),L=topicStories(id);if(!m||!L.length)return'';
+  const fresh=L.filter(s=>(Date.now()-new Date(s.latest))<864e5).length;
+  return`<a class="trow" href="#/explore/${esc(id)}" style="--cc:${cc(m.k)}"><span class="tth">${topicThumb(L)}<span class="tic">${ic(m.k)}</span></span>
+    <span class="tbody"><b>${esc(m.name)}</b><small>${L.length} stor${L.length>1?'ies':'y'}${fresh?` · <em>${fresh} today</em>`:''}</small><span class="tlast">${esc(L[0].title)}</span></span>
+    <svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`;
+}
+function tileHTML(s){const k=normCat(s.cat),ph=photoOf(s),fb=ph&&!ph.rep?libPhoto(s):null;return`<button class="tile" type="button" data-open="${esc(s.link)}" style="--cc:${cc(k)}" aria-label="${esc(s.title)}">${ph?`<img src="${esc(safeUrl(ph.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"${fb?` data-fb="${esc(fb.url)}"`:''}><span class="tt">${esc(s.title)}</span>`:`<span class="txt">${txtInner(s)}</span>`}<span class="tag" aria-hidden="true"></span></button>`}
+let xtopic=null;
+function renderExplore(){
+  const q=$('q').value.trim().toLowerCase(),box=$('xlist'),grid=$('xgrid');
+  $('xhead').innerHTML='';
+  if(xtopic){
+    const m=topicMeta(xtopic),L=topicStories(xtopic);L.forEach(s=>byLink[s.link]=s);
+    $('q').hidden=true;$('xtitle').hidden=true;box.innerHTML='';
+    $('xhead').innerHTML=`<a class="back" href="#/explore"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Explore</a>
+      <div class="thead" style="--cc:${cc(m?m.k:'news')}"><span class="ava">${ic(m?m.k:'news')}</span><div><small>${esc(m?m.group:'')}</small><h1>${esc(m?m.name:'Topic')}</h1><span class="soft">${L.length} stor${L.length===1?'y':'ies'} · from ${new Set(L.flatMap(s=>s.sources.map(x=>x.name))).size} sources</span></div></div>`;
+    grid.innerHTML=L.map(tileHTML).join('')||'<p class="empty" style="grid-column:1/-1">No stories in this topic right now.</p>';
+    return;
+  }
+  $('q').hidden=false;$('xtitle').hidden=false;
+  if(q){
+    const ids=[...CLS.slice(1).map(c=>c[0]),...TOPICS.map(t=>t[0]),...data.weather.map(w=>'place-'+w.place)].filter(id=>topicMeta(id).name.toLowerCase().includes(q));
+    box.innerHTML=ids.length?`<div class="tgroup"><h2>Topics</h2><div class="tlist">${ids.map(topicRow).join('')}</div></div>`:'';
+    const L=data.stories.filter(s=>(s.title+' '+s.sources.map(x=>x.name).join(' ')).toLowerCase().includes(q));L.forEach(s=>byLink[s.link]=s);
+    grid.innerHTML=L.slice(0,90).map(tileHTML).join('')||`<p class="empty" style="grid-column:1/-1">No stories match "${esc(q)}".</p>`;
+    return;
+  }
+  const places=data.weather.map(w=>({id:'place-'+w.place,n:topicStories('place-'+w.place).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  const topics=TOPICS.map(t=>({id:t[0],n:topicStories(t[0]).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  box.innerHTML=`<div class="tgroup"><h2>Sections</h2><div class="tlist">${CLS.slice(1).map(c=>topicRow(c[0])).join('')}</div></div>
+    <div class="tgroup"><h2>Topics</h2><div class="tlist">${topics.map(x=>topicRow(x.id)).join('')}</div></div>
+    <div class="tgroup"><h2>Places</h2><div class="tlist">${places.map(x=>topicRow(x.id)).join('')}</div></div>`;
+  grid.innerHTML='';
+}function openPost(link){
   const s=byLink[link]||saved[link];if(!s)return;
   $('pm').innerHTML=`<button class="x" type="button" data-closepost aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>${postHTML(s)}`;
   $('pov').classList.add('on');document.body.style.overflow='hidden';$('pm').querySelector('.x').focus();
@@ -807,6 +895,7 @@ $('tabbar').innerHTML=NAV.slice(0,5).map(([k,n])=>`<a href="#/${k}" data-nav="${
 function route(){
   const parts=(location.hash.replace(/^#\/?/,'')||'home').split('/');
   view=NAV.some(n=>n[0]===parts[0])?parts[0]:'home';
+  if(view==='explore')xtopic=parts[1]?decodeURIComponent(parts[1]):null;
   if(view==='insights'&&parts[1])icls=parts[1]==='education'?'education':'employment';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
