@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="ChinarNet logo">
+  <title>ChinarNet</title>
+  <path d="M50 6 L60 32 L86 20 L74 46 L95 60 L70 66 L54 74 L46 74 L30 66 L5 60 L26 46 L14 20 L40 32 Z" fill="#1a6fa3" stroke="#1a6fa3" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 74 L50 94" stroke="#1a6fa3" stroke-width="4" stroke-linecap="round"/>
+  <path d="M50 62 L50 18 M50 62 L78 29 M50 62 L85 60 M50 62 L15 60 M50 62 L22 29" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+  <g fill="#ffffff">
+    <circle cx="50" cy="62" r="5"/>
+    <circle cx="50" cy="18" r="3.8"/>
+    <circle cx="78" cy="29" r="3.8"/>
+    <circle cx="85" cy="60" r="3.8"/>
+    <circle cx="15" cy="60" r="3.8"/>
+    <circle cx="22" cy="29" r="3.8"/>
+  </g>
+</svg>

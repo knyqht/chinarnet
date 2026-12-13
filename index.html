@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChinarNet</title>
-<meta name="claude:search" content="A Kashmir situation briefing app that gathers news from dozens of outlets, merges duplicate reports, rates each story as official, confirmed by several sources, reported by one trusted source or unverified, and filters out low-quality items. It also shows weather forecasts for valley towns, road status for the Srinagar-Jammu highway, Mughal Road and Zojila, cold and snow alerts, farming news and mandi prices. A news aggregator and sitrep dashboard in deep lake blue with chinar red alerts.">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0c3446">
+<meta name="description" content="Kashmir news checked against several sources, plus weather, road status and farming updates.">
+<meta property="og:title" content="ChinarNet">
+<meta property="og:description" content="Kashmir news, checked. Weather, roads and farming updates.">
+<meta property="og:image" content="https://knyqht.github.io/chinarnet/icons/share-1200x630.png">
+<meta property="og:url" content="https://knyqht.github.io/chinarnet/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A Kashmir situation briefing app that gathers news from dozens of outlets, merges duplicate reports, rates each story as official, confirmed by several sources, reported by one trusted source or unverified, and filters out low-quality items. It also shows weather forecasts for valley towns, road status for the Srinagar-Jammu highway, Mughal Road and Zojila, cold and snow alerts, farming news and mandi prices. A news aggregator and sitrep dashboard in deep lake blue with chinar red alerts, branded with a blue chinar-leaf logo whose veins form a network.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,7 +37,9 @@ button,input,select{font:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--lake);color:#fff;padding-bottom:28px}
 .top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
-.top h1{font-size:clamp(34px,5vw,48px);letter-spacing:-.01em}
+.top h1{font-size:clamp(34px,5vw,48px);letter-spacing:-.01em;display:flex;align-items:center;gap:14px}
+.top h1 img{width:clamp(48px,6vw,60px);height:auto;aspect-ratio:1;background:#fff;border-radius:14px;padding:6px}
+.top h1 span{color:#7cc4ec}
 .top p{margin:6px 0 0;color:#c4dbe5;max-width:60ch}
 .upd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#c4dbe5}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:var(--lake);font-weight:600;cursor:pointer}
@@ -95,7 +108,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <header class="band top"><div class="wrap">
   <div>
-    <h1>ChinarNet</h1>
+    <h1><img src="icons/logo.svg" alt="">Chinar<span>Net</span></h1>
     <p>Kashmir in one place: news checked against several sources, plus weather, roads and farming updates.</p>
   </div>
   <div class="upd"><span id="updated">Loading updates</span><button class="btn" id="refresh" type="button">Refresh</button></div>
