@@ -2,7 +2,7 @@
 // Runs in GitHub Actions. Needs the secrets VAPID_PRIVATE_KEY and PUSH_LIST_KEY.
 // Remembers what it already sent in push-sent.json, so nothing is sent twice.
 import fs from 'node:fs';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 
 const SB_URL = 'https://fqexpikqnnprdcmuugxa.supabase.co';
 const SB_KEY = 'sb_publishable_EQXMX7PdP0D3zUD__xg6Sg_Rst7lhPP';
