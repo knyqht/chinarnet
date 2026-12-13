@@ -44,7 +44,7 @@ $wbIndicators = @(
 
 # How much each source is trusted. Anything not listed counts as "other".
 $tiers = @{
-  official = @('News On AIR','All India Radio','PIB','Press Information Bureau','DD News','DD India','Prasar Bharati')
+  official = @('J&K Information Department','News On AIR','All India Radio','PIB','Press Information Bureau','DD News','DD India','Prasar Bharati')
   local    = @('Greater Kashmir','Kashmir Observer','Rising Kashmir','Daily Excelsior','Kashmir Life','Kashmir Reader','Kashmir Times','State Times','The Kashmir Monitor','Kashmir Monitor','Kashmir Images','The Kashmir Images','Early Times','Kashmir Vision','Brighter Kashmir','Kashmir News Observer')
   national = @('The Hindu','The Indian Express','Indian Express','Hindustan Times','The Times of India','Times of India','NDTV','India Today','The Tribune','Tribune India','The Economic Times','Economic Times','Business Standard','Mint','Livemint','Deccan Herald','ThePrint','The Print','Scroll.in','Scroll','Press Trust of India','PTI','ANI News','ANI','Down To Earth','The Wire','Outlook India','Moneycontrol','Frontline','The Hindu BusinessLine','Financial Express','The Statesman','Deccan Chronicle','The New Indian Express','News18','Zee News','ETV Bharat','Devdiscourse','Lokmat Times','UNI India','IANS')
 }
@@ -233,6 +233,35 @@ foreach ($f in $feeds) {
   } catch { $fetchErrors.Add("feed $($f.name): $($_.Exception.Message)") }
 }
 
+# Official press releases from the J&K Information Department (DIPR), straight from its website.
+$diprName = 'J&K Information Department'
+try {
+  $dh = Get-Text 'https://dipr.jk.gov.in/OPR'
+  $drows = [regex]::Matches($dh, '(?s)<tr>\s*<td[^>]*>.*?href="(Prnv\?n=\d+)".*?lbl_e_title[^>]*>([^<]*)<.*?lbl_pr_date">([^<]*)<.*?lbl_districtname">([^<]*)<')
+  foreach ($dr in $drows) {
+    $dt = [Net.WebUtility]::HtmlDecode($dr.Groups[2].Value).Trim()
+    if (@($dt -split '\s+').Count -lt 5) { continue }
+    $dlink = 'https://dipr.jk.gov.in/' + $dr.Groups[1].Value
+    try { $dday = [DateTimeOffset]::ParseExact($dr.Groups[3].Value.Trim() + ' +05:30', 'dd/MM/yyyy zzz', [Globalization.CultureInfo]::InvariantCulture) } catch { continue }
+    $dwhen = $dday.AddHours(18); if ($dwhen -gt $now) { $dwhen = $now }
+    $dlede = $null
+    if ($oldLedes.ContainsKey($dlink)) { $dlede = $oldLedes[$dlink] }
+    elseif (($now - $dday).TotalDays -lt 3) {
+      try {
+        $dp = Get-Text $dlink
+        $dm = [regex]::Match($dp, '(?s)id="lbl_PRDescription"[^>]*>(.*?)</span>')
+        if ($dm.Success) {
+          $dbody = ([regex]::Replace($dm.Groups[1].Value, '<[^>]+>', ' ') -replace '\s+', ' ').Trim()
+          $dbody = [Net.WebUtility]::HtmlDecode($dbody)
+          if ($dbody.StartsWith($dt)) { $dbody = $dbody.Substring($dt.Length).Trim() }
+          $dlede = Get-Lede $dbody
+        }
+      } catch { }
+    }
+    $raw.Add([pscustomobject]@{ title = $dt; source = $diprName; domain = 'dipr.jk.gov.in'; link = $dlink; when = $dwhen; cat = 'news'; image = $null; lede = $dlede; district = ($dr.Groups[4].Value -replace '\s+', ' ').Trim() })
+  }
+} catch { $fetchErrors.Add("DIPR press releases: $($_.Exception.Message)") }
+
 foreach ($s in $searches) {
   Start-Sleep -Seconds 2
   $url ='https://news.google.com/rss/search?q=' + [uri]::EscapeDataString($s.q) + '&hl=en-IN&gl=IN&ceid=IN:en'
@@ -266,7 +295,7 @@ foreach ($r in $raw) {
   if (($now - $r.when).TotalDays -gt 6) { $tooOld++; continue }
   if ($r.title -imatch $junk) { $lowQuality++; continue }
   if (@($r.title -split '\s+').Count -lt 5) { $lowQuality++; continue }
-  if ($r.title -notmatch '(?i)kashmir|srinagar|jammu|j&k|\bjk\b|gulmarg|pahalgam|sonamarg|baramulla|anantnag|sopore|shopian|pulwama|kupwara|budgam|ganderbal|bandipora|kulgam|zojila|mughal road|banihal|ladakh|gurez|pampore|dal lake|samba|kathua|udhampur|reasi|ramban|doda|kishtwar|rajouri|poonch|handwara|tral|awantipora|bijbehara|qazigund|uri\b|kargil|\bleh\b|skuast|kpdcl|jkssb|jkbose|lg sinha|omar abdullah') { $lowQuality++; continue }
+  if ($r.source -ne $diprName -and $r.title -notmatch '(?i)kashmir|srinagar|jammu|j&k|\bjk\b|gulmarg|pahalgam|sonamarg|baramulla|anantnag|sopore|shopian|pulwama|kupwara|budgam|ganderbal|bandipora|kulgam|zojila|mughal road|banihal|ladakh|gurez|pampore|dal lake|samba|kathua|udhampur|reasi|ramban|doda|kishtwar|rajouri|poonch|handwara|tral|awantipora|bijbehara|qazigund|uri\b|kargil|\bleh\b|skuast|kpdcl|jkssb|jkbose|lg sinha|omar abdullah') { $lowQuality++; continue }
   $seen[$key] = $r
   $clean.Add($r)
 }
@@ -560,25 +589,33 @@ foreach ($ch in $channels) {
       $vt = [Net.WebUtility]::HtmlDecode([string]$ve.title).Trim()
       try { $vp = [DateTimeOffset]::Parse([string]$ve.published) } catch { continue }
       $hrs = ($now - $vp).TotalHours
-      if ($hrs -gt 96) { continue }
+      $isShort = [string]$ve.link.href -match '/shorts/'
+      if ($hrs -gt $(if ($isShort) { 168 } else { 72 })) { continue }
       if ($vt -imatch 'lyrics|\bsong\b|music video|naat|manqabat|lafz lafz|\bdrama\b|serial|episode \d|memories|\bpromo\b') { continue }
-      if ($ch.filter -and $vt -notmatch "(?i)$placeWords") { continue }
+      if ($ch.filter -and ($vt -replace '\|\s*News18.*$', '') -notmatch "(?i)$placeWords") { continue }
       $views = 0; try { $views = [int]$ve.group.community.statistics.views } catch { }
       $videoCandidates.Add([pscustomobject]@{
-        id = [string]$ve.videoId; title = $vt; channel = $ch.name; when = $vp.ToUniversalTime().ToString('o')
+        id = [string]$ve.videoId; title = $vt; channel = $ch.name; when = $vp.ToUniversalTime().ToString('o'); short = $isShort
         views = $views; score = [Math]::Round(($views + 20) / [Math]::Pow($hrs + 3, 0.8), 2)
       })
     }
   } catch { $fetchErrors.Add("video $($ch.name): $($_.Exception.Message)") }
 }
+# Shorts go to Reels; long videos are matched to related stories in the app.
 $perChannel = @{}
 $videoOut = New-Object System.Collections.Generic.List[object]
-foreach ($vc in ($videoCandidates | Sort-Object score -Descending)) {
+foreach ($vc in ($videoCandidates | Where-Object { $_.short } | Sort-Object score -Descending)) {
   if ($videoOut.Count -ge 30) { break }
   if ($vc.id -notmatch '^[\w-]{11}$') { continue }
   $perChannel[$vc.channel] = 1 + [int]$perChannel[$vc.channel]
-  if ($perChannel[$vc.channel] -gt 4) { continue }
-  $videoOut.Add($vc)
+  if ($perChannel[$vc.channel] -gt 6) { continue }
+  $videoOut.Add(($vc | Select-Object id, title, channel, when, views, score))
+}
+$longOut = New-Object System.Collections.Generic.List[object]
+foreach ($vc in ($videoCandidates | Where-Object { -not $_.short } | Sort-Object when -Descending)) {
+  if ($longOut.Count -ge 80) { break }
+  if ($vc.id -notmatch '^[\w-]{11}$') { continue }
+  $longOut.Add(($vc | Select-Object id, title, channel, when, views))
 }
 
 # ---------- 9c. JKSSB job applications, as short briefs ----------
@@ -650,6 +687,7 @@ $out = [ordered]@{
   global = $globalOut.ToArray()
   worldbank = $wbOut.ToArray()
   videos = $videoOut.ToArray()
+  longvideos = $longOut.ToArray()
   jobs = $jobsOut.ToArray()
   stats = [ordered]@{
     fetched = $fetched; sources = $allSources.Count; stories = $stories.Count

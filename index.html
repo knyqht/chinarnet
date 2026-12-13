@@ -226,7 +226,10 @@ main{min-width:0}
 @media(max-width:767px){.reels{height:calc(100vh - 56px - 54px - env(safe-area-inset-bottom));height:calc(100dvh - 56px - 54px - env(safe-area-inset-bottom))}}
 .reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff}
 .reel .rbg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45);transform:scale(1.1)}
-.reel .rv{position:relative;width:min(100%,480px);aspect-ratio:16/9;background:#000;margin-bottom:90px}
+.reel .rv{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;background:#000}
+.reel .rv::after{content:'';position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none;z-index:1}
+.reel .rv.on::after{display:none}
+.reel .rinfo{pointer-events:none}
 .reel .rv img,.reel .rv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .reel .play{position:absolute;inset:0;display:grid;place-items:center}
 .reel .play span{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;border:2px solid rgba(255,255,255,.8)}
@@ -278,6 +281,17 @@ main{min-width:0}
 .tabbar .hasalert::after{top:12px;right:calc(50% - 16px)}
 @media(prefers-color-scheme:light){.tipbox{background:#111}}
 :root{--c-account:#4f8cff}
+.sl.vid{background:#000}
+.sl.vid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+.sl.vid .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 45%,rgba(0,0,0,.88))}
+.sl.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#000}
+.vplay{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.vplay span{width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;backdrop-filter:blur(4px);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.vplay svg{width:30px;height:30px;margin-left:4px}
+.vtag{position:absolute;left:10px;top:10px;z-index:3;display:flex;align-items:center;gap:6px;font:700 11.5px Inter,sans-serif;color:#fff;background:#e5484d;padding:5px 10px 5px 7px;border-radius:999px}
+.vtag svg.i{width:15px;height:15px;stroke:#fff}
+.vtitle{position:absolute;left:14px;right:14px;bottom:16px;z-index:3;color:#fff;font:700 18px/1.25 'Space Grotesk',sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none}
+.sl.vid.playing .vtag,.sl.vid.playing .vtitle{display:none}
 .tava{width:26px;height:26px;border-radius:50%;background:var(--cc);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none}
 [aria-current=page] :root{--c-account:#4f8cff}
 .tava{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
@@ -743,6 +757,7 @@ function postHTML(s){
   const withLede=s.sources.filter(x=>x.lede);
   const says=s.sources.slice(0,5).filter(x=>x.lede||(x.title&&!sameHead(x.title,s.title)));
   const slides=[];
+  if(s.video){const v=s.video;slides.push(`<div class="sl vid" data-yt="${esc(v.id)}"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="shade"></span><button type="button" class="vplay" data-vplay aria-label="Play video: ${esc(v.title)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></button><span class="vtag">${ic('reels')}Video · ${esc(v.channel)}</span><span class="vtitle">${esc(v.title)}</span></div>`)}
   slides.push(`<div class="sl cover">${ph?`<img src="${esc(safeUrl(ph.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"${lib2?` data-fb="${esc(lib2.url)}" data-fbc="${esc(esc(lib2.credit))}"`:''}><span class="cr">${esc(ph.credit)}</span>`:''}<span class="shade"></span>
     <span class="brand"><img src="icons/logo.svg" alt="">ChinarNet</span>
     <div class="bot"><div class="tags"><span class="tc">${esc(clsName(k))}</span>${pl?`<span>${esc(pl)}</span>`:''}<span class="tn">${n} source${n>1?'s':''}</span></div>
@@ -823,6 +838,27 @@ function renderFeed(reset){
   $('feed').innerHTML=parts.join('')||`<p class="empty">No posts in ${esc(clsName(cls))} right now.</p>`;
   $('sent').dataset.more=L.length>shown?'1':'';
 }
+
+/* long videos from news channels, attached to the story they are about (shown first in that post) */
+function attachVideos(d){
+  const V=d.longvideos||[];if(!V.length)return;
+  const stop=new Set('kashmir kashmiri jammu ladakh news live today update updates bulletin video watch latest daily headlines top with from that this have after over into says said will over amid also more than their about under srinagar'.split(' '));
+  const words=t=>new Set(String(t).toLowerCase().replace(/\|.*$/,'').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!stop.has(w)));
+  const VS=V.map(v=>({v,w:words(v.title),t:new Date(v.when)}));
+  const pairs=[];
+  for(const s of d.stories){if(s.label==='unverified')continue;const sw=words(s.title+' '+s.sources.map(x=>x.title||'').join(' ')),st=new Date(s.latest);
+    for(const x of VS){if(Math.abs(st-x.t)>48*36e5)continue;let c=0;x.w.forEach(w=>{if(sw.has(w))c++});const r=c/Math.max(1,Math.min(x.w.size,8));if(c>=3&&r>=.4)pairs.push({s,x,sc:c+r})}}
+  pairs.sort((a,b)=>b.sc-a.sc);const usedV=new Set(),usedS=new Set();
+  for(const p of pairs){if(usedV.has(p.x.v.id)||usedS.has(p.s.link))continue;usedV.add(p.x.v.id);usedS.add(p.s.link);p.s.video=p.x.v}
+}
+function playInline(sl){
+  document.querySelectorAll('.sl.vid iframe').forEach(f=>{if(!sl.contains(f))stopInline(f.closest('.sl.vid'))});
+  if(sl.querySelector('iframe'))return;
+  sl.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(sl.dataset.yt)}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
+  sl.classList.add('playing');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting){stopInline(sl);io.disconnect()}},{threshold:0});io.observe(sl)}
+}
+function stopInline(sl){if(!sl)return;const f=sl.querySelector('iframe');if(f)f.remove();sl.classList.remove('playing')}
 
 /* ---------- stories ---------- */
 let SG=[],sg=0,si=0,sT0=0,sEl=0,sPaused=false,sRaf=0;const SDUR=5500;
@@ -1553,7 +1589,7 @@ document.addEventListener('focusin',e=>{const el=e.target.closest(TIP_SEL);if(el
 
 /* ---------- data ---------- */
 function render(d){
-  d.stories.forEach(s=>s.cat=normCat(s.cat));data=d;
+  d.stories.forEach(s=>s.cat=normCat(s.cat));data=d;attachVideos(d);
   $('upd1').textContent='Updated '+agoLong(d.updated);
   buildStories();renderBrief();renderFeed(true);renderRight();alertDot();route();
 }
@@ -1591,6 +1627,7 @@ document.addEventListener('click',e=>{
   const sc=t.closest('.seg [data-cls]');if(sc){icls=sc.dataset.cls;iclsChosen=true;history.replaceState(null,'','#/insights/'+icls);renderInsights();return}
   if(t.closest('[data-closepost]')||t===$('pov')){closePost();return}
   const pr=t.closest('[data-play]');if(pr){playReel(pr.closest('.reel'));return}
+  const vp=t.closest('[data-vplay]');if(vp){playInline(vp.closest('.sl.vid'));return}
   const rs=t.closest('[data-rshare]');if(rs){const v=reelList[+rs.dataset.rshare];const u='https://www.youtube.com/watch?v='+v.id;if(navigator.share)navigator.share({title:v.title,url:u}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(v.title+' '+u),'_blank','noopener');return}
   if(t.closest('[data-brief]')){briefOpen=!briefOpen;renderBrief();return}
   const nv=t.closest('[data-nv]');if(nv){const tr=nv.parentNode.querySelector('.track');tr.scrollBy({left:+nv.dataset.nv*tr.clientWidth,behavior:'smooth'});return}
