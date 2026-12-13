@@ -227,7 +227,7 @@ foreach ($f in $feeds) {
       $title = [Net.WebUtility]::HtmlDecode([Net.WebUtility]::HtmlDecode((& $node 'title'))).Trim()
       if (-not $title) { continue }
       try { $when = [DateTimeOffset]::Parse((& $node 'pubDate')) } catch { $when = $now }
-      $raw.Add([pscustomobject]@{ title = $title; source = $f.name; link = (& $node 'link'); when = $when; cat = 'news'; image = (Get-ImageFromXml $it.OuterXml); lede = (Get-Lede (& $node 'description')) })
+      $raw.Add([pscustomobject]@{ title = $title; source = $f.name; domain = (([uri]$f.url).Host -replace '^www\.', ''); link = (& $node 'link'); when = $when; cat = 'news'; image = (Get-ImageFromXml $it.OuterXml); lede = (Get-Lede (& $node 'description')) })
     }
   } catch { $fetchErrors.Add("feed $($f.name): $($_.Exception.Message)") }
 }
@@ -239,12 +239,12 @@ foreach ($s in $searches) {
     $items = @(Invoke-RestMethod -Uri $url -TimeoutSec 40)
     foreach ($it in $items) {
       if ($null -eq $it.title) { continue }
-      if ($it.source -is [string]) { $src = $it.source } else { $src = [string]$it.source.'#text' }
+      if ($it.source -is [string]) { $src = $it.source; $dom = $null } else { $src = [string]$it.source.'#text'; try { $dom = ([uri][string]$it.source.url).Host -replace '^www\.', '' } catch { $dom = $null } }
       $title = [string]$it.title
       $cut = $title.LastIndexOf(' - ')
       if ($cut -gt 20) { $title = $title.Substring(0, $cut) }
       try { $when = [DateTimeOffset]::Parse([string]$it.pubDate) } catch { $when = $now }
-      $raw.Add([pscustomobject]@{ title = $title.Trim(); source = $src.Trim(); link = [string]$it.link; when = $when; cat = $s.cat; image = $null; lede = $null })
+      $raw.Add([pscustomobject]@{ title = $title.Trim(); source = $src.Trim(); domain = $dom; link = [string]$it.link; when = $when; cat = $s.cat; image = $null; lede = $null })
     }
   } catch { $fetchErrors.Add("news '$($s.q)': $($_.Exception.Message)") }
 }
@@ -297,7 +297,7 @@ foreach ($c in $clusters) {
   $srcs = @($bySource.Values | ForEach-Object {
     $t = Get-Tier $_.source
     $ld = $_.lede; if (-not $ld -and $oldLedes.ContainsKey([string]$_.link)) { $ld = $oldLedes[[string]$_.link] }
-    [pscustomobject]@{ name = $_.source; tier = $t; score = $tierScore[$t]; link = $_.link; title = $_.title; when = $_.when; lede = $ld }
+    [pscustomobject]@{ name = $_.source; tier = $t; score = $tierScore[$t]; link = $_.link; title = $_.title; when = $_.when; lede = $ld; domain = $_.domain }
   } | Sort-Object score, when -Descending)
   $trusted = @($srcs | Where-Object { $_.score -ge 70 })
   $hasOfficial = @($srcs | Where-Object { $_.tier -eq 'official' }).Count -gt 0
@@ -344,7 +344,7 @@ foreach ($c in $clusters) {
     sensitive = [bool]$isSensitive
     first = $first.ToUniversalTime().ToString('o')
     latest = $latest.ToUniversalTime().ToString('o')
-    sources = @($srcs | ForEach-Object { [pscustomobject]@{ name = $_.name; tier = $_.tier; link = $_.link; title = $_.title; lede = $_.lede } })
+    sources = @($srcs | ForEach-Object { [pscustomobject]@{ name = $_.name; tier = $_.tier; link = $_.link; title = $_.title; lede = $_.lede; logo = $_.domain } })
   })
 }
 $merged = $clean.Count - $clusters.Count
@@ -368,6 +368,25 @@ foreach ($s in ($stories | Sort-Object score, latest -Descending)) {
       $s.image = [pscustomobject]@{ url = [Net.WebUtility]::HtmlDecode($m.Groups[1].Value); credit = $direct[0].name; link = $direct[0].link }
     }
   } catch { }
+}
+
+# Each outlet's site icon, downloaded once into logos/ so readers load it from this site.
+$logoDir = Join-Path $here 'logos'
+if (-not (Test-Path $logoDir)) { New-Item -ItemType Directory -Path $logoDir | Out-Null }
+$newLogos = 0
+foreach ($s in $stories) {
+  foreach ($lx in @($s.sources)) {
+    $d = [string]$lx.logo
+    if (-not $d -or $d -notmatch '^[a-z0-9.-]+\.[a-z]{2,}$' -or $d -match 'news\.google\.com') { $lx.logo = $null; continue }
+    $file = Join-Path $logoDir "$d.png"
+    $miss = Join-Path $logoDir "$d.none"
+    if (-not (Test-Path $file) -and -not (Test-Path $miss) -and $newLogos -lt 40) {
+      $newLogos++
+      try { Invoke-WebRequest -Uri "https://www.google.com/s2/favicons?domain=$d&sz=128" -OutFile $file -UseBasicParsing -TimeoutSec 20 -UserAgent 'Mozilla/5.0 (compatible; ChinarNet news reader)' }
+      catch { if (Test-Path $file) { Remove-Item $file }; [IO.File]::WriteAllText($miss, '') }
+    }
+    if (-not (Test-Path $file)) { $lx.logo = $null }
+  }
 }
 
 # ---------- 5. Road status from the latest reports ----------
@@ -445,7 +464,7 @@ foreach ($s in $globalSearches) {
     $found = New-Object System.Collections.Generic.List[object]
     foreach ($it in @(Invoke-RestMethod -Uri $url -TimeoutSec 40)) {
       if ($null -eq $it.title) { continue }
-      if ($it.source -is [string]) { $src = $it.source } else { $src = [string]$it.source.'#text' }
+      if ($it.source -is [string]) { $src = $it.source; $dom = $null } else { $src = [string]$it.source.'#text'; try { $dom = ([uri][string]$it.source.url).Host -replace '^www\.', '' } catch { $dom = $null } }
       $title = [string]$it.title
       $cut = $title.LastIndexOf(' - ')
       if ($cut -gt 20) { $title = $title.Substring(0, $cut) }
