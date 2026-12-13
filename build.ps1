@@ -1,4 +1,4 @@
-# Valley Brief data builder.
+# ChinarNet data builder.
 # Gathers Kashmir news, weather, road reports and mandi prices from free sources,
 # removes duplicates and low-quality items, rates how trustworthy each story is,
 # and writes everything to data.json for the app page to show.
