@@ -168,6 +168,25 @@ function Get-Text([string]$url) {
   return [Text.Encoding]::UTF8.GetString($ms.ToArray())
 }
 
+function Get-Lede([string]$html) {
+  if (-not $html) { return $null }
+  $s = [Net.WebUtility]::HtmlDecode([Net.WebUtility]::HtmlDecode(($html -replace '<[^>]+>', ' ')))
+  # Regex escapes (\u....) keep this file plain ASCII, which PowerShell reads the same everywhere.
+  $s = ($s -replace '(?i)the post .{0,200}? appeared first on .*$', '' -replace '(?i)\[(?:&#8230;|\u2026|\.\.\.)\]|continue reading.*$|read more.*$', '' -replace '\s+', ' ').Trim()
+  $s = $s -replace '^(?:Kashmir, Observer,[^.]*?Latest News\s+)', ''
+  $s = $s -replace '^(?:[A-Z][A-Za-z ,]{2,40}?(?:,\s*[A-Z][a-z]{2,9}\.?\s*\d{1,2}(?:,\s*\d{4})?)?\s*[:\-\u2013\u2014]\s+)', ''
+  if ($s.Length -lt 60) { return $null }
+  # Whole sentences only, at most about 340 characters.
+  $s = $s -replace '(\d)\.\s+(\d)', '$1.$2'
+  if ($s.Length -le 340 -and $s -match '[.!?]["\u201D\u2019]?$') { return $s }
+  $ends = [regex]::Matches($s, '(?<!\b(?:Dr|No|Nos|Mr|Mrs|Ms|Rs|St|Lt|Col|Gen|Prof|Sh|Smt|Er|vs|Vs|Hon|Govt|Dept|Jr|Sr|[A-Z]))[.!?]["\u201D\u2019]?(?=\s+[A-Z"\u201C\u2018]|\s*$)')
+  $cut = -1
+  foreach ($e in $ends) { $p = $e.Index + $e.Length; if ($p -le 340) { $cut = $p; if ($p -ge 160) { break } } }
+  if ($cut -ge 80) { return $s.Substring(0, $cut).Trim() }
+  $w = $s.Substring(0, [Math]::Min(320, $s.Length))
+  return ($w.Substring(0, $w.LastIndexOf(' ')).TrimEnd(',;: ') + [char]0x2026)
+}
+
 function Get-ImageFromXml([string]$xml) {
   $m = [regex]::Match($xml, '<(?:media:content|media:thumbnail|enclosure)[^>]*\burl="([^"]+)"')
   if ($m.Success -and $m.Groups[1].Value -match '(?i)\.(jpe?g|png|webp)') { return $m.Groups[1].Value }
@@ -181,11 +200,15 @@ function Get-ImageFromXml([string]$xml) {
 
 # Photos found on earlier runs, so each article page is only visited once.
 $oldImages = @{}
+$oldLedes = @{}
 $prev = Join-Path $here 'data.json'
 if (Test-Path $prev) {
   try {
     $pd = [IO.File]::ReadAllText($prev, [Text.Encoding]::UTF8) | ConvertFrom-Json
-    foreach ($s in @($pd.stories)) { if ($s.image) { foreach ($x in @($s.sources)) { $oldImages[[string]$x.link] = $s.image.url } } }
+    foreach ($s in @($pd.stories)) {
+      if ($s.image) { foreach ($x in @($s.sources)) { $oldImages[[string]$x.link] = $s.image.url } }
+      foreach ($x in @($s.sources)) { if ($x.lede) { $oldLedes[[string]$x.link] = $x.lede } }
+    }
   } catch { }
 }
 
@@ -204,7 +227,7 @@ foreach ($f in $feeds) {
       $title = [Net.WebUtility]::HtmlDecode([Net.WebUtility]::HtmlDecode((& $node 'title'))).Trim()
       if (-not $title) { continue }
       try { $when = [DateTimeOffset]::Parse((& $node 'pubDate')) } catch { $when = $now }
-      $raw.Add([pscustomobject]@{ title = $title; source = $f.name; link = (& $node 'link'); when = $when; cat = 'news'; image = (Get-ImageFromXml $it.OuterXml) })
+      $raw.Add([pscustomobject]@{ title = $title; source = $f.name; link = (& $node 'link'); when = $when; cat = 'news'; image = (Get-ImageFromXml $it.OuterXml); lede = (Get-Lede (& $node 'description')) })
     }
   } catch { $fetchErrors.Add("feed $($f.name): $($_.Exception.Message)") }
 }
@@ -221,7 +244,7 @@ foreach ($s in $searches) {
       $cut = $title.LastIndexOf(' - ')
       if ($cut -gt 20) { $title = $title.Substring(0, $cut) }
       try { $when = [DateTimeOffset]::Parse([string]$it.pubDate) } catch { $when = $now }
-      $raw.Add([pscustomobject]@{ title = $title.Trim(); source = $src.Trim(); link = [string]$it.link; when = $when; cat = $s.cat; image = $null })
+      $raw.Add([pscustomobject]@{ title = $title.Trim(); source = $src.Trim(); link = [string]$it.link; when = $when; cat = $s.cat; image = $null; lede = $null })
     }
   } catch { $fetchErrors.Add("news '$($s.q)': $($_.Exception.Message)") }
 }
@@ -273,7 +296,8 @@ foreach ($c in $clusters) {
   foreach ($i in $c.items) { if (-not $bySource.ContainsKey($i.source)) { $bySource[$i.source] = $i } }
   $srcs = @($bySource.Values | ForEach-Object {
     $t = Get-Tier $_.source
-    [pscustomobject]@{ name = $_.source; tier = $t; score = $tierScore[$t]; link = $_.link; title = $_.title; when = $_.when }
+    $ld = $_.lede; if (-not $ld -and $oldLedes.ContainsKey([string]$_.link)) { $ld = $oldLedes[[string]$_.link] }
+    [pscustomobject]@{ name = $_.source; tier = $t; score = $tierScore[$t]; link = $_.link; title = $_.title; when = $_.when; lede = $ld }
   } | Sort-Object score, when -Descending)
   $trusted = @($srcs | Where-Object { $_.score -ge 70 })
   $hasOfficial = @($srcs | Where-Object { $_.tier -eq 'official' }).Count -gt 0
@@ -320,7 +344,7 @@ foreach ($c in $clusters) {
     sensitive = [bool]$isSensitive
     first = $first.ToUniversalTime().ToString('o')
     latest = $latest.ToUniversalTime().ToString('o')
-    sources = @($srcs | ForEach-Object { [pscustomobject]@{ name = $_.name; tier = $_.tier; link = $_.link } })
+    sources = @($srcs | ForEach-Object { [pscustomobject]@{ name = $_.name; tier = $_.tier; link = $_.link; title = $_.title; lede = $_.lede } })
   })
 }
 $merged = $clean.Count - $clusters.Count
@@ -328,8 +352,9 @@ $merged = $clean.Count - $clusters.Count
 # For top stories still without a photo, read the article page's preview image (limited per run).
 $looked = 0
 foreach ($s in ($stories | Sort-Object score, latest -Descending)) {
-  if ($looked -ge 25) { break }
-  if ($s.image) { continue }
+  if ($looked -ge 35) { break }
+  $needLede = -not @($s.sources | Where-Object { $_.lede }).Count
+  if ($s.image -and -not $needLede) { continue }
   $direct = @($s.sources | Where-Object { $_.link -notmatch 'news\.google\.com' } | Select-Object -First 1)
   if (-not $direct.Count) { continue }
   $looked++
@@ -337,7 +362,9 @@ foreach ($s in ($stories | Sort-Object score, latest -Descending)) {
     $html = Get-Text $direct[0].link
     $m = [regex]::Match($html, '<meta[^>]+(?:property|name)=["''](?:og:image|twitter:image)["''][^>]+content=["'']([^"'']+)["'']')
     if (-not $m.Success) { $m = [regex]::Match($html, '<meta[^>]+content=["'']([^"'']+)["''][^>]+(?:property|name)=["'']og:image["'']') }
-    if ($m.Success -and $m.Groups[1].Value -match '^https?://' -and $m.Groups[1].Value -notmatch '(?i)logo|default') {
+    $dm = [regex]::Match($html, '<meta[^>]+(?:property|name)=["''](?:og:description|description)["''][^>]+content=["'']([^"'']+)["'']')
+    if ($needLede -and $dm.Success) { $direct[0].lede = Get-Lede $dm.Groups[1].Value }
+    if (-not $s.image -and $m.Success -and $m.Groups[1].Value -match '^https?://' -and $m.Groups[1].Value -notmatch '(?i)logo|default') {
       $s.image = [pscustomobject]@{ url = [Net.WebUtility]::HtmlDecode($m.Groups[1].Value); credit = $direct[0].name; link = $direct[0].link }
     }
   } catch { }

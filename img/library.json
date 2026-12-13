@@ -1,0 +1,313 @@
+{
+    "note":  "Free photos from Wikimedia Commons, shown when a story has no photo of its own. Their credit and licence must stay visible.",
+    "photos":  {
+                   "gulmarg-snow":  {
+                                        "file":  "img/gulmarg-snow.jpg",
+                                        "credit":  "Zahoor Bhat",
+                                        "license":  "CC BY-SA 4.0",
+                                        "page":  "https://commons.wikimedia.org/wiki/File:Snow_Clad_Hut_in_Gulmarg,_Jammu_%26_Kashmir.jpg",
+                                        "key":  "place-Gulmarg"
+                                    },
+                   "pahalgam":  {
+                                    "file":  "img/pahalgam.jpg",
+                                    "credit":  "KennyOMG",
+                                    "license":  "CC BY-SA 3.0",
+                                    "page":  "https://commons.wikimedia.org/wiki/File:Pahalgam_Valley.jpg",
+                                    "key":  "place-Pahalgam"
+                                },
+                   "sonamarg":  {
+                                    "file":  "img/sonamarg.jpg",
+                                    "credit":  "Mike Prince from Bangalore, India",
+                                    "license":  "CC BY 2.0",
+                                    "page":  "https://commons.wikimedia.org/wiki/File:Sonamarg_%22Meadow_of_Gold%22_(14592437483).jpg",
+                                    "key":  "place-Sonamarg"
+                                },
+                   "gurez":  {
+                                 "file":  "img/gurez.jpg",
+                                 "credit":  "Journo Mohsin",
+                                 "license":  "CC BY-SA 4.0",
+                                 "page":  "https://commons.wikimedia.org/wiki/File:Gurez_Valley_04.jpg",
+                                 "key":  "place-Gurez"
+                             },
+                   "jammu":  {
+                                 "file":  "img/jammu.jpg",
+                                 "credit":  "Paul La Porte",
+                                 "license":  "CC BY-SA 3.0",
+                                 "page":  "https://commons.wikimedia.org/wiki/File:View_of_Jammu_city_and_the_Tawi_River.jpg",
+                                 "key":  "place-Jammu"
+                             },
+                   "leh":  {
+                               "file":  "img/leh.jpg",
+                               "credit":  "Anirvan Shukla",
+                               "license":  "CC BY-SA 3.0",
+                               "page":  "https://commons.wikimedia.org/wiki/File:Leh_City_seen_from_Shanti_Stupa.JPG",
+                               "key":  "place-Leh"
+                           },
+                   "kargil":  {
+                                  "file":  "img/kargil.jpg",
+                                  "credit":  "Narender9",
+                                  "license":  "CC BY-SA 3.0",
+                                  "page":  "https://commons.wikimedia.org/wiki/File:Kargil_Town_as_sen_from_Petrol_Pump.jpg",
+                                  "key":  "place-Kargil"
+                              },
+                   "srinagar-jhelum":  {
+                                           "file":  "img/srinagar-jhelum.jpg",
+                                           "credit":  "Niranjan Ramamurthy",
+                                           "license":  "CC BY-SA 4.0",
+                                           "page":  "https://commons.wikimedia.org/wiki/File:Jhelum_River_at_night,_Srinagar.jpg",
+                                           "key":  "place-Srinagar"
+                                       },
+                   "dal-shikara":  {
+                                       "file":  "img/dal-shikara.jpg",
+                                       "credit":  "Fulvio Spada from Torino, Italy",
+                                       "license":  "CC BY-SA 2.0",
+                                       "page":  "https://commons.wikimedia.org/wiki/File:Empty_shikara_on_Dal_Lake,_Srinagar,_India_2013-08-23_(flickr_9967093983).jpg",
+                                       "key":  "cat-news"
+                                   },
+                   "dal-houseboat":  {
+                                         "file":  "img/dal-houseboat.jpg",
+                                         "credit":  "Abid Sidiq Ahanger",
+                                         "license":  "CC BY 4.0",
+                                         "page":  "https://commons.wikimedia.org/wiki/File:Dal_lake_by_Ahanger_HOBO.jpg",
+                                         "key":  "cat-news"
+                                     },
+                   "dal-houseboats":  {
+                                          "file":  "img/dal-houseboats.jpg",
+                                          "credit":  "Dashrathgoyal85",
+                                          "license":  "CC BY-SA 4.0",
+                                          "page":  "https://commons.wikimedia.org/wiki/File:Dal_Lake,_Srinagar,_Jammu_and_Kashmir.jpg",
+                                          "key":  "cat-news"
+                                      },
+                   "chandanwari-snow":  {
+                                            "file":  "img/chandanwari-snow.jpg",
+                                            "credit":  "Akigupta131",
+                                            "license":  "CC BY-SA 4.0",
+                                            "page":  "https://commons.wikimedia.org/wiki/File:Chandanwari,_Jammu_and_Kashmir,_India_after_snowfall.jpg",
+                                            "key":  "cat-weather"
+                                        },
+                   "bhaderwah-snow":  {
+                                          "file":  "img/bhaderwah-snow.jpg",
+                                          "credit":  "Celebindiaworld",
+                                          "license":  "CC BY-SA 4.0",
+                                          "page":  "https://commons.wikimedia.org/wiki/File:Snowfall_Bhaderwah.jpg",
+                                          "key":  "cat-weather"
+                                      },
+                   "pahalgam-snow":  {
+                                         "file":  "img/pahalgam-snow.jpg",
+                                         "credit":  "Slyronit",
+                                         "license":  "CC BY-SA 4.0",
+                                         "page":  "https://commons.wikimedia.org/wiki/File:Trek_through_Kashmir_Valley,_Pahalgam_2.jpg",
+                                         "key":  "place-Pahalgam"
+                                     },
+                   "zojila-road":  {
+                                       "file":  "img/zojila-road.jpg",
+                                       "credit":  "Kondephy",
+                                       "license":  "CC BY-SA 3.0",
+                                       "page":  "https://commons.wikimedia.org/wiki/File:Road_to_Zoji_La.jpg",
+                                       "key":  "cat-roads"
+                                   },
+                   "banihal-pass":  {
+                                        "file":  "img/banihal-pass.jpg",
+                                        "credit":  "UnpetitproleX",
+                                        "license":  "CC BY-SA 4.0",
+                                        "page":  "https://commons.wikimedia.org/wiki/File:Banihal_Pass,_Jammu_and_Kashmir,_India.jpg",
+                                        "key":  "cat-roads2"
+                                    },
+                   "jawahar-road":  {
+                                        "file":  "img/jawahar-road.jpg",
+                                        "credit":  "Mutahir Showkat",
+                                        "license":  "CC BY-SA 4.0",
+                                        "page":  "https://commons.wikimedia.org/wiki/File:Jawahar_Tunnel_road_by_Mutahir_Showkat.jpg",
+                                        "key":  "cat-roads2"
+                                    },
+                   "mughal-road":  {
+                                       "file":  "img/mughal-road.jpg",
+                                       "credit":  "Maxx786 at English Wikipedia",
+                                       "license":  "CC BY 3.0",
+                                       "page":  "https://commons.wikimedia.org/wiki/File:Mughal_Road_via_Hirpora_Sanctuary.jpg",
+                                       "key":  "cat-roads3"
+                                   },
+                   "apple-orchard":  {
+                                         "file":  "img/apple-orchard.jpg",
+                                         "credit":  "Auli Raha (অলি রাহা)",
+                                         "license":  "CC BY-SA 4.0",
+                                         "page":  "https://commons.wikimedia.org/wiki/File:Apple_Garden_in_Kashmir,_India.jpg",
+                                         "key":  "cat-agri"
+                                     },
+                   "apple-blossom":  {
+                                         "file":  "img/apple-blossom.jpg",
+                                         "credit":  "Shiva shanker prasad",
+                                         "license":  "CC BY-SA 3.0",
+                                         "page":  "https://commons.wikimedia.org/wiki/File:Apple_blossoms_in_Srinagar,_India.jpg",
+                                         "key":  "cat-agri"
+                                     },
+                   "saffron":  {
+                                   "file":  "img/saffron.jpg",
+                                   "credit":  "Umarsami",
+                                   "license":  "CC BY-SA 4.0",
+                                   "page":  "https://commons.wikimedia.org/wiki/File:Saffron_From_Pampore.jpg",
+                                   "key":  "cat-agri2"
+                               },
+                   "paddy-harvest":  {
+                                         "file":  "img/paddy-harvest.jpg",
+                                         "credit":  "Jyoti Chiring",
+                                         "license":  "CC0",
+                                         "page":  "https://commons.wikimedia.org/wiki/File:Harvested_paddy_field_in_the_Kashmir_Valley.jpg",
+                                         "key":  "cat-agri3"
+                                     },
+                   "paddy-green":  {
+                                       "file":  "img/paddy-green.jpg",
+                                       "credit":  "Yasir Yousuf Ahanger",
+                                       "license":  "CC BY-SA 4.0",
+                                       "page":  "https://commons.wikimedia.org/wiki/File:Paddy_fields_of_Ladhoo.jpg",
+                                       "key":  "cat-agri3"
+                                   },
+                   "kashmir-university":  {
+                                              "file":  "img/kashmir-university.jpg",
+                                              "credit":  "Aafi",
+                                              "license":  "CC BY-SA 4.0",
+                                              "page":  "https://commons.wikimedia.org/wiki/File:Maulana_Rumi_Gate,_University_of_Kashmir.jpg",
+                                              "key":  "cat-education"
+                                          },
+                   "campus-lawn":  {
+                                       "file":  "img/campus-lawn.jpg",
+                                       "credit":  "SerCrappucino",
+                                       "license":  "CC BY-SA 4.0",
+                                       "page":  "https://commons.wikimedia.org/wiki/File:Kashmir_University_2.jpg",
+                                       "key":  "cat-education"
+                                   },
+                   "papier-mache":  {
+                                        "file":  "img/papier-mache.jpg",
+                                        "credit":  "Catlemur",
+                                        "license":  "CC BY-SA 4.0",
+                                        "page":  "https://commons.wikimedia.org/wiki/File:Kashmir_papier-m%C3%A2ch%C3%A9_trinket_boxes.jpg",
+                                        "key":  "cat-employment"
+                                    },
+                   "kashmir-carpet":  {
+                                          "file":  "img/kashmir-carpet.jpg",
+                                          "credit":  "Daderot",
+                                          "license":  "Public domain",
+                                          "page":  "https://commons.wikimedia.org/wiki/File:Carpet,_India,_Kashmir_or_Lahore,_Mughal_Empire,_early_18th_century_AD,_pashmina,_silk_-_Textile_Museum,_George_Washington_University_-_DSC09885.JPG",
+                                          "key":  "cat-employment2"
+                                      },
+                   "floating-market":  {
+                                           "file":  "img/floating-market.jpg",
+                                           "credit":  "Slyronit",
+                                           "license":  "CC BY-SA 4.0",
+                                           "page":  "https://commons.wikimedia.org/wiki/File:Floating_market_on_Dal_Lake,_Srinagar_2.jpg",
+                                           "key":  "cat-life"
+                                       },
+                   "srinagar-street":  {
+                                           "file":  "img/srinagar-street.jpg",
+                                           "credit":  "Bright-210",
+                                           "license":  "CC BY-SA 4.0",
+                                           "page":  "https://commons.wikimedia.org/wiki/File:Srinagar_604.jpg",
+                                           "key":  "cat-life"
+                                       },
+                   "srinagar-canal":  {
+                                          "file":  "img/srinagar-canal.jpg",
+                                          "credit":  "Slyronit",
+                                          "license":  "CC BY-SA 4.0",
+                                          "page":  "https://commons.wikimedia.org/wiki/File:Floating_market_on_Dal_Lake,_Srinagar.jpg",
+                                          "key":  "cat-life"
+                                      }
+               },
+    "places":  {
+                   "Gulmarg":  [
+                                   "gulmarg-snow"
+                               ],
+                   "Pahalgam":  [
+                                    "pahalgam",
+                                    "pahalgam-snow"
+                                ],
+                   "Sonamarg":  [
+                                    "sonamarg"
+                                ],
+                   "Gurez":  [
+                                 "gurez"
+                             ],
+                   "Jammu":  [
+                                 "jammu"
+                             ],
+                   "Leh":  [
+                               "leh"
+                           ],
+                   "Ladakh":  [
+                                  "leh"
+                              ],
+                   "Kargil":  [
+                                  "kargil"
+                              ],
+                   "Srinagar":  [
+                                    "dal-shikara",
+                                    "srinagar-street",
+                                    "dal-houseboat"
+                                ],
+                   "Dal Lake":  [
+                                    "dal-shikara",
+                                    "dal-houseboat"
+                                ],
+                   "Zojila":  [
+                                  "zojila-road"
+                              ],
+                   "Banihal":  [
+                                   "banihal-pass",
+                                   "jawahar-road"
+                               ],
+                   "Mughal Road":  [
+                                       "mughal-road"
+                                   ],
+                   "Pampore":  [
+                                   "saffron"
+                               ],
+                   "Doda":  [
+                                "bhaderwah-snow"
+                            ],
+                   "Bhaderwah":  [
+                                     "bhaderwah-snow"
+                                 ]
+               },
+    "cats":  {
+                 "news":  [
+                              "dal-shikara",
+                              "dal-houseboat",
+                              "dal-houseboats",
+                              "srinagar-canal",
+                              "srinagar-street"
+                          ],
+                 "weather":  [
+                                 "chandanwari-snow",
+                                 "bhaderwah-snow",
+                                 "gulmarg-snow",
+                                 "pahalgam-snow"
+                             ],
+                 "roads":  [
+                               "zojila-road",
+                               "banihal-pass",
+                               "jawahar-road",
+                               "mughal-road"
+                           ],
+                 "agri":  [
+                              "apple-orchard",
+                              "apple-blossom",
+                              "saffron",
+                              "paddy-harvest",
+                              "paddy-green"
+                          ],
+                 "education":  [
+                                   "kashmir-university",
+                                   "campus-lawn"
+                               ],
+                 "employment":  [
+                                    "papier-mache",
+                                    "kashmir-carpet",
+                                    "floating-market"
+                                ],
+                 "life":  [
+                              "srinagar-street",
+                              "floating-market",
+                              "srinagar-canal",
+                              "dal-houseboats"
+                          ]
+             }
+}
