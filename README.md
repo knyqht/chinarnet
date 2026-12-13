@@ -1,4 +1,4 @@
-# Valley Brief
+# ChinarNet
 
 A free Kashmir briefing app: news checked against several sources, weather for valley towns, road status, alerts, farming news and mandi prices.
 
@@ -18,7 +18,7 @@ A free Kashmir briefing app: news checked against several sources, weather for v
 2. **Create a new public repository**, for example `valley-brief`. It must be public for free automatic updates.
 3. **Upload all the files in this folder**, keeping the `.github/workflows` folder structure. Use "Add file → Upload files" in the repository.
 4. **Turn on the website:** Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder `/ (root)` → Save. After a minute your app is live at `https://YOUR-USERNAME.github.io/valley-brief/`.
-5. **Turn on automatic updates:** open the Actions tab and enable workflows if asked. Then open "Update Valley Brief data" and click "Run workflow" once to test it. After that it runs every 30 minutes on its own.
+5. **Turn on automatic updates:** open the Actions tab and enable workflows if asked. Then open "Update ChinarNet data" and click "Run workflow" once to test it. After that it runs every 30 minutes on its own.
 6. **Optional, official mandi prices:** register for a free API key at data.gov.in, then in the repository go to Settings → Secrets and variables → Actions → New repository secret. Name it `DATA_GOV_KEY` and paste the key.
 
 Total cost: ₹0. GitHub Pages and GitHub Actions are free for public repositories.
