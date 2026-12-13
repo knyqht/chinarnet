@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ChinarNet</title>
+<title>ChinarNet · Kashmir's own social dynamics and news network</title>
 <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="description" content="Kashmir news checked against several sources, in a photo feed with stories: weather for every district, roads, agriculture, education, employment and global analysis, plus a live satellite map.">
+<meta name="description" content="Kashmir's own social dynamics and news network. One for all. News checked against several sources, in a photo feed with stories: weather for every district, roads, agriculture, education, employment and global analysis, plus a live satellite map.">
 <meta property="og:title" content="ChinarNet">
-<meta property="og:description" content="Kashmir news, checked. Weather, roads, agri, education and jobs.">
+<meta property="og:description" content="Kashmir's own social dynamics and news network. One for all. Checked news, weather, roads, education and jobs.">
 <meta property="og:image" content="https://knyqht.github.io/chinarnet/icons/share-1200x630.png">
 <meta property="og:url" content="https://knyqht.github.io/chinarnet/">
 <meta property="og:type" content="website">
@@ -927,7 +927,7 @@ function renderRight(){
   const cold=W.filter(w=>w.group!=='Ladakh').map(w=>({w,t:Math.min(...w.days.slice(0,2).map(x=>x.min))})).sort((a,b)=>a.t-b.t)[0];
   const snowy=W.filter(w=>w.days[0].snow+w.days[1].snow>=1);
   const R=(d.reports||[]).filter(r=>r.updated).sort((a,b)=>new Date(b.updated)-new Date(a.updated)).slice(0,3);
-  $('right').innerHTML=`<div class="me"><img src="icons/logo.svg" alt=""><div><b>ChinarNet</b><small>Kashmir news, checked · updated ${esc(agoLong(d.updated))}</small></div></div>
+  $('right').innerHTML=`<div class="me"><img src="icons/logo.svg" alt=""><div><b>ChinarNet</b><small>One for all · updated ${esc(agoLong(d.updated))}</small></div></div>
     <div><div class="rh"><span>Valley now</span><a href="#/map" style="color:var(--link)">Map</a></div>
       <div class="stat">${wIcon(cold.w.days[0].code,0)}<div><b>${esc(cold.w.place)} ${deg(cold.t)}</b><small>Coldest night ahead</small></div></div>
       <div class="stat">${wIcon(73,1)}<div><b>${snowy.length?esc(snowy.slice(0,3).map(w=>w.place).join(', '))+(snowy.length>3?'…':''):'No snow expected'}</b><small>Snow in the next two days</small></div></div>

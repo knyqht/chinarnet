@@ -2,7 +2,7 @@
   "id": "./",
   "name": "ChinarNet",
   "short_name": "ChinarNet",
-  "description": "Kashmir news, checked. Weather, roads, jobs, education and more.",
+  "description": "Kashmir's own social dynamics and news network. One for all.",
   "start_url": "./?source=app",
   "scope": "./",
   "display": "standalone",
