@@ -7,6 +7,10 @@
 <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ChinarNet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="description" content="Kashmir news checked against several sources, in a photo feed with stories: weather for every district, roads, agriculture, education, employment and global analysis, plus a live satellite map.">
@@ -552,7 +556,17 @@ main{min-width:0}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:3000;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .offline{background:var(--amber);color:#1a1200;padding:8px 14px;text-align:center;font-weight:600;font-size:14px;display:none}.offline.on{display:block}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.instbar{position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:10px;background:var(--el);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 8px 10px 10px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:520px;margin:auto}
+.instbar img{width:40px;height:40px;border-radius:10px}
+.instbar div{flex:1;min-width:0}.instbar b{display:block;font-size:14px}.instbar small{display:block;font-size:12.5px;opacity:.75}
+.instbar .btn{padding:8px 14px}
+.instbar .x{width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+@media(min-width:768px){.instbar{bottom:20px;left:auto;right:20px;width:420px}}
+#appcard h2{display:flex;align-items:center;gap:8px}#appcard h2 svg.i{width:20px;height:20px}
+.sep{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+.ptopics{display:grid;gap:8px}
+.ptopics label{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.ptopics input{width:18px;height:18px;accent-color:#4f8cff}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -686,6 +700,7 @@ const P={reels:'M4 4h16v16H4zM4 9h16M9 4l2.5 5M15 4l2.5 5M10.5 12v6l4.5-3z',jobs
  agri:'M12 21V9M12 9c0-3 2-6 6-6 0 4-2 6-6 6zM12 13c0-3-2-5-6-5 0 4 2 5 6 5z',education:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v5',
  employment:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',life:'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',global:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
  alerts:'M12 4 2 20h20zM12 10v4M12 17v.5',account:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c.6-4 4-6 8-6s7.4 2 8 6'};
+Object.assign(P,{bell:P.bell||'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',close:P.close||'M6 6l12 12M18 6L6 18'});
 const ic=(n,cls)=>`<svg class="i${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.news}"/></svg>`;
 const tick='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z" fill="var(--link)"/><path d="M8 12.2l2.6 2.6L16 9.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -1327,6 +1342,7 @@ function renderAccount(){
         ${acctField('aemail','Email','type="email" autocomplete="email" required')}
         ${acctField('apass','Password','type="password" minlength="8" required autocomplete="'+(authTab==='up'?'new-password':'current-password')+'"',authTab==='up'?'At least 8 characters.':'')}
         ${msg}<div class="btns"><button class="btn" type="submit">${authTab==='up'?'Create account':'Sign in'}</button>${authTab==='in'?'<button type="button" class="linkbtn" data-forgot>Forgot password?</button>':''}</div></form>
+      ${appCard()}
       <p class="soft" style="font-size:12.5px">By creating an account you agree to the <a href="terms.html" style="color:var(--link)">Terms of Service</a> and <a href="privacy.html" style="color:var(--link)">Privacy Policy</a>. You must be 18 or older. We store your email, saved stories and chosen topics. Agency details and documents are seen only by the ChinarNet editor. We never sell your data.</p></div>`;
     return;
   }
@@ -1344,7 +1360,7 @@ function renderAccount(){
     ${p?'':'<div class="card"><b>Get a feed made for you</b><p style="margin:0;font-size:14px">Answer four quick questions, such as what you do and which district you are in, and ChinarNet puts your jobs, exams, area and interests first in every feed.</p></div>'}
     ${p&&ids.length?`<div><p class="h4" style="margin:0 0 6px">Following</p><div class="tpick">${ids.map(id=>`<a class="tag2" href="#/explore/${esc(id)}">${esc(nameOf(id))}</a>`).join('')}</div></div>`:''}
     <div><p class="h4" style="margin:0 0 8px">Saved</p>${S.length?`<div class="grid3">${S.slice(0,30).map(tileHTML).join('')}</div>${S.length>30?'<a class="linkbtn" href="#/saved">See all saved</a>':''}`:'<p class="soft" style="margin:0;font-size:14px">Tap the bookmark on any post to save it. Saved posts appear here on every device you sign in on.</p>'}</div>`;
-  html+=agencySection();
+  html+=appCard()+agencySection();
   if(role==='admin')html+=`<div class="card" id="adminbox"><h2>Admin: review queue</h2><p class="soft">Loading…</p></div>`;
   el.innerHTML=html+'</div>';
   if(role==='admin')loadAdmin();
@@ -1679,6 +1695,76 @@ document.addEventListener('keydown',e=>{
   if($('sov').classList.contains('on')){if(e.key==='Escape')closeStory();if(e.key==='ArrowRight')nextSlide();if(e.key==='ArrowLeft')prevSlide();if(e.key===' '){e.preventDefault();sPaused=!sPaused}return}
   if($('pov').classList.contains('on')&&e.key==='Escape')closePost();
 });
+/* ---------- app install and notifications ---------- */
+const VAPID_PUBLIC='BM8H1Q3X3CJVmENFXN4qUiQW8LACO3kUcN-ZFdI_-lQ9qVjhG5ChO1F1d3KVAXqS66A6gEIsj2N2vcfwddhFyvs';
+const PUSH_TOPICS=[['alerts','Weather, road and safety alerts'],['jobs','New government jobs and exam updates'],['top','Big stories (at most 2 a day)']];
+let installEvt=null,swReg=null,pushSub=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const pushTopics=()=>{try{return JSON.parse(localStorage.getItem('cn-push-topics'))||PUSH_TOPICS.map(x=>x[0])}catch(_){return PUSH_TOPICS.map(x=>x[0])}};
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;return r.pushManager&&r.pushManager.getSubscription()}).then(s=>{pushSub=s||null;if(view==='account')renderAccount()}).catch(()=>{});
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(view==='account')renderAccount();showInstallBar()});
+addEventListener('appinstalled',()=>{installEvt=null;hideInstallBar();toast('ChinarNet is installed')});
+function showInstallBar(){
+  if(standalone()||localStorage.getItem('cn-install-hide')||document.querySelector('.instbar'))return;
+  const n=+localStorage.getItem('cn-visits')||0;if(n<2)return;
+  if(!installEvt&&!isIOS)return;
+  document.body.insertAdjacentHTML('beforeend',`<div class="instbar" role="region" aria-label="Install ChinarNet"><img src="icons/icon-192.png" alt=""><div><b>Get the ChinarNet app</b><small>${installEvt?'Opens full screen, works offline, sends alerts.':'Tap Share, then “Add to Home Screen”.'}</small></div>${installEvt?'<button type="button" class="btn" data-install>Install</button>':''}<button type="button" class="x" data-install-hide aria-label="Not now">${ic('close')}</button></div>`);
+}
+function hideInstallBar(){const b=document.querySelector('.instbar');if(b)b.remove()}
+localStorage.setItem('cn-visits',(+localStorage.getItem('cn-visits')||0)+1);
+setTimeout(showInstallBar,4000);
+function appCard(){
+  let ins;
+  if(standalone())ins='<p class="soft" style="margin:0;font-size:14px">You are using the ChinarNet app.</p>';
+  else if(installEvt)ins='<p style="margin:0;font-size:14px">Install ChinarNet on this device. It opens full screen like any app, works without internet for the last news you loaded, and can send you alerts.</p><div><button type="button" class="btn" data-install>Install the app</button></div>';
+  else if(isIOS)ins='<p style="margin:0;font-size:14px">On iPhone or iPad: open ChinarNet in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open it from your home screen to turn on alerts.</p>';
+  else ins='<p style="margin:0;font-size:14px">To install, open your browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>';
+  let pu;
+  if(!pushOK())pu=isIOS&&!standalone()?'<p class="soft" style="margin:0;font-size:14px">Alerts work on iPhone once ChinarNet is added to your home screen.</p>':'<p class="soft" style="margin:0;font-size:14px">This browser cannot receive alerts.</p>';
+  else if(Notification.permission==='denied')pu='<p class="soft" style="margin:0;font-size:14px">Notifications are blocked for ChinarNet. Allow them in your browser’s site settings, then come back here.</p>';
+  else{const on=!!pushSub,tp=pushTopics();
+    pu=`<div class="ptopics">${PUSH_TOPICS.map(([k,n])=>`<label><input type="checkbox" data-ptopic="${k}" ${tp.includes(k)?'checked':''}><span>${esc(n)}</span></label>`).join('')}</div>
+      <div class="btns"><button type="button" class="btn${on?' ghost':''}" data-push="${on?'off':'on'}">${on?'Turn off alerts':'Turn on alerts'}</button>${on?'<span class="soft" style="font-size:13px;align-self:center">Alerts are on for this device.</span>':''}</div>`}
+  return`<div class="card" id="appcard"><h2>${ic('bell')}App and alerts</h2>${ins}<hr class="sep">${pu}</div>`;
+}
+async function pushOn(){
+  try{
+    if(!swReg)swReg=await navigator.serviceWorker.ready;
+    const perm=await Notification.requestPermission();if(perm!=='granted'){renderAccount();return}
+    const key=Uint8Array.from(atob(VAPID_PUBLIC.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    pushSub=await swReg.pushManager.getSubscription()||await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+    await savePush();toast('Alerts are on');
+  }catch(e){toast('Could not turn on alerts: '+(e.message||e))}
+  renderAccount();
+}
+async function savePush(){
+  if(!pushSub)return;const j=pushSub.toJSON(),p=prefs();
+  const r=await fetch(SB_URL+'/rest/v1/rpc/save_push_sub',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_topics:pushTopics(),p_district:p&&p.district||null})});
+  if(!r.ok)throw new Error('the server did not accept it');
+}
+async function pushOff(){
+  try{if(pushSub){const ep=pushSub.endpoint;await pushSub.unsubscribe();pushSub=null;
+    fetch(SB_URL+'/rest/v1/rpc/delete_push_sub',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_endpoint:ep})}).catch(()=>{})}
+    toast('Alerts are off')}catch(e){toast('Could not turn off alerts')}
+  renderAccount();
+}
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  if(t.closest('[data-install]')){if(!installEvt)return;installEvt.prompt();const c=await installEvt.userChoice;installEvt=null;hideInstallBar();if(c.outcome!=='accepted')localStorage.setItem('cn-install-hide','1');if(view==='account')renderAccount();return}
+  if(t.closest('[data-install-hide]')){localStorage.setItem('cn-install-hide','1');hideInstallBar();return}
+  const pb=t.closest('[data-push]');if(pb){pb.disabled=true;pb.dataset.push==='on'?pushOn():pushOff();return}
+});
+document.addEventListener('change',e=>{
+  const c=e.target.closest('[data-ptopic]');if(!c)return;
+  const tp=[...document.querySelectorAll('[data-ptopic]:checked')].map(x=>x.dataset.ptopic);
+  localStorage.setItem('cn-push-topics',JSON.stringify(tp));if(pushSub)savePush().then(()=>toast('Alert topics saved')).catch(()=>toast('Could not save alert topics'));
+});
+
 route();load();
 setInterval(()=>{if(data)$('upd1').textContent='Updated '+agoLong(data.updated)},60000);
 }
