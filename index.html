@@ -544,6 +544,7 @@ main{min-width:0}
       <p class="soft" style="margin:0">Jobs, startups and education in Kashmir, set against what is changing around the world.</p>
       <div class="seg" role="group" aria-label="Topic"><button type="button" data-cls="jobs">Jobs</button><button type="button" data-cls="startups">Startups &amp; self-employment</button><button type="button" data-cls="education">Education</button></div>
       <div id="brief"></div>
+      <p class="soft" style="font-size:12.5px;margin-top:28px"><a href="terms.html" style="color:inherit">Terms of Service</a> · <a href="privacy.html" style="color:inherit">Privacy Policy</a></p>
     </div></section>
 
     <section class="view" id="v-reports" aria-label="Official reports"><div class="page" style="max-width:760px">
@@ -561,6 +562,7 @@ main{min-width:0}
     <section class="view" id="v-account" aria-label="Account"><div class="page" style="max-width:680px">
       <a class="back" href="#/insights"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Global lens</a>
       <div id="acct"></div>
+      <p class="soft" style="font-size:12.5px;margin-top:28px"><a href="terms.html" style="color:inherit">Terms of Service</a> · <a href="privacy.html" style="color:inherit">Privacy Policy</a></p>
     </div></section>
   </main>
 </div>
@@ -961,7 +963,7 @@ function renderJobs(){
       <a class="jsrc" href="${esc(safeUrl(u.url))}" target="_blank" rel="noopener">Official notice</a></article>`}).join('')}</div>`:'<p class="soft">No open JKSSB applications found right now. Check jkssb.nic.in directly.</p>'}</div>    ${news.length?`<div class="hl"><p class="h4">Recruitment news</p>${news.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><small>${esc(s.sources[0].name)}${s.sources.length>1?` + ${s.sources.length-1} more`:''} · ${esc(ago(s.latest))}</small></a>`).join('')}</div>`:''}
     ${eb?`<div><p class="h4">The picture in numbers</p><div class="kgrid">${eb.kashmir.map(f=>`<div class="kfig"><b>${esc(f.value)}</b><span>${esc(f.label)}</span><small>${esc(f.note)}</small><a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener">${esc(f.source)}</a></div>`).join('')}</div></div>`:''}
     ${off.length?`<div><p class="h4">Official links</p>${off.map(repRow).join('')}</div>`:''}
-    <p class="soft" style="font-size:12.5px">Always confirm dates, eligibility and fees in the official PDF before applying. ChinarNet never asks for payment for jobs.</p>
+    <p class="soft" style="font-size:12.5px">Always confirm dates, eligibility and fees in the official notice before applying. ChinarNet never asks for payment for jobs.</p>
   </div>`;
 }
 function renderInsights(){
@@ -1069,7 +1071,7 @@ function renderAccount(){
         ${acctField('aemail','Email','type="email" autocomplete="email" required')}
         ${acctField('apass','Password','type="password" minlength="8" required autocomplete="'+(authTab==='up'?'new-password':'current-password')+'"',authTab==='up'?'At least 8 characters.':'')}
         ${msg}<div class="btns"><button class="btn" type="submit">${authTab==='up'?'Create account':'Sign in'}</button>${authTab==='in'?'<button type="button" class="linkbtn" data-forgot>Forgot password?</button>':''}</div></form>
-      <p class="soft" style="font-size:12.5px">We store your email, saved stories and chosen topics. Agency details and documents are seen only by the ChinarNet editor. We never sell your data.</p></div>`;
+      <p class="soft" style="font-size:12.5px">By creating an account you agree to the <a href="terms.html" style="color:var(--link)">Terms of Service</a> and <a href="privacy.html" style="color:var(--link)">Privacy Policy</a>. You must be 18 or older. We store your email, saved stories and chosen topics. Agency details and documents are seen only by the ChinarNet editor. We never sell your data.</p></div>`;
     return;
   }
   const role=profile&&profile.role||'viewer';
@@ -1115,7 +1117,7 @@ function agencyForm(){
     <div class="row2">${acctField('gdist','District',`maxlength="60" value="${esc(a.district||'')}"`)}${acctField('gphone','Phone',`type="tel" maxlength="20" required value="${esc(a.phone||'')}"`)}</div>
     ${acctField('gweb','Website or social page',`type="url" maxlength="200" value="${esc(a.website||'')}"`)}
     <label class="fld">Proof of registration<input id="gdocs" type="file" accept="application/pdf,image/jpeg,image/png" multiple><small>Up to 3 files, PDF or photo, 5 MB each. ${a.docs&&a.docs.length?a.docs.length+' already uploaded.':''}</small></label>
-    <label class="check"><input type="checkbox" id="gok"> I confirm these details are true, that this organisation is legally registered, and that we will publish only factual reports that follow the Norms of Journalistic Conduct. ChinarNet may refuse or remove any report.</label>
+    <label class="check"><input type="checkbox" id="gok"> I confirm these details are true, that this organisation is legally registered, and that we will publish only factual reports that follow the Norms of Journalistic Conduct. ChinarNet may refuse or remove any report. I accept the <a href="terms.html" target="_blank" rel="noopener" style="color:var(--link)">Terms of Service</a> (including the agency fee and report rules) and the <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--link)">Privacy Policy</a>.</label>
     <p class="msg" id="gmsg" role="status"></p><div class="btns"><button class="btn" type="submit">${agency?'Resubmit for review':'Submit for verification'}</button></div></form>`;
 }
 async function loadMyReports(){
