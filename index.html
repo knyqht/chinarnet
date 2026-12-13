@@ -273,6 +273,10 @@ main{min-width:0}
 .sosn b{font:700 26px 'Space Grotesk',sans-serif;color:#e5484d}.sosn span{font-weight:600;font-size:14px}.sosn small{color:var(--soft);font-size:12px;line-height:1.35}
 .tips{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.tips li{margin:4px 0}
 .hasalert{position:relative}.hasalert::after{content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--bg)}
+.tipbox{position:fixed;left:0;top:0;z-index:5000;pointer-events:none;background:#1f2328;color:#fff;font:600 12.5px Inter,sans-serif;padding:6px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transition:opacity .12s}
+.tipbox.on{opacity:1}
+.tabbar .hasalert::after{top:12px;right:calc(50% - 16px)}
+@media(prefers-color-scheme:light){.tipbox{background:#111}}
 .tava{width:26px;height:26px;border-radius:50%;background:var(--cc);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none}
 [aria-current=page] .tava{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .phead{display:flex;align-items:center;gap:18px}
@@ -546,7 +550,6 @@ main{min-width:0}
   <main>
     <header class="topbar">
       <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg" alt=""><b>Chinar<span>Net</span></b></a>
-      <button type="button" data-go="weather" aria-label="Weather"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z"/></svg></button>
       <button type="button" data-go="reports" aria-label="Official reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></button>
       <button type="button" data-go="saved" aria-label="Saved posts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
       <button type="button" data-refresh aria-label="Refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
@@ -1505,7 +1508,7 @@ function showPlace(name){
 /* ---------- navigation ---------- */
 const NAV=[['home','Home'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather & safety'],['reports','Reports'],['saved','Saved'],['account','Account'],['map','Map',1]];
 $('sidenav').innerHTML=NAV.filter(n=>!n[2]).map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
-$('tabbar').innerHTML=['home','explore','insights','reels','account'].map(k=>NAV.find(n=>n[0]===k)).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
+$('tabbar').innerHTML=['home','explore','insights','reels','weather','account'].map(k=>NAV.find(n=>n[0]===k)).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
 function route(){
   const parts=(location.hash.replace(/^#\/?/,'')||'home').split('/');
   view=NAV.some(n=>n[0]===parts[0])?parts[0]:'home';
@@ -1525,6 +1528,24 @@ function route(){
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
+/* hover labels for icon-only buttons (mouse and keyboard; phones use the visible layout) */
+const TIP_SEL='.tabbar a,.topbar button,.acts button,.acts a,.car .nv,.nav-i,.side .logo,.racts a,.racts button,.pm .x,[data-tip]';
+const tipEl=document.createElement('div');tipEl.className='tipbox';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl);
+let tipFor=null;
+function showTip(el){
+  const lbl=el.querySelector('.lbl');if(lbl&&lbl.offsetWidth)return hideTip();
+  const txt=el.dataset.tip||el.getAttribute('aria-label')||el.title||(lbl&&lbl.textContent);if(!txt)return hideTip();
+  tipFor=el;tipEl.textContent=txt;tipEl.classList.add('on');
+  const r=el.getBoundingClientRect(),w=tipEl.offsetWidth,h=tipEl.offsetHeight,side=el.closest('.side');
+  let x=side?r.right+8:r.left+r.width/2-w/2,y=side?r.top+r.height/2-h/2:(r.top-h-8<4?r.bottom+8:r.top-h-8);
+  x=Math.max(6,Math.min(innerWidth-w-6,x));tipEl.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
+}
+function hideTip(){tipFor=null;tipEl.classList.remove('on')}
+if(matchMedia('(hover:hover)').matches){
+  document.addEventListener('mouseover',e=>{const el=e.target.closest(TIP_SEL);if(el!==tipFor){el?showTip(el):hideTip()}});
+  document.addEventListener('mouseleave',hideTip);addEventListener('scroll',hideTip,true);document.addEventListener('mousedown',hideTip);
+}
+document.addEventListener('focusin',e=>{const el=e.target.closest(TIP_SEL);if(el&&el.matches(':focus-visible'))showTip(el);else hideTip()});
 
 /* ---------- data ---------- */
 function render(d){
