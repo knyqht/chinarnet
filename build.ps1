@@ -21,6 +21,7 @@ $searches = @(
   @{ cat = 'agri';    q = '("Agriculture Department" OR "Horticulture Department" OR SKUAST OR "Krishi Vigyan Kendra" OR "agro advisory" OR "crop advisory") Kashmir when:6d' },
   @{ cat = 'education';  q = 'Kashmir (JKBOSE OR "Kashmir University" OR "Cluster University" OR "School Education" OR admission OR scholarship OR NEET OR "class 10" OR "class 12" OR college OR students) when:5d' },
   @{ cat = 'employment'; q = 'Kashmir (JKSSB OR recruitment OR jobs OR vacancies OR "Mission YUVA" OR entrepreneur OR startup OR "self-employment" OR "job fair" OR JKEDI OR unemployment) when:6d' },
+  @{ cat = 'employment'; q = '(Kashmir OR "J&K") (startup OR start-up OR entrepreneur OR "self-employed" OR "self employment" OR PMEGP OR "Mission YUVA" OR JKEDI OR "women entrepreneurs" OR incubation) when:7d' },
   @{ cat = 'life';    q = 'Kashmir (KPDCL OR "power supply" OR curtailment OR "water supply" OR ration OR hospital OR "Smart City" OR SMC) when:4d' }
 )
 
@@ -534,6 +535,73 @@ $layers = [ordered]@{
   ndvi      = Find-LayerDate 'MODIS_Terra_NDVI_8Day' 'GoogleMapsCompatible_Level9' 'png' 20
 }
 
+# ---------- 9b. Reels: recent videos from Kashmir news channels on YouTube ----------
+# Free public feeds; the app plays them with YouTube's privacy-enhanced player.
+$channels = @(
+  @{ id = 'UCmzsSbFbWqDRNDem1idwNyQ'; name = 'Greater Kashmir' },
+  @{ id = 'UCOqU-HfQxoyImaCW2tCDxJA'; name = 'DD Kashir' },
+  @{ id = 'UC3qfWAhFjCIsNghncH9pWTw'; name = 'Rising Kashmir' },
+  @{ id = 'UCk7rHVFVs1Uf_dDOPKc2l0Q'; name = 'Gulistan News' },
+  @{ id = 'UCay2aOqESrK1viRY7TeSE8w'; name = 'Kashmir Observer' },
+  @{ id = 'UCT4ZAqOV3-2s5pKnBEhh4fw'; name = 'Excelsior News' },
+  @{ id = 'UCXmC0K0a6RrACF_KfiyF36w'; name = 'Kashmir Vision' },
+  @{ id = 'UChmpvRs6EfnpW8fBXlaoclg'; name = 'Free Press Kashmir' },
+  @{ id = 'UCE9bA1FDEkotdo7Wzn2K5Og'; name = 'Kashmir Life' },
+  @{ id = 'UCRcye_z41WXpW5JalQm8wJw'; name = 'News18 J&K'; filter = $true },
+  @{ id = 'UCZibgfpxjJ5cTGGgB0-6ivQ'; name = 'University of Kashmir' }
+)
+$placeWords = 'kashmir|srinagar|jammu|j&k|ladakh|gulmarg|pahalgam|sonamarg|baramulla|anantnag|sopore|kupwara|pulwama|shopian|budgam|ganderbal|kulgam|bandipora|zojila|banihal|kishtwar|doda|ramban|rajouri|poonch|kathua|udhampur|kargil|\bleh\b|jkssb|jkbose|omar abdullah|lg sinha'
+$videoCandidates = New-Object System.Collections.Generic.List[object]
+foreach ($ch in $channels) {
+  try {
+    $vfeed = [xml](Get-Text "https://www.youtube.com/feeds/videos.xml?channel_id=$($ch.id)")
+    foreach ($ve in @($vfeed.feed.entry)) {
+      if ($null -eq $ve) { continue }
+      $vt = [Net.WebUtility]::HtmlDecode([string]$ve.title).Trim()
+      try { $vp = [DateTimeOffset]::Parse([string]$ve.published) } catch { continue }
+      $hrs = ($now - $vp).TotalHours
+      if ($hrs -gt 96) { continue }
+      if ($vt -imatch 'lyrics|\bsong\b|music video|naat|manqabat|lafz lafz|\bdrama\b|serial|episode \d|memories|\bpromo\b') { continue }
+      if ($ch.filter -and $vt -notmatch "(?i)$placeWords") { continue }
+      $views = 0; try { $views = [int]$ve.group.community.statistics.views } catch { }
+      $videoCandidates.Add([pscustomobject]@{
+        id = [string]$ve.videoId; title = $vt; channel = $ch.name; when = $vp.ToUniversalTime().ToString('o')
+        views = $views; score = [Math]::Round(($views + 20) / [Math]::Pow($hrs + 3, 0.8), 2)
+      })
+    }
+  } catch { $fetchErrors.Add("video $($ch.name): $($_.Exception.Message)") }
+}
+$perChannel = @{}
+$videoOut = New-Object System.Collections.Generic.List[object]
+foreach ($vc in ($videoCandidates | Sort-Object score -Descending)) {
+  if ($videoOut.Count -ge 30) { break }
+  if ($vc.id -notmatch '^[\w-]{11}$') { continue }
+  $perChannel[$vc.channel] = 1 + [int]$perChannel[$vc.channel]
+  if ($perChannel[$vc.channel] -gt 4) { continue }
+  $videoOut.Add($vc)
+}
+
+# ---------- 9c. JKSSB notices (official recruitment board) ----------
+$jobsOut = New-Object System.Collections.Generic.List[object]
+try {
+  $jhtml = [regex]::Replace((Get-Text 'https://jkssb.nic.in/whatsnew.html'), '<!--.*?-->', '', 'Singleline')
+  $jseen = @{}
+  foreach ($jm in [regex]::Matches($jhtml, '<a[^>]+href=["'']([^"'']+?\.pdf)["''][^>]*>(.*?)</a>', 'Singleline,IgnoreCase')) {
+    if ($jobsOut.Count -ge 14) { break }
+    $jh = $jm.Groups[1].Value.Trim()
+    $jt = ([Net.WebUtility]::HtmlDecode(($jm.Groups[2].Value -replace '<[^>]+>', ' ')) -replace '\s+', ' ').Trim()
+    if ($jt.Length -lt 12 -or $jt -imatch '^(recruitment calendar|check here|click here)$' -or $jh -match '/\.pdf$') { continue }
+    $ju = 'https://jkssb.nic.in/' + ($jh -replace '^(\.\./|/)+', '')
+    if ($jseen.ContainsKey($ju)) { continue }
+    $jseen[$ju] = $true
+    $jd = $null
+    $dm = [regex]::Match($jh, '_(\d{2})(\d{2})(\d{4})(?:\d*)\.pdf$')
+    if ($dm.Success) { try { $jd = (Get-Date -Year ([int]$dm.Groups[3].Value) -Month ([int]$dm.Groups[2].Value) -Day ([int]$dm.Groups[1].Value)).ToString('yyyy-MM-dd') } catch { } }
+    if ($jt.Length -gt 220) { $jt = $jt.Substring(0, 210).TrimEnd() + [char]0x2026 }
+    $jobsOut.Add([pscustomobject]@{ title = $jt; url = $ju; date = $jd; org = 'JKSSB' })
+  }
+} catch { $fetchErrors.Add("JKSSB: $($_.Exception.Message)") }
+
 # ---------- 10. Write data.json ----------
 
 $allSources = @($stories | ForEach-Object { $_.sources } | ForEach-Object { $_.name } | Sort-Object -Unique)
@@ -547,6 +615,8 @@ $out = [ordered]@{
   stories = @($stories | Sort-Object score, latest -Descending | Select-Object -First 180)
   global = $globalOut.ToArray()
   worldbank = $wbOut.ToArray()
+  videos = $videoOut.ToArray()
+  jobs = $jobsOut.ToArray()
   stats = [ordered]@{
     fetched = $fetched; sources = $allSources.Count; stories = $stories.Count
     duplicates = $exactDuplicates + $merged; lowQuality = $lowQuality; old = $tooOld; held = $held

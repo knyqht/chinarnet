@@ -186,6 +186,48 @@ main{min-width:0}
 .srcline{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--soft);font-size:13px}
 .stack{display:flex}.stack .ava{width:22px;height:22px;font-size:8.5px;border:2px solid var(--bg);margin-left:-6px}.stack .ava:first-child{margin-left:0}
 .tile .tt{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;font:600 clamp(10.5px,2.4vw,13px)/1.25 Inter,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.82));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* JKSSB list */
+.jlist{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.jrow{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.jrow:last-child{border-bottom:0}.jrow:hover{background:var(--hover)}
+.jd{flex:none;width:44px;text-align:center;font-size:11px;text-transform:uppercase;color:var(--soft);line-height:1.1}
+.jd b{display:block;font:700 19px 'Space Grotesk',sans-serif;color:var(--ink)}
+.jrow em{font-style:normal;font-size:11px;font-weight:700;color:#c62828;border:1px solid currentColor;border-radius:4px;padding:1px 5px;flex:none}
+/* today's brief */
+.tbrief{border:1px solid var(--line);border-radius:14px;padding:14px 16px 6px;margin:4px 0 14px;background:var(--el)}
+@media(max-width:767px){.tbrief{margin:4px 12px 12px}}
+.tbrief h2{display:flex;align-items:center;gap:8px;font:700 17px 'Space Grotesk',sans-serif;margin:0 0 2px}
+.tbrief h2 small{font:500 12.5px Inter,sans-serif;color:var(--soft);margin-left:auto}
+.tbrief ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:b}
+.tbrief li{counter-increment:b;display:grid;grid-template-columns:26px 1fr;gap:4px 8px;padding:9px 0;border-top:1px solid var(--line)}
+.tbrief li::before{content:counter(b);width:22px;height:22px;border-radius:50%;background:var(--cc);color:#fff;font:700 12px/22px Inter,sans-serif;text-align:center;margin-top:1px}
+.tbrief li a{font-weight:600;font-size:14.5px;line-height:1.35}
+.tbrief li a:hover{text-decoration:underline}
+.tbrief li p{grid-column:2;margin:0;font-size:13.5px;color:var(--soft);line-height:1.45}
+.tbrief li small{grid-column:2;font-size:11.5px;color:var(--soft)}
+.tbrief .more{display:block;width:100%;padding:8px 0 6px;font-weight:600;font-size:13.5px;color:var(--link);border-top:1px solid var(--line)}
+/* reels */
+.reels{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;background:#000;scrollbar-width:none;overscroll-behavior-y:contain}
+.reels::-webkit-scrollbar{display:none}
+@media(max-width:767px){.reels{height:calc(100vh - 56px - 54px - env(safe-area-inset-bottom));height:calc(100dvh - 56px - 54px - env(safe-area-inset-bottom))}}
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff}
+.reel .rbg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45);transform:scale(1.1)}
+.reel .rv{position:relative;width:min(100%,480px);aspect-ratio:16/9;background:#000;margin-bottom:90px}
+.reel .rv img,.reel .rv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.reel .play{position:absolute;inset:0;display:grid;place-items:center}
+.reel .play span{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;border:2px solid rgba(255,255,255,.8)}
+.reel .play svg{width:30px;height:30px;margin-left:4px}
+.reel .rinfo{position:absolute;left:0;right:64px;bottom:0;padding:16px 16px 22px;max-width:480px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+@media(min-width:768px){.reel .rinfo{left:calc(50% - 240px)}}
+.reel .rch{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-bottom:8px}
+.reel .rch .ava{width:30px;height:30px;font-size:11px}
+.reel h3{margin:0 0 6px;font:600 15.5px/1.35 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.reel .rmeta{font-size:12.5px;opacity:.8}
+.reel .racts{position:absolute;right:10px;bottom:28px;display:grid;gap:16px;justify-items:center;font-size:11px}
+@media(min-width:768px){.reel .racts{right:calc(50% - 300px)}}
+.reel .racts button,.reel .racts a{display:grid;justify-items:center;gap:3px;color:#fff}
+.reel .racts svg.i{width:28px;height:28px;stroke:#fff}
+.reels-empty{height:100%;display:grid;place-items:center;color:#aaa;padding:30px;text-align:center}
 .sent{height:40px}
 .empty{padding:28px 18px;text-align:center;color:var(--soft)}
 
@@ -305,7 +347,7 @@ main{min-width:0}
 
 /* insights */
 .seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px;margin:12px 0 6px}
-.seg button{padding:8px 16px;border-radius:8px;font-weight:600;font-size:14px}
+.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg button{white-space:nowrap;padding:8px 16px;border-radius:8px;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .brief{display:grid;gap:18px;margin-top:10px}
 .brief .lead{font-size:16.5px;line-height:1.55}
@@ -400,6 +442,7 @@ main{min-width:0}
       <div class="home">
         <div>
           <div class="stories" id="storyrow" aria-label="Stories"></div>
+          <section class="tbrief" id="tbrief" aria-label="Today's brief" hidden></section>
           <div class="chips" id="chips" role="group" aria-label="Sections"></div>
           <div class="feed" id="feed"></div>
           <div class="sent" id="sent"></div>
@@ -427,6 +470,8 @@ main{min-width:0}
       </div>
     </section>
 
+    <section class="view" id="v-reels" aria-label="Reels"><div class="reels" id="reels"></div></section>
+
     <section class="view" id="v-weather" aria-label="Weather"><div class="page">
       <h1 class="ptitle">Weather</h1>
       <p class="soft" style="margin:0">Every district, next five days. Tap a place to see it on the map. Forecast by Open-Meteo; official warnings are in Reports.</p>
@@ -436,8 +481,8 @@ main{min-width:0}
 
     <section class="view" id="v-insights" aria-label="Global lens"><div class="page" style="max-width:760px">
       <h1 class="ptitle">Global lens</h1>
-      <p class="soft" style="margin:0">How worldwide changes in self-employment and education compare with Kashmir.</p>
-      <div class="seg" role="group" aria-label="Topic"><button type="button" data-cls="employment">Employment</button><button type="button" data-cls="education">Education</button></div>
+      <p class="soft" style="margin:0">Jobs, startups and education in Kashmir, set against what is changing around the world.</p>
+      <div class="seg" role="group" aria-label="Topic"><button type="button" data-cls="jobs">Jobs</button><button type="button" data-cls="startups">Startups &amp; self-employment</button><button type="button" data-cls="education">Education</button></div>
       <div id="brief"></div>
     </div></section>
 
@@ -486,7 +531,7 @@ const deg=t=>Math.round(t)+'°';
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)};
 
 /* icons */
-const P={home:'M3 11 12 4l9 7v9h-6v-6H9v6H3z',explore:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',map:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
+const P={reels:'M4 4h16v16H4zM4 9h16M9 4l2.5 5M15 4l2.5 5M10.5 12v6l4.5-3z',jobs:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',startups:'M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3zM12 9.5a1.5 1.5 0 1 0 0 .1M9 17l-2 4 3-1M15 17l2 4-3-1',home:'M3 11 12 4l9 7v9h-6v-6H9v6H3z',explore:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',map:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
  weather:'M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z',insights:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
  reports:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',saved:'M6 3h12v18l-6-4.5L6 21z',share:'M21 3 10 14M21 3l-7 18-4-7-7-4z',open:'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
  news:'M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7 9h6M7 12h6M7 15h4',roads:'M9 3 4 21M15 3l5 18M12 5v2M12 11v2M12 17v2',
@@ -520,7 +565,7 @@ function wIcon(c,day){
 }
 
 /* state */
-let data=null,ins=null,cls='all',xcls='all',wgroup='Kashmir',icls='employment',shown=12,selPlace=null,view='home';
+let data=null,ins=null,cls='all',xcls='all',wgroup='Kashmir',icls='jobs',shown=12,selPlace=null,view='home';
 let saved={};
 try{saved=JSON.parse(localStorage.getItem('cn-saved'))||{};const g=localStorage.getItem('cn-wg');if(g)wgroup=g}catch(e){}
 const saveSaved=()=>{try{localStorage.setItem('cn-saved',JSON.stringify(saved))}catch(e){}};
@@ -613,7 +658,7 @@ function modRoads(){
 }
 function modBrief(k){
   if(!ins)return'';const b=ins.briefs.find(x=>x.cls===k)||ins.briefs[0];if(!b)return'';
-  return`<section class="mod" style="--cc:${cc(b.cls)}"><h3><span class="ava" style="--cc:${cc('global')};width:28px;height:28px">${ic('global')}</span>Global lens · ${esc(clsName(b.cls))}<span class="sp"></span><a href="#/insights/${esc(b.cls)}">Read</a></h3>
+  return`<section class="mod" style="--cc:${cc(b.cls)}"><h3><span class="ava" style="--cc:${cc('global')};width:28px;height:28px">${ic('global')}</span>Global lens · ${esc(clsName(b.cls))}<span class="sp"></span><a href="#/insights/${b.cls==='employment'?'startups':'education'}">Read</a></h3>
     <b style="font-size:16px">${esc(b.title)}</b><p class="soft" style="margin:6px 0 0;font-size:14px">${esc(b.summary)}</p></section>`;
 }
 function modReports(k){
@@ -700,6 +745,54 @@ function renderRight(){
     ${R.length?`<div><div class="rh"><span>Latest official reports</span><a href="#/reports" style="color:var(--link)">All</a></div>${R.map(repRow).join('')}</div>`:''}
     <p class="foot">Labels: Official = government source · Confirmed = 2+ trusted outlets · One source = one trusted outlet. Security reports from a single unofficial source are held back. Photos belong to the publishers credited. Map: Esri, NASA GIBS, OpenStreetMap. Weather: Open-Meteo.</p>`;
 }
+
+/* ---------- today's brief: the most important stories in a few lines ---------- */
+let briefOpen=false;
+function firstSentence(t){if(!t)return'';const m=String(t).match(/^.{40,220}?[.!?](?=\s+[A-Z"]|$)/);return m?m[0]:(t.length>200?t.slice(0,t.lastIndexOf(' ',190))+'…':t)}
+function renderBrief(){
+  const el=$('tbrief');if(!data){el.hidden=true;return}
+  const now=Date.now(),seenT={},per={};
+  const cand=data.stories.filter(s=>(s.label==='official'||s.label==='corroborated')&&now-new Date(s.latest)<30*36e5)
+    .map(s=>({s,w:s.score+s.sources.length*3+(s.sources.some(x=>x.lede)?4:0)-(now-new Date(s.latest))/36e5*.6}))
+    .sort((a,b)=>b.w-a.w);
+  const pick=[];
+  for(const{s}of cand){const k=normCat(s.cat);if((per[k]||0)>=2)continue;const key=s.title.toLowerCase().slice(0,40);if(seenT[key])continue;seenT[key]=1;per[k]=(per[k]||0)+1;pick.push(s);if(pick.length>=7)break}
+  if(!pick.length){el.hidden=true;return}
+  pick.forEach(s=>byLink[s.link]=s);
+  const show=briefOpen?pick:pick.slice(0,4);
+  el.hidden=false;
+  el.innerHTML=`<h2>${ic('reports')}Today's brief<small>${esc(new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'}))}</small></h2>
+    <ol>${show.map(s=>{const k=normCat(s.cat),ld=(s.sources.find(x=>x.lede)||{}).lede;return`<li style="--cc:${cc(k)}"><a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.title)}</a>${ld?`<p>${esc(firstSentence(ld))}</p>`:''}<small>${esc(clsName(k))} · ${s.sources.length} source${s.sources.length>1?'s':''} · ${esc(ago(s.latest))}</small></li>`}).join('')}</ol>
+    ${pick.length>4?`<button type="button" class="more" data-brief>${briefOpen?'Show less':`Show ${pick.length-4} more`}</button>`:''}`;
+}
+
+/* ---------- reels: videos from Kashmir news channels ---------- */
+let reelIO=null;
+function renderReels(){
+  const V=(data&&data.videos)||[],box=$('reels');
+  if(!V.length){box.innerHTML='<div class="reels-empty">No videos right now. Check back after the next update.</div>';return}
+  const thumb=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+  const views=n=>n>=1e5?(n/1e5).toFixed(1).replace(/\.0$/,'')+' lakh':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(n);
+  box.innerHTML=V.map((v,i)=>`<article class="reel" data-vid="${esc(v.id)}" data-i="${i}">
+    <span class="rbg" style="background-image:url('${thumb(v.id)}')"></span>
+    <div class="rv"><img src="${thumb(v.id)}" alt="" loading="lazy"><button type="button" class="play" data-play aria-label="Play ${esc(v.title)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></button></div>
+    <div class="rinfo"><div class="rch"><span class="ava" style="--cc:${srcCol(v.channel)}">${esc(initials(v.channel))}</span>${esc(v.channel)}</div><h3>${esc(v.title)}</h3><div class="rmeta">${esc(views(v.views))} views · ${esc(ago(v.when))} · YouTube</div></div>
+    <div class="racts"><button type="button" data-rshare="${i}">${ic('share')}Share</button><a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${ic('open')}YouTube</a></div>
+  </article>`).join('');
+  box.scrollTop=0;
+  if(reelIO)reelIO.disconnect();
+  if('IntersectionObserver' in window){
+    reelIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.7)playReel(e.target);else if(!e.isIntersecting||e.intersectionRatio<.3)stopReel(e.target)}),{root:box,threshold:[0,.3,.7]});
+    box.querySelectorAll('.reel').forEach(r=>reelIO.observe(r));
+  }
+}
+function playReel(r){
+  if(view!=='reels'||r.querySelector('iframe'))return;
+  const id=r.dataset.vid,rv=r.querySelector('.rv');
+  rv.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
+}
+function stopReel(r){const f=r.querySelector('iframe');if(f)f.remove()}
+function stopAllReels(){document.querySelectorAll('.reel iframe').forEach(f=>f.remove())}
 
 /* ---------- explore: topic categories ---------- */
 const TOPICS=[
@@ -789,16 +882,31 @@ function renderWeather(){
 }
 
 /* ---------- insights ---------- */
+function renderJobs(){
+  const J=(data&&data.jobs)||[],news=data?topicStories('jobs').slice(0,8):[],off=(data&&data.reports||[]).filter(r=>r.cat==='employment');
+  const eb=ins&&ins.briefs.find(x=>x.cls==='employment');
+  news.forEach(s=>byLink[s.link]=s);
+  $('brief').innerHTML=`<div class="brief" style="--cc:${cc('employment')}">
+    <div><p class="h4">Latest from JKSSB · the official recruitment board</p>${J.length?`<div class="jlist">${J.map(j=>`<a class="jrow" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener"><span class="jd">${j.date?`<b>${esc(new Date(j.date).getDate())}</b>${esc(new Date(j.date).toLocaleString('en-IN',{month:'short'}))}`:'<b>·</b>'}</span><span>${esc(j.title)}</span><em>PDF</em></a>`).join('')}</div>`:'<p class="soft">JKSSB notices could not be read this time. Check jkssb.nic.in directly.</p>'}</div>
+    ${news.length?`<div class="hl"><p class="h4">Recruitment news</p>${news.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><small>${esc(s.sources[0].name)}${s.sources.length>1?` + ${s.sources.length-1} more`:''} · ${esc(ago(s.latest))}</small></a>`).join('')}</div>`:''}
+    ${eb?`<div><p class="h4">The picture in numbers</p><div class="kgrid">${eb.kashmir.map(f=>`<div class="kfig"><b>${esc(f.value)}</b><span>${esc(f.label)}</span><small>${esc(f.note)}</small><a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener">${esc(f.source)}</a></div>`).join('')}</div></div>`:''}
+    ${off.length?`<div><p class="h4">Official links</p>${off.map(repRow).join('')}</div>`:''}
+    <p class="soft" style="font-size:12.5px">Always confirm dates, eligibility and fees in the official PDF before applying. ChinarNet never asks for payment for jobs.</p>
+  </div>`;
+}
 function renderInsights(){
-  if(!ins){$('brief').innerHTML='<p class="empty">The analysis could not load. Check your connection and refresh.</p>';return}
+  if(!['jobs','startups','education'].includes(icls))icls=icls==='employment'?'startups':'jobs';
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cls===icls));
-  const b=ins.briefs.find(x=>x.cls===icls);if(!b)return;
-  const wb=(data&&data.worldbank||[]).filter(x=>x.cls===icls);
+  if(icls==='jobs'){renderJobs();return}
+  if(!ins){$('brief').innerHTML='<p class="empty">The analysis could not load. Check your connection and refresh.</p>';return}
+  const bk=icls==='startups'?'employment':'education';
+  const b=ins.briefs.find(x=>x.cls===bk);if(!b)return;
+  const wb=(data&&data.worldbank||[]).filter(x=>x.cls===bk);
   const max=x=>Math.max(x.india.value,x.world.value,1);
-  const glob=(data&&data.global||[]).filter(g=>g.cat===icls).slice(0,8);
-  const loc=data?feedList(icls).slice(0,6):[];
-  const off=(data&&data.reports||[]).filter(r=>r.cat===icls);
-  $('brief').innerHTML=`<div class="brief" style="--cc:${cc(icls)}">
+  const glob=(data&&data.global||[]).filter(g=>g.cat===bk).slice(0,8);
+  const loc=data?(bk==='employment'?topicStories('business'):feedList('education')).slice(0,8):[];
+  const off=(data&&data.reports||[]).filter(r=>r.cat===bk);
+  $('brief').innerHTML=`<div class="brief" style="--cc:${cc(bk)}">
     <div><h2 style="font:700 clamp(21px,3.4vw,27px)/1.25 'Space Grotesk',sans-serif">${esc(b.title)}</h2><p class="soft" style="font-size:12.5px;margin:6px 0 0">Analysis by the ${esc(ins.author)} · ${esc(shortDate(ins.updated))}</p></div>
     <p class="lead">${esc(b.summary)}</p>
     <div><p class="h4">Kashmir and India in numbers</p><div class="kgrid">${b.kashmir.map(f=>`<div class="kfig"><b>${esc(f.value)}</b><span>${esc(f.label)}</span><small>${esc(f.note)}</small><a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener">${esc(f.source)}</a></div>`).join('')}</div></div>
@@ -808,7 +916,7 @@ function renderInsights(){
       <small class="soft">India ${esc(x.india.year)}, world ${esc(x.world.year)}</small></div>`).join('')}</div></div>`:''}
     <div><p class="h4">What it means for Kashmir</p><div class="pts">${b.points.map(p=>`<div><b>${esc(p.head)}</b><p>${esc(p.text)}</p></div>`).join('')}</div></div>
     ${glob.length?`<div class="hl"><p class="h4">Around the world this week</p>${glob.map(g=>`<a href="${esc(safeUrl(g.link))}" target="_blank" rel="noopener"><b>${esc(g.title)}</b><small>${esc(g.source)} · ${esc(ago(g.when))}</small></a>`).join('')}</div>`:''}
-    ${loc.length?`<div class="hl"><p class="h4">In Kashmir this week</p>${loc.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><small>${esc(s.sources[0].name)} · ${esc(ago(s.latest))}</small></a>`).join('')}</div>`:''}
+    ${loc.length?`<div class="hl"><p class="h4">${bk==='employment'?'Startups and self-employment in Kashmir':'Education in Kashmir this week'}</p>${loc.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><small>${esc(s.sources[0].name)} · ${esc(ago(s.latest))}</small></a>`).join('')}</div>`:''}
     ${off.length?`<div><p class="h4">Official links</p>${off.map(repRow).join('')}</div>`:''}
     <div><p class="h4">What to watch</p><div class="watch">${b.watch.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>
   </div>`;
@@ -889,17 +997,18 @@ function showPlace(name){
 }
 
 /* ---------- navigation ---------- */
-const NAV=[['home','Home'],['explore','Explore'],['map','Map'],['weather','Weather'],['insights','Global lens'],['reports','Reports'],['saved','Saved']];
-$('sidenav').innerHTML=NAV.map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
+const NAV=[['home','Home'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather'],['reports','Reports'],['saved','Saved'],['map','Map',1]];
+$('sidenav').innerHTML=NAV.filter(n=>!n[2]).map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
 $('tabbar').innerHTML=NAV.slice(0,5).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
 function route(){
   const parts=(location.hash.replace(/^#\/?/,'')||'home').split('/');
   view=NAV.some(n=>n[0]===parts[0])?parts[0]:'home';
   if(view==='explore')xtopic=parts[1]?decodeURIComponent(parts[1]):null;
-  if(view==='insights'&&parts[1])icls=parts[1]==='education'?'education':'employment';
+  if(view==='insights'&&parts[1])icls=parts[1];
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(!data){if(view==='insights')renderInsights();return}
+  if(view==='reels')renderReels();else stopAllReels();
   if(view==='explore')renderExplore();
   if(view==='weather')renderWeather();
   if(view==='insights')renderInsights();
@@ -914,7 +1023,7 @@ addEventListener('hashchange',route);
 function render(d){
   d.stories.forEach(s=>s.cat=normCat(s.cat));data=d;
   $('upd1').textContent='Updated '+agoLong(d.updated);
-  buildStories();renderFeed(true);renderRight();route();
+  buildStories();renderBrief();renderFeed(true);renderRight();route();
 }
 async function load(){
   document.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=true);
@@ -947,6 +1056,9 @@ document.addEventListener('click',e=>{
   const lk=t.closest('[data-k]');if(lk&&lk.closest('#layers')){if(!lk.disabled){active[lk.dataset.k]=!active[lk.dataset.k];setLayers()}return}
   const sc=t.closest('.seg [data-cls]');if(sc){icls=sc.dataset.cls;history.replaceState(null,'','#/insights/'+icls);renderInsights();return}
   if(t.closest('[data-closepost]')||t===$('pov')){closePost();return}
+  const pr=t.closest('[data-play]');if(pr){playReel(pr.closest('.reel'));return}
+  const rs=t.closest('[data-rshare]');if(rs){const v=data.videos[+rs.dataset.rshare];const u='https://www.youtube.com/watch?v='+v.id;if(navigator.share)navigator.share({title:v.title,url:u}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(v.title+' '+u),'_blank','noopener');return}
+  if(t.closest('[data-brief]')){briefOpen=!briefOpen;renderBrief();return}
   const nv=t.closest('[data-nv]');if(nv){const tr=nv.parentNode.querySelector('.track');tr.scrollBy({left:+nv.dataset.nv*tr.clientWidth,behavior:'smooth'});return}
   const post=t.closest('.post');
   if(post&&t.closest('[data-save]')){toggleSave(post);return}
