@@ -160,18 +160,20 @@ main{min-width:0}
 .cv-official{background:#1a6fa3;color:#fff}.cv-local{background:#f4f4f4;color:#111;box-shadow:inset 0 0 0 1px #d6d6d6}.cv-national{background:#8f5ad8;color:#fff}.cv-other{background:#5d6670;color:#fff}
 .cbar-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;opacity:.85}
 .cbar-key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.inner{position:absolute;inset:0;padding:22px 20px;overflow-y:auto;background:#fff;color:#111;scrollbar-width:thin}
+.inner{position:absolute;inset:0;padding:22px 20px;overflow:hidden;background:#fff;color:#111}
 .inner h3{margin:0 0 4px;font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--cc) 70%,#000)}
-.inner .hl{margin:0 0 16px;font:700 18px/1.25 'Space Grotesk',sans-serif}
+.inner .hl{margin:0 0 16px;font:700 18px/1.25 'Space Grotesk',sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .say{border-left:3px solid var(--sc,#888);padding:2px 0 2px 12px;margin:0 0 16px}
 .say b{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:3px}
-.say p{margin:0;font-size:14.5px;line-height:1.5;color:#222}
+.say p{margin:0;font-size:14.5px;line-height:1.5;color:#222;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:480px){.say p{-webkit-line-clamp:4;font-size:14px}.inner{padding:18px 16px}.inner .hl{font-size:17px;margin-bottom:12px}.say{margin-bottom:12px}}
+.more-src{margin:10px 0 0;font-size:13px;color:#666}
 .say p.q{font-style:italic;color:#555}
 .srow{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #ececec}
 .srow .ava{width:32px;height:32px;font-size:11.5px}
 .srow div{flex:1;min-width:0}
 .srow b{font-size:13.5px}.srow small{font-size:11.5px;opacity:.7;margin-left:6px}
-.srow a{display:block;font-size:14px;line-height:1.35;margin-top:2px;color:#1d2b36}
+.srow a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;margin-top:2px;color:#1d2b36}
 .srow a:hover{text-decoration:underline}
 .tier{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
 .car .nv{position:absolute;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.88);color:#111;display:none;place-items:center;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -241,6 +243,17 @@ main{min-width:0}
 .reel .racts svg.i{width:28px;height:28px;stroke:#fff}
 .reels-empty{height:100%;display:grid;place-items:center;color:#aaa;padding:30px;text-align:center}
 /* account tab, profile and setup */
+.nlist{display:grid}
+.nrow{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);width:100%}
+.nrow:hover .ntitle{text-decoration:underline}
+.ntext{flex:1;min-width:0;display:grid;gap:6px}
+.nsrc{display:flex;align-items:center;gap:7px;font-size:13px}.nsrc .ava{width:22px;height:22px;font-size:9px}.nsrc .tick{width:15px;height:15px}
+.ntitle{font:600 16.5px/1.35 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ntext small{color:var(--soft);font-size:12.5px}
+.nimg{flex:none;width:104px;height:104px;border-radius:12px;overflow:hidden;background:var(--chip);display:grid;place-items:center;margin-top:4px}
+.nimg img{width:100%;height:100%;object-fit:cover}
+.nimg.noph{background:color-mix(in srgb,var(--cc) 22%,var(--chip));color:var(--cc)}.nimg.noph svg.i{width:34px;height:34px}
+@media(max-width:480px){.nimg{width:88px;height:88px}.ntitle{font-size:15.5px}}
 .tava{width:26px;height:26px;border-radius:50%;background:var(--cc);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none}
 [aria-current=page] .tava{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .phead{display:flex;align-items:center;gap:18px}
@@ -704,10 +717,12 @@ function postHTML(s){
     <span class="brand"><img src="icons/logo.svg" alt="">ChinarNet</span>
     <div class="bot"><div class="tags"><span class="tc">${esc(clsName(k))}</span>${pl?`<span>${esc(pl)}</span>`:''}<span class="tn">${n} source${n>1?'s':''}</span></div>
       <h2>${esc(s.title)}</h2>${coverage(s)}</div></div>`);
-  if(says.length)slides.push(`<div class="sl"><div class="inner"><h3>What the sources say</h3><p class="hl">${esc(s.title)}</p>
-    ${says.map(x=>`<div class="say" style="--sc:${srcCol(x.name)}"><b>${srcAva(x,'sm')}${esc(x.name)}${tierTag(x.tier)}</b>${x.lede?`<p>${esc(x.lede)}</p>`:`<p class="q">“${esc(x.title)}”</p>`}</div>`).join('')}</div></div>`);
-  if(n>1||says.length)slides.push(`<div class="sl"><div class="inner"><h3>Sources · ${n}</h3><div class="cbar-key" style="margin:6px 0 10px">${TIERS.filter(([t])=>s.sources.some(x=>(x.tier||'other')===t)).map(([t,name])=>`<span><i class="cv-${t}"></i>${esc(name)}</span>`).join('')}</div>${coverage(s)}
-    <div style="margin-top:8px">${s.sources.map(x=>`<div class="srow">${srcAva(x)}<div><b>${esc(x.name)}</b>${tierTag(x.tier)}<a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${esc(x.title||'Read the report')}</a></div></div>`).join('')}</div></div></div>`);
+  // each slide holds only what fits in the card: 2 sources per overview slide, 4 links per sources slide
+  const chunk=(L,k)=>{const o=[];for(let i=0;i<L.length;i+=k)o.push(L.slice(i,i+k));return o};
+  chunk(says.slice(0,4),2).forEach((part,j)=>slides.push(`<div class="sl"><div class="inner"><h3>What the sources say${says.length>2?` · ${j+1}/${Math.min(2,Math.ceil(says.length/2))}`:''}</h3>${j?'':`<p class="hl">${esc(s.title)}</p>`}
+    ${part.map(x=>`<div class="say" style="--sc:${srcCol(x.name)}"><b>${srcAva(x,'sm')}${esc(x.name)}${tierTag(x.tier)}</b>${x.lede?`<p>${esc(x.lede)}</p>`:`<p class="q">“${esc(x.title)}”</p>`}</div>`).join('')}</div></div>`));
+  if(n>1||says.length){const parts=chunk(s.sources.slice(0,8),4),rest=n-8;parts.forEach((part,j)=>slides.push(`<div class="sl"><div class="inner"><h3>Sources · ${n}</h3>${j?'':`<div class="cbar-key" style="margin:6px 0 10px">${TIERS.filter(([t])=>s.sources.some(x=>(x.tier||'other')===t)).map(([t,name])=>`<span><i class="cv-${t}"></i>${esc(name)}</span>`).join('')}</div>${coverage(s)}`}
+    <div style="margin-top:8px">${part.map(x=>`<div class="srow">${srcAva(x)}<div><b>${esc(x.name)}</b>${tierTag(x.tier)}<a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${esc(x.title||'Read the report')}</a></div></div>`).join('')}</div>${j===parts.length-1&&rest>0?`<p class="more-src">and ${rest} more outlet${rest>1?'s':''}</p>`:''}</div></div>`))}
   const multi=slides.length>1,chev=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'}"/></svg>`;
   const lead=withLede[0];
   return`<article class="post" data-link="${esc(s.link)}" style="--cc:${cc(k)}">
@@ -927,6 +942,14 @@ function topicRow(id){
     <span class="tbody"><b>${esc(m.name)}</b><small>${L.length} stor${L.length>1?'ies':'y'}${fresh?` · <em>${fresh} today</em>`:''}</small><span class="tlast">${esc(L[0].title)}</span></span>
     <svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`;
 }
+function rowHTML(s){
+  const k=normCat(s.cat),ph=photoOf(s),fb=ph&&!ph.rep?libPhoto(s):null,n=s.sources.length,src=s.sources[0];
+  return`<button class="nrow" type="button" data-open="${esc(s.link)}" style="--cc:${cc(k)}">
+    <span class="ntext"><span class="nsrc">${srcAva(src,'sm')}<b>${esc(src.name)}</b>${s.label==='official'||s.label==='corroborated'?tick:''}</span>
+      <span class="ntitle">${esc(s.title)}</span>
+      <small>${esc(ago(s.latest))} · ${esc(clsName(k))}${n>1?` · ${n} sources`:''}</small></span>
+    ${ph?`<span class="nimg"><img src="${esc(safeUrl(ph.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"${fb?` data-fb="${esc(fb.url)}"`:''}></span>`:`<span class="nimg noph">${ic(k)}</span>`}</button>`;
+}
 function tileHTML(s){const k=normCat(s.cat),ph=photoOf(s),fb=ph&&!ph.rep?libPhoto(s):null;return`<button class="tile" type="button" data-open="${esc(s.link)}" style="--cc:${cc(k)}" aria-label="${esc(s.title)}">${ph?`<img src="${esc(safeUrl(ph.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"${fb?` data-fb="${esc(fb.url)}"`:''}><span class="tt">${esc(s.title)}</span>`:`<span class="txt">${txtInner(s)}</span>`}<span class="tag" aria-hidden="true"></span></button>`}
 let xtopic=null;
 function renderExplore(){
@@ -937,7 +960,7 @@ function renderExplore(){
     $('q').hidden=true;$('xtitle').hidden=true;box.innerHTML='';
     $('xhead').innerHTML=`<a class="back" href="#/explore"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Explore</a>
       <div class="thead" style="--cc:${cc(m?m.k:'news')}"><span class="ava">${ic(m?m.k:'news')}</span><div><small>${esc(m?m.group:'')}</small><h1>${esc(m?m.name:'Topic')}</h1><span class="soft">${L.length} stor${L.length===1?'y':'ies'} · from ${new Set(L.flatMap(s=>s.sources.map(x=>x.name))).size} sources</span></div></div>`;
-    grid.innerHTML=L.map(tileHTML).join('')||'<p class="empty" style="grid-column:1/-1">No stories in this topic right now.</p>';
+    grid.innerHTML='';box.innerHTML=L.length?`<div class="nlist">${L.map(rowHTML).join('')}</div>`:'<p class="empty">No stories in this topic right now.</p>';
     return;
   }
   $('q').hidden=false;$('xtitle').hidden=false;
