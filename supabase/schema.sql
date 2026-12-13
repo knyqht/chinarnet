@@ -16,6 +16,10 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users on delete cascade,
   display_name text check (char_length(display_name) <= 60),
   topics text[] not null default '{}',
+  status text check (char_length(status) <= 40),
+  goals text[] not null default '{}',
+  district text check (char_length(district) <= 40),
+  onboarded_at timestamptz,
   role text not null default 'viewer' check (role in ('viewer','agency','admin')),
   created_at timestamptz not null default now()
 );
@@ -44,7 +48,7 @@ create policy "own profile update" on public.profiles for update to authenticate
   using (id = auth.uid()) with check (id = auth.uid());
 -- People may change their name and topics, never their role.
 revoke update on public.profiles from authenticated;
-grant update (display_name, topics) on public.profiles to authenticated;
+grant update (display_name, topics, status, goals, district, onboarded_at) on public.profiles to authenticated;
 
 -- ---------- saved stories ----------
 create table if not exists public.saved (

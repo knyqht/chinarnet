@@ -189,7 +189,7 @@ main{min-width:0}
 /* JKSSB list */
 .jcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .jcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--el);--jc:#2fbf71}
-.jcard.k-extended,.jcard.k-rescheduled{--jc:#f5a524}.jcard.k-edit{--jc:#4f8cff}.jcard.k-correction{--jc:#e05fa8}.jcard.k-apply{--jc:#14b8a6}
+.mjob{--jc:#2fbf71}.k-extended,.k-rescheduled{--jc:#f5a524}.k-edit{--jc:#4f8cff}.k-correction{--jc:#e05fa8}.k-apply{--jc:#14b8a6}
 .jtop{display:flex;align-items:center;justify-content:space-between}
 .jchip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--jc) 18%,transparent);color:var(--jc)}
 .jtop small{font-size:12px;color:var(--soft)}
@@ -240,6 +240,28 @@ main{min-width:0}
 .reel .racts button,.reel .racts a{display:grid;justify-items:center;gap:3px;color:#fff}
 .reel .racts svg.i{width:28px;height:28px;stroke:#fff}
 .reels-empty{height:100%;display:grid;place-items:center;color:#aaa;padding:30px;text-align:center}
+/* account tab, profile and setup */
+.tava{width:26px;height:26px;border-radius:50%;background:var(--cc);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+[aria-current=page] .tava{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.phead{display:flex;align-items:center;gap:18px}
+.pava{width:84px;height:84px;border-radius:50%;background:var(--cc);color:#fff;display:grid;place-items:center;font:700 34px 'Space Grotesk',sans-serif;flex:none}
+.pmeta{display:grid;gap:2px;min-width:0}.pmeta>b{font-size:20px}.pmeta>small{color:var(--soft);overflow:hidden;text-overflow:ellipsis}
+.pstats{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px;font-size:14px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px}.ptags span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--chip)}
+.tag2{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600}
+.setup{display:grid;gap:16px}
+.setup h1{font:700 26px 'Space Grotesk',sans-serif;margin:0}
+.sbar{height:4px;border-radius:4px;background:var(--chip);overflow:hidden}.sbar i{display:block;height:100%;background:var(--link);transition:width .3s}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.choices{grid-template-columns:1fr}}
+.choice{border:2px solid var(--line);border-radius:14px;padding:13px 14px;text-align:left;display:grid;gap:3px;font-size:15px}
+.choice small{color:var(--soft);font-size:12.5px}
+.choice[aria-pressed=true]{border-color:var(--link);background:color-mix(in srgb,var(--link) 10%,transparent)}
+.sfoot{position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+@media(max-width:767px){.sfoot{bottom:calc(54px + env(safe-area-inset-bottom))}}
+.mjob{display:grid;gap:3px;padding:10px 0;border-top:1px solid var(--line)}.mjob:first-of-type{border-top:0}
+.mjob .jchip{justify-self:start}.mjob small{color:var(--soft);font-size:12.5px}
+.mod.join .btn{display:inline-flex}
 /* account */
 .ttl{display:flex;align-items:center;gap:12px}.ttl .ptitle{flex:1}
 .acctbtn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:var(--chip);font-weight:600;font-size:14px}
@@ -492,6 +514,7 @@ main{min-width:0}
   <main>
     <header class="topbar">
       <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg" alt=""><b>Chinar<span>Net</span></b></a>
+      <button type="button" data-go="weather" aria-label="Weather"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z"/></svg></button>
       <button type="button" data-go="reports" aria-label="Official reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></button>
       <button type="button" data-go="saved" aria-label="Saved posts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
       <button type="button" data-refresh aria-label="Refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
@@ -540,7 +563,7 @@ main{min-width:0}
     </div></section>
 
     <section class="view" id="v-insights" aria-label="Global lens"><div class="page" style="max-width:760px">
-      <div class="ttl"><h1 class="ptitle">Global lens</h1><a class="acctbtn" href="#/account" id="acctbtn">Sign in</a></div>
+      <h1 class="ptitle">Global lens</h1>
       <p class="soft" style="margin:0">Jobs, startups and education in Kashmir, set against what is changing around the world.</p>
       <div class="seg" role="group" aria-label="Topic"><button type="button" data-cls="jobs">Jobs</button><button type="button" data-cls="startups">Startups &amp; self-employment</button><button type="button" data-cls="education">Education</button></div>
       <div id="brief"></div>
@@ -560,7 +583,6 @@ main{min-width:0}
     </div></section>
 
     <section class="view" id="v-account" aria-label="Account"><div class="page" style="max-width:680px">
-      <a class="back" href="#/insights"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Global lens</a>
       <div id="acct"></div>
       <p class="soft" style="font-size:12.5px;margin-top:28px"><a href="terms.html" style="color:inherit">Terms of Service</a> · <a href="privacy.html" style="color:inherit">Privacy Policy</a></p>
     </div></section>
@@ -604,7 +626,7 @@ const P={reels:'M4 4h16v16H4zM4 9h16M9 4l2.5 5M15 4l2.5 5M10.5 12v6l4.5-3z',jobs
  news:'M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7 9h6M7 12h6M7 15h4',roads:'M9 3 4 21M15 3l5 18M12 5v2M12 11v2M12 17v2',
  agri:'M12 21V9M12 9c0-3 2-6 6-6 0 4-2 6-6 6zM12 13c0-3-2-5-6-5 0 4 2 5 6 5z',education:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v5',
  employment:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',life:'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',global:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
- alerts:'M12 4 2 20h20zM12 10v4M12 17v.5'};
+ alerts:'M12 4 2 20h20zM12 10v4M12 17v.5',account:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c.6-4 4-6 8-6s7.4 2 8 6'};
 const ic=(n,cls)=>`<svg class="i${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.news}"/></svg>`;
 const tick='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z" fill="var(--link)"/><path d="M8 12.2l2.6 2.6L16 9.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -705,14 +727,14 @@ function postHTML(s){
 }
 const byLink={};
 function feedList(k){
-  const base=data.stories.filter(s=>s.label!=='unverified'&&(k==='all'||(k==='foryou'?matchesMine(s):normCat(s.cat)===k)));
-  const hrs=s=>(Date.now()-new Date(s.latest))/36e5;
-  return base.sort((a,b)=>(b.score-hrs(b)*.8+(b.image?8:0))-(a.score-hrs(a)*.8+(a.image?8:0)));
+  const base=data.stories.filter(s=>s.label!=='unverified'&&(k==='all'||k==='foryou'||normCat(s.cat)===k));
+  const hrs=s=>(Date.now()-new Date(s.latest))/36e5,sc=s=>s.score-hrs(s)*.8+(s.image?8:0)+(k==='foryou'?personalBoost(s):0);
+  return base.sort((a,b)=>sc(b)-sc(a));
 }
 
 /* modules shown between posts */
 function modWeather(){
-  const pick=['Srinagar','Gulmarg','Pahalgam','Sonamarg','Gurez','Baramulla','Anantnag','Kupwara','Jammu','Leh'];
+  const pick=myPlaces(['Srinagar','Gulmarg','Pahalgam','Sonamarg','Gurez','Baramulla','Anantnag','Kupwara','Jammu','Leh']);
   const W=pick.map(p=>data.weather.find(w=>w.place===p)).filter(Boolean);
   return`<section class="mod"><h3><span class="ava" style="--cc:${cc('weather')};width:28px;height:28px">${ic('weather')}</span>Weather now<span class="sp"></span><a href="#/weather">See all</a></h3>
     <div class="carousel">${W.map(w=>`<button class="wmini" type="button" data-place="${esc(w.place)}" style="--t:${tCol(w.temp)}">${wIcon(w.code,w.day)}<b>${deg(w.temp)}</b><span>${esc(w.place)}</span><small>${deg(w.days[0].min)} / ${deg(w.days[0].max)}</small></button>`).join('')}</div></section>`;
@@ -734,7 +756,8 @@ function modReports(k){
 }
 function modules(k,i){
   // which module to slot in after post i
-  if(k==='all'){if(i===2)return modWeather();if(i===3)return modAgency();if(i===5)return modRoads();if(i===8)return modBrief('employment');if(i===12)return modBrief('education');return''}
+  if(k==='foryou')return personalModule(i);
+  if(k==='all'){if(i===1&&!user)return modJoin();if(i===2)return modWeather();if(i===3)return modAgency();if(i===5)return modRoads();if(i===8)return modBrief('employment');if(i===12)return modBrief('education');return''}
   if(i!==0)return'';
   if(k==='weather')return modWeather()+modReports('weather');
   if(k==='roads')return modRoads()+modReports('roads');
@@ -743,15 +766,15 @@ function modules(k,i){
   return'';
 }
 function renderChips(el,cur){
-  const n=k=>k==='foryou'?feedList('foryou').length:k==='all'?data.stories.filter(s=>s.label!=='unverified').length:data.stories.filter(s=>s.label!=='unverified'&&normCat(s.cat)===k).length;
-  const list=myTopics().length?[CLS[0],['foryou','For you'],...CLS.slice(1)]:CLS;if(cur==='foryou'&&!myTopics().length)cur=cls='all';
+  const n=k=>k==='foryou'||k==='all'?data.stories.filter(s=>s.label!=='unverified').length:data.stories.filter(s=>s.label!=='unverified'&&normCat(s.cat)===k).length;
+  const list=prefs()?[['foryou','For you'],...CLS]:CLS;if(cur==='foryou'&&!prefs())cur=cls='all';
   el.innerHTML=list.map(([k,name])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${k===cur}">${esc(name)} <i>${n(k)}</i></button>`).join('');
 }
 function renderFeed(reset){
   if(reset)shown=12;
   renderChips($('chips'),cls);
-  const L=feedList(cls);L.forEach(s=>byLink[s.link]=s);
-  const parts=[];L.slice(0,shown).forEach((s,i)=>{if(i===0&&cls!=='all')parts.push(modules(cls,0));parts.push(postHTML(s));if(cls==='all')parts.push(modules('all',i))});
+  const L=feedList(cls),wide=cls==='all'||cls==='foryou';L.forEach(s=>byLink[s.link]=s);pmods=null;
+  const parts=[];L.slice(0,shown).forEach((s,i)=>{if(i===0&&!wide)parts.push(modules(cls,0));parts.push(postHTML(s));if(wide)parts.push(modules(cls,i))});
   $('feed').innerHTML=parts.join('')||`<p class="empty">No posts in ${esc(clsName(cls))} right now.</p>`;
   $('sent').dataset.more=L.length>shown?'1':'';
 }
@@ -761,10 +784,10 @@ let SG=[],sg=0,si=0,sT0=0,sEl=0,sPaused=false,sRaf=0;const SDUR=5500;
 function buildStories(){
   const d=data,G=[];
   if(d.alerts.length)G.push({id:'alerts',name:'Alerts',k:'alerts',slides:d.alerts.map(a=>({bg:a.level==='high'?'linear-gradient(160deg,#5a0d0d,#b3261e)':'linear-gradient(160deg,#4a3200,#b37400)',k:'Alert',h:a.text}))});
-  const wp=['Srinagar','Gulmarg','Pahalgam','Sonamarg','Anantnag','Baramulla','Kupwara','Jammu','Leh'];
+  const wp=myPlaces(['Srinagar','Gulmarg','Pahalgam','Sonamarg','Anantnag','Baramulla','Kupwara','Jammu','Leh']);
   G.push({id:'weather',name:'Weather',k:'weather',slides:wp.map(p=>d.weather.find(w=>w.place===p)).filter(Boolean).map(w=>({bg:`linear-gradient(170deg,#0b2740,${tCol(w.temp)}55)`,k:w.group,weather:w}))});
   G.push({id:'roads',name:'Roads',k:'roads',slides:d.roads.map(r=>{const[n,c]=stInfo[r.status]||stInfo.unknown;return{bg:`linear-gradient(165deg,#0d1a24,${c}88)`,k:n,h:r.name,p:r.headline?`${r.headline} (${r.source}, ${agoLong(r.when)})`:'Nothing reported in the last few days.',link:r.link}})});
-  for(const k of ['news','agri','education','employment','life']){
+  for(const k of mySections(['news','agri','education','employment','life'])){
     const L=feedList(k).slice(0,6);if(!L.length)continue;
     G.push({id:k,name:clsName(k),k,slides:L.map(s=>{const ph=photoOf(s),ld=s.sources.find(x=>x.lede);return{img:ph&&ph.url,bg:`linear-gradient(165deg,#0b1622,${getComputedStyle(document.documentElement).getPropertyValue('--c-'+k).trim()||'#4f8cff'})`,k:`${s.sources.length} source${s.sources.length>1?'s':''} · ${labelText(s)}`,h:s.title,p:ld?ld.lede:'',cr:ph?ph.credit:'',link:s.link,when:s.latest}})});
   }
@@ -821,7 +844,7 @@ function renderBrief(){
   const el=$('tbrief');if(!data){el.hidden=true;return}
   const now=Date.now(),seenT={},per={};
   const cand=data.stories.filter(s=>(s.label==='official'||s.label==='corroborated')&&now-new Date(s.latest)<30*36e5)
-    .map(s=>({s,w:s.score+s.sources.length*3+(s.sources.some(x=>x.lede)?4:0)-(now-new Date(s.latest))/36e5*.6}))
+    .map(s=>({s,w:s.score+s.sources.length*3+(s.sources.some(x=>x.lede)?4:0)-(now-new Date(s.latest))/36e5*.6+personalBoost(s)*.7}))
     .sort((a,b)=>b.w-a.w);
   const pick=[];
   for(const{s}of cand){const k=normCat(s.cat);if((per[k]||0)>=2)continue;const key=s.title.toLowerCase().slice(0,40);if(seenT[key])continue;seenT[key]=1;per[k]=(per[k]||0)+1;pick.push(s);if(pick.length>=7)break}
@@ -837,7 +860,7 @@ function renderBrief(){
 /* ---------- reels: videos from Kashmir news channels ---------- */
 let reelIO=null;
 function renderReels(){
-  const V=(data&&data.videos)||[],box=$('reels');
+  const V=reelList=myReels((data&&data.videos)||[]),box=$('reels');
   if(!V.length){box.innerHTML='<div class="reels-empty">No videos right now. Check back after the next update.</div>';return}
   const thumb=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
   const views=n=>n>=1e5?(n/1e5).toFixed(1).replace(/\.0$/,'')+' lakh':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(n);
@@ -927,7 +950,8 @@ function renderExplore(){
   }
   const places=data.weather.map(w=>({id:'place-'+w.place,n:topicStories('place-'+w.place).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
   const topics=TOPICS.map(t=>({id:t[0],n:topicStories(t[0]).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
-  box.innerHTML=`<div class="tgroup"><h2>Sections</h2><div class="tlist">${CLS.slice(1).map(c=>topicRow(c[0])).join('')}</div></div>
+  const fy=prefs()?[...new Set([...myDistrictPlaces().slice(0,1).map(p=>'place-'+p),...prefTopicIds()])].filter(id=>topicStories(id).length):[];
+  box.innerHTML=(fy.length?`<div class="tgroup"><h2>For you</h2><div class="tlist">${fy.map(topicRow).join('')}</div></div>`:'')+`<div class="tgroup"><h2>Sections</h2><div class="tlist">${CLS.slice(1).map(c=>topicRow(c[0])).join('')}</div></div>
     <div class="tgroup"><h2>Topics</h2><div class="tlist">${topics.map(x=>topicRow(x.id)).join('')}</div></div>
     <div class="tgroup"><h2>Places</h2><div class="tlist">${places.map(x=>topicRow(x.id)).join('')}</div></div>`;
   grid.innerHTML='';
@@ -1031,14 +1055,29 @@ async function afterAuth(){
   profile=null;agency=null;adminData=null;myReports=null;
   if(user){
     const p=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();profile=p.data||{topics:[],role:'viewer'};
+    // preferences are also kept on this device, in case the database is missing the newer columns
+    try{const c=JSON.parse(localStorage.getItem('cn-prefs-'+user.id));if(c&&!profile.onboarded_at)Object.assign(profile,c)}catch(e){}
     const a=await sb.from('agencies').select('*').eq('owner',user.id).maybeSingle();agency=a.data||null;
     await syncSaved();
     if(/[?&]code=/.test(location.search))history.replaceState(null,'',location.pathname+'#/account');
   }
-  updateAcctBtn();if(data){renderFeed(false)}
+  setup=null;applyPrefs();
   if(view==='account')renderAccount();if(view==='saved')renderSaved();
 }
-function updateAcctBtn(){const b=$('acctbtn');if(!b)return;b.innerHTML=user?`<span class="ava" style="--cc:${srcCol(user.email)}">${esc(user.email[0].toUpperCase())}</span>Account`:'Sign in'}
+/* re-rank everything after sign-in, sign-out or a change of preferences */
+function applyPrefs(){
+  if(prefs()&&cls==='all')cls='foryou';
+  if(!prefs()&&cls==='foryou')cls='all';
+  updateAcctBtn();
+  if(!data)return;
+  buildStories();renderBrief();renderFeed(true);
+  if(view==='explore')renderExplore();
+  if(view==='insights'&&!iclsChosen){icls=prefIcls();renderInsights()}
+}
+function updateAcctBtn(){
+  const av=user?`<span class="tava" style="--cc:${srcCol(user.email)}">${esc(user.email[0].toUpperCase())}</span>`:ic('account');
+  document.querySelectorAll('[data-nav=account]').forEach(a=>{const lbl=a.querySelector('.lbl');a.innerHTML=av+(lbl?`<span class="lbl">${user?'Account':'Sign in'}</span>`:'');a.setAttribute('aria-label',user?'Your account':'Sign in')});
+}
 async function syncSaved(){
   if(!user)return;
   const r=await sb.from('saved').select('link,story,saved_at');if(r.error)return;
@@ -1053,9 +1092,110 @@ function cloudSave(link){
   if(saved[link])sb.from('saved').upsert({user_id:user.id,link,story:saved[link]}).then(()=>{});
   else sb.from('saved').delete().eq('user_id',user.id).eq('link',link).then(()=>{});
 }
-/* personalisation: topics a reader follows */
-const myTopics=()=>(profile&&profile.topics)||[];
-function matchesMine(s){return myTopics().some(t=>t.startsWith('place-')?s.title.toLowerCase().includes(t.slice(6).toLowerCase()):topicRe[t]?topicRe[t].test(s.title):normCat(s.cat)===t)}
+/* ---------- personalisation: set up once after signing in, used by every feed ---------- */
+const STATUS=[['school','School student'],['college','College or university student'],['jobseeker','Looking for a job'],['govt','Government employee'],['private','Working in a private job'],['business','Running a business or self-employed'],['farmer','Farmer or orchardist'],['home','Homemaker'],['retired','Retired'],['other','Something else']];
+const GOALS=[['govjobs','Government jobs','JKSSB, JKPSC and other recruitment'],['pvtjobs','Private jobs and skills','Hiring, job fairs, training'],['exams','Exams, results and admissions','JKBOSE, NEET, JEE, university'],['scholar','Scholarships','Stipends, fellowships, schemes'],['startup','Starting or growing a business','Loans, schemes, Mission YUVA'],['farming','Farming and apple updates','Orchards, saffron, advisories'],['travel','Weather and road updates','Snow, closures, travel'],['informed','Local news and government','What is happening around me']];
+const GOAL_TOPICS={govjobs:['jobs','employment'],pvtjobs:['jobs','business'],exams:['exams','education'],scholar:['exams','education'],startup:['business'],farming:['horti','agri','environment'],travel:['snow','roads','weather'],informed:['politics','news','power']};
+const STATUS_GOALS={school:['exams','scholar'],college:['exams','scholar','govjobs'],jobseeker:['govjobs','pvtjobs'],govt:['informed','travel'],private:['pvtjobs','informed'],business:['startup','informed'],farmer:['farming','travel'],home:['informed','travel'],retired:['informed'],other:['informed']};
+const EXTRA_RE={scholar:/scholarship|stipend|fellowship/i,govt:/employees|\bda\b|dearness|pay commission|pension|transfer|promotion|regulari[sz]/i,govjobs:/jkssb|jkpsc|recruit|vacanc|notification/i,exams:/jkbose|result|admission|exam|date sheet/i};
+const DISTRICTS={Kashmir:{Srinagar:['Srinagar','Dal Lake','Hazratbal','Lal Chowk'],Baramulla:['Baramulla','Sopore','Uri','Gulmarg','Pattan','Tangmarg'],Anantnag:['Anantnag','Pahalgam','Kokernag','Bijbehara','Dooru','Verinag'],Kupwara:['Kupwara','Handwara','Karnah','Tangdhar','Keran','Machil'],Bandipora:['Bandipora','Gurez','Hajin','Sumbal'],Ganderbal:['Ganderbal','Sonamarg','Kangan'],Budgam:['Budgam','Chadoora','Beerwah','Charar','Magam','Khansahib'],Pulwama:['Pulwama','Pampore','Tral','Awantipora'],Shopian:['Shopian','Zainapora'],Kulgam:['Kulgam','Qazigund','Devsar','Yaripora']},
+  Jammu:{Jammu:['Jammu','Akhnoor','R S Pura','RS Pura'],Samba:['Samba','Vijaypur'],Kathua:['Kathua','Billawar','Basohli','Hiranagar'],Udhampur:['Udhampur','Chenani','Patnitop'],Reasi:['Reasi','Katra','Vaishno'],Ramban:['Ramban','Banihal'],Doda:['Doda','Bhaderwah'],Kishtwar:['Kishtwar','Paddar'],Rajouri:['Rajouri','Nowshera','Thanamandi','Kalakote'],Poonch:['Poonch','Surankote','Mendhar']},
+  Ladakh:{Leh:['Leh','Nubra'],Kargil:['Kargil','Zanskar','Drass']}};
+const placesOf=d=>{for(const g of Object.values(DISTRICTS))if(g[d])return g[d];return[]};
+const prefs=()=>user&&profile&&profile.onboarded_at?profile:null;
+const prefTopicIds=()=>{const p=prefs();if(!p)return[];return[...new Set([...(p.topics||[]),...(p.goals||[]).flatMap(g=>GOAL_TOPICS[g]||[])])]};
+const myDistrictPlaces=()=>{const p=prefs();return p&&p.district?placesOf(p.district):[]};
+let prefCache=null;
+function prefMatchers(){
+  const p=prefs();if(!p)return null;
+  const key=JSON.stringify([p.status,p.goals,p.topics,p.district]);if(prefCache&&prefCache.key===key)return prefCache;
+  const ids=prefTopicIds(),places=myDistrictPlaces();
+  const extra=[...(p.goals||[]),p.status].map(k=>EXTRA_RE[k]).filter(Boolean);
+  prefCache={key,secs:new Set(ids.filter(id=>CLS.some(c=>c[0]===id))),res:ids.map(id=>topicRe[id]).filter(Boolean),extra,
+    place:places.length?new RegExp('\\b('+places.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','i'):null};
+  return prefCache;
+}
+// how much more a story matters to this reader: their sections, topics, goals and district
+function personalBoost(s){
+  const m=prefMatchers();if(!m)return 0;
+  const t=s.title;let b=0;
+  if(m.secs.has(normCat(s.cat)))b+=10;
+  let tb=0;for(const re of m.res)if(re.test(t))tb+=12;b+=Math.min(tb,24);
+  if(m.extra.some(re=>re.test(t)))b+=10;
+  if(m.place&&m.place.test(t))b+=22;
+  return b;
+}
+const myPlaces=L=>{const mine=myDistrictPlaces().filter(p=>data&&data.weather.some(w=>w.place===p));return[...new Set([...mine,...L])]};
+const mySections=L=>{const ids=prefTopicIds();return prefs()?[...L].sort((a,b)=>(ids.includes(b)?1:0)-(ids.includes(a)?1:0)):L};
+let reelList=[];
+function myReels(V){
+  const m=prefMatchers();if(!m)return V;
+  const hit=v=>(m.place&&m.place.test(v.title)?2:0)+(m.res.some(re=>re.test(v.title))||m.extra.some(re=>re.test(v.title))?1:0);
+  return V.map((v,i)=>({v,r:i-hit(v)*5})).sort((a,b)=>a.r-b.r).map(x=>x.v);
+}
+let iclsChosen=false;
+function prefIcls(){
+  const p=prefs();if(!p)return'jobs';const g=p.goals||[];
+  if(['school','college'].includes(p.status)&&!g.includes('govjobs'))return'education';
+  if(p.status==='business'||(g.includes('startup')&&!g.includes('govjobs')))return'startups';
+  if(!g.includes('govjobs')&&!g.includes('pvtjobs')&&(g.includes('exams')||g.includes('scholar')))return'education';
+  return'jobs';
+}
+/* feed modules in the order that suits this reader */
+let pmods=null;
+function personalModule(i){
+  if(!pmods){
+    const p=prefs()||{},g=p.goals||[],L=[];
+    if(g.includes('govjobs')||p.status==='jobseeker')L.push(modJobs);
+    if(g.includes('exams')||g.includes('scholar'))L.push(()=>modBrief('education'));
+    if(g.includes('startup'))L.push(()=>modBrief('employment'));
+    L.push(modWeather);L.push(modAgency);L.push(modRoads);
+    if(!L.includes(modJobs))L.push(modJobs);
+    const slots=[1,3,5,8,12,16],o={};slots.forEach((s,j)=>{if(L[j])o[s]=L[j]});pmods=o;
+  }
+  const f=pmods[i];return f?f():'';
+}
+function modJobs(){
+  const J=(data&&data.jobs)||[];if(!J.length||!J[0].updates)return'';
+  return`<section class="mod"><h3><span class="ava" style="--cc:${cc('employment')};width:28px;height:28px">${ic('jobs')}</span>Jobs you can apply for<span class="sp"></span><a href="#/insights/jobs">All</a></h3>
+    ${J.slice(0,3).map(j=>`<a class="mjob k-${esc(j.updates[0].kind)}" href="#/insights/jobs"><span class="jchip">${esc(j.updates[0].label)}</span><b>${esc(j.posts)}</b>${j.advert?`<small>Advert ${esc(j.advert)} · JKSSB</small>`:''}</a>`).join('')}</section>`;
+}
+function modJoin(){
+  return`<section class="mod join"><h3><span class="ava" style="--cc:var(--link);width:28px;height:28px">${ic('account')}</span>Make ChinarNet yours</h3>
+    <p style="margin:0 0 10px;font-size:14px">Tell us what you need, such as jobs, exams, farming or your district, and every feed puts it first. Free, and takes a minute.</p>
+    <a class="btn" href="#/account">Sign in or create account</a></section>`;
+}
+/* the setup steps */
+let setup=null;
+function startSetup(){const p=profile||{};setup={step:0,status:p.status||null,goals:[...(p.goals||[])],topics:[...(p.topics||[])],district:p.district||null,edit:!!p.onboarded_at}}
+function setupHTML(){
+  const s=setup,N=4,opt=(attr,val,label,sub,on)=>`<button type="button" class="choice" ${attr}="${esc(val)}" aria-pressed="${on}"><b>${esc(label)}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
+  let q,sub,body,ok=true;
+  if(s.step===0){q='What do you do?';sub='This helps us show what matters at your stage of life.';ok=!!s.status;
+    body=`<div class="choices">${STATUS.map(([k,n])=>opt('data-status',k,n,'',s.status===k)).join('')}</div>`}
+  else if(s.step===1){q='What do you want from ChinarNet?';sub='Pick as many as you like.';ok=s.goals.length>0;
+    body=`<div class="choices">${GOALS.map(([k,n,d])=>opt('data-goal',k,n,d,s.goals.includes(k))).join('')}</div>`}
+  else if(s.step===2){q='Which news interests you?';sub='We picked some from your answers. Change them freely.';ok=s.topics.length>0;
+    const all=[...CLS.slice(1).map(c=>[c[0],c[1]]),...TOPICS.map(t=>[t[0],t[1]])];
+    body=`<div class="tpick">${all.map(([id,n])=>`<button type="button" data-topic="${esc(id)}" aria-pressed="${s.topics.includes(id)}">${esc(n)}</button>`).join('')}</div>`}
+  else{q='Which district are you in?';sub='News, weather and videos from your area come first.';ok=!!s.district;
+    body=Object.entries(DISTRICTS).map(([g,ds])=>`<p class="h4" style="margin:6px 0">${esc(g)}</p><div class="tpick">${Object.keys(ds).map(d=>`<button type="button" data-district="${esc(d)}" aria-pressed="${s.district===d}">${esc(d)}</button>`).join('')}</div>`).join('')+`<div class="tpick" style="margin-top:12px"><button type="button" data-district="Outside" aria-pressed="${s.district==='Outside'}">Outside Jammu, Kashmir and Ladakh</button></div>`}
+  return`<div class="setup"><div class="sbar"><i style="width:${(s.step+1)/N*100}%"></i></div>
+    <div class="btns" style="justify-content:space-between"><small class="soft">Step ${s.step+1} of ${N}</small>${s.edit?'<button type="button" class="linkbtn" data-setup-cancel>Cancel</button>':'<button type="button" class="linkbtn" data-setup-skip>Skip for now</button>'}</div>
+    <h1>${esc(q)}</h1><p class="soft" style="margin:-8px 0 0">${esc(sub)}</p>${body}
+    <p class="msg" id="smsg" role="status"></p>
+    <div class="btns sfoot">${s.step?'<button type="button" class="btn ghost" data-setup-back>Back</button>':''}<span class="sp" style="flex:1"></span><button type="button" class="btn" data-setup-next${ok?'':' disabled'}>${s.step===N-1?'Finish':'Next'}</button></div></div>`;
+}
+async function finishSetup(){
+  const s=setup,row={status:s.status,goals:s.goals,topics:s.topics,district:s.district,onboarded_at:new Date().toISOString()};
+  const b=document.querySelector('[data-setup-next]');if(b)b.disabled=true;
+  Object.assign(profile,row);
+  try{localStorage.setItem('cn-prefs-'+user.id,JSON.stringify(row))}catch(e){}
+  const r=await sb.from('profiles').update(row).eq('id',user.id);
+  if(r.error){console.warn('Preferences kept on this device only:',r.error.message);const t=await sb.from('profiles').update({topics:s.topics}).eq('id',user.id)}
+  setup=null;prefCache=null;iclsChosen=false;cls='foryou';applyPrefs();
+  toast('Your feeds are now personalised');location.hash='#/home';
+}
 
 function acctField(id,label,attrs,hint){return`<label class="fld">${esc(label)}<input id="${id}" ${attrs||''}>${hint?`<small>${esc(hint)}</small>`:''}</label>`}
 function renderAccount(){
@@ -1075,11 +1215,19 @@ function renderAccount(){
     return;
   }
   const role=profile&&profile.role||'viewer';
-  const allTopics=[...CLS.slice(1).map(c=>[c[0],c[1]]),...TOPICS.map(t=>[t[0],t[1]])];
-  let html=`<div class="acct"><div class="card"><div class="btns" style="justify-content:space-between"><div><b>${esc(user.email)}</b><div style="margin-top:4px"><span class="st ${role==='admin'?'admin':''}">${role==='admin'?'Admin':role==='agency'?'Verified agency':'Reader'}</span></div></div><button type="button" class="btn ghost" data-signout>Sign out</button></div>${msg}</div>
-    <div class="card"><h2>Topics you follow</h2><p class="soft" style="margin:0;font-size:13.5px">Pick what matters to you. Home gets a "For you" filter with these.</p>
-      <div class="tpick">${allTopics.map(([id,n])=>`<button type="button" data-topic="${esc(id)}" aria-pressed="${myTopics().includes(id)}">${esc(n)}</button>`).join('')}</div>
-      <p class="soft" style="margin:0;font-size:13px">${Object.keys(saved).length} saved stor${Object.keys(saved).length===1?'y':'ies'}, kept in sync on every device you sign in on.</p></div>`;
+  if(!setup&&!profile.onboarded_at&&!sessionStorage.getItem('cn-skip-setup')&&!agency&&acctMode!=='agency')startSetup();
+  if(setup){el.innerHTML=setupHTML();return}
+  const p=prefs(),S=Object.values(saved).sort((a,b)=>(b._t||0)-(a._t||0));S.forEach(s=>byLink[s.link]=s);
+  const stName=p&&(STATUS.find(x=>x[0]===p.status)||[])[1],dName=p&&p.district?(p.district==='Outside'?'Outside J&K and Ladakh':p.district):'';
+  const ids=prefTopicIds(),nameOf=id=>(topicMeta(id)||{name:id}).name;
+  let html=`<div class="acct"><div class="phead"><span class="pava" style="--cc:${srcCol(user.email)}">${esc(user.email[0].toUpperCase())}</span>
+      <div class="pmeta"><b>${esc(user.email.split('@')[0])}</b><small>${esc(user.email)}</small>
+        <div class="pstats"><span><b>${S.length}</b> saved</span><span><b>${ids.length}</b> topics</span><span class="st ${role==='admin'?'admin':''}">${role==='admin'?'Admin':role==='agency'?'Verified agency':'Reader'}</span></div></div></div>
+    ${p?`<div class="ptags">${stName?`<span>${esc(stName)}</span>`:''}${dName?`<span>${esc(dName)}</span>`:''}${(p.goals||[]).map(g=>`<span>${esc((GOALS.find(x=>x[0]===g)||[0,g])[1])}</span>`).join('')}</div>`:''}
+    <div class="btns"><button type="button" class="btn ghost" data-setup style="flex:1">${p?'Edit your preferences':'Personalise your feeds'}</button><button type="button" class="btn ghost" data-signout>Sign out</button></div>${msg}
+    ${p?'':'<div class="card"><b>Get a feed made for you</b><p style="margin:0;font-size:14px">Answer four quick questions, such as what you do and which district you are in, and ChinarNet puts your jobs, exams, area and interests first in every feed.</p></div>'}
+    ${p&&ids.length?`<div><p class="h4" style="margin:0 0 6px">Following</p><div class="tpick">${ids.map(id=>`<a class="tag2" href="#/explore/${esc(id)}">${esc(nameOf(id))}</a>`).join('')}</div></div>`:''}
+    <div><p class="h4" style="margin:0 0 8px">Saved</p>${S.length?`<div class="grid3">${S.slice(0,30).map(tileHTML).join('')}</div>${S.length>30?'<a class="linkbtn" href="#/saved">See all saved</a>':''}`:'<p class="soft" style="margin:0;font-size:14px">Tap the bookmark on any post to save it. Saved posts appear here on every device you sign in on.</p>'}</div>`;
   html+=agencySection();
   if(role==='admin')html+=`<div class="card" id="adminbox"><h2>Admin: review queue</h2><p class="soft">Loading…</p></div>`;
   el.innerHTML=html+'</div>';
@@ -1194,8 +1342,20 @@ document.addEventListener('click',async e=>{
   if(t.closest('[data-forgot]')){const em=$('aemail').value.trim();if(!em){setMsg('amsg','Type your email first, then tap Forgot password.',1);return}
     const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'#/account'});setMsg('amsg',r.error?r.error.message:'If that email has an account, a reset link is on its way.',!!r.error);return}
   if(t.closest('[data-signout]')){await sb.auth.signOut();acctMsg=['You are signed out.',''];return}
-  const tp=t.closest('[data-topic]');if(tp){const id=tp.dataset.topic,cur=new Set(myTopics());cur.has(id)?cur.delete(id):cur.add(id);
-    const topics=[...cur];tp.setAttribute('aria-pressed',cur.has(id));profile.topics=topics;const r=await sb.from('profiles').update({topics}).eq('id',user.id);if(r.error)toast('Could not save: '+r.error.message);else if(data)renderFeed(true);return}
+  if(t.closest('[data-setup]')){startSetup();renderAccount();scrollTo(0,0);return}
+  if(setup){
+    const s=setup,rer=()=>{renderAccount()};
+    const st=t.closest('[data-status]');if(st){s.status=st.dataset.status;if(!s.edit||!s.goals.length)s.goals=[...(STATUS_GOALS[s.status]||[])];s.step=1;rer();scrollTo(0,0);return}
+    const g=t.closest('[data-goal]');if(g){const k=g.dataset.goal;s.goals=s.goals.includes(k)?s.goals.filter(x=>x!==k):[...s.goals,k];rer();return}
+    const tp=t.closest('[data-topic]');if(tp){const k=tp.dataset.topic;s.topics=s.topics.includes(k)?s.topics.filter(x=>x!==k):[...s.topics,k];rer();return}
+    const d=t.closest('[data-district]');if(d){s.district=d.dataset.district;rer();return}
+    if(t.closest('[data-setup-back]')){s.step=Math.max(0,s.step-1);rer();scrollTo(0,0);return}
+    if(t.closest('[data-setup-next]')){
+      if(s.step===1&&!s.topics.length)s.topics=[...new Set(s.goals.flatMap(k=>GOAL_TOPICS[k]||[]))].filter(id=>TOPICS.some(x=>x[0]===id)||CLS.some(x=>x[0]===id));
+      if(s.step<3){s.step++;rer();scrollTo(0,0)}else finishSetup();return}
+    if(t.closest('[data-setup-skip]')){sessionStorage.setItem('cn-skip-setup','1');setup=null;rer();return}
+    if(t.closest('[data-setup-cancel]')){setup=null;rer();return}
+  }
   const rv=t.closest('[data-review]');if(rv){const q=rv.closest('[data-agency]'),st=rv.dataset.review,paid=q.querySelector('[data-paid]').value||null,note=q.querySelector('[data-note]').value.trim()||null;
     if(st==='rejected'&&!note){alert('Write a note so the agency knows what to fix.');return}
     rv.disabled=true;const r=await sb.rpc('review_agency',{agency:q.dataset.agency,new_status:st,note,paid});if(r.error){rv.disabled=false;alert(r.error.message);return}toast('Saved');loadAdmin();return}
@@ -1272,14 +1432,14 @@ function showPlace(name){
 }
 
 /* ---------- navigation ---------- */
-const NAV=[['home','Home'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather'],['reports','Reports'],['saved','Saved'],['map','Map',1],['account','Account',1]];
+const NAV=[['home','Home'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather'],['reports','Reports'],['saved','Saved'],['account','Account'],['map','Map',1]];
 $('sidenav').innerHTML=NAV.filter(n=>!n[2]).map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
-$('tabbar').innerHTML=NAV.slice(0,5).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
+$('tabbar').innerHTML=['home','explore','insights','reels','account'].map(k=>NAV.find(n=>n[0]===k)).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
 function route(){
   const parts=(location.hash.replace(/^#\/?/,'')||'home').split('/');
   view=NAV.some(n=>n[0]===parts[0])?parts[0]:'home';
   if(view==='explore')xtopic=parts[1]?decodeURIComponent(parts[1]):null;
-  if(view==='insights'&&parts[1])icls=parts[1];
+  if(view==='insights'){if(parts[1]){icls=parts[1];iclsChosen=true}else if(!iclsChosen)icls=prefIcls()}
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(!data){if(view==='insights')renderInsights();return}
@@ -1331,10 +1491,10 @@ document.addEventListener('click',e=>{
   const sto=t.closest('[data-sg]');if(sto){openStory(+sto.dataset.sg);return}
   const op=t.closest('[data-open]');if(op){openPost(op.dataset.open);return}
   const lk=t.closest('[data-k]');if(lk&&lk.closest('#layers')){if(!lk.disabled){active[lk.dataset.k]=!active[lk.dataset.k];setLayers()}return}
-  const sc=t.closest('.seg [data-cls]');if(sc){icls=sc.dataset.cls;history.replaceState(null,'','#/insights/'+icls);renderInsights();return}
+  const sc=t.closest('.seg [data-cls]');if(sc){icls=sc.dataset.cls;iclsChosen=true;history.replaceState(null,'','#/insights/'+icls);renderInsights();return}
   if(t.closest('[data-closepost]')||t===$('pov')){closePost();return}
   const pr=t.closest('[data-play]');if(pr){playReel(pr.closest('.reel'));return}
-  const rs=t.closest('[data-rshare]');if(rs){const v=data.videos[+rs.dataset.rshare];const u='https://www.youtube.com/watch?v='+v.id;if(navigator.share)navigator.share({title:v.title,url:u}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(v.title+' '+u),'_blank','noopener');return}
+  const rs=t.closest('[data-rshare]');if(rs){const v=reelList[+rs.dataset.rshare];const u='https://www.youtube.com/watch?v='+v.id;if(navigator.share)navigator.share({title:v.title,url:u}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(v.title+' '+u),'_blank','noopener');return}
   if(t.closest('[data-brief]')){briefOpen=!briefOpen;renderBrief();return}
   const nv=t.closest('[data-nv]');if(nv){const tr=nv.parentNode.querySelector('.track');tr.scrollBy({left:+nv.dataset.nv*tr.clientWidth,behavior:'smooth'});return}
   const post=t.closest('.post');
