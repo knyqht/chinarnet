@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valley Brief</title>
+<title>ChinarNet</title>
 <meta name="claude:search" content="A Kashmir situation briefing app that gathers news from dozens of outlets, merges duplicate reports, rates each story as official, confirmed by several sources, reported by one trusted source or unverified, and filters out low-quality items. It also shows weather forecasts for valley towns, road status for the Srinagar-Jammu highway, Mughal Road and Zojila, cold and snow alerts, farming news and mandi prices. A news aggregator and sitrep dashboard in deep lake blue with chinar red alerts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <header class="band top"><div class="wrap">
   <div>
-    <h1>Valley Brief</h1>
+    <h1>ChinarNet</h1>
     <p>Kashmir in one place: news checked against several sources, plus weather, roads and farming updates.</p>
   </div>
   <div class="upd"><span id="updated">Loading updates</span><button class="btn" id="refresh" type="button">Refresh</button></div>
@@ -150,7 +150,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">Valley Brief prototype. Headlines link to the original publishers. Summaries and labels are automatic and can be wrong, so check the source before acting on anything.</div></footer>
+<footer class="band"><div class="wrap">ChinarNet prototype. Headlines link to the original publishers. Summaries and labels are automatic and can be wrong, so check the source before acting on anything.</div></footer>
 
 <script>
 {
@@ -206,7 +206,7 @@ function render(d){
   const off=d.prices.official||[],ed=d.prices.editor||[];
   let ph='';
   if(off.length)ph+=`<div class="scroll"><table class="p"><thead><tr><th>Market</th><th>Commodity</th><th>Modal price (₹/quintal)</th><th>Date</th></tr></thead><tbody>${off.map(p=>`<tr><td>${esc(p.market)}</td><td>${esc(p.commodity)}${p.variety?` (${esc(p.variety)})`:''}</td><td>${esc(p.modal)}</td><td>${esc(p.date)}</td></tr>`).join('')}</tbody></table></div><p class="meta">From the government's Agmarknet data.</p>`;
-  if(ed.length)ph+=`<div class="scroll"><table class="p"><thead><tr><th>Item</th><th>Market</th><th>Price</th><th>Date</th></tr></thead><tbody>${ed.map(p=>`<tr><td>${esc(p.item)}</td><td>${esc(p.market)}</td><td>${esc(p.price)}</td><td>${esc(p.date)}</td></tr>`).join('')}</tbody></table></div><p class="meta">Collected by the Valley Brief editor from mandi contacts.</p>`;
+  if(ed.length)ph+=`<div class="scroll"><table class="p"><thead><tr><th>Item</th><th>Market</th><th>Price</th><th>Date</th></tr></thead><tbody>${ed.map(p=>`<tr><td>${esc(p.item)}</td><td>${esc(p.market)}</td><td>${esc(p.price)}</td><td>${esc(p.date)}</td></tr>`).join('')}</tbody></table></div><p class="meta">Collected by the ChinarNet editor from mandi contacts.</p>`;
   if(!ph)ph=`<p class="empty">No J&amp;K mandi prices today. The government feed rarely includes Kashmir markets, so rates from Sopore, Shopian, Narwal and Parimpora will appear here once the editor adds them.</p>`;
   $('prices').innerHTML=ph;
   const st=d.stats,f=Math.max(st.fetched,1);
