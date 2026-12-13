@@ -536,6 +536,8 @@ main{min-width:0}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:80px 22px 34px;gap:12px;background-size:cover;background-position:center}
 .slide::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 25%,transparent 45%,rgba(0,0,0,.85) 100%)}
 .slide>*{position:relative}
+.slide .k,.slide h2,.slide p{align-self:flex-start;max-width:100%;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:7px 12px;border-radius:10px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.slide .k{padding:4px 10px;border-radius:999px;opacity:1}
 .slide .k{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .slide h2{font:700 25px/1.2 'Space Grotesk',sans-serif}
 .slide p{margin:0;opacity:.9;font-size:15px}
@@ -1076,7 +1078,7 @@ function renderSafety(){
     <div class="card" style="margin-top:12px"><b>Stay safe in winter</b><ul class="tips"><li>Never sleep with a gas heater, bukhari or kangri burning in a closed room. Keep a window open a little: the fumes can kill without warning.</li><li>Avoid avalanche-prone slopes and roads after heavy snow, and follow official warnings.</li><li>Before a journey, check road status and carry water, food, warm clothes and a charged phone.</li><li>Wrap outdoor water pipes and keep a torch and spare batteries at home.</li></ul></div>`;
   alertDot();
 }
-function alertDot(){const hi=(data.alerts||[]).some(a=>a.level==='high');document.querySelectorAll('[data-go=weather],[data-nav=weather]').forEach(b=>b.classList.toggle('hasalert',hi))}
+function alertDot(){}
 function renderWeather(){
   renderSafety();  const groups=['Kashmir','Jammu','Hill stations','Ladakh'].filter(g=>data.weather.some(w=>w.group===g));
   if(!groups.includes(wgroup))wgroup=groups[0];
