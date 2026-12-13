@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-13",
+  "author": "ChinarNet editor",
+  "note": "Edit this file to update the analysis. Figures under 'kashmir' must have a source link.",
+  "briefs": [
+    {
+      "cls": "employment",
+      "title": "Working for yourself: the global shift, and where Kashmir stands",
+      "summary": "Around the world, more young people are building an income through small businesses, freelancing and online work, while AI changes which entry-level jobs exist. Kashmir faces the same shift from a harder starting point: youth unemployment well above India's average and a strong pull towards government jobs.",
+      "kashmir": [
+        { "value": "17.4%", "label": "J&K youth unemployment, ages 15-29 (2023-24)", "note": "India: 10.2% in the same survey", "source": "The Tribune, citing PLFS", "url": "https://www.tribuneindia.com/news/j-k/youth-unemployment-rate-in-jk-hits-17-4-tops-national-average" },
+        { "value": "6.1%", "label": "J&K unemployment, ages 15+ (Jul-Sep 2025)", "note": "Urban 10.6%, rural 5.1%", "source": "Kashmir Life, reply in Parliament", "url": "https://kashmirlife.net/jammu-kashmir-unemployment-rate-higher-than-national-average-at-6-1-per-cent-parliament-told-417124/" },
+        { "value": "9.9%", "label": "India youth unemployment, ages 15-29 (2025)", "note": "Down from 10.3% in 2024", "source": "MoSPI, PLFS annual report 2025", "url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf" },
+        { "value": "4.25 lakh", "label": "Jobs targeted by Mission YUVA by 2028", "note": "Through 1.37 lakh new enterprises", "source": "KNN India", "url": "https://knnindia.co.in/news/newsdetails/msme/mission-yuva-targets-425-lakh-jobs-through-137-lakh-enterprises-in-jk" }
+      ],
+      "points": [
+        { "head": "Self-employment is normal in India, but much of it pays little", "text": "Most Indian workers are self-employed, a far larger share than the world average (World Bank figures above). Much of that is small, informal work that only just pays. For Kashmir the lesson is to aim for businesses that can grow and hire, not only ones that survive." },
+        { "head": "Selling beyond the valley", "text": "Online marketplaces let small sellers reach buyers across India and abroad. Kashmir already has products with protected GI tags, such as Pashmina, Kani shawls, saffron and papier-mache, and a reputation buyers trust. Shipping costs and winter delays are the main hurdles." },
+        { "head": "AI is reshaping entry-level work", "text": "Global employers report that AI is taking over routine tasks that used to train new graduates. People who can use AI tools well, in marketing, design, writing, data or coding, are earning more. Remote and freelance work can bring that income to Kashmir, but it depends on reliable internet, so it is wise to keep a local source of income too." },
+        { "head": "Loans are easier to get; plans matter more", "text": "Mission YUVA offers credit and a guarantee fund for new businesses, and JKEDI runs training. Around the world, many first businesses fail within a few years, often for lack of customers rather than money. Testing demand before borrowing is the safest start." }
+      ],
+      "watch": [ "JKSSB recruitment notifications", "Mission YUVA loan disbursals", "PLFS quarterly bulletins from MoSPI" ]
+    },
+    {
+      "cls": "education",
+      "title": "Learning is changing worldwide: what it means for Kashmir's students",
+      "summary": "Worldwide, education is moving towards skills, online certificates and AI-assisted learning, and many universities are under money pressure. Kashmir's students also deal with long winter breaks and uneven connectivity, in a job market that rewards practical skills, not degrees alone.",
+      "kashmir": [
+        { "value": "Free", "label": "Government online courses with certificates", "note": "SWAYAM, used by Indian universities for credits", "source": "SWAYAM", "url": "https://swayam.gov.in/" },
+        { "value": "4-year", "label": "Undergraduate degrees under NEP 2020", "note": "With multiple entry and exit points", "source": "Ministry of Education, NEP 2020", "url": "https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" }
+      ],
+      "points": [
+        { "head": "A degree plus proof of skills", "text": "Employers increasingly ask what you can do, not only what you studied. Short certificates, projects and internships help. Free platforms such as SWAYAM and NPTEL offer recognised courses, and the long winter break is a good time to complete one." },
+        { "head": "New degree structure", "text": "India's National Education Policy 2020 brought four-year undergraduate degrees with options to exit early with a certificate or diploma, and credits that carry between institutions. J&K's universities are among those implementing it, so students have more choice in how they build their studies." },
+        { "head": "AI in classrooms", "text": "Schools and universities around the world are deciding how far students may use AI. Used well, it is a patient tutor; used to copy, it weakens learning and breaks exam rules. Follow your board's or university's rules." },
+        { "head": "College access and connectivity", "text": "India's college enrolment is still below the world average, and internet use is close to it (World Bank figures above). In Kashmir, winter power cuts and past internet shutdowns make downloadable lessons and offline study plans important." }
+      ],
+      "watch": [ "JKBOSE date sheets and results", "University of Kashmir admissions", "Scholarship deadlines" ]
+    }
+  ]
+}

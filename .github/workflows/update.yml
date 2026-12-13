@@ -18,10 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Gather news, weather and prices
+      - name: Gather news, weather, reports and global data
         shell: pwsh
-        env:
-          DATA_GOV_KEY: ${{ secrets.DATA_GOV_KEY }}
         run: ./build.ps1
 
       - name: Save the new data
