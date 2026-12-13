@@ -1,5 +1,6 @@
 # ChinarNet data builder.
-# Gathers Kashmir news, weather, road reports and mandi prices from free sources,
+# Gathers Kashmir news, weather, road reports, official reports and global
+# education and employment developments from free sources,
 # removes duplicates and low-quality items, rates how trustworthy each story is,
 # and writes everything to data.json for the app page to show.
 # Works in Windows PowerShell 5.1 and PowerShell 7 (GitHub Actions).
@@ -16,9 +17,28 @@ $searches = @(
   @{ cat = 'news';    q = 'Srinagar when:2d' },
   @{ cat = 'roads';   q = '("Jammu-Srinagar" OR "Srinagar-Jammu" OR "Mughal Road" OR Zojila OR "Srinagar-Leh" OR Sinthan OR "NH-44") when:4d' },
   @{ cat = 'weather'; q = 'Kashmir (weather OR snowfall OR snow OR MeT OR avalanche OR "cold wave" OR "Chillai Kalan") when:3d' },
-  @{ cat = 'farming'; q = 'Kashmir (apple OR horticulture OR saffron OR orchard OR mandi OR agriculture OR farmers OR walnut) when:6d' },
-  @{ cat = 'farming'; q = '("Agriculture Department" OR "Horticulture Department" OR SKUAST OR "Krishi Vigyan Kendra" OR "agro advisory" OR "crop advisory") Kashmir when:6d' },
-  @{ cat = 'civic';   q = 'Kashmir (KPDCL OR "power supply" OR curtailment OR "water supply" OR JKSSB OR JKBOSE OR "Kashmir University" OR exam OR recruitment OR admission) when:4d' }
+  @{ cat = 'agri';    q = 'Kashmir (apple OR horticulture OR saffron OR orchard OR mandi OR agriculture OR farmers OR walnut) when:6d' },
+  @{ cat = 'agri';    q = '("Agriculture Department" OR "Horticulture Department" OR SKUAST OR "Krishi Vigyan Kendra" OR "agro advisory" OR "crop advisory") Kashmir when:6d' },
+  @{ cat = 'education';  q = 'Kashmir (JKBOSE OR "Kashmir University" OR "Cluster University" OR "School Education" OR admission OR scholarship OR NEET OR "class 10" OR "class 12" OR college OR students) when:5d' },
+  @{ cat = 'employment'; q = 'Kashmir (JKSSB OR recruitment OR jobs OR vacancies OR "Mission YUVA" OR entrepreneur OR startup OR "self-employment" OR "job fair" OR JKEDI OR unemployment) when:6d' },
+  @{ cat = 'life';    q = 'Kashmir (KPDCL OR "power supply" OR curtailment OR "water supply" OR ration OR hospital OR "Smart City" OR SMC) when:4d' }
+)
+
+# Global developments in self-employment and education (not Kashmir-specific).
+$globalSearches = @(
+  @{ cat = 'employment'; q = '("self-employment" OR "gig economy" OR freelancing OR entrepreneurship OR "small businesses") (report OR survey OR study OR trend) when:7d' },
+  @{ cat = 'employment'; q = '("future of jobs" OR "youth unemployment" OR "ILO" OR "skills gap" OR "remote work") (report OR study) when:7d' },
+  @{ cat = 'education';  q = '(education OR universities OR schools) (AI OR "online learning" OR skills OR "higher education" OR edtech) (report OR study OR policy) when:7d' }
+)
+$globalTrusted = 'Reuters|BBC|Brookings|Pew Research|McKinsey|Deloitte|PwC|Nature|Science|Scroll|ThePrint|The Print|Down To Earth|India Today|NDTV|Deccan Herald|The Wire|Times of India|The Times of India|Global Entrepreneurship Monitor|Babson|Chronicle of Higher Education|University World News|The Conversation|Devex|UNICEF|United Nations|UN News|IMF|Nikkei|South China Morning Post|Rest of World|The Guardian|Bloomberg|Financial Times|The Economist|World Economic Forum|UNESCO|ILO|International Labour|World Bank|OECD|Associated Press|AP News|CNBC|Forbes|Al Jazeera|The Hindu|Indian Express|Hindustan Times|Mint|Livemint|Economic Times|Business Standard|Times Higher Education|Inside Higher Ed|EdSurge|Harvard Business Review|MIT Technology Review|NPR|The New York Times|Washington Post|Fortune|Axios|TechCrunch'
+
+# World Bank indicators: India compared with the world (free, no key).
+$wbIndicators = @(
+  @{ id = 'SL.UEM.1524.ZS'; cls = 'employment'; name = 'Youth unemployment (ages 15-24)'; unit = '%' },
+  @{ id = 'SL.EMP.SELF.ZS'; cls = 'employment'; name = 'Self-employed, share of all workers'; unit = '%' },
+  @{ id = 'SL.TLF.CACT.FE.ZS'; cls = 'employment'; name = 'Women in the labour force'; unit = '%' },
+  @{ id = 'SE.TER.ENRR'; cls = 'education'; name = 'College enrolment (gross)'; unit = '%' },
+  @{ id = 'IT.NET.USER.ZS'; cls = 'education'; name = 'People using the internet'; unit = '%' }
 )
 
 # How much each source is trusted. Anything not listed counts as "other".
@@ -83,7 +103,7 @@ $roads = @(
 
 # Official reports with fixed web addresses. The builder checks when each was last updated.
 $reports = @(
-  @{ cat = 'farming'; org = 'IMD MeT Centre Srinagar'; title = 'Agromet advisory for farmers'; url = 'https://mausam.imd.gov.in/srinagar/mcdata/agromet.pdf' },
+  @{ cat = 'agri'; org = 'IMD MeT Centre Srinagar'; title = 'Agromet advisory for farmers'; url = 'https://mausam.imd.gov.in/srinagar/mcdata/agromet.pdf' },
   @{ cat = 'weather'; org = 'IMD MeT Centre Srinagar'; title = 'Daily weather bulletin'; url = 'https://mausam.imd.gov.in/srinagar/mcdata/daily.pdf' },
   @{ cat = 'weather'; org = 'IMD MeT Centre Srinagar'; title = 'District forecast and warnings'; url = 'https://mausam.imd.gov.in/srinagar/mcdata/state.pdf' },
   @{ cat = 'roads';   org = 'IMD MeT Centre Srinagar'; title = 'Highway weather forecast'; url = 'https://mausam.imd.gov.in/srinagar/mcdata/high_way.pdf' },
@@ -91,9 +111,17 @@ $reports = @(
   @{ cat = 'weather'; org = 'IMD MeT Centre Srinagar'; title = 'Extended range forecast'; url = 'https://mausam.imd.gov.in/srinagar/mcdata/srf.pdf' }
 )
 $reportLinks = @(
-  @{ cat = 'farming'; org = 'J&K Agriculture Department'; title = 'Circulars and orders'; url = 'https://agriculture.jk.gov.in/CommonForms/frm_CircularDisplay.aspx' },
-  @{ cat = 'farming'; org = 'SKUAST-Kashmir'; title = 'University news and advisories'; url = 'https://www.skuastkashmir.ac.in/' },
-  @{ cat = 'weather'; org = 'IMD'; title = 'District-wise warnings for J&K'; url = 'https://mausam.imd.gov.in/imd_latest/contents/districtwise-warning_mc.php?id=18' }
+  @{ cat = 'agri'; org = 'J&K Agriculture Department'; title = 'Circulars and orders'; url = 'https://agriculture.jk.gov.in/CommonForms/frm_CircularDisplay.aspx' },
+  @{ cat = 'agri'; org = 'SKUAST-Kashmir'; title = 'University news and advisories'; url = 'https://www.skuastkashmir.ac.in/' },
+  @{ cat = 'weather'; org = 'IMD'; title = 'District-wise warnings for J&K'; url = 'https://mausam.imd.gov.in/imd_latest/contents/districtwise-warning_mc.php?id=18' },
+  @{ cat = 'education'; org = 'JKBOSE'; title = 'Board exams, date sheets and results'; url = 'https://jkbose.nic.in/' },
+  @{ cat = 'education'; org = 'University of Kashmir'; title = 'Notifications, admissions and results'; url = 'https://www.kashmiruniversity.net/' },
+  @{ cat = 'education'; org = 'Government of India'; title = 'SWAYAM: free online courses with certificates'; url = 'https://swayam.gov.in/' },
+  @{ cat = 'employment'; org = 'JKSSB'; title = 'Government job notifications'; url = 'https://jkssb.nic.in/' },
+  @{ cat = 'employment'; org = 'J&K Labour and Employment'; title = 'Mission YUVA: loans and support to start a business'; url = 'https://missionyuva.jk.gov.in/' },
+  @{ cat = 'employment'; org = 'JKEDI'; title = 'Entrepreneurship training and schemes'; url = 'https://jkedi.org/' },
+  @{ cat = 'employment'; org = 'Government of India'; title = 'National Career Service: jobs and counselling'; url = 'https://www.ncs.gov.in/' },
+  @{ cat = 'news'; org = 'J&K Information Department'; title = 'Official government press releases'; url = 'https://dipr.jk.gov.in/' }
 )
 
 # Headlines matching these are treated as low quality and filtered out.
@@ -222,7 +250,7 @@ $exactDuplicates = $fetched - $seen.Count
 
 # ---------- 4. Group the same story from different sources ----------
 
-$catOrder = @{ roads = 1; weather = 2; farming = 3; civic = 4; news = 5 }
+$catOrder = @{ roads = 1; weather = 2; agri = 3; education = 4; employment = 5; life = 6; news = 7 }
 $clusters = New-Object System.Collections.Generic.List[object]
 foreach ($r in ($clean | Sort-Object { $_.when } -Descending)) {
   $tok = Get-Tokens $r.title
@@ -266,10 +294,12 @@ foreach ($c in $clusters) {
   # Re-sort general news into a better section using its words.
   $cat = $c.cat
   if ($cat -eq 'news') {
-    if ($lead.title -imatch 'highway|mughal road|zojila|traffic|nh-44|tunnel|flight|airport') { $cat = 'roads' }
+    if ($lead.title -imatch 'highway|mughal road|zojila|traffic|nh-44|navyug|banihal tunnel|flight|airport') { $cat = 'roads' }
     elseif ($lead.title -imatch 'snow|rain|weather|cold|temperature|avalanche|met office|minus|sub-zero|fog') { $cat = 'weather' }
-    elseif ($lead.title -imatch 'apple|orchard|horticultur|saffron|farmer|agricultur|mandi|walnut|crop|fruit') { $cat = 'farming' }
-    elseif ($lead.title -imatch 'power|electricity|kpdcl|water supply|exam|recruit|admission|jkssb|jkbose|university|school|hospital|ration') { $cat = 'civic' }
+    elseif ($lead.title -imatch 'apple|orchard|horticultur|saffron|farmer|agricultur|mandi|walnut|crop|fruit|sericulture|livestock|sheep|fisheries|dairy') { $cat = 'agri' }
+    elseif ($lead.title -imatch 'jkssb|recruit|vacanc|\bjobs?\b|employment|unemploy|entrepreneur|startup|start-up|self-employ|mission yuva|jkedi|job fair|skill|placement|loan scheme') { $cat = 'employment' }
+    elseif ($lead.title -imatch 'exam|admission|jkbose|university|school|college|student|scholarship|teacher|education|neet|syllabus|result|degree|nep\b|class 1[02]') { $cat = 'education' }
+    elseif ($lead.title -imatch 'power|electricity|kpdcl|water supply|hospital|ration|smart city|sanitation|traffic advisory') { $cat = 'life' }
   }
 
   # A photo from any outlet in the group, credited to that outlet.
@@ -378,24 +408,52 @@ foreach ($r in $roadOut) {
   if ($r.status -eq 'closed') { $alerts.Add([pscustomobject]@{ level = 'high'; text = "$($r.name): latest report says closed or disrupted. Check with traffic police before travel." }) }
 }
 
-# ---------- 7. Mandi prices ----------
+# ---------- 7. Global developments: headlines and World Bank figures ----------
 
-# Official: data.gov.in (free key from data.gov.in, saved as the DATA_GOV_KEY secret).
-$official = New-Object System.Collections.Generic.List[object]
-if ($env:DATA_GOV_KEY) {
+$globalOut = New-Object System.Collections.Generic.List[object]
+foreach ($s in $globalSearches) {
+  Start-Sleep -Seconds 2
+  $url = 'https://news.google.com/rss/search?q=' + [uri]::EscapeDataString($s.q) + '&hl=en-US&gl=US&ceid=US:en'
   try {
-    $murl = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=$($env:DATA_GOV_KEY)&format=json&limit=200&filters%5Bstate.keyword%5D=Jammu%20and%20Kashmir"
-    $m = Invoke-RestMethod -Uri $murl -TimeoutSec 40
-    foreach ($rec in @($m.records)) {
-      $official.Add([pscustomobject]@{ market = $rec.market; district = $rec.district; commodity = $rec.commodity; variety = $rec.variety; min = $rec.min_price; max = $rec.max_price; modal = $rec.modal_price; date = $rec.arrival_date })
+    $found = New-Object System.Collections.Generic.List[object]
+    foreach ($it in @(Invoke-RestMethod -Uri $url -TimeoutSec 40)) {
+      if ($null -eq $it.title) { continue }
+      if ($it.source -is [string]) { $src = $it.source } else { $src = [string]$it.source.'#text' }
+      $title = [string]$it.title
+      $cut = $title.LastIndexOf(' - ')
+      if ($cut -gt 20) { $title = $title.Substring(0, $cut) }
+      try { $when = [DateTimeOffset]::Parse([string]$it.pubDate) } catch { $when = $now }
+      if (($now - $when).TotalDays -gt 8 -or $title -imatch $junk -or @($title -split '\s+').Count -lt 6) { continue }
+      $trusted = $src -imatch "^($globalTrusted)"
+      if (-not $trusted) { continue }
+      $topic = if ($s.cat -eq 'education') { 'educat|school|universit|student|learn|college|teacher|degree|classroom|curriculum|edtech|literacy' } else { 'employ|\bjobs?\b|work|business|entrepreneur|skill|gig|freelanc|startup|start-up|labou?r|wage|hiring|career|self-employ' }
+      if ($title -notmatch "(?i)$topic") { continue }
+      $found.Add([pscustomobject]@{ cat = $s.cat; title = $title.Trim(); source = $src.Trim(); link = [string]$it.link; when = $when.ToUniversalTime().ToString('o'); trusted = [bool]$trusted })
     }
-  } catch { $fetchErrors.Add("mandi: $($_.Exception.Message)") }
+    foreach ($g in @($found | Sort-Object @{ e = { $_.trusted }; Descending = $true }, @{ e = { $_.when }; Descending = $true } | Select-Object -First 8)) {
+      if (-not ($globalOut | Where-Object { $_.title -eq $g.title })) { $globalOut.Add($g) }
+    }
+  } catch { $fetchErrors.Add("global '$($s.q)': $($_.Exception.Message)") }
 }
-# Editor: rates you collect from mandi contacts, typed into prices.json.
-$editor = @()
-$pf = Join-Path $here 'prices.json'
-if (Test-Path $pf) {
-  try { $editor = @([IO.File]::ReadAllText($pf, [Text.Encoding]::UTF8) | ConvertFrom-Json) } catch { $fetchErrors.Add("prices.json: $($_.Exception.Message)") }
+
+# Keep last run's figures if the World Bank is slow today.
+$oldWb = @{}
+if ($pd -and $pd.worldbank) { foreach ($wbx in @($pd.worldbank)) { $oldWb[[string]$wbx.id] = $wbx } }
+$wbOut = New-Object System.Collections.Generic.List[object]
+foreach ($ind in $wbIndicators) {
+  $row = $null
+  for ($try = 0; $try -lt 2 -and -not $row; $try++) {
+    try {
+      $j = Invoke-RestMethod -Uri "https://api.worldbank.org/v2/country/IND;WLD/indicator/$($ind.id)?format=json&mrnev=1" -TimeoutSec 45
+      $vals = [ordered]@{}
+      foreach ($v in @($j[1])) { $vals[[string]$v.countryiso3code] = [pscustomobject]@{ value = [Math]::Round([double]$v.value, 1); year = [string]$v.date } }
+      if ($vals.Contains('IND') -and $vals.Contains('WLD')) {
+        $row = [pscustomobject]@{ id = $ind.id; cls = $ind.cls; name = $ind.name; unit = $ind.unit; india = $vals['IND']; world = $vals['WLD'] }
+      }
+    } catch { }
+  }
+  if (-not $row -and $oldWb.ContainsKey($ind.id)) { $row = $oldWb[$ind.id] }
+  if ($row) { $wbOut.Add($row) } else { $fetchErrors.Add("worldbank $($ind.id): no data") }
 }
 
 # ---------- 8. Official reports ----------
@@ -441,7 +499,8 @@ $out = [ordered]@{
   reports = $reportOut.ToArray()
   layers = $layers
   stories = @($stories | Sort-Object score, latest -Descending | Select-Object -First 180)
-  prices = [ordered]@{ official = $official.ToArray(); editor = @($editor) }
+  global = $globalOut.ToArray()
+  worldbank = $wbOut.ToArray()
   stats = [ordered]@{
     fetched = $fetched; sources = $allSources.Count; stories = $stories.Count
     duplicates = $exactDuplicates + $merged; lowQuality = $lowQuality; old = $tooOld; held = $held
