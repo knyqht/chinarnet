@@ -1,4 +1,4 @@
-name: Update Valley Brief data
+name: Update ChinarNet data
 
 on:
   schedule:
