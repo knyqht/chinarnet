@@ -163,7 +163,7 @@ R.reel=async spec=>{RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   RM=wx?makeMap(RW,RH,1,JK,SX,WY,WPK):makeMap(RW,RH,1.25,spec.place,SX,SY);
   RS.ph=spec.photo&&spec.photo.src?await img(spec.photo.src).catch(()=>null):null;
   RS.satL=wx&&spec.sat?await satLayer(spec.sat).catch(()=>null):null;
-  const head=fitHead(spec.title,spec.hi,850,4,[64,58,52,46]);const body=fitBody(spec.label,spec.body,850,wx?7:6,30);   // 850px wide: clear of the like/comment buttons
+  const head=fitHead(spec.title,spec.hi,850,4,[64,58,52,46]);const body=spec.body?fitBody(spec.label,spec.body,850,wx?7:6,30):[];   // 850px wide: clear of the like/comment buttons
   const total=44+30+head.lines.length*head.lh+30+body.length*44+44+24;const top=Math.max(760,RH-430-total);   // ends 430px above the bottom: clear of the username, caption and comment bar
   RS.L={head,body,tagY:top,headY:top+44+30+head.size,bodyY:top+44+30+head.lines.length*head.lh+30+24,footY:top+total};
   if(wx)RS.pins=placePins(spec.weather.pins||[],top-40);
