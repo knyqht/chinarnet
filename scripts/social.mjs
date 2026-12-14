@@ -35,6 +35,50 @@ const REPO = process.env.GITHUB_REPOSITORY || 'knyqht/chinarnet';
 const now = Date.now();
 const problem = msg => { log('PROBLEM:', msg); state.errors.push({ time: new Date().toISOString(), msg: String(msg).slice(0, 300) }); state.errors = state.errors.slice(-20) };
 
+/* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
+// Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
+const YTC = cfg.youtube || {};
+const YT = { id: process.env.YT_CLIENT_ID || '', secret: process.env.YT_CLIENT_SECRET || '', refresh: process.env.YT_REFRESH_TOKEN || '' };
+const YT_ON = YTC.enabled === true && !!(YT.id && YT.secret && YT.refresh);
+let ytAccess = '';
+async function ytToken() {
+  if (ytAccess) return ytAccess;
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: YT.id, client_secret: YT.secret, refresh_token: YT.refresh, grant_type: 'refresh_token' }) });
+  const j = await r.json().catch(() => ({}));
+  if (!j.access_token) throw new Error('YouTube key: ' + (j.error_description || j.error || r.status));
+  return ytAccess = j.access_token;
+}
+const ytClean = (s, n) => { s = String(s || '').replace(/[<>]/g, '').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s };
+function ytUploadsToday() { const d = L.istDate(now); return state.posts.filter(p => p.youtube && p.youtube.id && L.istDate(p.time) === d).length }
+async function postShort(it, file) {
+  const tok = await ytToken(), buf = fs.readFileSync(file);
+  const title = ytClean(L.cleanTitle(it.title || (it.story && it.story.title) || (it.weather && it.weather.title) || 'J&K news today'), 100);
+  const description = ytClean(it.caption.replace(/Follow (@\S+|ChinarNet) for/, 'Subscribe to ChinarNet for').replace(/(#\w+)(?![\s\S]*#\w)/, '$1 #Shorts'), 4900);
+  const meta = { snippet: { title, description, categoryId: '25', defaultLanguage: 'en', tags: ['Jammu Kashmir', 'Kashmir news', 'JKSSB', 'JKPSC', 'current affairs'] },
+    status: { privacyStatus: YTC.privacy || 'private', selfDeclaredMadeForKids: false, embeddable: true } };
+  const init = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST',
+    headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(buf.length) },
+    body: JSON.stringify(meta) });
+  if (!init.ok) throw new Error(`YouTube upload start ${init.status}: ${(await init.text()).slice(0, 200)}`);
+  const up = await fetch(init.headers.get('location'), { method: 'PUT', headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(buf.length) }, body: buf });
+  const j = await up.json().catch(() => ({}));
+  if (!up.ok || !j.id) throw new Error(`YouTube upload ${up.status}: ${JSON.stringify(j.error || j).slice(0, 200)}`);
+  return { id: j.id, url: 'https://youtube.com/shorts/' + j.id, privacy: (j.status && j.status.privacyStatus) || meta.status.privacyStatus };
+}
+async function ytCollect() {
+  const due = state.posts.filter(p => p.youtube && p.youtube.id && now - Date.parse(p.time) > 2 * 3600e3 && now - Date.parse(p.time) < 45 * 864e5
+    && !(p.youtube.metricsAt && now - Date.parse(p.youtube.metricsAt) < 6 * 3600e3)).slice(-50);
+  if (!due.length) return;
+  const r = await fetch('https://www.googleapis.com/youtube/v3/videos?part=statistics,status&id=' + due.map(p => p.youtube.id).join(','), { headers: { Authorization: 'Bearer ' + await ytToken() } });
+  const j = await r.json(); if (!r.ok) throw new Error('YouTube stats: ' + JSON.stringify(j.error || j).slice(0, 200));
+  for (const v of j.items || []) {
+    const p = due.find(x => x.youtube.id === v.id); if (!p) continue;
+    const s = v.statistics || {};
+    Object.assign(p.youtube, { views: +s.viewCount || 0, likes: +s.likeCount || 0, comments: +s.commentCount || 0, privacy: v.status && v.status.privacyStatus, metricsAt: new Date().toISOString() });
+  }
+}
+
 /* ---------- Instagram API (the key is never printed) ---------- */
 async function ig(method, p, params = {}) {
   const u = new URL(p.startsWith('http') ? p : API + p);
@@ -259,6 +303,8 @@ async function main() {
   if (!arg.make) {
     log(`Posting is ${LIVE ? 'ON' : 'OFF (drafts only)'}${TOKEN ? '' : ', no Instagram key set'}.`);
     if (TOKEN) { try { await refreshToken(); const acc = await igAccount(); log('Account @' + acc.username, acc.followers, 'followers'); await collect(acc) } catch (e) { problem(e.message) } }
+    log(`YouTube Shorts are ${YT_ON ? 'ON (' + (YTC.privacy || 'private') + ')' : 'OFF'}.`);
+    if (YT_ON) { try { await ytCollect() } catch (e) { problem(e.message) } }
     const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {});
     const { items, note } = L.plan({ data, ca, state, config: cfg, now, force: arg.type && arg.type !== true ? arg.type : '' });
     if (note) log(note);
@@ -284,6 +330,11 @@ async function main() {
         const res = it.type.endsWith('_reel') ? await postReel(acc, it.files[0], it.caption) : await postImages(acc, await hostImages(it), it.caption);
         Object.assign(rec, res, { status: 'published' }); log('posted', it.type, res.permalink);
       } catch (e) { rec.status = 'failed'; problem(`${it.type}: ${e.message}`) }
+    }
+    // the same reel as a YouTube Short (a YouTube failure never stops the Instagram post)
+    if (YT_ON && it.type.endsWith('_reel')) {
+      if (ytUploadsToday() >= (YTC.maxPerDay || 5)) log('YouTube: daily limit reached, skipped');
+      else try { rec.youtube = await postShort(it, it.files[0]); log('YouTube', rec.youtube.privacy, rec.youtube.url) } catch (e) { problem(`youtube ${it.type}: ${e.message}`) }
     }
     if (rec.status !== 'failed') L.markUsed(state, it);
     state.posts.push(rec);

@@ -325,6 +325,8 @@ export function report(state, now) {
     L.push('| Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |', '|---|---|---|---|---|---|---|---|---|---|---|');
     P.forEach(p => { const m = p.metrics || {}; L.push(`| ${istDate(p.time)} | ${new Date(Date.parse(p.time) + IST).toISOString().slice(11, 16)} | ${p.type.replace('_', ' ')} | ${m.reach ?? ''} | ${m.views ?? ''} | ${m.likes ?? ''} | ${m.saved ?? ''} | ${m.shares ?? ''} | ${m.comments ?? ''} | ${scorePost(p) ?? ''} | ${p.permalink ? `[open](${p.permalink})` : ''} |`) });
   } else L.push('No posts yet.');
+  const Y = (state.posts || []).filter(p => p.youtube && p.youtube.id).slice(-20).reverse();
+  if (Y.length) { L.push('', '## YouTube Shorts', '', '| Date | Type | Status | Views | Likes | Comments | Link |', '|---|---|---|---|---|---|---|'); Y.forEach(p => { const y = p.youtube; L.push(`| ${istDate(p.time)} | ${p.type.replace('_', ' ')} | ${y.privacy || ''} | ${y.views ?? ''} | ${y.likes ?? ''} | ${y.comments ?? ''} | [open](${y.url}) |`) }) }
   if (D.length) { L.push('', '## Recent drafts (not posted)', ''); D.forEach(p => L.push(`- ${istDate(p.time)} ${new Date(Date.parse(p.time) + IST).toISOString().slice(11, 16)} · ${p.type.replace('_', ' ')}${p.title ? ': ' + cleanTitle(p.title) : ''}`)) }
   if ((state.errors || []).length) { L.push('', '## Recent problems', ''); state.errors.slice(-5).reverse().forEach(e => L.push(`- ${e.time.slice(0, 16)}: ${e.msg}`)) }
   return L.join('\n') + '\n';

@@ -29,6 +29,9 @@ jobs:
     env:
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_SECRETS_TOKEN: ${{ secrets.IG_SECRETS_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       TYPE: ${{ github.event.inputs.type || '' }}
     steps:
       - uses: actions/checkout@v4
