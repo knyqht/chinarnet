@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-14 18:03 · ca carousel · published · [open](https://www.instagram.com/p/Dg7dtNpHOv6/)
+
+![](202612141803-ca_carousel.jpg)
+
+```
+J&K current affairs · 14 December 📚
+
+1. Special DG of BSF inspects busted cross-border tunnel in Samba
+2. IndiGo disruptions ease, 7 flights delayed at Srinagar airport
+3. Cold, Dry Weather to Continue Across Kashmir Till Dec 15; Light Rain, Snow Likely at Many Places on Dec 16”: MeT
+4. 1.16 Lakh Candidates Appear in Jammu Kashmir Police Constable Examination
+5. Ladakh initiates new bypass network linking Srinagar-Leh highway corridor to decongest Kargil town
+
+Save this for revision 📌 Swipe for details.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-14 16:38 · news reel · published · [open](https://www.instagram.com/reel/Dg7T94FpA8d/)
 
 ![](202612141637-news_reel.jpg)
