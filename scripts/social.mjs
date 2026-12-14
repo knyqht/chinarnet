@@ -232,8 +232,8 @@ async function addPictures(it) {
     const text = L.cleanTitle(it.story.title) + ' ' + L.lede(it.story);
     const topic = L.findTopic(text), place = L.findPlace(text, false);
     // 1. a moving clip for the topic (free stock video), 2. a photo of the topic itself, 3. a photo of the place
-    if (topic && cfg.video !== false && process.env.PEXELS_API_KEY) {
-      try { const v = await L.pexelsVideo(topic, it.key, process.env.PEXELS_API_KEY); if (v) { it.video = { ...v, src: await videoClip(v.url, it.id) }; log('video:', v.query, v.credit) } }
+    if (topic && cfg.video !== false && process.env.PIXABAY_API_KEY) {
+      try { const v = await L.stockVideo(topic, it.key, process.env.PIXABAY_API_KEY); if (v) { it.video = { ...v, src: await videoClip(v.url, it.id) }; log('video:', v.query, v.credit) } }
       catch (e) { log('no video:', e.message); delete it.video }
     }
     if (!it.video && topic && topic.commons) { try { const p = await L.commonsPhoto(topic.commons, it.key, fetch, undefined, topic); if (p) { it.photo = { ...p, src: await dataUrl(p.url) }; log('topic photo:', p.title, p.credit) } } catch (e) { log('no topic photo:', e.message) } }
