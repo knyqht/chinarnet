@@ -2,6 +2,31 @@
 
 Posting is ON.
 
+## 2026-12-14 18:48 · ca carousel · published · [open](https://www.instagram.com/p/Dg7i3kQDfos/)
+
+![](202612141847-ca_carousel.jpg)
+
+```
+J&K current affairs · 14 December 📚
+
+1. IndiGo disruptions ease, 7 flights delayed at Srinagar airport
+2. J&K: Apni Partys Altaf Bukhari Says He Will Contest Srinagar LS Bypoll
+3. Ladakh initiates new bypass network linking Srinagar-Leh highway corridor to decongest Kargil town
+4. Jammu and Kashmir DGP reviews security and contingency plans for Udhampur-Srinagar-Baramulla Rail Link
+5. Special DG of BSF inspects busted cross-border tunnel in Samba
+
+Save this for revision 📌 Swipe for details.
+
+📷 Photos via Wikimedia Commons (slide: author, licence)
+2: Fulvio Spada from Torino,, CC BY-SA 2.0
+3: Pradeepkjoshi, CC BY-SA 4.0
+4: Rajani Gairshail, CC BY-SA 4.0
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-14 18:03 · ca carousel · published · [open](https://www.instagram.com/p/Dg7dtNpHOv6/)
 
 ![](202612141803-ca_carousel.jpg)
