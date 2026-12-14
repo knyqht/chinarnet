@@ -2,6 +2,22 @@
 
 Posting is ON.
 
+## 2026-12-14 21:27 · news reel · published · [open](https://www.instagram.com/reel/Dg71BChtypU/)
+
+![](202612142126-news_reel.jpg)
+
+```
+Today in J&K 👇
+
+PM Modi gifts award-winning Indian cheeses, Kashmiri walnut panel to Swiss President
+
+Source: DD News. Official.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-14 18:48 · ca carousel · published · [open](https://www.instagram.com/p/Dg7i3kQDfos/)
 
 ![](202612141847-ca_carousel.jpg)

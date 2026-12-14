@@ -16,8 +16,15 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 | 21:27 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg71BChtypU/) |
 | 2026-12-14 | 18:48 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg7i3kQDfos/) |
 | 2026-12-14 | 16:38 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg7T94FpA8d/) |
+
+## YouTube Shorts
+
+| Date | Type | Status | Views | Likes | Comments | Link |
+|---|---|---|---|---|---|---|
+| 2026-12-14 | news reel | public |  |  |  | [open](https://youtube.com/shorts/0mt8qRVcUio) |
 
 ## Recent drafts (not posted)
 
