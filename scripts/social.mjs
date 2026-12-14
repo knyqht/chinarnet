@@ -1,0 +1,308 @@
+// ChinarNet on Instagram: makes posts from ChinarNet's own data, writes captions, posts them through
+// Instagram's official API, collects reach and engagement, and favours what works.
+//
+// Runs on GitHub Actions (.github/workflows/instagram.yml). Needs Node 22+, Google Chrome and ffmpeg.
+// Posting happens only when social/config.json has "enabled": true AND the IG_ACCESS_TOKEN secret is set.
+// Otherwise it only makes drafts: social/drafts (images and captions) and out/social (also the videos).
+//
+//   node scripts/social.mjs --plan [--type=news_reel|weather_reel|ca_carousel|idea_card|exam_alert|weekly_roundup]
+//   node scripts/social.mjs --make
+
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { spawn, execFileSync } from 'node:child_process';
+import * as L from '../social/lib.mjs';
+
+const ROOT = process.cwd();
+const arg = Object.fromEntries(process.argv.slice(2).map(a => { const m = a.match(/^--([^=]+)(?:=(.*))?$/); return m ? [m[1], m[2] ?? true] : [a, true] }));
+const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) } catch { return d } };
+const writeJSON = (f, o) => fs.writeFileSync(path.join(ROOT, f), JSON.stringify(o, null, 1) + '\n');
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const cfg = readJSON('social/config.json', {});
+const state = readJSON('social/state.json', {});
+state.posts ??= []; state.used ??= {}; for (const k of ['stories', 'exams', 'ideas', 'weather']) state.used[k] ??= [];
+state.token ??= {}; state.followers ??= []; state.errors ??= [];
+let TOKEN = process.env.IG_ACCESS_TOKEN || '';
+const LIVE = cfg.enabled === true && !!TOKEN;
+const API = `https://graph.instagram.com/${cfg.apiVersion || 'v24.0'}`;
+const REPO = process.env.GITHUB_REPOSITORY || 'knyqht/chinarnet';
+const now = Date.now();
+const problem = msg => { log('PROBLEM:', msg); state.errors.push({ time: new Date().toISOString(), msg: String(msg).slice(0, 300) }); state.errors = state.errors.slice(-20) };
+
+/* ---------- Instagram API (the key is never printed) ---------- */
+async function ig(method, p, params = {}) {
+  const u = new URL(p.startsWith('http') ? p : API + p);
+  let body;
+  if (method === 'GET') { for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v); u.searchParams.set('access_token', TOKEN) }
+  else body = new URLSearchParams({ ...params, access_token: TOKEN });
+  const r = await fetch(u, { method, body });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(`Instagram ${method} ${p.replace(/\?.*/, '')}: ${(j.error && (j.error.error_user_msg || j.error.message)) || r.status}`);
+  return j;
+}
+async function igAccount() {
+  const me = await ig('GET', '/me', { fields: 'user_id,username,followers_count,media_count' });
+  return { id: me.user_id || me.id, username: me.username, followers: me.followers_count ?? null };
+}
+async function waitReady(container, maxMs) {
+  const end = Date.now() + maxMs;
+  while (Date.now() < end) {
+    const s = await ig('GET', '/' + container, { fields: 'status_code,status' });
+    if (s.status_code === 'FINISHED') return;
+    if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error('Instagram could not process the media: ' + (s.status || s.status_code));
+    await sleep(8000);
+  }
+  throw new Error('Instagram took too long to process the media');
+}
+async function publish(acc, container) {
+  const r = await ig('POST', `/${acc.id}/media_publish`, { creation_id: container });
+  const m = await ig('GET', '/' + r.id, { fields: 'permalink,timestamp,media_type' }).catch(() => ({}));
+  return { mediaId: r.id, permalink: m.permalink || '', mediaType: m.media_type || '' };
+}
+async function postImages(acc, urls, caption) {
+  let container;
+  if (urls.length === 1) container = (await ig('POST', `/${acc.id}/media`, { image_url: urls[0], caption })).id;
+  else {
+    const kids = [];
+    for (const u of urls) { const k = (await ig('POST', `/${acc.id}/media`, { image_url: u, is_carousel_item: 'true' })).id; kids.push(k) }
+    for (const k of kids) await waitReady(k, 120e3);
+    container = (await ig('POST', `/${acc.id}/media`, { media_type: 'CAROUSEL', children: kids.join(','), caption })).id;
+  }
+  await waitReady(container, 180e3);
+  return publish(acc, container);
+}
+async function postReel(acc, file, caption) {
+  const c = await ig('POST', `/${acc.id}/media`, { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', thumb_offset: '6000' });
+  const buf = fs.readFileSync(file);
+  const up = await fetch(c.uri, { method: 'POST', headers: { Authorization: 'OAuth ' + TOKEN, offset: '0', file_size: String(buf.length) }, body: buf });
+  const uj = await up.json().catch(() => ({}));
+  if (!up.ok || uj.success === false) throw new Error('Reel upload failed: ' + ((uj.debug_info && uj.debug_info.message) || up.status));
+  await waitReady(c.id, 600e3);
+  return publish(acc, c.id);
+}
+
+/* ---------- keeping the key fresh (it lasts 60 days) ---------- */
+async function refreshToken() {
+  const last = state.token.refreshedAt ? Date.parse(state.token.refreshedAt) : 0;
+  if (now - last < 7 * 864e5) return;
+  const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(TOKEN)}`);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.access_token) { problem('Could not refresh the Instagram key: ' + ((j.error && j.error.message) || r.status)); return }
+  state.token.refreshedAt = new Date().toISOString();
+  state.token.expiresAt = new Date(now + (j.expires_in || 5184000) * 1000).toISOString();
+  state.token.warning = '';
+  if (j.access_token !== TOKEN) {
+    if (process.env.IG_SECRETS_TOKEN) {
+      try { await saveSecret('IG_ACCESS_TOKEN', j.access_token); TOKEN = j.access_token; log('Saved the renewed Instagram key') }
+      catch (e) { state.token.warning = 'renewed key could not be saved: ' + e.message }
+    } else state.token.warning = 'Instagram gave a renewed key but there is no IG_SECRETS_TOKEN to save it. Renew the key by hand before it expires.';
+    TOKEN = j.access_token;
+  }
+}
+async function saveSecret(name, value) {
+  const sodium = (await import('libsodium-wrappers')).default; await sodium.ready;
+  const gh = async (method, p, body) => {
+    const r = await fetch('https://api.github.com' + p, { method, headers: { Authorization: 'Bearer ' + process.env.IG_SECRETS_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'chinarnet-social', 'X-GitHub-Api-Version': '2022-11-28' }, body: body && JSON.stringify(body) });
+    if (!r.ok) throw new Error('GitHub ' + r.status); return r.status === 204 || r.status === 201 ? {} : r.json();
+  };
+  const pk = await gh('GET', `/repos/${REPO}/actions/secrets/public-key`);
+  const enc = sodium.crypto_box_seal(sodium.from_string(value), sodium.from_base64(pk.key, sodium.base64_variants.ORIGINAL));
+  await gh('PUT', `/repos/${REPO}/actions/secrets/${name}`, { encrypted_value: sodium.to_base64(enc, sodium.base64_variants.ORIGINAL), key_id: pk.key_id });
+}
+
+/* ---------- reach and engagement ---------- */
+async function collect(acc) {
+  const today = L.istDate(now);
+  if (acc.followers != null) { state.followers = state.followers.filter(f => f.d !== today); state.followers.push({ d: today, n: acc.followers }); state.followers = state.followers.slice(-120) }
+  for (const p of state.posts) {
+    if (p.status !== 'published' || !p.mediaId) continue;
+    const age = now - Date.parse(p.time);
+    if (age < 2 * 3600e3 || age > 45 * 864e5) continue;
+    if (p.metricsAt && now - Date.parse(p.metricsAt) < 6 * 3600e3) continue;
+    const want = ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'total_interactions'].concat(p.mediaType === 'REELS' || p.type.endsWith('_reel') ? ['ig_reels_avg_watch_time'] : []);
+    const got = {};
+    const read = j => (j.data || []).forEach(x => { const v = x.total_value ? x.total_value.value : x.values && x.values[0] && x.values[0].value; if (typeof v === 'number') got[x.name] = v });
+    try { read(await ig('GET', `/${p.mediaId}/insights`, { metric: want.join(',') })) }
+    catch { for (const m of want) { try { read(await ig('GET', `/${p.mediaId}/insights`, { metric: m })) } catch { } } }
+    if (Object.keys(got).length) { p.metrics = got; p.metricsAt = new Date().toISOString() }
+  }
+}
+
+/* ---------- pictures from outside: freely licensed place photos, NASA satellite imagery ---------- */
+async function dataUrl(u, type) {
+  const r = await fetch(u, { headers: { 'User-Agent': 'ChinarNet-social/1.0 (https://github.com/knyqht/chinarnet)' } });
+  if (!r.ok) throw new Error('download ' + r.status);
+  const b = Buffer.from(await r.arrayBuffer()); if (b.length < 2000) throw new Error('image too small');
+  return `data:${type || r.headers.get('content-type') || 'image/jpeg'};base64,` + b.toString('base64');
+}
+async function addPictures(it) {
+  if (it.type === 'news_reel' && cfg.photos !== false) {
+    const place = L.findPlace(it.story.title + ' ' + L.lede(it.story), false);
+    if (place) { try { const p = await L.commonsPhoto(place.name, it.key); if (p) { it.photo = { ...p, src: await dataUrl(p.url) }; log('photo:', p.title, p.credit) } } catch (e) { log('no photo:', e.message) } }
+  }
+  if (it.type === 'weather_reel') {
+    const bbox = [29.0, 72.7, 36.8, 78.0];   // south, west, north, east
+    const wms = (layer, fmt, date) => `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&CRS=EPSG:4326&BBOX=${bbox.join(',')}&WIDTH=1100&HEIGHT=1950&FORMAT=${fmt}&TRANSPARENT=TRUE&TIME=${date}`;
+    for (const back of [1, 2, 3]) {   // the newest clear-ish day NASA has
+      const d = L.istDate(now - back * 864e5);
+      try {
+        const tc = await dataUrl(wms('VIIRS_NOAA20_CorrectedReflectance_TrueColor', 'image/jpeg', d), 'image/jpeg');
+        if (tc.length < 60000) continue;
+        const snow = await dataUrl(wms('VIIRS_NOAA20_NDSI_Snow_Cover', 'image/png', it.weather.snowDate || d), 'image/png').catch(() => null);
+        it.sat = { bbox, truecolor: tc, snow, date: d }; log('satellite picture of', d); break;
+      } catch (e) { log('satellite', d, e.message) }
+    }
+  }
+}
+
+/* ---------- drawing posts in Chrome ---------- */
+function staticServer() {
+  const types = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.geojson': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
+  const srv = http.createServer((req, res) => {
+    const p = path.normalize(path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+    if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end() }
+    res.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res);
+  });
+  return new Promise(r => srv.listen(0, '127.0.0.1', () => r(srv)));
+}
+function chromePath() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  for (const c of ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser']) if (fs.existsSync(c)) return c;
+  throw new Error('Chrome not found');
+}
+async function render(it) {
+  const puppeteer = (await import('puppeteer-core')).default;
+  const srv = await staticServer();
+  const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--font-render-hinting=none'] });
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1080, height: 1920 });
+    page.on('pageerror', e => log('page error:', e.message));
+    await page.goto(`http://127.0.0.1:${srv.address().port}/social/render.html`, { waitUntil: 'networkidle0', timeout: 60e3 });
+    await page.evaluate(() => window.R.ready);
+    const dir = path.join(ROOT, 'out/social', it.id); fs.mkdirSync(dir, { recursive: true });
+    const sp = Object.assign(L.spec(it), { photo: it.photo || null, sat: it.sat || null });
+    if (sp.kind === 'reel') {
+      const info = await page.evaluate(s => window.R.reel(s), sp);
+      it.files = [path.join(dir, 'reel.mp4')]; it.cover = path.join(dir, 'cover.jpg');
+      fs.writeFileSync(it.cover, Buffer.from((await page.evaluate(() => window.R.frame(7, .9))).split(',')[1], 'base64'));
+      const pins = await page.evaluate(() => typeof RS !== 'undefined' && RS.pins ? RS.pins.length : 0).catch(() => 0);
+      await encode(page, info, it.files[0], { mood: sp.sound || 'news', pins, seed: parseInt(L.hashStr(it.id), 36) });
+    } else {
+      const urls = await page.evaluate(s => window.R.cards(s), sp);
+      it.files = urls.map((u, i) => { const f = path.join(dir, `${i + 1}.jpg`); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); return f });
+    }
+    // small preview for the drafts page in the repository
+    const first = it.cover || it.files[0];
+    it.thumb = Buffer.from((await page.evaluate((s, w) => window.R.small(s, w), 'data:image/jpeg;base64,' + fs.readFileSync(first).toString('base64'), 360)).split(',')[1], 'base64');
+    log('made', it.type, it.files.length, 'file(s)');
+  } finally { await browser.close(); srv.close() }
+}
+async function encode(page, info, out, snd) {
+  const fps = info.fps, dur = info.duration, frames = Math.round(fps * dur);
+  const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-'];
+  if (cfg.audio !== 'none') {
+    const { soundtrack } = await import('../social/sound.mjs');
+    const wav = path.join(path.dirname(out), 'sound.wav');
+    fs.writeFileSync(wav, soundtrack({ ...snd, duration: dur }));
+    args.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000');
+  } else args.push('-an');
+  args.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(fps), '-shortest', '-movflags', '+faststart', out);
+  await new Promise(async (resolve, reject) => {
+    const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
+    ff.on('error', reject);
+    ff.on('close', code => code === 0 ? resolve() : reject(new Error('ffmpeg exited with ' + code)));
+    try {
+      for (let i = 0; i < frames; i++) {
+        const du = await page.evaluate(t => window.R.frame(t, .92), i / fps);
+        if (!ff.stdin.write(Buffer.from(du.split(',')[1], 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
+      }
+      ff.stdin.end();
+    } catch (e) { ff.kill(); reject(e) }
+  });
+}
+/* ---------- putting images where Instagram can fetch them ---------- */
+function git(...a) { return execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim() }
+async function hostImages(it) {
+  const rel = `social/media/${it.id}`;
+  fs.mkdirSync(path.join(ROOT, rel), { recursive: true });
+  const names = it.files.map((f, i) => { const n = `${i + 1}.jpg`; fs.copyFileSync(f, path.join(ROOT, rel, n)); return n });
+  git('add', rel); git('commit', '-q', '-m', `Instagram images for ${it.id}`);
+  for (let i = 0; ; i++) { try { git('pull', '-q', '--rebase', 'origin', 'main'); git('push', '-q', 'origin', 'HEAD:main'); break } catch (e) { if (i >= 3) throw e; await sleep(4000) } }
+  const sha = git('rev-parse', 'HEAD');
+  const urls = names.map(n => `https://raw.githubusercontent.com/${REPO}/${sha}/${rel}/${n}`);
+  for (const u of urls) { for (let i = 0; i < 20; i++) { const r = await fetch(u, { method: 'HEAD' }); if (r.ok) break; await sleep(3000) } }
+  return urls;
+}
+function pruneMedia() {
+  const dir = path.join(ROOT, 'social/media'); if (!fs.existsSync(dir)) return;
+  const keep = new Date(now + 5.5 * 3600e3 - 3 * 864e5).toISOString().slice(0, 10).replace(/-/g, '');
+  for (const d of fs.readdirSync(dir)) if (d.slice(0, 8) < keep) fs.rmSync(path.join(dir, d), { recursive: true, force: true });
+}
+
+/* ---------- the run ----------
+   --plan : decide whether there is something to post now (fast, no Chrome needed); writes out/social/plan.json
+   --make : make the planned post, save it as a draft, and post it when posting is on */
+const PLAN = path.join(ROOT, 'out/social/plan.json');
+async function main() {
+  fs.mkdirSync(path.join(ROOT, 'out/social'), { recursive: true });
+  if (!arg.make) {
+    log(`Posting is ${LIVE ? 'ON' : 'OFF (drafts only)'}${TOKEN ? '' : ', no Instagram key set'}.`);
+    if (TOKEN) { try { await refreshToken(); const acc = await igAccount(); log('Account @' + acc.username, acc.followers, 'followers'); await collect(acc) } catch (e) { problem(e.message) } }
+    const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {});
+    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force: arg.type && arg.type !== true ? arg.type : '' });
+    if (note) log(note);
+    const stamp = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 16).replace(/[-:T]/g, '');
+    items.forEach(it => { it.id = `${stamp}-${it.type}` });
+    fs.writeFileSync(PLAN, JSON.stringify(items));
+    if (items.length) log('Planned:', items.map(i => i.type).join(', '));
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `make=${items.length ? 1 : 0}\n`);
+    return save();
+  }
+  const items = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
+  for (const it of items) {
+    await addPictures(it);
+    it.caption = L.caption(it, cfg);
+    await render(it);
+    const rec = { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft' };
+    // preview and caption kept in the repository (social/drafts); full files in the run's download
+    const dd = path.join(ROOT, 'social/drafts'); fs.mkdirSync(dd, { recursive: true });
+    fs.writeFileSync(path.join(dd, it.id + '.jpg'), it.thumb);
+    if (LIVE) {
+      try {
+        const acc = await igAccount(); rec.followersAtPost = acc.followers || 0;
+        const res = it.type.endsWith('_reel') ? await postReel(acc, it.files[0], it.caption) : await postImages(acc, await hostImages(it), it.caption);
+        Object.assign(rec, res, { status: 'published' }); log('posted', it.type, res.permalink);
+      } catch (e) { rec.status = 'failed'; problem(`${it.type}: ${e.message}`) }
+    }
+    if (rec.status !== 'failed') L.markUsed(state, it);
+    state.posts.push(rec);
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${it.type} (${rec.status})\n\n\`\`\`\n${it.caption}\n\`\`\`\n\n`);
+  }
+  save();
+}
+function save() {
+  state.posts = state.posts.slice(-400);
+  state.live = LIVE; delete state.lastRun;
+  pruneMedia(); writeDrafts();
+  writeJSON('social/state.json', state);
+  fs.writeFileSync(path.join(ROOT, 'social/report.md'), L.report(state, now));
+  log('done');
+}
+function writeDrafts() {
+  const dd = path.join(ROOT, 'social/drafts'); fs.mkdirSync(dd, { recursive: true });
+  const recent = state.posts.filter(p => p.status !== 'failed').slice(-20).reverse();
+  const keep = new Set(recent.map(p => p.id + '.jpg'));
+  for (const f of fs.readdirSync(dd)) if (f.endsWith('.jpg') && !keep.has(f)) fs.rmSync(path.join(dd, f));
+  const md = ['# Latest Instagram posts and drafts', '', LIVE ? 'Posting is ON.' : 'Posting is OFF: nothing is posted. The full images and videos are in the "instagram-drafts" download on each run of the "Instagram posts" workflow (Actions tab).', ''];
+  for (const p of recent) {
+    md.push(`## ${L.istDate(p.time)} ${new Date(Date.parse(p.time) + 5.5 * 3600e3).toISOString().slice(11, 16)} \u00b7 ${p.type.replace('_', ' ')} \u00b7 ${p.status}${p.permalink ? ` \u00b7 [open](${p.permalink})` : ''}`, '');
+    if (fs.existsSync(path.join(dd, p.id + '.jpg'))) md.push(`![](${p.id}.jpg)`, '');
+    md.push('```', p.caption || '', '```', '');
+  }
+  fs.writeFileSync(path.join(dd, 'README.md'), md.join('\n'));
+}
+main().catch(e => { problem(e.message); try { writeJSON('social/state.json', state) } catch { } console.error(e); process.exit(1) });

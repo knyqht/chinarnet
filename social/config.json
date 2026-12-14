@@ -1,0 +1,17 @@
+{
+ "enabled": false,
+ "note": "Posting is OFF until the owner says start. Then set enabled to true and add the IG_ACCESS_TOKEN secret (see social/README.md).",
+ "handle": "",
+ "apiVersion": "v24.0",
+ "audio": "sfx",
+ "photos": true,
+ "pacing": {
+  "maxPerDay": 8,
+  "minGapMinutes": 75,
+  "quietFrom": 23,
+  "quietTo": 7,
+  "minStoryScore": 85,
+  "perType": { "exam_alert": 4, "news_reel": 4, "weather_reel": 1, "ca_carousel": 1, "idea_card": 1, "weekly_roundup": 1 }
+ },
+ "hashtags": ["#JammuKashmir", "#KashmirNews", "#JKSSB", "#JKPSC", "#KashmirCurrentAffairs"]
+}

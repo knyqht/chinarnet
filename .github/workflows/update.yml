@@ -39,5 +39,7 @@ jobs:
           git add data.json logos
           if [ -f push-sent.json ]; then git add push-sent.json; fi
           if [ -f ca-archive.json ]; then git add ca-archive.json; fi
-          git diff --staged --quiet || git commit -m "Update data"
-          git push
+          git diff --staged --quiet && exit 0
+          git commit -m "Update data"
+          for i in 1 2 3 4; do git push && exit 0; sleep 5; git pull -q --rebase origin main; done
+          exit 1
