@@ -244,7 +244,8 @@ async function render(it) {
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1080, height: 1920 });
-    page.on('pageerror', e => log('page error:', e.message));
+    const pageErrors = [];
+    page.on('pageerror', e => { log('page error:', e.message); pageErrors.push('drawing error: ' + e.message) });
     await page.goto(`http://127.0.0.1:${srv.address().port}/social/render.html`, { waitUntil: 'networkidle0', timeout: 60e3 });
     await page.evaluate(() => window.R.ready);
     const dir = path.join(ROOT, 'out/social', it.id); fs.mkdirSync(dir, { recursive: true });
@@ -262,6 +263,8 @@ async function render(it) {
     // small preview for the drafts page in the repository
     const first = it.cover || it.files[0];
     it.thumb = Buffer.from((await page.evaluate((s, w) => window.R.small(s, w), 'data:image/jpeg;base64,' + fs.readFileSync(first).toString('base64'), 360)).split(',')[1], 'base64');
+    // what the drawing itself found wrong (text that does not fit, a photo that did not load)
+    it.problems = [...pageErrors, ...(await page.evaluate(() => window.R.problems || []))];
     log('made', it.type, it.files.length, 'file(s)');
   } finally { await browser.close(); srv.close() }
 }
@@ -337,7 +340,12 @@ async function main() {
     // preview and caption kept in the repository (social/drafts); full files in the run's download
     const dd = path.join(ROOT, 'social/drafts'); fs.mkdirSync(dd, { recursive: true });
     fs.writeFileSync(path.join(dd, it.id + '.jpg'), it.thumb);
-    if (LIVE) {
+    // checks before posting: anything wrong holds the post (kept as a draft with the reasons), nothing goes out
+    const issues = [...new Set([...(it.problems || []), ...L.check(it, it.caption, state, now)])];
+    if (issues.length) {
+      rec.status = 'held'; rec.held = issues;
+      problem(`${it.type} held back, not posted: ${issues.join('; ')}`);
+    } else if (LIVE) {
       try {
         const acc = await igAccount(); rec.followersAtPost = acc.followers || 0;
         const res = it.type.endsWith('_reel') ? await postReel(acc, it.files[0], it.caption) : await postImages(acc, await hostImages(it), it.caption);
@@ -345,7 +353,7 @@ async function main() {
       } catch (e) { rec.status = 'failed'; problem(`${it.type}: ${e.message}`) }
     }
     // the same reel as a YouTube Short (a YouTube failure never stops the Instagram post)
-    if (YT_ON && it.type.endsWith('_reel')) {
+    if (YT_ON && it.type.endsWith('_reel') && rec.status !== 'held') {
       if (ytUploadsToday() >= (YTC.maxPerDay || 5)) log('YouTube: daily limit reached, skipped');
       else try { rec.youtube = await postShort(it, it.files[0]); log('YouTube', rec.youtube.privacy, rec.youtube.url) } catch (e) { problem(`youtube ${it.type}: ${e.message}`) }
     }
@@ -372,6 +380,7 @@ function writeDrafts() {
   for (const p of recent) {
     md.push(`## ${L.istDate(p.time)} ${new Date(Date.parse(p.time) + 5.5 * 3600e3).toISOString().slice(11, 16)} \u00b7 ${p.type.replace('_', ' ')} \u00b7 ${p.status}${p.permalink ? ` \u00b7 [open](${p.permalink})` : ''}`, '');
     if (fs.existsSync(path.join(dd, p.id + '.jpg'))) md.push(`![](${p.id}.jpg)`, '');
+    if (p.held) md.push('**Held back, not posted:**', '', ...p.held.map(h => '- ' + h), '');
     md.push('```', p.caption || '', '```', '');
   }
   fs.writeFileSync(path.join(dd, 'README.md'), md.join('\n'));
