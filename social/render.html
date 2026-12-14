@@ -69,6 +69,8 @@ function makeMap(Wc,Hc,K,place,cx,cy,PK=PXKM){
 let LOGO,ICON,PLACES=[];
 const img=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error('image '+src));i.src=src});
 const R=window.R={};
+// problems found while drawing (text that does not fit, a photo that will not load): the robot holds the post if any
+R.problems=[];R.issue=m=>{if(!R.problems.includes(m))R.problems.push(m)};
 R.ready=(async()=>{
   await Promise.all(['300','400','500','600','700','800'].map(w=>document.fonts.load(w+' 40px Poppins')).concat(document.fonts.load('700 40px "Space Grotesk"')));
   LOGO=await img('../icons/logo.svg?v=5');ICON=await img('../icons/icon-512.png?v=6');
@@ -80,14 +82,19 @@ R.ready=(async()=>{
 /* ---------- text helpers ---------- */
 function spaced(t,x,y,sp,align){let w=0;for(const ch of t)w+=g.measureText(ch).width+sp;w-=sp;let cx=align==='right'?x-w:align==='center'?x-w/2:x;for(const ch of t){g.fillText(ch,cx,y);cx+=g.measureText(ch).width+sp}return w}
 function layout(rs,maxW){ // rs: [{t,font,color}] -> lines of placed words
-  const words=[];rs.forEach(r=>String(r.t).split(/(\s+)/).forEach(w=>{if(w)words.push({w,font:r.font,color:r.color})}));
+  const words=[];rs.forEach(r=>String(r.t).split(/(\s+)/).forEach(w=>{if(!w)return;g.font=r.font;
+    // a word too wide for the line ("Udhampur-Srinagar-Baramulla") may break after its hyphens
+    if(!/^\s+$/.test(w)&&g.measureText(w).width>maxW&&/[-–]/.test(w))w.split(/(?<=[-–])/).forEach(p=>words.push({w:p,font:r.font,color:r.color}));
+    else words.push({w,font:r.font,color:r.color})}));
   const lines=[[]];let cw=0;
   for(const wd of words){g.font=wd.font;const ww=g.measureText(wd.w).width;const sp=/^\s+$/.test(wd.w);
     if(sp){if(cw>0){lines[lines.length-1].push(Object.assign({ww},wd));cw+=ww}continue}
     if(cw+ww>maxW&&cw>0){const l=lines[lines.length-1];while(l.length&&/^\s+$/.test(l[l.length-1].w))l.pop();lines.push([]);cw=0}
     lines[lines.length-1].push(Object.assign({ww},wd));cw+=ww}
+  lines.over=lines.filter(l=>l.reduce((a,b)=>a+b.ww,0)>maxW+1).map(l=>l.map(x=>x.w).join('').trim());
   return lines;
 }
+function fits(L){(L.over||[]).forEach(t=>R.issue(`text runs off the edge: "${t}"`));return L}   // called on the layout that is drawn
 function drawWords(line,x,y,alpha=1){let cx=x;g.globalAlpha*=alpha;for(const it of line){g.font=it.font;g.fillStyle=it.color;g.fillText(it.w,cx,y);cx+=it.ww}g.globalAlpha=1}
 function headRuns(title,hi,size){ // light words before the gold word, gold word, then bold
   const w=title.split(' ');const light=hi>=1&&hi<=5?w.slice(0,hi).join(' '):'';const rest=hi>=0?w.slice(hi+1).join(' '):(hi<0?title:'');
@@ -96,9 +103,9 @@ function headRuns(title,hi,size){ // light words before the gold word, gold word
   if(rest&&hi>=0)rs.push({t:rest,font:`700 ${size}px Poppins`,color:'#fff'});else if(hi<0)rs.push({t:title,font:`700 ${size}px Poppins`,color:'#fff'});
   return rs;
 }
-function fitHead(title,hi,maxW,maxLines,sizes){for(const s of sizes){const L=layout(headRuns(title,hi,s),maxW);if(L.length<=maxLines||s===sizes[sizes.length-1])return{lines:L,size:s,lh:Math.round(s*1.15)}}}
+function fitHead(title,hi,maxW,maxLines,sizes){for(const s of sizes){const L=layout(headRuns(title,hi,s),maxW);if(L.length<=maxLines||s===sizes[sizes.length-1]){if(L.length>maxLines)R.issue(`headline needs ${L.length} lines, room for ${maxLines}: "${title}"`);return{lines:fits(L),size:s,lh:Math.round(s*1.15)}}}}
 function fitBody(label,text,maxW,maxLines,size){let w=String(text||'').split(' ');
-  for(;;){const L=layout([{t:label,font:`600 ${size}px Poppins`,color:GOLD},{t:w.join(' ')+(w.length<String(text).split(' ').length?'…':''),font:`400 ${size}px Poppins`,color:'#c3c8d1'}],maxW);if(L.length<=maxLines||w.length<4)return L;w=w.slice(0,-1)}}
+  for(;;){const L=layout([{t:label,font:`600 ${size}px Poppins`,color:GOLD},{t:w.join(' ')+(w.length<String(text).split(' ').length?'…':''),font:`400 ${size}px Poppins`,color:'#c3c8d1'}],maxW);if(L.length<=maxLines||w.length<4)return fits(L);w=w.slice(0,-1)}}
 
 /* ---------- shared pieces ---------- */
 function brand(alpha,W,y=250,size=50){   // reels: below Instagram's top bar; cards pass their own y
@@ -161,7 +168,7 @@ let RS=null,RM=null;const RW=1080,RH=1920,SX=540,SY=640;
 const JK={name:'J&K',lon:75.35,lat:33.95},WY=700,WPK=2.25;
 R.reel=async spec=>{RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   RM=wx?makeMap(RW,RH,1,JK,SX,WY,WPK):makeMap(RW,RH,1.25,spec.place,SX,SY);
-  RS.ph=spec.photo&&spec.photo.src?await img(spec.photo.src).catch(()=>null):null;
+  RS.ph=spec.photo&&spec.photo.src?await img(spec.photo.src).catch(()=>null):null;if(spec.photo&&!RS.ph)R.issue('the place photo did not load');
   RS.satL=wx&&spec.sat?await satLayer(spec.sat).catch(()=>null):null;
   const head=fitHead(spec.title,spec.hi,850,4,[64,58,52,46]);const body=spec.body?fitBody(spec.label,spec.body,850,wx?7:6,30):[];   // 850px wide: clear of the like/comment buttons
   const total=44+30+head.lines.length*head.lh+30+body.length*44+44+24;const top=Math.max(760,RH-430-total);   // ends 430px above the bottom: clear of the username, caption and comment bar
@@ -251,7 +258,7 @@ function reelScene(t){
 const CW=1080,CH=1350;
 R.cards=async spec=>{cv.width=CW;cv.height=CH;const out=[];const n=spec.slides.length;
   // story photos (freely licensed place photos) are loaded first, then every slide is drawn
-  for(const s of spec.slides)s.img=s.photo&&s.photo.src?await img(s.photo.src).catch(()=>null):null;
+  for(const s of spec.slides){s.img=s.photo&&s.photo.src?await img(s.photo.src).catch(()=>null):null;if(s.photo&&!s.img)R.issue('a story photo did not load: '+(s.photo.title||''))}
   spec.slides.forEach((s,i)=>{drawCard(s,i,n,spec);out.push(cv.toDataURL('image/jpeg',.92))});return out};
 // a story slide's photo: fills the top, fades into the dark text area, with the place tag and a one-line credit
 function cardPhoto(s){
@@ -279,7 +286,7 @@ function drawCard(s,i,n,spec){
     let y=760;redTag(s.tag,80,y);
     g.font='300 74px Poppins';g.fillStyle='#fff';g.fillText(s.light,80,y+130);
     g.font='700 80px Poppins';g.fillStyle=GOLD;g.fillText(s.bold,80,y+222);
-    layout([{t:s.sub,font:'400 32px Poppins',color:'#c3c8d1'}],900).forEach((l,j)=>drawWords(l,80,y+300+j*46));
+    fits(layout([{t:s.sub,font:'400 32px Poppins',color:'#c3c8d1'}],900)).forEach((l,j)=>drawWords(l,80,y+300+j*46));
     footNote();
   }else if(s.k==='story'){
     if(s.img)cardPhoto(s);
@@ -294,8 +301,8 @@ function drawCard(s,i,n,spec){
     cardBase(spec.place,470,.9,false);
     const p=clamp(1),cx=CW/2,cy=470;closing(cx,cy,1,1);g.save();g.beginPath();g.roundRect(cx-110,cy-110,220,220,48);g.clip();g.drawImage(ICON,cx-110,cy-110,220,220);g.restore();
     g.textAlign='center';g.font='700 56px "Space Grotesk"';g.fillStyle='#fff';
-    layout([{t:s.title,font:'700 56px "Space Grotesk"',color:'#fff'}],900).forEach((l,j)=>{const w=l.reduce((a,b)=>a+b.ww,0);g.textAlign='left';drawWords(l,cx-w/2,720+j*66)});
-    const L2=layout([{t:s.sub,font:'400 32px Poppins',color:'#c3c8d1'}],860);L2.forEach((l,j)=>{const w=l.reduce((a,b)=>a+b.ww,0);drawWords(l,cx-w/2,900+j*46)});
+    fits(layout([{t:s.title,font:'700 56px "Space Grotesk"',color:'#fff'}],900)).forEach((l,j)=>{const w=l.reduce((a,b)=>a+b.ww,0);g.textAlign='left';drawWords(l,cx-w/2,720+j*66)});
+    const L2=fits(layout([{t:s.sub,font:'400 32px Poppins',color:'#c3c8d1'}],860));L2.forEach((l,j)=>{const w=l.reduce((a,b)=>a+b.ww,0);drawWords(l,cx-w/2,900+j*46)});
     g.font='700 30px Poppins';g.fillStyle=GOLD;spaced('FOLLOW FOR DAILY UPDATES',cx,1120,5,'center');
     g.font='600 22px Poppins';g.fillStyle='rgba(230,233,238,.75)';spaced('WEBSITE & APP LAUNCHING SOON',cx,1170,4,'center');
   }else if(s.k==='idea'){
@@ -311,7 +318,7 @@ function drawCard(s,i,n,spec){
     let y=640;redTag(s.tag,80,y);
     g.font='800 96px "Space Grotesk"';g.fillStyle=GOLD;g.fillText(s.org,80,y+140);
     g.font='700 40px Poppins';g.fillStyle='#fff';spaced(s.label,80,y+200,4,'left');
-    const T=layout([{t:s.title,font:'400 34px Poppins',color:'#d3d7de'}],920);T.slice(0,6).forEach((l,j)=>drawWords(l,80,y+270+j*48));
+    const T=fits(layout([{t:s.title,font:'400 34px Poppins',color:'#d3d7de'}],920));T.slice(0,6).forEach((l,j)=>drawWords(l,80,y+270+j*48));
     const yy=y+270+Math.min(6,T.length)*48+30;g.font='600 26px Poppins';g.fillStyle=GOLD;spaced(`DATED ${s.date.toUpperCase()}${s.src?'  ·  OFFICIAL NOTICE: '+s.src.toUpperCase():''}`,80,yy,3,'left');
     footNote();
   }

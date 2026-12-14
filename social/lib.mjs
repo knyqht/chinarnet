@@ -168,7 +168,7 @@ export function plan({ data, ca, state, config, now, force }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
   const today = istDate(now), h = istHour(now), dow = istDow(now);
-  const posts = (state.posts || []).filter(p => p.status === 'published' || p.status === 'draft');
+  const posts = (state.posts || []).filter(p => p.status === 'published' || p.status === 'draft' || p.status === 'held');   // a held post still uses its turn, so it is not remade every run
   const todays = posts.filter(p => istDate(p.time) === today);
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
@@ -293,6 +293,51 @@ export function caption(item, config) {
   return (c + '\n\n' + tags).slice(0, 2150);
 }
 
+/* ---------- checks before posting: any problem found holds the post back ---------- */
+export function check(item, caption, state = {}, now = Date.now()) {
+  const out = [], sp = spec(item) || {};
+  const texts = [];   // every piece of text that appears on the slides or video
+  if (sp.title) texts.push(sp.title); if (sp.body) texts.push(sp.body);
+  for (const s of sp.slides || []) for (const k of ['title', 'body', 'sub', 'meta']) if (s[k]) texts.push(String(s[k]));
+  const all = texts.concat(caption);
+  // our own links, and "link in bio", are never posted
+  if (/knyqht|github|link in bio|https?:\/\/|www\./i.test(caption)) out.push('caption has a link or "link in bio"');
+  for (const t of all) {
+    if (/&(amp|quot|apos|nbsp|lt|gt|#\d+|#x[0-9a-f]+);/i.test(t)) out.push(`leftover code in text: "${t.slice(0, 80)}"`);
+    if (/�|â€|Ã[\u0080-¿]/.test(t)) out.push(`broken characters in text: "${t.slice(0, 80)}"`);
+  }
+  const titles = sp.slides ? sp.slides.filter(s => s.k === 'story').map(s => s.title) : sp.title ? [sp.title] : [];
+  for (const t of titles) {   // headlines only: summaries are cut to length and may stop inside a quote
+    if ((t.match(/["“”]/g) || []).length % 2) out.push(`unpaired quote mark: "${t}"`);
+    if ((t.match(/\(/g) || []).length !== (t.match(/\)/g) || []).length) out.push(`unpaired bracket: "${t}"`);
+  }
+  for (const t of titles) if (t.replace(/[^a-z]/gi, '').length < 15) out.push(`headline too short: "${t}"`);
+  // a summary that only repeats its headline
+  if (sp.title && sp.body && overlap(sp.body, sp.title) >= 0.75) out.push('the summary repeats the headline');
+  for (const s of sp.slides || []) if (s.k === 'story' && s.body && overlap(s.body, s.title) >= 0.75) out.push(`slide ${s.no}: summary repeats the headline`);
+  // the same story twice in one carousel
+  for (let i = 0; i < titles.length; i++) for (let j = i + 1; j < titles.length; j++)
+    if (overlap(titles[i], titles[j]) >= 0.6) out.push(`stories ${i + 1} and ${j + 1} look like the same news`);
+  if ((item.type === 'ca_carousel' || item.type === 'weekly_roundup') && titles.length < 3) out.push('fewer than 3 stories');
+  // a place label or photo must match a place the headline names
+  for (const s of sp.slides || []) if (s.placeName && !new RegExp('\\b' + s.placeName + '\\b', 'i').test(s.title)) out.push(`slide ${s.no}: tagged ${s.placeName}, which the headline does not name`);
+  if (item.type === 'news_reel' && item.photo && sp.place && !new RegExp('\\b' + sp.place.name + '\\b', 'i').test(sp.title + ' ' + lede(item.story))) out.push(`photo of ${sp.place.name}, which the story does not name`);
+  // photo credits (the licences require them)
+  const photos = [item.photo, ...(item.photos || [])].filter(Boolean);
+  for (const p of photos) { const who = String(p.credit || '').replace(/^Photo: /, '').split(',')[0].trim(); if (!who || !caption.includes(who)) out.push('a photo is missing its credit in the caption') }
+  // caption size: Instagram allows 2,200 characters and 30 hashtags
+  if (caption.length >= 2150) out.push('caption was cut short');
+  if ((caption.match(/#\w/g) || []).length > 30) out.push('more than 30 hashtags');
+  // weather numbers that cannot be right
+  for (const p of (item.weather && item.weather.pins) || []) if (!(p.min > -45 && p.min < 50)) out.push(`odd temperature for ${p.name}: ${p.min}`);
+  // a news story already posted in the last 7 days under a near-identical headline
+  if (item.type === 'news_reel') for (const p of state.posts || []) {
+    if (p.status !== 'published' || now - Date.parse(p.time) > 7 * 864e5 || !p.title) continue;
+    if (overlap(cleanTitle(p.title), sp.title) >= 0.8) { out.push(`already posted: "${p.title}"`); break }
+  }
+  return [...new Set(out)];
+}
+
 /* ---------- freely licensed photos (Wikimedia Commons), only with a licence that allows reuse ---------- */
 const OK_LICENCE = /^(cc0|public domain|pd|cc by(-sa)? \d(\.\d)?)/i;
 export async function commonsPhoto(placeName, seed = '', fetchFn = fetch, ua = 'ChinarNet-social/1.0 (https://github.com/knyqht/chinarnet)') {
@@ -350,6 +395,8 @@ export function report(state, now) {
   } else L.push('No posts yet.');
   const Y = (state.posts || []).filter(p => p.youtube && p.youtube.id).slice(-20).reverse();
   if (Y.length) { L.push('', '## YouTube Shorts', '', '| Date | Type | Status | Views | Likes | Comments | Link |', '|---|---|---|---|---|---|---|'); Y.forEach(p => { const y = p.youtube; L.push(`| ${istDate(p.time)} | ${p.type.replace('_', ' ')} | ${y.privacy || ''} | ${y.views ?? ''} | ${y.likes ?? ''} | ${y.comments ?? ''} | [open](${y.url}) |`) }) }
+  const Hd = (state.posts || []).filter(p => p.status === 'held').slice(-10).reverse();   // caught by the checks before posting
+  if (Hd.length) { L.push('', '## Held back by the checks (not posted)', ''); Hd.forEach(p => L.push(`- ${istDate(p.time)} ${new Date(Date.parse(p.time) + IST).toISOString().slice(11, 16)} · ${p.type.replace('_', ' ')}: ${(p.held || []).join('; ')}`)) }
   if (D.length) { L.push('', '## Recent drafts (not posted)', ''); D.forEach(p => L.push(`- ${istDate(p.time)} ${new Date(Date.parse(p.time) + IST).toISOString().slice(11, 16)} · ${p.type.replace('_', ' ')}${p.title ? ': ' + cleanTitle(p.title) : ''}`)) }
   if ((state.errors || []).length) { L.push('', '## Recent problems', ''); state.errors.slice(-5).reverse().forEach(e => L.push(`- ${e.time.slice(0, 16)}: ${e.msg}`)) }
   return L.join('\n') + '\n';
