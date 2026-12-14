@@ -48,6 +48,9 @@ Until then each post is only a draft: a preview and the caption in `social/draft
    Add the ChinarNet Instagram account, allow `instagram_business_basic`, `instagram_business_content_publish`
    and `instagram_business_manage_insights`, and generate an access token.
 3. In GitHub: Settings → Secrets and variables → Actions → New repository secret, named `IG_ACCESS_TOKEN`, holding that token.
+   Newer Meta apps use "Unified login": create a configuration with a **system-user access token** (never expires) and the
+   permissions `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, then generate the token from it.
+   Put the Instagram account id shown on that page in `config.json` → `igUserId`. Instagram-login keys (starting "IG") also work.
 4. Optional, so the token renews itself before its 60 days run out: a fine-grained GitHub token limited to this repository with
    **Secrets: Read and write**, saved as the secret `IG_SECRETS_TOKEN`. Without it, `social/report.md` warns before the token expires.
 5. Set `"enabled": true` in `social/config.json` (and the account name in `"handle"`).

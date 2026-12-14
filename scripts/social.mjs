@@ -27,7 +27,10 @@ state.posts ??= []; state.used ??= {}; for (const k of ['stories', 'exams', 'ide
 state.token ??= {}; state.followers ??= []; state.errors ??= [];
 let TOKEN = process.env.IG_ACCESS_TOKEN || '';
 const LIVE = cfg.enabled === true && !!TOKEN;
-const API = `https://graph.instagram.com/${cfg.apiVersion || 'v24.0'}`;
+// Two kinds of key work: an Instagram-login key (starts "IG", lasts 60 days, renewed here) goes to graph.instagram.com;
+// a system-user key from Facebook Login for Business (never expires) goes to graph.facebook.com with the account id in config.igUserId.
+const IG_LOGIN = TOKEN.startsWith('IG');
+const API = `https://graph.${IG_LOGIN ? 'instagram' : 'facebook'}.com/${cfg.apiVersion || 'v24.0'}`;
 const REPO = process.env.GITHUB_REPOSITORY || 'knyqht/chinarnet';
 const now = Date.now();
 const problem = msg => { log('PROBLEM:', msg); state.errors.push({ time: new Date().toISOString(), msg: String(msg).slice(0, 300) }); state.errors = state.errors.slice(-20) };
@@ -44,8 +47,10 @@ async function ig(method, p, params = {}) {
   return j;
 }
 async function igAccount() {
-  const me = await ig('GET', '/me', { fields: 'user_id,username,followers_count,media_count' });
-  return { id: me.user_id || me.id, username: me.username, followers: me.followers_count ?? null };
+  if (!IG_LOGIN && !cfg.igUserId) throw new Error('config.igUserId is missing (needed with a system-user key)');
+  const me = IG_LOGIN ? await ig('GET', '/me', { fields: 'user_id,username,followers_count,media_count' })
+    : await ig('GET', '/' + cfg.igUserId, { fields: 'id,username,followers_count,media_count' });
+  return { id: IG_LOGIN ? (me.user_id || me.id) : cfg.igUserId, username: me.username, followers: me.followers_count ?? null };
 }
 async function waitReady(container, maxMs) {
   const end = Date.now() + maxMs;
@@ -77,7 +82,8 @@ async function postImages(acc, urls, caption) {
 async function postReel(acc, file, caption) {
   const c = await ig('POST', `/${acc.id}/media`, { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', thumb_offset: '6000' });
   const buf = fs.readFileSync(file);
-  const up = await fetch(c.uri, { method: 'POST', headers: { Authorization: 'OAuth ' + TOKEN, offset: '0', file_size: String(buf.length) }, body: buf });
+  const uri = c.uri || `https://rupload.facebook.com/ig-api-upload/${cfg.apiVersion || 'v24.0'}/${c.id}`;
+  const up = await fetch(uri, { method: 'POST', headers: { Authorization: 'OAuth ' + TOKEN, offset: '0', file_size: String(buf.length) }, body: buf });
   const uj = await up.json().catch(() => ({}));
   if (!up.ok || uj.success === false) throw new Error('Reel upload failed: ' + ((uj.debug_info && uj.debug_info.message) || up.status));
   await waitReady(c.id, 600e3);
@@ -86,6 +92,7 @@ async function postReel(acc, file, caption) {
 
 /* ---------- keeping the key fresh (it lasts 60 days) ---------- */
 async function refreshToken() {
+  if (!IG_LOGIN) { state.token = { kind: 'system-user', expiresAt: 'never' }; return }   // never expires: nothing to renew
   const last = state.token.refreshedAt ? Date.parse(state.token.refreshedAt) : 0;
   if (now - last < 7 * 864e5) return;
   const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(TOKEN)}`);

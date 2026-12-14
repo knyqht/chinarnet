@@ -1,7 +1,8 @@
 {
  "enabled": false,
  "note": "Posting is OFF until the owner says start. Then set enabled to true and add the IG_ACCESS_TOKEN secret (see social/README.md).",
- "handle": "",
+ "handle": "chinarnet",
+ "igUserId": "17841477519775291",
  "apiVersion": "v24.0",
  "audio": "sfx",
  "photos": true,
