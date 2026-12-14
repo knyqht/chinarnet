@@ -1019,7 +1019,7 @@ function renderRight(){
       <div class="stat"><span class="ava" style="--cc:${cc('roads')};width:36px;height:36px">${ic('roads')}</span><div><b>${d.roads.filter(r=>r.status==='open').length} open · ${d.roads.filter(r=>r.status==='closed').length} closed</b><small>Main roads</small></div></div>
       <div class="stat"><span class="ava" style="--cc:${cc('news')};width:36px;height:36px">${ic('news')}</span><div><b>${d.stats.fetched} reports → ${d.stats.stories} stories</b><small>${d.stats.duplicates} duplicates merged, ${d.stats.held} held back</small></div></div></div>
     ${R.length?`<div><div class="rh"><span>Latest official reports</span><a href="#/reports" style="color:var(--link)">All</a></div>${R.map(repRow).join('')}</div>`:''}
-    <p class="foot">Labels: Official = government source · Confirmed = 2+ trusted outlets · One source = one trusted outlet. Security reports from a single unofficial source are held back. Photos belong to the publishers credited. Map: Esri, NASA GIBS, OpenStreetMap. Weather: Open-Meteo.</p>`;
+    <p class="foot">Labels: Official = government source · Confirmed = 2+ trusted outlets · One source = one trusted outlet. Security reports from a single unofficial source are held back. Photos belong to the publishers credited. Map: Esri, NASA GIBS, OpenStreetMap. Weather: Open-Meteo.<br><a href="terms.html" style="color:inherit">Terms of Service</a> · <a href="privacy.html" style="color:inherit">Privacy Policy</a></p>`;
 }
 
 /* ---------- today's brief: the most important stories in a few lines ---------- */
