@@ -33,8 +33,16 @@ const wordSet = t => new Set(clean(t).toLowerCase().match(/[a-z0-9]{4,}/g) || []
 function overlap(a, b) { const A = wordSet(a), B = wordSet(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.min(A.size, B.size) }
 export function findPlace(text, fallback = true) {
   const t = String(text || '').replace(/Jammu\s*(and|&|-)\s*Kashmir/gi, ' ');
-  for (const p of PLACES) if (new RegExp('\\b' + p.name + '\\b', 'i').test(t)) return p;
-  return fallback ? PLACES[0] : null;
+  // Road names like "Srinagar-Leh" or "Jammu–Srinagar" say where a road runs, not where the story is: look past them first.
+  const roads = /\b[A-Z][a-z]+(\s*[-–]\s*[A-Z][a-z]+)+\b/g;
+  const first = s => { let best = null, at = Infinity; for (const p of PLACES) { const m = new RegExp('\\b' + p.name + '\\b', 'i').exec(s); if (m && m.index < at) { best = p; at = m.index } } return best };
+  return first(t.replace(roads, ' ')) || first(t) || (fallback ? PLACES[0] : null);
+}
+// The source's summary, unless it only repeats the headline.
+export function summary(s) {
+  const l = lede(s); if (!l) return '';
+  const A = wordSet(l), B = wordSet(s.title); let n = 0; for (const w of A) if (B.has(w)) n++;
+  return A.size && n / A.size >= 0.75 ? '' : l;
 }
 /** Which word of a headline to print in gold: a number if there is one, else the most telling word. */
 export function highlightIndex(title) {
@@ -208,7 +216,7 @@ export function spec(item) {
     const n = (s.sources || []).length;
     return {
       kind: 'reel', place, intro: s.sensitive ? 'ALERT' : 'TODAY', tag: s.sensitive ? 'BREAKING · J&K' : 'TODAY IN J&K', title: t, hi: highlightIndex(t),
-      label: 'WHAT HAPPENED: ', body: words(lede(s) || t, 34),
+      label: 'WHAT HAPPENED: ', body: words(summary(s), 34),
       foot: (s.label === 'official' ? 'OFFICIAL SOURCE' : `CONFIRMED BY ${n} REPORTS`) + ' · ' + shortDay(istDate(s.first)).toUpperCase(),
       photo: item.photo || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news'
     };
@@ -249,7 +257,7 @@ export function caption(item, config) {
   const credit = item.photo ? `\n\n📷 ${item.photo.credit}` : '';
   let c = '';
   if (item.type === 'news_reel') {
-    const s = item.story, n = (s.sources || []).length, l = lede(s);
+    const s = item.story, n = (s.sources || []).length, l = summary(s);
     const hook = s.sensitive ? pickOne(['⚠️ Developing in J&K', 'Breaking from J&K']) : pickOne(['Today in J&K 👇', 'J&K news you should know 👇', 'Note this one for your exam prep 📝']);
     c = `${hook}\n\n${cleanTitle(s.title)}\n\n${l ? words(l, 45) + '\n\n' : ''}Source: ${sourcesLine(s)}.${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
   } else if (item.type === 'weather_reel') {
