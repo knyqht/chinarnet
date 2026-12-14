@@ -3,6 +3,8 @@
 Updated 2026-12-14. Made automatically by scripts/social.mjs.
 
 **Posting:** OFF (drafts only)
+**Followers:** 1 (+0 in 7 days)
+**Instagram key valid until:** never
 
 ## What works best
 
