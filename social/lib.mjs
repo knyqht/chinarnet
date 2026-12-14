@@ -20,30 +20,30 @@ const MATTERS = /recruit|vacanc|\bposts?\b.*(advertis|notif|fill)|exam|result|an
 const ALWAYS = new Set(['weather', 'roads', 'education', 'employment']);
 export const matters = s => !TRIVIAL.test(s.title) && (ALWAYS.has(s.cat) || MATTERS.test(s.title + ' ' + lede(s)));
 
-/* Topics with their own freely licensed photos (Wikimedia Commons) and stock video search words (Pexels).
-   [what the story says, Commons search, words the photo title must have, tag on screen, Pexels search] */
+/* Topics with their own freely licensed photos (Wikimedia Commons) and stock video search words (Pixabay).
+   [what the story says, Commons search, words the photo title must have, tag on screen, Pixabay search] */
 export const TOPICS = [
-  [/zoji-?la tunnel/i, 'Zojila tunnel', /zoji-?la/i, 'ZOJILA TUNNEL', 'mountain road tunnel snow'],
-  [/z-?morh|sonamarg tunnel/i, 'Z-Morh tunnel Sonamarg', /z-?morh|sonamarg/i, 'Z-MORH TUNNEL', 'mountain road tunnel snow'],
-  [/chenab (rail(way)? )?bridge|anji (khad )?bridge/i, 'Chenab Rail Bridge', /chenab/i, 'CHENAB BRIDGE', 'railway bridge mountains'],
-  [/\b(rail(way)?|trains?|vande bharat|usbrl)\b/i, 'Kashmir railway train', /rail|train|station/i, 'KASHMIR RAIL', 'train mountains snow'],
-  [/mughal road/i, 'Mughal Road', /mughal road/i, 'MUGHAL ROAD', 'mountain road snow'],
-  [/jammu[- ]srinagar|srinagar[- ]jammu|nh[- ]?44|national highway|ramban|banihal/i, 'Jammu Srinagar National Highway', /highway|nh|road|banihal|ramban/i, 'NATIONAL HIGHWAY 44', 'mountain highway traffic'],
-  [/srinagar[- ]leh|leh highway|zoji-?la/i, 'Zojila pass road', /zoji-?la|leh|highway|road/i, 'SRINAGAR–LEH HIGHWAY', 'mountain pass road snow'],
-  [/airport|flights?\b|indigo|air india|airline/i, 'Srinagar airport', /airport/i, 'SRINAGAR AIRPORT', 'airplane runway winter'],
-  [/dal lake/i, 'Dal Lake', /\bdal\b/i, 'DAL LAKE', 'lake boats mountains'],
+  [/zoji-?la tunnel/i, 'Zojila tunnel', /zoji-?la/i, 'ZOJILA TUNNEL', 'tunnel snow'],
+  [/z-?morh|sonamarg tunnel/i, 'Z-Morh tunnel Sonamarg', /z-?morh|sonamarg/i, 'Z-MORH TUNNEL', 'tunnel snow'],
+  [/chenab (rail(way)? )?bridge|anji (khad )?bridge/i, 'Chenab Rail Bridge', /chenab/i, 'CHENAB BRIDGE', 'railway bridge'],
+  [/\b(rail(way)?|trains?|vande bharat|usbrl)\b/i, 'Kashmir railway train', /rail|train|station/i, 'KASHMIR RAIL', 'train snow'],
+  [/mughal road/i, 'Mughal Road', /mughal road/i, 'MUGHAL ROAD', 'road snow'],
+  [/jammu[- ]srinagar|srinagar[- ]jammu|nh[- ]?44|national highway|ramban|banihal/i, 'Jammu Srinagar National Highway', /highway|nh|road|banihal|ramban/i, 'NATIONAL HIGHWAY 44', 'highway mountains'],
+  [/srinagar[- ]leh|leh highway|zoji-?la/i, 'Zojila pass road', /zoji-?la|leh|highway|road/i, 'SRINAGAR–LEH HIGHWAY', 'snowy mountain road'],
+  [/airport|flights?\b|indigo|air india|airline/i, 'Srinagar airport', /airport/i, 'SRINAGAR AIRPORT', 'airplane runway'],
+  [/dal lake/i, 'Dal Lake', /\bdal\b/i, 'DAL LAKE', 'lake boats'],
   [/wular/i, 'Wular Lake', /wular/i, 'WULAR LAKE', 'lake mountains'],
-  [/saffron/i, 'Saffron Pampore', /saffron|crocus/i, 'SAFFRON', 'saffron crocus flowers'],
+  [/saffron/i, 'Saffron Pampore', /saffron|crocus/i, 'SAFFRON', 'crocus'],
   [/apple|orchard|horticult/i, 'Kashmir apple orchard', /apple|orchard/i, 'ORCHARDS', 'apple orchard'],
-  [/tulip/i, 'Tulip garden Srinagar', /tulip/i, 'TULIP GARDEN', 'tulip field'],
-  [/university of kashmir|kashmir university/i, 'University of Kashmir', /kashmir university|university of kashmir/i, 'UNIVERSITY OF KASHMIR', 'university library books'],
-  [/jammu university|university of jammu/i, 'University of Jammu', /jammu university|university of jammu/i, 'UNIVERSITY OF JAMMU', 'university library books'],
-  [/skuast/i, 'SKUAST Kashmir Shalimar', /skuast|shalimar/i, 'SKUAST', 'agriculture field research'],
-  [/avalanche|snow(fall|bound)?|blizzard|cold wave|freez|chillai/i, 'Kashmir snow', /snow|winter/i, 'WINTER IN J&K', 'heavy snowfall mountains'],
-  [/power|electricity|kpdcl|jpdcl|transformer/i, null, null, '', 'power lines snow'],
-  [/recruit|vacanc|exam|jkssb|jkpsc|jkbose|result|admit card|answer key|syllabus|merit list/i, null, null, '', 'pen writing exam paper'],
-  [/flood|heavy rain|downpour|cloudburst/i, null, null, '', 'heavy rain river'],
-  [/hospital|health|doctor|vaccin/i, null, null, '', 'hospital corridor'],
+  [/tulip/i, 'Tulip garden Srinagar', /tulip/i, 'TULIP GARDEN', 'tulips'],
+  [/university of kashmir|kashmir university/i, 'University of Kashmir', /kashmir university|university of kashmir/i, 'UNIVERSITY OF KASHMIR', 'library books'],
+  [/jammu university|university of jammu/i, 'University of Jammu', /jammu university|university of jammu/i, 'UNIVERSITY OF JAMMU', 'library books'],
+  [/skuast/i, 'SKUAST Kashmir Shalimar', /skuast|shalimar/i, 'SKUAST', 'agriculture field'],
+  [/avalanche|snow(fall|bound)?|blizzard|cold wave|freez|chillai/i, 'Kashmir snow', /snow|winter/i, 'WINTER IN J&K', 'snowfall'],
+  [/power|electricity|kpdcl|jpdcl|transformer/i, null, null, '', 'power lines'],
+  [/recruit|vacanc|exam|jkssb|jkpsc|jkbose|result|admit card|answer key|syllabus|merit list/i, null, null, '', 'writing exam'],
+  [/flood|heavy rain|downpour|cloudburst/i, null, null, '', 'heavy rain'],
+  [/hospital|health|doctor|vaccin/i, null, null, '', 'hospital'],
 ].map(([re, commons, must, tag, video]) => ({ re, commons, must, tag, video }));
 export const findTopic = text => TOPICS.find(t => t.re.test(text)) || null;
 const STOP = new Set('the a an and or of to in on at for by with from as is are was were be been this that these those its it into over under after before about amid than then new says said will would can could has have had not no yes his her their our your j&k jk jammu kashmir kashmir\'s srinagar ladakh govt government'.split(' '));
@@ -362,7 +362,7 @@ export function check(item, caption, state = {}, now = Date.now()) {
   if (item.type === 'news_reel') for (const m of [item.photo, item.video]) if (m && m.topic && !fits(m, storyText)) out.push(`${m === item.video ? 'video' : 'photo'} (${m.tag || m.query}) does not fit the story`);
   for (const s of sp.slides || []) if (s.photo && s.photo.topic && !fits(s.photo, s.title)) out.push(`slide ${s.no}: photo (${s.photo.tag}) does not fit the headline`);
   if (item.type === 'news_reel' && item.story && TRIVIAL.test(item.story.title)) out.push('story is too minor for a reel (ceremony, gift, greeting)');
-  if (item.video && !caption.includes(String(item.video.credit || '').replace(/^Video: /, '').split(' on Pexels')[0])) out.push('the video is missing its credit in the caption');
+  if (item.video && !caption.includes(String(item.video.credit || '').replace(/^Video: /, '').split(' on Pixabay')[0])) out.push('the video is missing its credit in the caption');
   // photo credits (the licences require them)
   const photos = [item.photo, ...(item.photos || [])].filter(Boolean);
   for (const p of photos) { const who = String(p.credit || '').replace(/^Photo: /, '').split(',')[0].trim(); if (!who || !caption.includes(who)) out.push('a photo is missing its credit in the caption') }
@@ -445,21 +445,26 @@ export function report(state, now) {
   return L.join('\n') + '\n';
 }
 
-/* ---------- stock video (Pexels, free licence; credit given anyway) ---------- */
-// A portrait clip for a topic: at least 10 s, sharp (1080 wide or more), no faces asked for in the search words.
-export async function pexelsVideo(topic, seed = '', key, fetchFn = fetch) {
+/* ---------- stock video (Pixabay, free Content Licence; credit given anyway) ---------- */
+// A clip for a topic: at least 10 s, sharp enough to fill a 1080×1920 reel (portrait 1080+ wide, or landscape 1440+ tall
+// so the centre crop is not blurry), tagged with at least one of the search words, people not asked for in the search words.
+const STOCK_GENERIC = new Set(['mountain', 'mountains', 'road', 'snow', 'field', 'lines']);
+export async function stockVideo(topic, seed = '', key, fetchFn = fetch) {
   if (!key || !topic || !topic.video) return null;
-  const u = `https://api.pexels.com/videos/search?query=${encodeURIComponent(topic.video)}&orientation=portrait&size=medium&per_page=20`;
-  const r = await fetchFn(u, { headers: { Authorization: key } });
-  if (!r.ok) throw new Error('pexels ' + r.status);
+  const u = `https://pixabay.com/api/videos/?key=${encodeURIComponent(key)}&q=${encodeURIComponent(topic.video)}&video_type=film&safesearch=true&order=popular&per_page=40`;
+  const r = await fetchFn(u);
+  if (!r.ok) throw new Error('pixabay ' + r.status);
+  const words = topic.video.toLowerCase().split(' '), key1 = words.filter(w => !STOCK_GENERIC.has(w));
   const ok = [];
-  for (const v of (await r.json()).videos || []) {
-    if (v.duration < 10 || v.height < v.width) continue;
-    const f = (v.video_files || []).filter(f => f.file_type === 'video/mp4' && f.width >= 1080 && f.height > f.width && f.width <= 2160)
-      .sort((a, b) => Math.abs(a.width - 1080) - Math.abs(b.width - 1080))[0];
+  for (const v of (await r.json()).hits || []) {
+    if (v.duration < 10) continue;
+    const tags = String(v.tags || '').toLowerCase();
+    if (!(key1.length ? key1 : words).some(w => tags.includes(w.slice(0, 4)))) continue;   // must really show the topic
+    if (/\b(person|people|man|woman|girl|boy|child|face|portrait|couple|crowd|selfie)\b/.test(tags)) continue;
+    const f = ['medium', 'large'].map(k => (v.videos || {})[k]).find(f => f && f.url && (f.height > f.width ? f.width >= 1080 : f.height >= 1440));
     if (!f) continue;
-    const who = clean((v.user && v.user.name) || 'Pexels').split(' ').slice(0, 4).join(' ');
-    ok.push({ url: f.link, page: v.url, id: v.id, query: topic.video, tag: topic.tag, topic: topic.re.source, credit: `Video: ${who} on Pexels`, short: `Video · ${who} / Pexels` });
+    const who = clean(v.user || 'Pixabay').split(' ').slice(0, 4).join(' ');
+    ok.push({ url: f.url, page: v.pageURL, id: v.id, query: topic.video, tag: topic.tag, topic: topic.re.source, credit: `Video: ${who} on Pixabay`, short: `Video · ${who} / Pixabay` });
   }
   return ok.length ? ok[Math.floor(seeded('vid' + seed)() * Math.min(ok.length, 6))] : null;
 }
