@@ -1,0 +1,320 @@
+// ChinarNet Instagram: choosing what to post, captions, scoring and the report.
+// Plain JavaScript with no Node imports, so scripts/social.mjs and a browser test can both use it.
+
+export const PLACES = [
+  ['Srinagar', 74.80, 34.08], ['Baramulla', 74.34, 34.20], ['Anantnag', 75.15, 33.73], ['Pulwama', 74.93, 33.87],
+  ['Shopian', 74.83, 33.72], ['Kulgam', 75.02, 33.64], ['Budgam', 74.72, 34.02], ['Ganderbal', 74.78, 34.23],
+  ['Bandipora', 74.64, 34.42], ['Kupwara', 74.25, 34.53], ['Sonamarg', 75.29, 34.30], ['Gulmarg', 74.38, 34.05],
+  ['Pahalgam', 75.33, 34.01], ['Gurez', 74.83, 34.63], ['Zojila', 75.47, 34.28], ['Jammu', 74.86, 32.73],
+  ['Kathua', 75.52, 32.37], ['Samba', 75.12, 32.56], ['Udhampur', 75.14, 32.92], ['Reasi', 74.83, 33.08],
+  ['Rajouri', 74.31, 33.38], ['Poonch', 74.09, 33.77], ['Doda', 75.55, 33.15], ['Kishtwar', 75.77, 33.31],
+  ['Ramban', 75.19, 33.24], ['Banihal', 75.20, 33.43], ['Kargil', 76.13, 34.56], ['Leh', 77.58, 34.16]
+].map(([name, lon, lat]) => ({ name, lon, lat }));
+
+// Not news: radio bulletins, live blogs and similar.
+const NOT_NEWS = /news on air|bulletin|\blive\b|live updates|horoscope|quiz/i;
+const STOP = new Set('the a an and or of to in on at for by with from as is are was were be been this that these those its it into over under after before about amid than then new says said will would can could has have had not no yes his her their our your j&k jk jammu kashmir kashmir\'s srinagar ladakh govt government'.split(' '));
+
+/* ---------- time in India ---------- */
+const IST = 5.5 * 3600e3;
+export const istDate = t => new Date(new Date(t).getTime() + IST).toISOString().slice(0, 10);
+export const istHour = t => { const d = new Date(new Date(t).getTime() + IST); return d.getUTCHours() + d.getUTCMinutes() / 60 };
+export const istDow = t => new Date(new Date(t).getTime() + IST).getUTCDay();
+export const niceDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+export const shortDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/* ---------- small helpers ---------- */
+export function hashStr(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) } return (h >>> 0).toString(36) }
+export function seeded(seed) { let a = parseInt(hashStr(seed), 36) || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
+export const cleanTitle = t => clean(t).replace(/\s+[|–—-]\s+[^|–—-]{2,40}$/, '').replace(/\s+·\s+[^·]{2,40}$/, '').replace(/^["'“‘]+|["'”’]+$/g, '');
+export function words(s, n) { const w = clean(s).split(' '); return w.length <= n ? clean(s) : w.slice(0, n).join(' ').replace(/[,;:.\-–]+$/, '') + '…' }
+const wordSet = t => new Set(clean(t).toLowerCase().match(/[a-z0-9]{4,}/g) || []);
+function overlap(a, b) { const A = wordSet(a), B = wordSet(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.min(A.size, B.size) }
+export function findPlace(text, fallback = true) {
+  const t = String(text || '').replace(/Jammu\s*(and|&|-)\s*Kashmir/gi, ' ');
+  for (const p of PLACES) if (new RegExp('\\b' + p.name + '\\b', 'i').test(t)) return p;
+  return fallback ? PLACES[0] : null;
+}
+/** Which word of a headline to print in gold: a number if there is one, else the most telling word. */
+export function highlightIndex(title) {
+  const w = title.split(' ');
+  const num = w.findIndex(x => /\d/.test(x));
+  if (num >= 0) return num;
+  let best = -1, bl = 0;
+  w.forEach((x, i) => { const k = x.toLowerCase().replace(/[^a-z&']/g, ''); if (k.length >= 5 && !STOP.has(k) && k.length > bl) { best = i; bl = k.length } });
+  return best;
+}
+// Summaries without datelines such as "Srinagar, Dec 13:"
+export const lede = s => { const l = (s.sources || []).map(x => x.lede).find(Boolean); return clean(String(l || '').replace(/\b[A-Z][a-z]+(\s[A-Z][a-z]+)?,\s(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s\d{1,2}\s?[:–—-]\s*/g, '. ').replace(/^\.\s*/, '').replace(/([.!?])\.\s/g, '$1 ')) };
+function sourcesLine(s) {
+  const names = [...new Set((s.sources || []).map(x => x.name).filter(Boolean))];
+  if (!names.length) return '';
+  return names.length <= 2 ? names.join(' and ') : `${names.slice(0, 2).join(', ')} and ${names.length - 2} more`;
+}
+const fmtT = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10) + '°C';
+
+/* ---------- what is available to post ---------- */
+// Good new articles: confirmed (official, or 2+ outlets), high score, first seen recently, not a repeat.
+export function storyCandidates(data, state, now, { hours = 8, minScore = 85 } = {}) {
+  const used = new Set(state.used.stories || []);
+  const recent = (state.posts || []).filter(p => now - Date.parse(p.time) < 3 * 864e5 && p.title).map(p => p.title);
+  const cut = now - hours * 3600e3;
+  return (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && s.score >= minScore &&
+    new Date(s.first).getTime() > cut && cleanTitle(s.title).split(' ').length >= 6 &&
+    !NOT_NEWS.test(s.title) && !used.has(s.link) && !recent.some(t => overlap(t, s.title) >= 0.5))
+    .sort((a, b) => b.score - a.score || Date.parse(b.first) - Date.parse(a.first));
+}
+export function digestStories(data, now) {
+  const out = [];
+  for (const s of (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && now - Date.parse(s.latest) < 30 * 3600e3 &&
+    !NOT_NEWS.test(s.title) && cleanTitle(s.title).split(' ').length >= 6).sort((a, b) => b.score - a.score)) {
+    if (!out.some(o => overlap(o.title, s.title) >= 0.5)) out.push(s);
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+export function examCandidates(data, state, now) {
+  const used = new Set(state.used.exams || []);
+  const today = istDate(now), yday = istDate(now - 864e5);
+  return (data.exams || []).filter(e => ['admit', 'result', 'key', 'new', 'exam', 'interview'].includes(e.kind) &&
+    (e.date === today || e.date === yday) && !used.has(e.url)).sort((a, b) => b.date.localeCompare(a.date));
+}
+export function weekItems(ca, now) {
+  const from = istDate(now - 7 * 864e5), out = [];
+  for (const x of ((ca && ca.items) || []).filter(x => x.d >= from).sort((a, b) => b.s - a.s)) {
+    if (!out.some(o => overlap(o.t, x.t) >= 0.5)) out.push(x);
+    if (out.length >= 7) break;
+  }
+  return out.sort((a, b) => a.d.localeCompare(b.d));
+}
+const IDEA = /startup|start-up|entrepreneur|founder|business|self-employ|\bshg|enterprise|gig|freelanc|hire|hiring|jobs?\b|skills?|career|employ|wage|income|upskill|ai\b|university|universit|college|school/i;
+export function ideaCandidates(data, state, now) {
+  const used = new Set(state.used.ideas || []);
+  // ideas and trends rank first; event announcements (conclaves, webinars) last
+  const rank = t => (/startup|entrepreneur|business|\bshg|self-employ|gig|trend|scheme|model|how |why |report|skills?/i.test(t) ? 2 : 0) - (/to host|conclave|summit|webinar|ceremony|inaugurat|felicitat/i.test(t) ? 3 : 0);
+  return (data.global || []).filter(g => g.trusted !== false && IDEA.test(g.title) && !used.has(g.link) && now - Date.parse(g.when) < 6 * 864e5 && rank(g.title) >= 0)
+    .sort((a, b) => rank(b.title) - rank(a.title) || Date.parse(b.when) - Date.parse(a.when));
+}export const ideaKind = t => /startup|start-up|entrepreneur|founder|business|self-employ|\bshg|enterprise|gig/i.test(t) ? 'STARTUP IDEA' : /school|college|universit|education|student/i.test(t) ? 'EDUCATION TREND' : 'JOBS TREND';
+
+/** Weather summary for a reel: what to expect across J&K today and tomorrow. */
+export function weatherBrief(data) {
+  const W = (data.weather || []).filter(w => w.days && w.days.length);
+  if (!W.length) return null;
+  const snow = W.map(w => ({ w, cm: (w.days[0].snow || 0) + ((w.days[1] && w.days[1].snow) || 0) })).filter(x => x.cm >= 0.5).sort((a, b) => b.cm - a.cm);
+  const cold = W.slice().sort((a, b) => a.days[0].min - b.days[0].min);
+  const sx = W.find(w => w.place === 'Srinagar') || W[0], jm = W.find(w => w.place === 'Jammu');
+  let title, intro;
+  if (snow.length) { title = `Snow likely in ${listNames(snow.slice(0, 3).map(x => x.w.place))} in the next 48 hours`; intro = 'SNOW' }
+  else if (cold[0].days[0].min <= -5) { title = `${cold[0].place} freezes at ${fmtT(cold[0].days[0].min)} as cold grips J&K`; intro = 'COLD' }
+  else { title = `Dry weather across J&K; Srinagar ${fmtT(sx.days[0].max)} by day`; intro = 'WEATHER' }
+  const parts = [`Coldest tonight: ${cold.slice(0, 3).map(w => `${w.place} ${fmtT(w.days[0].min)}`).join(', ')}.`,
+    `Srinagar ${fmtT(sx.days[0].min)} to ${fmtT(sx.days[0].max)}${jm ? `, Jammu ${fmtT(jm.days[0].min)} to ${fmtT(jm.days[0].max)}` : ''}.`];
+  if (snow.length) parts.push(`Snow expected: ${snow.slice(0, 4).map(x => `${x.w.place} ${Math.round(x.cm * 10) / 10} cm`).join(', ')}.`);
+  const road = (data.alerts || []).find(a => /road|highway|zojila|mughal/i.test(a.text));
+  if (road) parts.push(words(road.text.replace(/Check with traffic police before travel\.?/i, ''), 14));
+  const pins = W.filter(w => ['Srinagar', 'Gulmarg', 'Sonamarg', 'Pahalgam', 'Gurez', 'Kupwara', 'Qazigund', 'Banihal', 'Jammu', 'Kargil', 'Leh', 'Kishtwar', 'Bandipora', 'Anantnag', 'Baramulla'].includes(w.place))
+    .map(w => ({ name: w.place, lon: w.lon, lat: w.lat, min: w.days[0].min, max: w.days[0].max, snow: Math.round(((w.days[0].snow || 0) + ((w.days[1] && w.days[1].snow) || 0)) * 10) / 10 }))
+    .sort((a, b) => (b.name === 'Srinagar') - (a.name === 'Srinagar') || ((b.snow >= .5 ? b.snow : 0) - (a.snow >= .5 ? a.snow : 0)) || (a.min - b.min));
+  return { title, intro, body: parts.join(' '), pins, snowDate: (data.layers || {}).snow || null, key: istDate(Date.now()) + ':' + hashStr(title) };
+}
+function listNames(a) { return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] }
+
+/* ---------- learning: which posts do well, and when ---------- */
+export function scorePost(p) {
+  const m = p.metrics || {};
+  if (m.reach == null) return null;
+  const raw = (m.reach || 0) + 4 * ((m.shares || 0) + (m.saved || 0)) + 2 * (m.comments || 0) + (m.likes || 0);
+  return Math.round(raw / ((p.followersAtPost || 0) + 100) * 1000) / 10;
+}
+export function typeStats(state, now) {
+  const by = {}, hours = {};
+  for (const p of state.posts || []) {
+    if (p.status !== 'published' || now - Date.parse(p.time) < 48 * 3600e3) continue;
+    const s = scorePost(p); if (s == null) continue;
+    (by[p.type] = by[p.type] || []).push(s);
+    const h = Math.floor(istHour(p.time) / 3) * 3; (hours[h] = hours[h] || []).push(s);
+  }
+  const avg = v => Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10;
+  const types = {}; for (const k in by) types[k] = { n: by[k].length, mean: avg(by[k]) };
+  const hrs = {}; for (const k in hours) hrs[k] = { n: hours[k].length, mean: avg(hours[k]) };
+  const all = Object.values(by).flat(); return { types, hours: hrs, overall: all.length ? avg(all) : null };
+}
+/** Daily limit per type, lowered for types that keep doing much worse than average. */
+export function typeLimit(type, base, stats) {
+  const t = stats.types[type];
+  if (!t || t.n < 4 || stats.overall == null) return base;
+  if (t.mean < stats.overall * 0.4) return Math.max(1, Math.floor(base / 2));
+  if (t.mean > stats.overall * 1.5) return base + 1;
+  return base;
+}
+
+/* ---------- the plan for one run (called after every data update) ---------- */
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'ca_carousel', 'idea_card', 'weekly_roundup'];
+export function plan({ data, ca, state, config, now, force }) {
+  state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
+  const P = config.pacing || {};
+  const today = istDate(now), h = istHour(now), dow = istDow(now);
+  const posts = (state.posts || []).filter(p => p.status === 'published' || p.status === 'draft');
+  const todays = posts.filter(p => istDate(p.time) === today);
+  const countToday = t => todays.filter(p => p.type === t).length;
+  const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
+  const stats = typeStats(state, now);
+  const limits = Object.assign({ exam_alert: 4, news_reel: 4, weather_reel: 1, ca_carousel: 1, idea_card: 1, weekly_roundup: 1 }, P.perType || {});
+  const can = t => countToday(t) < typeLimit(t, limits[t], stats);
+  const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
+  const gapMin = (now - last) / 60e3;
+  if (!force) {
+    if (quiet) return { items: [], note: 'Quiet hours' };
+    if (todays.length >= (P.maxPerDay ?? 8)) return { items: [], note: 'Daily limit reached' };
+  }
+  const want = [];
+  const exams = examCandidates(data, state, now);
+  if (exams.length && can('exam_alert')) want.push({ type: 'exam_alert', exam: exams[0], key: exams[0].url, gap: 30 });
+  const wb = weatherBrief(data);
+  if (wb && can('weather_reel') && h >= 7 && h < 11 && !state.used.weather.includes(today)) want.push({ type: 'weather_reel', weather: wb, key: today, gap: 45 });
+  const dg = digestStories(data, now);
+  if (dg.length >= 3 && can('ca_carousel') && h >= 18 && h < 22) want.push({ type: 'ca_carousel', stories: dg, gap: 60 });
+  const wk = weekItems(ca, now);
+  if (dow === 0 && wk.length >= 5 && can('weekly_roundup') && h >= 19 && h < 22.5) want.push({ type: 'weekly_roundup', week: wk, gap: 60 });
+  const ideas = ideaCandidates(data, state, now);
+  if (ideas.length && can('idea_card') && h >= 12 && h < 17) want.push({ type: 'idea_card', idea: ideas[0], key: ideas[0].link, gap: 75 });
+  const st = storyCandidates(data, state, now, { minScore: P.minStoryScore ?? 85 });
+  if (st.length && can('news_reel')) want.push({ type: 'news_reel', story: st[0], key: st[0].link, title: st[0].title, gap: P.minGapMinutes ?? 75 });
+  let pick = force ? want.find(w => w.type === force) || forceBuild(force) : want.find(w => gapMin >= w.gap);
+  if (!pick) return { items: [], note: want.length ? `Waiting: last post ${Math.round(gapMin)} min ago` : 'Nothing new worth posting' };
+  return { items: [Object.assign({ date: today }, pick)] };
+
+  function forceBuild(t) {
+    if (t === 'news_reel') { const s = storyCandidates(data, { used: {}, posts: [] }, now, { hours: 30, minScore: 0 })[0]; return s && { type: t, story: s, key: s.link, title: s.title } }
+    if (t === 'weather_reel') return wb && { type: t, weather: wb, key: today };
+    if (t === 'ca_carousel') return dg.length && { type: t, stories: dg };
+    if (t === 'weekly_roundup') return wk.length && { type: t, week: wk };
+    if (t === 'idea_card') { const i = ideaCandidates(data, { used: {} }, now)[0]; return i && { type: t, idea: i, key: i.link } }
+    if (t === 'exam_alert') { const e = (data.exams || [])[0]; return e && { type: t, exam: e, key: e.url } }
+  }
+}
+/** Mark a planned item as done so it is not made again. */
+export function markUsed(state, it) {
+  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', weather_reel: 'weather' }[it.type];
+  if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
+}
+
+/* ---------- what each post looks like (read by social/render.html) ---------- */
+const ORGS = { JKSSB: 'jkssb.nic.in', JKPSC: 'jkpsc.nic.in' };
+export function spec(item) {
+  if (item.type === 'news_reel') {
+    const s = item.story, t = cleanTitle(s.title), place = findPlace(t + ' ' + lede(s));
+    const n = (s.sources || []).length;
+    return {
+      kind: 'reel', place, intro: s.sensitive ? 'ALERT' : 'TODAY', tag: s.sensitive ? 'BREAKING · J&K' : 'TODAY IN J&K', title: t, hi: highlightIndex(t),
+      label: 'WHAT HAPPENED: ', body: words(lede(s) || t, 34),
+      foot: (s.label === 'official' ? 'OFFICIAL SOURCE' : `CONFIRMED BY ${n} REPORTS`) + ' · ' + shortDay(istDate(s.first)).toUpperCase(),
+      photo: item.photo || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news'
+    };
+  }
+  if (item.type === 'weather_reel') {
+    const w = item.weather;
+    return {
+      kind: 'reel', place: PLACES[0], scale: 2.1, weather: w, snowImage: item.snowImage || null, intro: w.intro, tag: `J&K WEATHER · ${shortDay(item.date).toUpperCase()}`,
+      title: w.title, hi: highlightIndex(w.title), label: 'WHAT TO EXPECT: ', body: words(w.body, 42),
+      foot: `FORECAST: OPEN-METEO${w.snowDate ? ' · SNOW COVER: NASA ' + shortDay(w.snowDate).toUpperCase() : ''}`, outro: 'ChinarNet', sound: 'weather'
+    };
+  }
+  if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
+    const weekly = item.type === 'weekly_roundup';
+    const list = weekly ? item.week.map(x => ({ t: cleanTitle(x.t), l: x.l, d: x.d, n: x.n, o: x.o }))
+      : item.stories.map(s => ({ t: cleanTitle(s.title), l: lede(s), d: istDate(s.first), n: (s.sources || []).length, o: s.label === 'official' }));
+    const slides = [{ k: 'cover', tag: weekly ? 'THIS WEEK IN J&K' : 'J&K CURRENT AFFAIRS', light: weekly ? 'This week,' : niceDate(item.date) + ',', bold: `top ${list.length} stories`, sub: 'For JKSSB, JKPSC and other exam aspirants. Swipe →' }];
+    list.forEach((x, i) => slides.push({ k: 'story', no: i + 1, title: x.t, hi: highlightIndex(x.t), body: words(x.l || '', 30), meta: `${shortDay(x.d)} · ${x.o ? 'Official source' : x.n + ' sources'}`, place: findPlace(x.t + ' ' + (x.l || '')) }));
+    slides.push({ k: 'cta', title: 'Revise J&K current affairs in 5 minutes a day', sub: 'Follow for daily current affairs, weather and exam updates. Website and app launching soon.' });
+    return { kind: 'cards', place: PLACES[0], slides };
+  }
+  if (item.type === 'idea_card') {
+    const g = item.idea, t = cleanTitle(g.title);
+    return { kind: 'cards', place: PLACES[0], slides: [{ k: 'idea', tag: 'GLOBAL LENS · ' + ideaKind(t), title: t, hi: highlightIndex(t), src: g.source || '', ask: 'COULD THIS WORK IN J&K?' }] };
+  }
+  if (item.type === 'exam_alert') {
+    const e = item.exam;
+    return { kind: 'cards', place: PLACES[0], slides: [{ k: 'exam', tag: 'EXAM ALERT', org: e.org, label: (e.label || e.kind).toUpperCase(), title: words(e.title, 40), date: shortDay(e.date), src: ORGS[e.org] || '' }] };
+  }
+}
+
+/* ---------- captions ---------- */
+export function caption(item, config) {
+  const tags = (config.hashtags || []).join(' ');
+  const bio = 'Follow ' + (config.handle ? '@' + config.handle.replace(/^@/, '') : 'ChinarNet') + ' for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.';
+  const r = seeded('cap' + item.date + item.type + (item.key || ''));
+  const pickOne = a => a[Math.floor(r() * a.length)];
+  const credit = item.photo ? `\n\n📷 ${item.photo.credit}` : '';
+  let c = '';
+  if (item.type === 'news_reel') {
+    const s = item.story, n = (s.sources || []).length, l = lede(s);
+    const hook = s.sensitive ? pickOne(['⚠️ Developing in J&K', 'Breaking from J&K']) : pickOne(['Today in J&K 👇', 'J&K news you should know 👇', 'Note this one for your exam prep 📝']);
+    c = `${hook}\n\n${cleanTitle(s.title)}\n\n${l ? words(l, 45) + '\n\n' : ''}Source: ${sourcesLine(s)}.${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
+  } else if (item.type === 'weather_reel') {
+    const w = item.weather;
+    c = `${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : '🌤️'} ${w.title}\n\n${w.body}\n\nForecast: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
+  } else if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
+    const weekly = item.type === 'weekly_roundup';
+    const list = weekly ? item.week.map(x => cleanTitle(x.t)) : item.stories.map(s => cleanTitle(s.title));
+    c = `${weekly ? 'This week in J&K' : 'J&K current affairs · ' + niceDate(item.date)} 📚\n\n${list.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\nSave this for revision 📌 Swipe for details.\n\n${bio}`;
+  } else if (item.type === 'idea_card') {
+    const g = item.idea;
+    c = `🌍 ${ideaKind(g.title).toLowerCase().replace(/^./, x => x.toUpperCase())} from around the world\n\n${cleanTitle(g.title)}\n\nSource: ${g.source || 'see Global lens'}.\n\nCould this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇\n\n${bio}`;
+  } else if (item.type === 'exam_alert') {
+    const e = item.exam;
+    c = `🚨 ${e.org} · ${e.label || e.kind}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}. Official notice on ${ORGS[e.org] || 'the official website'}.\n\n${bio}`;
+  }
+  return (c + '\n\n' + tags).slice(0, 2150);
+}
+
+/* ---------- freely licensed photos (Wikimedia Commons), only with a licence that allows reuse ---------- */
+const OK_LICENCE = /^(cc0|public domain|pd|cc by(-sa)? \d(\.\d)?)/i;
+export async function commonsPhoto(placeName, seed = '', fetchFn = fetch, ua = 'ChinarNet-social/1.0 (https://github.com/knyqht/chinarnet)') {
+  const nameRe = new RegExp('\\b' + placeName + '\\b', 'i');
+  // Quality images first (reviewed by Commons for sharpness and composition), then any large photo of the place
+  for (const q of [`${placeName} incategory:Quality_images`, `${placeName} incategory:Featured_pictures_on_Wikimedia_Commons`, `${placeName} landscape filetype:bitmap`]) {
+    const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30' +
+      `&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600`;
+    const r = await fetchFn(u, { headers: { 'User-Agent': ua, 'Api-User-Agent': ua } });
+    if (!r.ok) continue;
+    const ok = [];
+    for (const p of Object.values(((await r.json()).query || {}).pages || {}).sort((a, b) => a.index - b.index)) {
+      const ii = (p.imageinfo || [])[0]; if (!ii) continue;
+      const m = ii.extmetadata || {}, lic = (m.LicenseShortName && m.LicenseShortName.value) || '';
+      if (!OK_LICENCE.test(lic) || /\b(nc|nd)\b/i.test(lic)) continue;
+      if (ii.mime !== 'image/jpeg' || ii.width < 1600 || ii.height < 1000 || ii.width / ii.height > 2.2) continue;
+      if (!nameRe.test(p.title) || /map|logo|flag|diagram|chart|coat of arms|seal|portrait|people|abandoned|tomb|grave|mosque|temple|shrine|church|gurdwara|army|police|protest/i.test(p.title)) continue;
+      const artist = clean(String((m.Artist && m.Artist.value) || 'Unknown').replace(/<[^>]+>/g, ''));
+      ok.push({ url: ii.thumburl || ii.url, page: ii.descriptionurl, credit: `Photo: ${words(artist, 6)}, ${lic}, via Wikimedia Commons`, title: p.title });
+    }
+    if (ok.length) return ok[Math.floor(seeded('ph' + seed)() * ok.length)];
+  }
+  return null;
+}
+/* ---------- report ---------- */
+export function report(state, now) {
+  const P = (state.posts || []).filter(p => p.status === 'published').slice(-40).reverse();
+  const D = (state.posts || []).filter(p => p.status === 'draft').slice(-10).reverse();
+  const st = typeStats(state, now);
+  const f = state.followers || [];
+  const last = f[f.length - 1], weekAgo = f.find(x => x.d >= istDate(now - 7 * 864e5));
+  const L = [];
+  L.push('# ChinarNet on Instagram', '', `Updated ${istDate(now)}. Made automatically by scripts/social.mjs.`, '');
+  L.push(`**Posting:** ${state.live ? 'ON' : 'OFF (drafts only)'}`);
+  if (last) L.push(`**Followers:** ${last.n}${weekAgo ? ` (${last.n - weekAgo.n >= 0 ? '+' : ''}${last.n - weekAgo.n} in 7 days)` : ''}`);
+  if (state.token && state.token.expiresAt) L.push(`**Instagram key valid until:** ${state.token.expiresAt.slice(0, 10)}${state.token.warning ? ' — ' + state.token.warning : ''}`);
+  L.push('', '## What works best', '', 'Score = (reach + 4×(shares + saves) + 2×comments + likes) per 100 followers, counted 48 hours after posting. Types that score under 40% of the average are posted half as often; types over 150% get one more a day.', '');
+  const ks = Object.keys(st.types).sort((a, b) => st.types[b].mean - st.types[a].mean);
+  if (ks.length) { L.push('| Post type | Posts | Average score |', '|---|---|---|'); ks.forEach(k => L.push(`| ${k.replace('_', ' ')} | ${st.types[k].n} | ${st.types[k].mean} |`)); L.push('', '| Time (India) | Posts | Average score |', '|---|---|---|'); Object.keys(st.hours).sort((a, b) => a - b).forEach(k => L.push(`| ${k}:00–${+k + 3}:00 | ${st.hours[k].n} | ${st.hours[k].mean} |`)) }
+  else L.push('Not enough posts yet.');
+  L.push('', '## Recent posts', '');
+  if (P.length) {
+    L.push('| Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |', '|---|---|---|---|---|---|---|---|---|---|---|');
+    P.forEach(p => { const m = p.metrics || {}; L.push(`| ${istDate(p.time)} | ${new Date(Date.parse(p.time) + IST).toISOString().slice(11, 16)} | ${p.type.replace('_', ' ')} | ${m.reach ?? ''} | ${m.views ?? ''} | ${m.likes ?? ''} | ${m.saved ?? ''} | ${m.shares ?? ''} | ${m.comments ?? ''} | ${scorePost(p) ?? ''} | ${p.permalink ? `[open](${p.permalink})` : ''} |`) });
+  } else L.push('No posts yet.');
+  if (D.length) { L.push('', '## Recent drafts (not posted)', ''); D.forEach(p => L.push(`- ${istDate(p.time)} ${new Date(Date.parse(p.time) + IST).toISOString().slice(11, 16)} · ${p.type.replace('_', ' ')}${p.title ? ': ' + cleanTitle(p.title) : ''}`)) }
+  if ((state.errors || []).length) { L.push('', '## Recent problems', ''); state.errors.slice(-5).reverse().forEach(e => L.push(`- ${e.time.slice(0, 16)}: ${e.msg}`)) }
+  return L.join('\n') + '\n';
+}

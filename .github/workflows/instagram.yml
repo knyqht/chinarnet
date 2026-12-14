@@ -1,0 +1,79 @@
+name: Instagram posts
+
+# Runs after every ChinarNet data update. If there is something new worth posting
+# (and enough time has passed since the last post), it makes the post.
+# It posts only when social/config.json has "enabled": true and the IG_ACCESS_TOKEN secret is set;
+# until then it only makes drafts (social/drafts, and the full files in the run's download).
+on:
+  workflow_run:
+    workflows: ['Update ChinarNet data']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      type:
+        description: 'Make one now (optional): news_reel, weather_reel, ca_carousel, idea_card, exam_alert or weekly_roundup'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_SECRETS_TOKEN: ${{ secrets.IG_SECRETS_TOKEN }}
+      TYPE: ${{ github.event.inputs.type || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Anything to post?
+        id: plan
+        run: node scripts/social.mjs --plan --type="$TYPE"
+
+      - name: Tools
+        if: steps.plan.outputs.make == '1'
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          npm install --no-save --no-package-lock --ignore-scripts puppeteer-core@26.1.0 libsodium-wrappers@0.8.4
+
+      - name: Make and post
+        if: steps.plan.outputs.make == '1'
+        run: |
+          git config user.name "chinarnet-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/social.mjs --make
+
+      - name: Keep drafts for download
+        if: always() && steps.plan.outputs.make == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-drafts
+          path: |
+            out/social/**/*.jpg
+            out/social/**/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save state and report
+        if: always()
+        run: |
+          git config user.name "chinarnet-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A social
+          git diff --staged --quiet && exit 0
+          git commit -q -m "Instagram: state and report"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 6; done
+          exit 1
