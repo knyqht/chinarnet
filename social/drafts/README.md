@@ -27,7 +27,7 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
 
-## 2026-12-14 18:03 · ca carousel · published · [open](https://www.instagram.com/p/Dg7dtNpHOv6/)
+## 2026-12-14 18:03 · ca carousel · deleted · [open](https://www.instagram.com/p/Dg7dtNpHOv6/)
 
 ![](202612141803-ca_carousel.jpg)
 
@@ -63,7 +63,7 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
 
-## 2026-12-14 16:16 · news reel · published · [open](https://www.instagram.com/reel/Dg7RWe2sTH7/)
+## 2026-12-14 16:16 · news reel · deleted · [open](https://www.instagram.com/reel/Dg7RWe2sTH7/)
 
 ![](202612141615-news_reel.jpg)
 
