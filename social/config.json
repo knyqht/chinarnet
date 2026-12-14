@@ -6,6 +6,12 @@
  "apiVersion": "v24.0",
  "audio": "sfx",
  "photos": true,
+ "youtube": {
+  "enabled": true,
+  "privacy": "private",
+  "maxPerDay": 5,
+  "note": "Every reel is also uploaded as a YouTube Short. YouTube keeps uploads from unreviewed apps private; after Google approves the API audit, set privacy to public. Set enabled to false to stop."
+ },
  "pacing": {
   "maxPerDay": 8,
   "minGapMinutes": 75,

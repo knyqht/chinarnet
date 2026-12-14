@@ -56,3 +56,16 @@ Until then each post is only a draft: a preview and the caption in `social/draft
 5. Set `"enabled": true` in `social/config.json` (and the account name in `"handle"`).
 
 To make one by hand: Actions → Instagram posts → Run workflow, and optionally pick the type.
+
+## YouTube Shorts
+
+Every reel (news and weather) is also uploaded to the ChinarNet YouTube channel as a Short, with the
+headline as its title and the Instagram caption as its description ("Subscribe to ChinarNet…", plus #Shorts).
+Image posts are not sent to YouTube.
+
+- Keys: the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN repository secrets (Google Cloud project
+  "ChinarNet Poster", published "In production" so the key does not expire).
+- Settings: `youtube` in config.json. `privacy` is `private` until Google approves the YouTube API audit,
+  because YouTube keeps uploads from unreviewed apps private anyway; then set it to `public`.
+- At most `maxPerDay` uploads a day (YouTube's free allowance is about 6). A YouTube failure never stops
+  the Instagram post; it is listed under "Recent problems" in report.md, and views appear in a YouTube table.
