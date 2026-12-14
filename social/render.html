@@ -101,7 +101,7 @@ function fitBody(label,text,maxW,maxLines,size){let w=String(text||'').split(' '
   for(;;){const L=layout([{t:label,font:`600 ${size}px Poppins`,color:GOLD},{t:w.join(' ')+(w.length<String(text).split(' ').length?'…':''),font:`400 ${size}px Poppins`,color:'#c3c8d1'}],maxW);if(L.length<=maxLines||w.length<4)return L;w=w.slice(0,-1)}}
 
 /* ---------- shared pieces ---------- */
-function brand(alpha,W,y=128,size=50){
+function brand(alpha,W,y=250,size=50){   // reels: below Instagram's top bar; cards pass their own y
   g.save();g.globalAlpha=alpha;g.font=`700 ${size}px "Space Grotesk"`;const wn=g.measureText('Net').width,wc=g.measureText('Chinar').width;const right=W-80;
   g.drawImage(LOGO,right-wn-wc-size*1.32,y-size*.96,size*1.16,size*1.16);
   g.fillStyle='#fff';g.fillText('Chinar',right-wn-wc,y);
@@ -163,8 +163,8 @@ R.reel=async spec=>{RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   RM=wx?makeMap(RW,RH,1,JK,SX,WY,WPK):makeMap(RW,RH,1.25,spec.place,SX,SY);
   RS.ph=spec.photo&&spec.photo.src?await img(spec.photo.src).catch(()=>null):null;
   RS.satL=wx&&spec.sat?await satLayer(spec.sat).catch(()=>null):null;
-  const head=fitHead(spec.title,spec.hi,924,4,[66,60,54,48]);const body=fitBody(spec.label,spec.body,924,wx?7:6,30);
-  const total=44+30+head.lines.length*head.lh+30+body.length*44+44+24;const top=Math.max(wx?1120:1060,RH-90-total);
+  const head=fitHead(spec.title,spec.hi,850,4,[64,58,52,46]);const body=fitBody(spec.label,spec.body,850,wx?7:6,30);   // 850px wide: clear of the like/comment buttons
+  const total=44+30+head.lines.length*head.lh+30+body.length*44+44+24;const top=Math.max(760,RH-430-total);   // ends 430px above the bottom: clear of the username, caption and comment bar
   RS.L={head,body,tagY:top,headY:top+44+30+head.size,bodyY:top+44+30+head.lines.length*head.lh+30+24,footY:top+total};
   if(wx)RS.pins=placePins(spec.weather.pins||[],top-40);
   RS.intro=spec.intro||'TODAY';return{fps:30,duration:20}};
@@ -181,7 +181,7 @@ async function satLayer(s){
   return{tc:c,snow};
 }
 function placePins(pins,maxY){const out=[];
-  for(const p of pins){const q=RM.P(p.lon,p.lat);if(q[0]<60||q[0]>RW-60||q[1]<230||q[1]>maxY)continue;
+  for(const p of pins){const q=RM.P(p.lon,p.lat);if(q[0]<60||q[0]>RW-140||q[1]<330||q[1]>maxY)continue;
     const side=q[0]>RW*.66?-1:1,w=210,box=side>0?[q[0]+8,q[1]-30,q[0]+8+w,q[1]+44]:[q[0]-8-w,q[1]-30,q[0]-8,q[1]+44];
     if(out.some(o=>!(box[2]<o.box[0]||box[0]>o.box[2]||box[3]<o.box[1]||box[1]>o.box[3])))continue;out.push({p,q,side,box});if(out.length>=9)break}
   return out}
@@ -226,8 +226,8 @@ function reelScene(t){
   else{mapLayer(RM,t,z,py,eo(clamp((t-2.2)/3.2)),i=>ss(2.6+i*.25,3.1+i*.25,t));if(RS.ph)photoLayer(t,L.tagY+120)}
   shade(W,H,420,L.tagY-(wx?200:260),L.tagY+80,.93);
   if(!wx){const ea=eo(clamp((t-1.75)/.6))*(1-ss(15.5,16,t));
-    if(RS.ph){if(ea>0){g.globalAlpha=ea;redTag('\u25c9 '+RS.place.name.toUpperCase(),78,210,1,1);g.globalAlpha=1}
-      g.font='400 18px Poppins';g.fillStyle='rgba(235,238,244,.6)';g.textAlign='right';g.fillText(RS.photo.credit||'',W-40,L.tagY-24);g.textAlign='left'}
+    if(RS.ph){if(ea>0){g.globalAlpha=ea;redTag('\u25c9 '+RS.place.name.toUpperCase(),78,330,1,1);g.globalAlpha=1}
+      g.font='400 17px Poppins';g.fillStyle='rgba(235,238,244,.55)';g.fillText(RS.photo.short||RS.photo.credit||'',78,L.tagY-20)}
     else{emblem(t,SX,SY+py,ea);if(ea>0){g.globalAlpha=ea;g.font='600 24px Poppins';g.fillStyle=GOLD;spaced(RS.place.name.toUpperCase(),SX,SY+py+200,6,'center');g.globalAlpha=1}}}
   brand(1,W);
   // red tag: a white bar grows, then red sweeps across it
