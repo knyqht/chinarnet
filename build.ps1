@@ -750,6 +750,64 @@ try {
 } catch { $fetchErrors.Add("JKPSC: $($_.Exception.Message)") }
 $examOut = @($examOut | Sort-Object date -Descending | Select-Object -First 50)
 
+# ---------- 9e. Current affairs archive: the day's most important checked stories, kept for 120 days ----------
+# Feeds the monthly current affairs in Exam prep. Each run adds or updates today's top stories.
+function Get-WordSet([string]$t) {
+  $h = @{}
+  foreach ($w in ([regex]::Matches($t.ToLower(), '[a-z0-9]{4,}') | ForEach-Object { $_.Value })) { $h[$w] = 1 }
+  return $h
+}
+function Get-Overlap($a, $b) {
+  if (-not $a.Count -or -not $b.Count) { return 0 }
+  $n = 0; foreach ($k in $a.Keys) { if ($b.ContainsKey($k)) { $n++ } }
+  return $n / [Math]::Min($a.Count, $b.Count)
+}
+function Update-CaArchive($list, [string]$path, [double]$hours) {
+  $ist = [TimeSpan]::FromHours(5.5)
+  $items = New-Object System.Collections.Generic.List[object]
+  if (Test-Path $path) {
+    try { foreach ($a in @((Get-Content $path -Raw -Encoding utf8 | ConvertFrom-Json).items)) { if ($a) { if ($a.d -is [datetime]) { $a.d = $a.d.ToString('yyyy-MM-dd') }; $items.Add($a) } } } catch { }
+  }
+  $cutoff = [DateTimeOffset]::UtcNow.AddHours(-$hours)
+  $cands = @($list | Where-Object {
+      ($_.label -eq 'official' -or $_.label -eq 'corroborated') -and -not $_.sensitive -and
+      [DateTimeOffset]::Parse($_.latest) -gt $cutoff -and $_.title -notmatch '(?i)news on air|bulletin|^live\b'
+    } | Sort-Object score -Descending | Select-Object -First 40)
+  foreach ($s in $cands) {
+    $t = ($s.title -replace '\s+\|\s+[^|]*$', '').Trim()
+    if (($t -split '\s+').Count -lt 6) { continue }
+    $d = [DateTimeOffset]::Parse($s.first).ToOffset($ist).ToString('yyyy-MM-dd')
+    $ld = @($s.sources | Where-Object { $_.lede } | ForEach-Object { $_.lede })[0]
+    if ($ld -and $ld.Length -gt 240) { $ld = $ld.Substring(0, 235).TrimEnd() + [char]0x2026 }
+    $ws = Get-WordSet $t
+    $hit = $null
+    foreach ($x in $items) {
+      if ($x.k -eq $s.link) { $hit = $x; break }
+      $dd = [Math]::Abs(([datetime]$x.d - [datetime]$d).TotalDays)
+      if ($dd -le 1 -and (Get-Overlap $ws (Get-WordSet $x.t)) -ge 0.6) { $hit = $x; break }
+    }
+    $n = @($s.sources).Count
+    $off = $s.label -eq 'official'
+    if ($hit) {
+      if ($n -gt $hit.n) { $hit.n = $n }
+      if ($s.score -gt $hit.s) { $hit.s = $s.score }
+      if (-not $hit.l -and $ld) { $hit.l = $ld }
+      if ($off) { $hit.o = $true }
+    } else {
+      $items.Add([pscustomobject]@{ d = $d; t = $t; c = $s.cat; l = $ld; n = $n; o = $off; k = $s.link; s = $s.score })
+    }
+  }
+  $oldest = [DateTimeOffset]::UtcNow.ToOffset($ist).AddDays(-120).ToString('yyyy-MM-dd')
+  $keep = New-Object System.Collections.Generic.List[object]
+  foreach ($g in ($items | Where-Object { $_.d -ge $oldest } | Group-Object d)) {
+    foreach ($x in ($g.Group | Sort-Object s -Descending | Select-Object -First 12)) { $keep.Add($x) }
+  }
+  $out = [ordered]@{ updated = [DateTimeOffset]::UtcNow.ToString('o'); items = @($keep | Sort-Object @{ e = 'd'; Descending = $true }, @{ e = 's'; Descending = $true }) }
+  [IO.File]::WriteAllText($path, ($out | ConvertTo-Json -Depth 5 -Compress), (New-Object Text.UTF8Encoding $false))
+  return $keep.Count
+}
+try { [void](Update-CaArchive $stories (Join-Path $here 'ca-archive.json') 36) } catch { $fetchErrors.Add("Current affairs archive: $($_.Exception.Message)") }
+
 # ---------- 10. Write data.json ----------
 
 $allSources = @($stories | ForEach-Object { $_.sources } | ForEach-Object { $_.name } | Sort-Object -Unique)
