@@ -169,13 +169,25 @@ const JK={name:'J&K',lon:75.35,lat:33.95},WY=700,WPK=2.25;
 R.reel=async spec=>{RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   RM=wx?makeMap(RW,RH,1,JK,SX,WY,WPK):makeMap(RW,RH,1.25,spec.place,SX,SY);
   RS.ph=spec.photo&&spec.photo.src?await img(spec.photo.src).catch(()=>null):null;if(spec.photo&&!RS.ph)R.issue('the place photo did not load');
+  RS.vid=spec.video&&spec.video.src?await loadVideo(spec.video.src).catch(e=>{R.issue('the video clip did not load: '+e.message);return null}):null;
   RS.satL=wx&&spec.sat?await satLayer(spec.sat).catch(()=>null):null;
   const head=fitHead(spec.title,spec.hi,850,4,[64,58,52,46]);const body=spec.body?fitBody(spec.label,spec.body,850,wx?7:6,30):[];   // 850px wide: clear of the like/comment buttons
   const total=44+30+head.lines.length*head.lh+30+body.length*44+44+24;const top=Math.max(760,RH-430-total);   // ends 430px above the bottom: clear of the username, caption and comment bar
   RS.L={head,body,tagY:top,headY:top+44+30+head.size,bodyY:top+44+30+head.lines.length*head.lh+30+24,footY:top+total};
   if(wx)RS.pins=placePins(spec.weather.pins||[],top-40);
   RS.intro=spec.intro||'TODAY';return{fps:30,duration:20}};
-R.frame=(t,q=.9)=>{reelFrame(t);return cv.toDataURL('image/jpeg',q)};
+R.frame=async(t,q=.9)=>{if(RS&&RS.vid&&t>=1.1)await seekVideo(RS.vid,t);reelFrame(t);return cv.toDataURL('image/jpeg',q)};
+// stock clip: loaded whole as a blob so every frame can be sought exactly
+async function loadVideo(src){
+  const b=await (await fetch(src)).blob(),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(b);
+  await new Promise((r,j)=>{v.onloadeddata=r;v.onerror=()=>j(new Error('cannot play '+src));setTimeout(()=>j(new Error('timed out')),30000)});
+  if(!v.videoWidth)throw new Error('no picture');return v}
+function seekVideo(v,t){const to=Math.min(Math.max(0,t),v.duration-.05);if(Math.abs(v.currentTime-to)<1e-3)return;
+  return new Promise(r=>{const done=()=>{v.removeEventListener('seeked',done);r()};v.addEventListener('seeked',done);v.currentTime=to;setTimeout(done,3000)})}
+function videoLayer(t,bottom){
+  const v=RS.vid,z=1.02+.04*eio(clamp((t-1.2)/14.5)),sc=Math.max(RW/v.videoWidth,bottom/v.videoHeight)*z,w=v.videoWidth*sc,h=v.videoHeight*sc;
+  g.save();g.beginPath();g.rect(0,0,RW,bottom);g.clip();g.drawImage(v,(RW-w)/2,(bottom-h)/2,w,h);g.restore();
+}
 R.small=async(src,w)=>{const i=await img(src),c=document.createElement('canvas');c.width=w;c.height=Math.round(i.height*w/i.width);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)};
 // NASA satellite picture (true colour) and the snow-cover mask, placed on the same map grid
 async function satLayer(s){
@@ -230,11 +242,12 @@ function reelScene(t){
   const W=RW,H=RH,L=RS.L,wx=!!RS.weather,z=1+(wx?.06:.11)*eio(clamp((t-1.2)/14.5)),py=wx?0:-18*eio(clamp((t-1.2)/14.5));
   const out=ss(15.5,16.1,t);
   if(wx)weatherLayer(t,z);
-  else{mapLayer(RM,t,z,py,eo(clamp((t-2.2)/3.2)),i=>ss(2.6+i*.25,3.1+i*.25,t));if(RS.ph)photoLayer(t,L.tagY+120)}
+  else{mapLayer(RM,t,z,py,eo(clamp((t-2.2)/3.2)),i=>ss(2.6+i*.25,3.1+i*.25,t));if(RS.vid)videoLayer(t,L.tagY+120);else if(RS.ph)photoLayer(t,L.tagY+120)}
   shade(W,H,420,L.tagY-(wx?200:260),L.tagY+80,.93);
   if(!wx){const ea=eo(clamp((t-1.75)/.6))*(1-ss(15.5,16,t));
-    if(RS.ph){if(ea>0){g.globalAlpha=ea;redTag('\u25c9 '+RS.place.name.toUpperCase(),78,330,1,1);g.globalAlpha=1}
-      g.font='400 17px Poppins';g.fillStyle='rgba(235,238,244,.55)';g.fillText(RS.photo.short||RS.photo.credit||'',78,L.tagY-20)}
+    if(RS.vid||RS.ph){const m=RS.vid?RS.video:RS.photo,tg=m.tag!==undefined?m.tag:RS.place.name.toUpperCase();
+      if(ea>0&&tg){g.globalAlpha=ea;redTag('\u25c9 '+tg,78,330,1,1);g.globalAlpha=1}
+      g.font='400 17px Poppins';g.fillStyle='rgba(235,238,244,.55)';g.fillText(m.short||m.credit||'',78,L.tagY-20)}
     else{emblem(t,SX,SY+py,ea);if(ea>0){g.globalAlpha=ea;g.font='600 24px Poppins';g.fillStyle=GOLD;spaced(RS.place.name.toUpperCase(),SX,SY+py+200,6,'center');g.globalAlpha=1}}}
   brand(1,W);
   // red tag: a white bar grows, then red sweeps across it
@@ -268,7 +281,7 @@ function cardPhoto(s){
   gr=g.createLinearGradient(0,330,0,bottom);gr.addColorStop(0,'rgba(5,6,8,0)');gr.addColorStop(1,'rgba(5,6,8,1)');g.fillStyle=gr;g.fillRect(0,330,CW,bottom-330);
   g.fillStyle='#050608';g.fillRect(0,bottom-1,CW,CH);
   g.fillStyle=GOLD;g.fillRect(0,0,12,CH);brand(1,CW,110,44);
-  if(s.placeName)redTag('◉ '+s.placeName.toUpperCase(),80,180);
+  const tg=s.photo.tag!==undefined?s.photo.tag:(s.placeName||'').toUpperCase();if(tg)redTag('◉ '+tg,80,180);
   g.font='400 17px Poppins';g.fillStyle='rgba(235,238,244,.55)';g.textAlign='right';g.fillText(s.photo.short||'',CW-60,bottom-150);g.textAlign='left';
 }
 function cardBase(place,ey,dim,towns=true){
