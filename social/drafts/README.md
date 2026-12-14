@@ -1,6 +1,26 @@
 # Latest Instagram posts and drafts
 
-Posting is OFF: nothing is posted. The full images and videos are in the "instagram-drafts" download on each run of the "Instagram posts" workflow (Actions tab).
+Posting is ON.
+
+## 2026-12-14 16:16 · news reel · published · [open](https://www.instagram.com/reel/Dg7RWe2sTH7/)
+
+![](202612141615-news_reel.jpg)
+
+```
+J&K news you should know 👇
+
+Kashmir Freezes as Sonamarg Shivers at -11.7°C, Gulmarg at -9°C
+
+A biting cold wave tightened its grip across Kashmir and Ladakh, with temperatures plunging several degrees below freezing, turning nights and early mornings increasingly harsh across the Himalayan region.
+
+Source: Rising Kashmir, The Tribune and 2 more. Checked against 4 reports.
+
+📷 Photo: Original: Ganesh Mohan T Derivative work…, CC BY 4.0, via Wikimedia Commons
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
 
 ## 2026-12-14 16:03 · idea card · draft
 

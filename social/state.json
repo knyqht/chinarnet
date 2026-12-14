@@ -15,10 +15,24 @@
    "title": "GEM Women's Report Reveals Entrepreneurs' Untapped Potential · Babson Thought & Action",
    "caption": "🌍 Startup idea from around the world\n\nGEM Women's Report Reveals Entrepreneurs' Untapped Potential\n\nSource: Babson College.\n\nCould this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
    "status": "draft"
+  },
+  {
+   "id": "202612141615-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-14T10:46:02.958Z",
+   "title": "Kashmir Freezes as Sonamarg Shivers at -11.7°C, Gulmarg at -9°C",
+   "caption": "J&K news you should know 👇\n\nKashmir Freezes as Sonamarg Shivers at -11.7°C, Gulmarg at -9°C\n\nA biting cold wave tightened its grip across Kashmir and Ladakh, with temperatures plunging several degrees below freezing, turning nights and early mornings increasingly harsh across the Himalayan region.\n\nSource: Rising Kashmir, The Tribune and 2 more. Checked against 4 reports.\n\n📷 Photo: Original: Ganesh Mohan T Derivative work…, CC BY 4.0, via Wikimedia Commons\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "followersAtPost": 1,
+   "mediaId": "17923950771552249",
+   "permalink": "https://www.instagram.com/reel/Dg7RWe2sTH7/",
+   "mediaType": "VIDEO"
   }
  ],
  "used": {
-  "stories": [],
+  "stories": [
+   "https://risingkashmir.com/weather/kashmirfreezessonamargshivers-12905940"
+  ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf"
   ],
@@ -38,5 +52,5 @@
   }
  ],
  "errors": [],
- "live": false
+ "live": true
 }
