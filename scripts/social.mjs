@@ -217,7 +217,7 @@ async function encode(page, info, out, snd) {
     fs.writeFileSync(wav, soundtrack({ ...snd, duration: dur }));
     args.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000');
   } else args.push('-an');
-  args.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(fps), '-shortest', '-movflags', '+faststart', out);
+  args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-maxrate', '20M', '-bufsize', '40M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(fps), '-shortest', '-movflags', '+faststart', out);
   await new Promise(async (resolve, reject) => {
     const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
     ff.on('error', reject);

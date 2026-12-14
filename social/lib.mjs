@@ -286,8 +286,11 @@ export async function commonsPhoto(placeName, seed = '', fetchFn = fetch, ua = '
       if (!OK_LICENCE.test(lic) || /\b(nc|nd)\b/i.test(lic)) continue;
       if (ii.mime !== 'image/jpeg' || ii.width < 1600 || ii.height < 1000 || ii.width / ii.height > 2.2) continue;
       if (!nameRe.test(p.title) || /map|logo|flag|diagram|chart|coat of arms|seal|portrait|people|abandoned|tomb|grave|mosque|temple|shrine|church|gurdwara|army|police|protest/i.test(p.title)) continue;
-      const artist = clean(String((m.Artist && m.Artist.value) || 'Unknown').replace(/<[^>]+>/g, ''));
-      ok.push({ url: ii.thumburl || ii.url, page: ii.descriptionurl, credit: `Photo: ${words(artist, 6)}, ${lic}, via Wikimedia Commons`, title: p.title });
+      // just the photographer's name: drop "Original:", "Derivative work by …", "own work", links and notes in brackets
+      const artist = clean(String((m.Artist && m.Artist.value) || '').replace(/<[^>]+>/g, ' ').replace(/\b(original|photo(graph)?|author|by)\s*:\s*/gi, '')
+        .replace(/\s*(derivative work|own work|edited by|cropped by|\(talk\)|uploaded by).*$/i, '').replace(/\([^)]*\)/g, '').replace(/[,;:.\-\s]+$/, '')).split(' ').slice(0, 4).join(' ') || 'Wikimedia Commons';
+      const licShort = lic.replace(/^Creative Commons\s*/i, 'CC ').replace(/^Public domain$/i, 'public domain');
+      ok.push({ url: ii.thumburl || ii.url, page: ii.descriptionurl, credit: `Photo: ${artist}, ${licShort}, via Wikimedia Commons`, short: `© ${artist} · ${licShort}`, title: p.title });
     }
     if (ok.length) return ok[Math.floor(seeded('ph' + seed)() * ok.length)];
   }
