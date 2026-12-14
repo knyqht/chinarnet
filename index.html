@@ -48,7 +48,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:4px}
 .logo{display:flex;align-items:center;gap:10px;padding:6px 12px 26px}
 .logo img{width:34px;height:34px}
-.logo b{font:700 23px 'Space Grotesk',sans-serif;letter-spacing:-.01em}.logo b span{color:var(--link)}
+.logo b{font:700 23px 'Space Grotesk',sans-serif;letter-spacing:-.01em}.logo b span{background:linear-gradient(100deg,#c41e2e 0%,#e2452a 45%,#ef7a2c 75%,#f2a13a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nav-i{display:flex;align-items:center;gap:16px;padding:12px;border-radius:10px;font-size:15.5px;width:100%;text-align:left}
 .nav-i:hover{background:var(--hover)}
 .nav-i[aria-current=page]{font-weight:700}
@@ -788,7 +788,11 @@ let data=null,ins=null,cls='all',xcls='all',wgroup='Kashmir',icls='jobs',shown=1
 let saved={};
 try{saved=JSON.parse(localStorage.getItem('cn-saved'))||{};const g=localStorage.getItem('cn-wg');if(g)wgroup=g}catch(e){}
 const saveSaved=()=>{try{localStorage.setItem('cn-saved',JSON.stringify(saved))}catch(e){}};
-let seenS={};try{seenS=JSON.parse(sessionStorage.getItem('cn-seen-s'))||{}}catch(e){}
+// watched story slides, remembered on this device per account for 4 days
+let seenS={},seenFor=null;
+const seenKey=()=>'cn-seen-slides-'+(typeof user!=='undefined'&&user&&user.id?user.id:'guest');
+function loadSeen(){const k=seenKey();if(seenFor===k)return;seenFor=k;try{seenS=JSON.parse(localStorage.getItem(k))||{}}catch(e){seenS={}}const old=Date.now()-4*864e5;for(const x in seenS)if(seenS[x]<old)delete seenS[x]}
+function saveSeen(){try{localStorage.setItem(seenKey(),JSON.stringify(seenS))}catch(e){}}
 
 const initials=n=>{const w=String(n).replace(/^The\s+/i,'').split(/\s+/).filter(Boolean);return((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase()};
 const srcCol=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return`hsl(${h%360} 55% 45%)`};
@@ -946,17 +950,18 @@ function buildStories(){
   if(prefs()){const L=feedList('foryou').filter(s=>personalBoost(s)>0).slice(0,8);if(L.length)G.unshift({id:'foryou',name:'For you',k:'account',slides:newsSlides(L,'account')})}
   for(const k of mySections(['news','agri','education','employment','life'])){const L=feedList(k).slice(0,6);if(L.length)G.push({id:k,name:clsName(k),k,slides:newsSlides(L,k)})}
   if((d.global||[]).length)G.push({id:'global',name:'Global',k:'global',slides:d.global.slice(0,8).map(g=>({bg:'linear-gradient(165deg,#062a2a,#14b8a6)',k:`World · ${clsName(g.cat)} · ${g.source}`,h:g.title,link:g.link,when:g.when}))});
-  // a story disappears once watched in this browser session, and comes back if it gets new slides
-  G.forEach(g=>g.sig=g.id+':'+hashStr(g.slides.map(s=>s.weather?s.weather.place+d.updated.slice(0,10):(s.h||'')+(s.k||'')).join('|')));
-  SG=G.filter(g=>!seenS[g.sig]);
+  // like Instagram: a story leaves the bar once every slide is watched, and comes back when it gets a new slide
+  loadSeen();const today=new Date(Date.now()+5.5*36e5).toISOString().slice(0,10);
+  G.forEach(g=>g.slides.forEach(s=>s.key=g.id+':'+hashStr(s.weather?s.weather.place+today:(s.link||s.h||'')+'|'+(s.k||'')+'|'+(s.p||'').slice(0,60))));
+  SG=G.filter(g=>g.slides.some(s=>!seenS[s.key]));
   $('storyrow').hidden=!SG.length;
   $('storyrow').innerHTML=SG.map((g,i)=>`<button class="sto" type="button" data-sg="${i}"><span class="rg"><span class="av" style="--cc:${cc(g.k)}">${ic(g.k)}</span></span><span>${esc(g.name)}</span></button>`).join('');
 }
-function openStory(i){sg=i;si=0;$('sov').classList.add('on');document.body.style.overflow='hidden';showSlide();$('sclose').focus()}
+function openStory(i){sg=i;si=Math.max(0,SG[i].slides.findIndex(s=>!seenS[s.key]));$('sov').classList.add('on');document.body.style.overflow='hidden';showSlide();$('sclose').focus()}
 function closeStory(){cancelAnimationFrame(sRaf);$('sov').classList.remove('on');document.body.style.overflow='';buildStories()}
 function showSlide(){
   const g=SG[sg],s=g.slides[si];
-  seenS[g.sig]=1;try{sessionStorage.setItem('cn-seen-s',JSON.stringify(seenS))}catch(e){}
+  seenS[s.key]=Date.now();saveSeen();
   $('sbars').innerHTML=g.slides.map((_,j)=>`<i><b style="width:${j<si?100:0}%"></b></i>`).join('');
   $('sava').style.setProperty('--cc',cc(g.k));$('sava').innerHTML=ic(g.k);$('sname').textContent=g.name;$('stime').textContent=s.when?ago(s.when):ago(data.updated);
   let inner='';
