@@ -17,9 +17,7 @@ Not enough posts yet.
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-14 | 18:48 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg7i3kQDfos/) |
-| 2026-12-14 | 18:03 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg7dtNpHOv6/) |
 | 2026-12-14 | 16:38 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg7T94FpA8d/) |
-| 2026-12-14 | 16:16 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg7RWe2sTH7/) |
 
 ## Recent drafts (not posted)
 
