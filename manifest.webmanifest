@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1a6fa3",
+  "background_color": "#000000",
   "theme_color": "#000000",
   "lang": "en-IN",
   "categories": ["news", "weather"],
