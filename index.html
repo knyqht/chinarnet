@@ -567,6 +567,54 @@ main{min-width:0}
 .ptopics{display:grid;gap:8px}
 .ptopics label{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
 .ptopics input{width:18px;height:18px;accent-color:#4f8cff}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* exam prep */
+.pstat{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.pstat span{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.pstat svg.i{width:16px;height:16px;color:#ff7a45}
+.ca,.quiz,.ex,.qdone{display:grid;gap:14px;margin-top:8px}
+.cahead{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.cahead b{display:block;font:700 20px/1.25 'Space Grotesk',sans-serif}.cahead small{display:block;margin-top:2px}
+.btn svg.i{width:16px;height:16px;margin-right:6px}
+.btn.wide{width:100%;justify-content:center}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.calist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.calist button{display:flex;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--el);color:inherit}
+.calist button:hover{background:var(--hover)}
+.cn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13.5px;background:color-mix(in srgb,var(--cc) 20%,transparent);color:var(--cc)}
+.cb{display:grid;gap:4px}.cb b{font-size:15px;line-height:1.35}.cl{font-size:13.5px;color:var(--soft)}
+.ct{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}
+.ct i{font-style:normal;font-weight:700;color:var(--cc)}.ct i.off{color:var(--link)}.ct small{color:var(--soft)}
+.qprog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
+.qbar{flex:1;height:6px;border-radius:3px;background:var(--chip);overflow:hidden}.qbar i{display:block;height:100%;background:var(--link)}
+.qcard{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--el);display:grid;gap:12px}
+.qt{font-size:12px;font-weight:700;color:var(--link);text-transform:uppercase;letter-spacing:.04em}
+.qcard h2{font:700 19px/1.35 'Space Grotesk',sans-serif;margin:0}
+.qh{margin:0;font-size:15.5px;padding:10px 12px;border-left:3px solid var(--link);background:var(--bg2);border-radius:6px}
+.qopts{display:grid;gap:8px}
+.qopts button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;background:var(--bg);color:inherit}
+.qopts button:not(:disabled):hover{background:var(--hover)}
+.qopts button span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-size:13px;font-weight:700}
+.qopts button.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.qopts button.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.qopts button:disabled{cursor:default;opacity:1}
+.qexp{border-radius:12px;padding:12px 14px;background:var(--bg2);font-size:14px}.qexp p{margin:4px 0}.qexp a{color:var(--link);font-weight:600}
+.qexp.ok b{color:var(--green)}.qexp.bad b{color:var(--red)}
+.qscore{font:700 56px/1 'Space Grotesk',sans-serif;color:var(--link)}
+.qdone p{margin:0}.qdone .row{display:flex;gap:8px;flex-wrap:wrap}.qdone h3{margin:8px 0 0;font-size:16px}
+.qrev{margin:0;padding-left:22px;display:grid;gap:8px}.qrev li{font-size:14px}.qrev small{display:block;color:var(--soft)}
+.qrev li.ok::marker{color:var(--green)}.qrev li.bad::marker{color:var(--red)}
+.follow{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--el)}
+.frow{display:flex;gap:8px;margin-top:8px}.frow input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.fchips svg.i{width:14px;height:14px}
+.exlist{display:grid;gap:8px;margin-top:10px}
+.exrow{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--el)}
+.exrow:hover{background:var(--hover)}
+.exd{flex:none;width:54px;display:grid;align-content:start}.exd b{font-size:14px}.exd small{color:var(--soft);font-size:12px}
+.exb{display:grid;gap:6px;justify-items:start}.exb b{font-weight:500;font-size:14.5px;line-height:1.4}
+.exsites{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.exsites a{border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit;text-decoration:none;display:grid}.exsites small{color:var(--soft);font-size:12.5px}
+.pmod{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.pmod a{border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit;text-decoration:none;display:grid;gap:2px}.pmod small{color:var(--soft);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -643,6 +691,14 @@ main{min-width:0}
       <p class="soft" style="font-size:12.5px;margin-top:28px"><a href="terms.html" style="color:inherit">Terms of Service</a> · <a href="privacy.html" style="color:inherit">Privacy Policy</a></p>
     </div></section>
 
+    <section class="view" id="v-prep" aria-label="Exam prep"><div class="page" style="max-width:720px">
+      <h1 class="ptitle">Exam prep</h1>
+      <p class="soft" style="margin:0">For JKSSB, JKPSC and other aspirants. Five minutes in your break: today's J&amp;K current affairs, a quick quiz and every new exam notice.</p>
+      <div id="pstreak"></div>
+      <div class="seg" role="group" aria-label="Section"><button type="button" data-prep="today">Current affairs</button><button type="button" data-prep="quiz">Daily quiz</button><button type="button" data-prep="exams">Exam tracker</button></div>
+      <div id="prepbody"></div>
+    </div></section>
+
     <section class="view" id="v-reports" aria-label="Official reports"><div class="page" style="max-width:760px">
       <h1 class="ptitle">Official reports</h1>
       <p class="soft" style="margin:0">Government bulletins, advisories and portals, sorted by section. Marked NEW when updated in the last 36 hours.</p>
@@ -697,7 +753,7 @@ const P={reels:'M4 4h16v16H4zM4 9h16M9 4l2.5 5M15 4l2.5 5M10.5 12v6l4.5-3z',jobs
  weather:'M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z',insights:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
  reports:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',saved:'M6 3h12v18l-6-4.5L6 21z',share:'M21 3 10 14M21 3l-7 18-4-7-7-4z',open:'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
  news:'M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7 9h6M7 12h6M7 15h4',roads:'M9 3 4 21M15 3l5 18M12 5v2M12 11v2M12 17v2',
- agri:'M12 21V9M12 9c0-3 2-6 6-6 0 4-2 6-6 6zM12 13c0-3-2-5-6-5 0 4 2 5 6 5z',education:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v5',
+ agri:'M12 21V9M12 9c0-3 2-6 6-6 0 4-2 6-6 6zM12 13c0-3-2-5-6-5 0 4 2 5 6 5z',education:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v5',prep:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v5',flame:'M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.4-4 2.5-5 .2 2 1.2 3 2.5 3-1-3 0-6 0-8.5z',
  employment:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',life:'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',global:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
  alerts:'M12 4 2 20h20zM12 10v4M12 17v.5',account:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c.6-4 4-6 8-6s7.4 2 8 6'};
 Object.assign(P,{bell:P.bell||'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',close:P.close||'M6 6l12 12M18 6L6 18'});
@@ -834,7 +890,7 @@ function modReports(k){
 function modules(k,i){
   // which module to slot in after post i
   if(k==='foryou')return personalModule(i);
-  if(k==='all'){if(i===1&&!user)return modJoin();if(i===2)return modWeather();if(i===3)return modAgency();if(i===5)return modRoads();if(i===8)return modBrief('employment');if(i===12)return modBrief('education');return''}
+  if(k==='all'){if(i===0)return modPrep();if(i===1&&!user)return modJoin();if(i===2)return modWeather();if(i===3)return modAgency();if(i===5)return modRoads();if(i===8)return modBrief('employment');if(i===12)return modBrief('education');return''}
   if(i!==0)return'';
   if(k==='weather')return modWeather()+modReports('weather');
   if(k==='roads')return modRoads()+modReports('roads');
@@ -1149,6 +1205,152 @@ function renderInsights(){
   </div>`;
 }
 
+/* ---------- exam prep: current affairs, daily quiz, exam tracker ---------- */
+const istDay=(o=0)=>new Date(Date.now()+5.5*36e5+o*864e5).toISOString().slice(0,10);
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const clipT=(s,n)=>(s=String(s||'')).length>n?s.slice(0,n-1).trimEnd()+'…':s;
+const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const cleanHead=t=>String(t).replace(/\s+\|\s+[^|]*$/,'').trim();
+const shareText=text=>{if(navigator.share){navigator.share({text}).catch(()=>{});return}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};
+let prepTab='today',gk=null,exf='all';
+
+/* today's current affairs: the most important checked stories of the last 36 hours, at most 4 per section */
+function caStories(){
+  if(!data)return[];
+  const hrs=s=>(Date.now()-new Date(s.latest))/36e5;
+  const L=data.stories.filter(s=>!s.sensitive&&hrs(s)<36&&(s.label==='official'||s.label==='corroborated')&&cleanHead(s.title).split(/\s+/).length>=6&&!/news on air|bulletin|^live\b/i.test(s.title));
+  const sc=s=>s.score+(s.label==='official'?15:0)+Math.min(s.sources.length,8)*2-hrs(s)*.6;
+  const out=[],per={};
+  for(const s of L.sort((a,b)=>sc(b)-sc(a))){const k=normCat(s.cat);if((per[k]||0)>=4)continue;per[k]=(per[k]||0)+1;out.push(s);if(out.length>=10)break}
+  return out;
+}
+const ledeOf=s=>{const x=s.sources.find(x=>x.lede);return x?x.lede:''};
+function streakHTML(){
+  const st=lsGet('cn-streak',{n:0,last:''}),n=st.last===istDay()||st.last===istDay(-1)?st.n:0;
+  const Q=lsGet('cn-quiz',null),done=Q&&Q.day===istDay()&&Q.qs&&Q.at>=Q.qs.length;
+  return`<div class="pstat"><span>${ic('flame')}<b>${n}</b>&nbsp;day streak</span><span>${done?`Today's quiz: <b>${quizScore(Q)}/${Q.qs.length}</b>`:'Today\'s quiz: not taken yet'}</span></div>`;
+}
+function renderPrep(){
+  document.querySelectorAll('#v-prep .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.prep===prepTab));
+  $('pstreak').innerHTML=streakHTML();
+  if(!data){$('prepbody').innerHTML='<p class="empty">Loading…</p>';return}
+  if(prepTab==='quiz')return renderQuiz();
+  if(prepTab==='exams')return renderExams();
+  renderCA();
+}
+function renderCA(){
+  const L=caStories();L.forEach(s=>byLink[s.link]=s);
+  const day=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  $('prepbody').innerHTML=`<div class="ca"><div class="cahead"><div><p class="h4" style="margin:0">J&amp;K current affairs</p><b>${esc(day)}</b><small class="soft">The ${L.length} most important stories of the last 36 hours, each confirmed by several sources or an official one. Tap a story for the details.</small></div>
+    <button class="btn" type="button" data-cashare>${ic('share')}Share list</button></div>
+    ${L.length?`<ol class="calist">${L.map((s,i)=>{const k=normCat(s.cat),ld=ledeOf(s);return`<li style="--cc:${cc(k)}"><button type="button" data-open="${esc(s.link)}"><span class="cn">${i+1}</span><span class="cb"><span class="ct"><i>${esc(clsName(k))}</i>${s.label==='official'?'<i class="off">Official</i>':''}<small>${s.sources.length} source${s.sources.length>1?'s':''} · ${esc(ago(s.latest))}</small></span><b>${esc(cleanHead(s.title))}</b>${ld?`<span class="cl">${esc(clipT(ld,220))}</span>`:''}</span></button></li>`}).join('')}</ol>`:'<p class="empty">No confirmed stories yet today. Check again in a little while.</p>'}
+    <a class="btn wide" href="#/prep/quiz">Test yourself: today's quiz</a></div>`;
+}
+function caShare(){
+  const L=caStories(),d=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  shareText(`J&K current affairs · ${d}\n\n${L.map((s,i)=>`${i+1}. ${cleanHead(s.title)}`).join('\n')}\n\nDaily quiz and exam alerts on ChinarNet: ${location.origin+location.pathname}#/prep`);
+}
+
+/* daily quiz: up to 4 fill-the-blank questions from today's news, the rest from the J&K GK bank (gk.json) */
+const QORGS=['JKSSB','JKPSC','JKBOSE','SKIMS','SKUAST','IMD','NIT','AIIMS','KPDCL','JPDCL','NHAI','BRO','BSF','CRPF','NIA','SIA','SMC','JMC','JKEDI','NABARD','RBI','IUST','BGSBU','UPSC','ECI'];
+const QSKIP=['Dal Lake','Hazratbal','Lal Chowk','Vaishno','R S Pura','RS Pura','Nubra','Zanskar'];
+function seeded(seed){let x=(seed>>>0)||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+function shuffled(L,rnd){const a=[...L];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function caQuestion(s,rnd){
+  const t=cleanHead(s.title),lo=t.toLowerCase(),C=[];
+  for(const o of QORGS){const m=t.match(new RegExp('(^|[^\\w&])('+reEsc(o)+')(?![\\w&])'));if(m)C.push({w:o,i:m.index+m[1].length,pool:QORGS})}
+  for(const ds of Object.values(DISTRICTS)){const pool=[...new Set(Object.values(ds).flat())];
+    for(const n of pool){const m=t.match(new RegExp('\\b'+reEsc(n)+'\\b','i'));if(!m)continue;
+      if(n==='Jammu'&&/^\s*(&|and|-)?\s*Kashmir/i.test(t.slice(m.index+n.length)))continue;
+      C.push({w:t.substr(m.index,n.length),i:m.index,pool})}}
+  if(!C.length)return null;
+  const c=C[Math.floor(rnd()*C.length)];
+  const opts=shuffled(c.pool.filter(x=>!QSKIP.includes(x)&&x.toLowerCase()!==c.w.toLowerCase()&&!lo.includes(x.toLowerCase())),rnd).slice(0,3);
+  if(opts.length<3)return null;
+  return{t:'Today\'s news',q:'Fill in the blank from today\'s news',h:t.slice(0,c.i)+'_____'+t.slice(c.i+c.w.length),a:[c.w,...opts],e:`${t} (${s.sources[0].name}${s.sources.length>1?` and ${s.sources.length-1} more`:''})`,link:s.link};
+}
+function buildQuiz(){
+  const day=istDay(),rnd=seeded(hashStr('quiz'+day)),ca=[];
+  for(const s of caStories()){if(ca.length>=4)break;const q=caQuestion(s,rnd);if(q&&!ca.some(x=>x.h===q.h))ca.push(q)}
+  const items=gk.items,N=items.length,dn=Math.floor(Date.parse(day)/864e5);
+  // walk the bank in one fixed order, 6 to 10 a day, so questions do not come back for about ten days
+  const order=shuffled(items.map((_,i)=>i),seeded(7919)),need=10-ca.length,g=[];
+  for(let k=0;k<need;k++)g.push(items[order[(dn*8+k)%N]]);
+  const L=[];let ci=0,gi=0;
+  for(let k=0;k<10;k++){const useCa=k%2===1&&ci<ca.length;L.push(useCa?ca[ci++]:gi<g.length?g[gi++]:ca[ci++])}
+  const qs=L.filter(Boolean).map(q=>{const opts=shuffled(q.a,rnd);return{t:q.t,q:q.q,h:q.h||'',opts,ans:opts.indexOf(q.a[0]),e:q.e,link:q.link||''}});
+  return{day,qs,picks:qs.map(()=>null),at:0};
+}
+async function ensureGK(){if(gk)return gk;try{const r=await fetch('gk.json');if(r.ok)gk=await r.json()}catch(e){}return gk}
+function getQuiz(){
+  let Q=lsGet('cn-quiz',null);
+  if(!Q||Q.day!==istDay()||!Q.qs||!Q.qs.length){if(!gk||!data)return null;Q=buildQuiz();lsSet('cn-quiz',Q)}
+  return Q;
+}
+const quizScore=Q=>Q.qs.filter((q,i)=>Q.picks[i]===q.ans).length;
+function bumpStreak(){const st=lsGet('cn-streak',{n:0,last:''}),d=istDay();if(st.last===d)return;st.n=st.last===istDay(-1)?st.n+1:1;st.last=d;lsSet('cn-streak',st)}
+function renderQuiz(){
+  let Q=lsGet('cn-quiz',null);
+  if(!(Q&&Q.day===istDay())&&!gk){$('prepbody').innerHTML='<p class="empty">Loading today\'s quiz…</p>';
+    ensureGK().then(()=>{if(view==='prep'&&prepTab==='quiz'){if(gk)renderQuiz();else $('prepbody').innerHTML='<p class="empty">The quiz could not load. Check your connection.</p>'}});return}
+  Q=getQuiz();if(!Q)return;
+  const N=Q.qs.length,sc=quizScore(Q);
+  if(Q.at>=N){
+    const msg=sc>=9?'Excellent. You are well prepared.':sc>=7?'Good work. Keep the streak going.':sc>=4?'Not bad. Read today\'s current affairs to do better.':'Keep going. Every day adds up.';
+    const st=lsGet('cn-streak',{n:0});
+    $('prepbody').innerHTML=`<div class="qdone"><p class="h4" style="margin:0">Today's score</p><b class="qscore">${sc}/${N}</b><p>${esc(msg)}</p><p class="soft">${st.n||1} day streak. A new quiz comes every morning.</p>
+      <div class="row"><button class="btn" type="button" data-qshare>${ic('share')}Share my score</button><a class="btn ghost" href="#/prep/exams">Exam tracker</a></div>
+      <h3>Review</h3><ol class="qrev">${Q.qs.map((q,j)=>{const ok=Q.picks[j]===q.ans;return`<li class="${ok?'ok':'bad'}"><b>${esc(q.h?q.h.replace('_____',q.opts[q.ans]):q.q)}</b><small>${q.h?'':`Answer: ${esc(q.opts[q.ans])}`}${ok?'':`${q.h?'':' · '}you chose ${esc(q.opts[Q.picks[j]]||'nothing')}`}</small></li>`}).join('')}</ol></div>`;
+    return;
+  }
+  const q=Q.qs[Q.at],pick=Q.picks[Q.at],done=pick!=null;
+  $('prepbody').innerHTML=`<div class="quiz"><div class="qprog"><span>Question ${Q.at+1} of ${N}</span><span class="qbar"><i style="width:${(Q.at+(done?1:0))/N*100}%"></i></span><span>${sc} correct</span></div>
+    <div class="qcard"><span class="qt">${esc(q.t)}</span><h2>${esc(q.q)}</h2>${q.h?`<p class="qh">${esc(q.h)}</p>`:''}
+      <div class="qopts">${q.opts.map((o,j)=>`<button type="button" data-qpick="${j}" class="${done?(j===q.ans?'ok':j===pick?'bad':''):''}"${done?' disabled':''}><span>${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}</div>
+      ${done?`<div class="qexp ${pick===q.ans?'ok':'bad'}"><b>${pick===q.ans?'Correct':'Not quite. The answer is '+esc(q.opts[q.ans])}</b><p>${esc(q.e)}</p>${q.link?`<a href="${esc(safeUrl(q.link))}" target="_blank" rel="noopener">Read the story</a>`:''}</div>
+      <button class="btn wide" type="button" data-qnext>${Q.at+1<N?'Next question':'See my score'}</button>`:''}</div></div>`;
+}
+
+/* exam tracker: JKSSB and JKPSC notices (data.exams) plus open JKSSB applications (data.jobs) */
+const EXF=[['all','All'],['apply','Applications'],['key','Answer keys'],['result','Results'],['exam','Admit cards & dates'],['more','Syllabus & interviews']];
+const EXK={apply:['new','apply','extended','edit','correction','rescheduled'],key:['key'],result:['result'],exam:['admit','exam'],more:['syllabus','paper','interview']};
+const KCOL={new:'#2fbf71',apply:'#2fbf71',extended:'#f5a524',edit:'#4f8cff',correction:'#f5a524',rescheduled:'#f5a524',key:'#9b6bff',result:'#2bb7e6',admit:'#ff6b5a',exam:'#ff6b5a',syllabus:'#8a99a3',paper:'#8a99a3',interview:'#e05fa8'};
+const SITES=[['JKSSB','https://jkssb.nic.in/','Non-gazetted posts'],['JKPSC','https://jkpsc.nic.in/','KAS, lecturers, gazetted posts'],['J&K Police','https://jkpolice.gov.in/','Police recruitment'],['JKBOSE','https://jkbose.nic.in/','Class 10 and 12'],['UPSC','https://upsc.gov.in/','Civil services'],['SSC','https://ssc.gov.in/','Central government posts'],['IBPS','https://www.ibps.in/','Bank jobs']];
+function examRows(){
+  const E=[];
+  for(const j of data.jobs||[]){const u=j.updates&&j.updates[0];if(u)E.push({org:j.org||'JKSSB',kind:u.kind,label:u.label,title:(j.posts||'Government posts')+(j.advert?` (Advert No. ${j.advert})`:''),date:u.date,url:u.url})}
+  for(const e of data.exams||[])E.push(e);
+  const seen=new Set();
+  return E.filter(e=>e.url&&!seen.has(e.url)&&seen.add(e.url)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+}
+const exRow=e=>`<a class="exrow" href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener" style="--jc:${KCOL[e.kind]||'#8a99a3'}"><span class="exd"><b>${esc(shortDate(e.date))}</b><small>${esc(e.org)}</small></span><span class="exb"><span class="jchip">${esc(e.label)}</span><b>${esc(e.title)}</b></span></a>`;
+function renderExams(){
+  const F=lsGet('cn-follow',[]),all=examRows(),hit=e=>F.some(k=>e.title.toLowerCase().includes(k.toLowerCase()));
+  const L=all.filter(e=>exf==='all'||(EXK[exf]||[]).includes(e.kind)),mine=F.length?all.filter(hit):[];
+  $('prepbody').innerHTML=`<div class="ex">
+    <div class="follow"><p class="h4" style="margin:0">Exams you follow</p>
+      <form id="ffollow" class="frow"><input id="finput" placeholder="e.g. Constable, Patwari" maxlength="40" aria-label="Post or exam to follow" autocomplete="off"><button class="btn" type="submit">Follow</button></form>
+      ${F.length?`<div class="fchips">${F.map((k,i)=>`<button type="button" class="chip" data-unfollow="${i}" aria-label="Stop following ${esc(k)}">${esc(k)} ${ic('close')}</button>`).join('')}</div>`:'<p class="soft" style="margin:8px 0 0;font-size:13.5px">Notices that mention what you follow are shown here first.</p>'}
+      ${mine.length?`<div class="exlist">${mine.slice(0,6).map(exRow).join('')}</div>`:F.length?'<p class="soft" style="margin:8px 0 0;font-size:13.5px">No notices for these in the last two months.</p>':''}</div>
+    <div class="chips" role="group" aria-label="Filter" style="margin:0">${EXF.map(([k,n])=>`<button class="chip" type="button" data-exf="${k}" aria-pressed="${k===exf}">${esc(n)}</button>`).join('')}</div>
+    <div class="exlist" style="margin:0">${L.length?L.map(exRow).join(''):'<p class="empty">Nothing here in the last two months.</p>'}</div>
+    <div><p class="h4">Official websites</p><div class="exsites">${SITES.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)}</b><small>${esc(d)}</small></a>`).join('')}</div></div>
+    <p class="soft" style="font-size:12.5px;margin:0">Read from the JKSSB and JKPSC websites every hour. Always confirm dates and details in the official notice. Turn on job alerts in Account to get answer keys, admit cards and results on your phone.</p></div>`;
+}
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='ffollow')return;e.preventDefault();
+  const v=$('finput').value.trim();if(!v)return;
+  const F=lsGet('cn-follow',[]);if(!F.some(k=>k.toLowerCase()===v.toLowerCase())&&F.length<10){F.push(v);lsSet('cn-follow',F)}
+  renderExams();
+});
+function modPrep(){
+  const Q=lsGet('cn-quiz',null),done=Q&&Q.day===istDay()&&Q.qs&&Q.at>=Q.qs.length,E=examRows().slice(0,2);
+  return`<section class="mod"><h3><span class="ava" style="--cc:${cc('education')};width:28px;height:28px">${ic('prep')}</span>Exam prep · today<span class="sp"></span><a href="#/prep">Open</a></h3>
+    <div class="pmod"><a href="#/prep/today"><b>Current affairs</b><small>Today's ${caStories().length} J&amp;K stories in short</small></a><a href="#/prep/quiz"><b>${done?`Quiz: ${quizScore(Q)}/${Q.qs.length}`:'Daily quiz'}</b><small>${done?'Done for today. New one tomorrow':'10 questions · about 3 minutes'}</small></a></div>
+    ${E.map(e=>`<a class="mjob" href="#/prep/exams" style="--jc:${KCOL[e.kind]||'#8a99a3'}"><span class="jchip">${esc(e.label)}</span><b>${esc(e.title)}</b><small>${esc(e.org)} · ${esc(shortDate(e.date))}</small></a>`).join('')}</section>`;
+}
+
 /* ---------- reports ---------- */
 function repRow(r){
   const fresh=r.updated&&(Date.now()-new Date(r.updated))<36*36e5;
@@ -1277,6 +1479,7 @@ let pmods=null;
 function personalModule(i){
   if(!pmods){
     const p=prefs()||{},g=p.goals||[],L=[];
+    L.push(modPrep);
     if(g.includes('govjobs')||p.status==='jobseeker')L.push(modJobs);
     if(g.includes('exams')||g.includes('scholar'))L.push(()=>modBrief('education'));
     if(g.includes('startup'))L.push(()=>modBrief('employment'));
@@ -1564,13 +1767,14 @@ function showPlace(name){
 }
 
 /* ---------- navigation ---------- */
-const NAV=[['home','Home'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather & safety'],['reports','Reports'],['saved','Saved'],['account','Account'],['map','Map',1]];
+const NAV=[['home','Home'],['prep','Exam prep'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather & safety'],['reports','Reports'],['saved','Saved'],['account','Account'],['map','Map',1]];
 $('sidenav').innerHTML=NAV.filter(n=>!n[2]).map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
-$('tabbar').innerHTML=['home','explore','insights','reels','weather','account'].map(k=>NAV.find(n=>n[0]===k)).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
+$('tabbar').innerHTML=['home','explore','prep','reels','weather','account'].map(k=>NAV.find(n=>n[0]===k)).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
 function route(){
   const parts=(location.hash.replace(/^#\/?/,'')||'home').split('/');
   view=NAV.some(n=>n[0]===parts[0])?parts[0]:'home';
   if(view==='explore')xtopic=parts[1]?decodeURIComponent(parts[1]):null;
+  if(view==='prep'&&['today','quiz','exams'].includes(parts[1]))prepTab=parts[1];
   if(view==='insights'){if(parts[1]){icls=parts[1];iclsChosen=true}else if(!iclsChosen)icls=prefIcls()}
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1582,6 +1786,7 @@ function route(){
   if(view==='insights')renderInsights();
   if(view==='reports')renderReports();
   if(view==='saved')renderSaved();
+  if(view==='prep')renderPrep();
   if(view==='map'){drawMap();setTimeout(()=>map&&map.invalidateSize(),60)}
   window.scrollTo(0,0);
 }
@@ -1635,7 +1840,13 @@ document.addEventListener('click',e=>{
   const r=t.closest('[data-refresh]');if(r){load();return}
   const jp=t.closest('[data-jump]');if(jp){e.preventDefault();const el=document.querySelector(jp.getAttribute('href'));if(el)el.scrollIntoView({behavior:'smooth'});return}
   const go=t.closest('[data-go]');if(go){location.hash='#/'+go.dataset.go;return}
-  const ch=t.closest('#chips [data-c]');if(ch){cls=ch.dataset.c;renderFeed(true);return}
+  const pt=t.closest('[data-prep]');if(pt){prepTab=pt.dataset.prep;history.replaceState(null,'','#/prep/'+prepTab);renderPrep();return}
+  const qp=t.closest('[data-qpick]');if(qp){const Q=getQuiz();if(Q&&Q.picks[Q.at]==null){Q.picks[Q.at]=+qp.dataset.qpick;lsSet('cn-quiz',Q);renderQuiz();const nb=document.querySelector('[data-qnext]');if(nb)nb.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+  if(t.closest('[data-qnext]')){const Q=getQuiz();if(Q){Q.at++;if(Q.at>=Q.qs.length)bumpStreak();lsSet('cn-quiz',Q)}renderPrep();scrollTo(0,Math.max(0,prepbody.getBoundingClientRect().top+scrollY-64));return}
+  if(t.closest('[data-qshare]')){const Q=getQuiz();if(Q)shareText(`I scored ${quizScore(Q)}/${Q.qs.length} in today's J&K quiz on ChinarNet. Can you beat me? ${location.origin+location.pathname}#/prep/quiz`);return}
+  if(t.closest('[data-cashare]')){caShare();return}
+  const xf=t.closest('[data-exf]');if(xf){exf=xf.dataset.exf;renderExams();return}
+  const uf=t.closest('[data-unfollow]');if(uf){const F=lsGet('cn-follow',[]);F.splice(+uf.dataset.unfollow,1);lsSet('cn-follow',F);renderExams();return}  const ch=t.closest('#chips [data-c]');if(ch){cls=ch.dataset.c;renderFeed(true);return}
   const xc=t.closest('#xchips [data-c]');if(xc){xcls=xc.dataset.c;renderExplore();return}
   const wg=t.closest('#wchips [data-g]');if(wg){wgroup=wg.dataset.g;try{localStorage.setItem('cn-wg',wgroup)}catch(_){}renderWeather();return}
   const pl=t.closest('[data-place]');if(pl){showPlace(pl.dataset.place);return}

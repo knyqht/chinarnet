@@ -34,6 +34,12 @@ for (const j of data.jobs || []) {
   cands.push({ key: 'j:' + hash(j.advert + '|' + (u.label || '') + '|' + (u.when || j.latest)), topic: 'jobs',
     title: `${j.org || 'JKSSB'}: ${u.label || 'Update'}`, body: clip((j.posts ? j.posts + '. ' : '') + (u.text || ''), 180), url: SITE + '#/explore/govjobs' });
 }
+// exam notices for aspirants: answer keys, admit cards, exam dates and results from the last two days
+const EXAM_KINDS = { key: 'Answer key out', admit: 'Admit cards out', exam: 'Exam dates', result: 'Result out' };
+for (const e of data.exams || []) {
+  if (!EXAM_KINDS[e.kind] || (Date.now() - new Date(e.date + 'T12:00:00+05:30')) / 36e5 > 48) continue;
+  cands.push({ key: 'e:' + hash(e.url), topic: 'jobs', title: `${e.org}: ${EXAM_KINDS[e.kind]}`, body: clip(e.title, 180), url: SITE + '#/prep/exams' });
+}
 const hrs = s => (Date.now() - new Date(s.latest)) / 36e5;
 for (const s of (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && s.sources.length >= 6 && hrs(s) < 3)
   .sort((a, b) => b.sources.length - a.sources.length).slice(0, 2)) {

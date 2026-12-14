@@ -673,6 +673,83 @@ try {
     $jobsOut.Add([pscustomobject]@{ org = 'JKSSB'; advert = $ad.advert; posts = $ad.posts; latest = $ad.latest; updates = $ad.updates.ToArray() })
   }
 } catch { $fetchErrors.Add("JKSSB: $($_.Exception.Message)") }
+
+# ---------- 9d. Exam tracker: JKSSB and JKPSC notices about exams, keys, results ----------
+function Get-ExamKind([string]$t, [string]$org) {
+  if ($t -match '(?i)rejection|deficiency|disposal of|representation|consideration order|appellate|with?held|deployment of|candidature of|departmental exam|court|tender|quotation|empanel|fully qualified') { return $null }
+  if ($t -match '(?i)answer key') { return @('key', 'Answer key') }
+  if ($t -match '(?i)admit card|e-admit|hall ticket') { return @('admit', 'Admit card') }
+  if ($t -match '(?i)\bresult|selection list|select list|merit list|marks card|score card|shortlist|cut-?off|waiting list') { return @('result', 'Result') }
+  if ($t -match '(?i)question paper|question booklet') { return @('paper', 'Question paper') }
+  if ($t -match '(?i)syllabus') { return @('syllabus', 'Syllabus') }
+  if ($t -match '(?i)interview|document verification|skill test|typing test|physical (standard|endurance)|\bPET\b|\bPST\b|counsell?ing') { return @('interview', 'Interview / tests') }
+  if ($t -match '(?i)date sheet|schedule|conduct of (the )?(written|omr|cbt|examination)|postpone|exam(ination)? cent|general instructions|scribe|to be held|will be held') { return @('exam', 'Exam dates') }
+  if ($t -match '(?i)extension|extended') { return @('extended', 'Deadline extended') }
+  if ($t -match '(?i)edit (option|window)') { return @('edit', 'Edit window') }
+  if ($org -eq 'JKPSC' -and $t -match '(?i)notification|filling up of|advertisement|invit') { return @('new', 'New posts') }
+  return $null
+}
+function Get-ExamTitle([string]$t) {
+  $t = $t -replace '\s+', ' ' -replace '(?i)[\s,.-]*thereof\.?$', '' -replace '(?i)^(notification|notice) regarding (the )?', '' -replace '(?i),?\s*advertised vide.*$', '' -replace '(?i)^filling up of (the )?', ''
+  $t = $t.Trim(' ', '.', ',', '-')
+  if ($t.Length -gt 170) { $t = $t.Substring(0, 160).TrimEnd() + [char]0x2026 }
+  if ($t.Length -gt 0) { $t = $t.Substring(0, 1).ToUpper() + $t.Substring(1) }
+  return $t
+}
+$examOut = New-Object System.Collections.Generic.List[object]
+$examSeen = @{}
+try {
+  if (-not $jhtml) { $jhtml = [regex]::Replace((Get-Text 'https://jkssb.nic.in/whatsnew.html'), '<!--.*?-->', '', 'Singleline') }
+  $scanned = 0
+  foreach ($jm in [regex]::Matches($jhtml, '<a[^>]+href=["'']([^"'']+?\.pdf)["''][^>]*>(.*?)</a>', 'Singleline,IgnoreCase')) {
+    if (++$scanned -gt 200) { break }
+    $jh = $jm.Groups[1].Value.Trim()
+    $jt = ([Net.WebUtility]::HtmlDecode(($jm.Groups[2].Value -replace '<[^>]+>', ' ')) -replace '\s+', ' ').Trim()
+    $k = Get-ExamKind $jt 'JKSSB'
+    if (-not $k) { continue }
+    $dm = [regex]::Match($jh, '_(\d{2})(\d{2})(\d{4})\d*\.pdf$')
+    if (-not $dm.Success) { continue }
+    try { $ed = Get-Date -Year ([int]$dm.Groups[3].Value) -Month ([int]$dm.Groups[2].Value) -Day ([int]$dm.Groups[1].Value) } catch { continue }
+    if (($now.DateTime - $ed).TotalDays -gt 60 -or $ed -gt $now.DateTime.AddDays(2)) { continue }
+    $eu = 'https://jkssb.nic.in/' + ($jh -replace '^(\.\./|/)+', '')
+    if ($examSeen.ContainsKey($eu)) { continue }
+    $examSeen[$eu] = $true
+    $examOut.Add([pscustomobject]@{ org = 'JKSSB'; kind = $k[0]; label = $k[1]; title = (Get-ExamTitle $jt); date = $ed.ToString('yyyy-MM-dd'); url = $eu })
+  }
+} catch { $fetchErrors.Add("JKSSB exams: $($_.Exception.Message)") }
+try {
+  $phtml = Get-Text 'https://jkpsc.nic.in/'
+  $prx = "href='(Pdf/Downloader1\.ashx\?nid=\d+&type=n)'[^>]*>\s*([^<]+?)\s*</a>(?:(?!Downloader1).){0,700}?visible='false'>\s*(\d\d)/(\d\d)/(\d{4})"
+  $syl = 0
+  foreach ($pm in [regex]::Matches($phtml, $prx, 'Singleline')) {
+    $pt = ([Net.WebUtility]::HtmlDecode([Net.WebUtility]::HtmlDecode($pm.Groups[2].Value)) -replace '\s+', ' ').Trim()
+    $k = Get-ExamKind $pt 'JKPSC'
+    if (-not $k) { continue }
+    if ($k[0] -eq 'syllabus' -and ++$syl -gt 3) { continue }
+    try { $ed = Get-Date -Year ([int]$pm.Groups[5].Value) -Month ([int]$pm.Groups[4].Value) -Day ([int]$pm.Groups[3].Value) } catch { continue }
+    if (($now.DateTime - $ed).TotalDays -gt 90 -or $ed -gt $now.DateTime.AddDays(2)) { continue }
+    $eu = 'https://jkpsc.nic.in/' + $pm.Groups[1].Value
+    if ($examSeen.ContainsKey($eu)) { continue }
+    $examSeen[$eu] = $true
+    $examOut.Add([pscustomobject]@{ org = 'JKPSC'; kind = $k[0]; label = $k[1]; title = (Get-ExamTitle $pt); date = $ed.ToString('yyyy-MM-dd'); url = $eu })
+  }
+  # results, marks cards and question papers are listed as links whose text starts with the date
+  foreach ($pm in [regex]::Matches($phtml, "href='([^']+)'[^>]*>\s*(\d\d)/(\d\d)/(\d{4})\s+([^<]+?)\s*</a>", 'Singleline')) {
+    $pt = ([Net.WebUtility]::HtmlDecode($pm.Groups[5].Value) -replace '\s+', ' ').Trim() -replace '(?i)^download ', ''
+    $k = Get-ExamKind $pt 'JKPSC'
+    if (-not $k -or $k[0] -eq 'new') { continue }
+    try { $ed = Get-Date -Year ([int]$pm.Groups[4].Value) -Month ([int]$pm.Groups[3].Value) -Day ([int]$pm.Groups[2].Value) } catch { continue }
+    if (($now.DateTime - $ed).TotalDays -gt 90 -or $ed -gt $now.DateTime.AddDays(2)) { continue }
+    $eu = $pm.Groups[1].Value
+    if ($eu -notmatch '^https?://') { $eu = 'https://jkpsc.nic.in/' + ($eu -replace '^(\.\./|/)+', '') }
+    $eu = $eu -replace '^http://', 'https://'
+    if ($examSeen.ContainsKey($eu)) { continue }
+    $examSeen[$eu] = $true
+    $examOut.Add([pscustomobject]@{ org = 'JKPSC'; kind = $k[0]; label = $k[1]; title = (Get-ExamTitle $pt); date = $ed.ToString('yyyy-MM-dd'); url = $eu })
+  }
+} catch { $fetchErrors.Add("JKPSC: $($_.Exception.Message)") }
+$examOut = @($examOut | Sort-Object date -Descending | Select-Object -First 50)
+
 # ---------- 10. Write data.json ----------
 
 $allSources = @($stories | ForEach-Object { $_.sources } | ForEach-Object { $_.name } | Sort-Object -Unique)
@@ -689,6 +766,7 @@ $out = [ordered]@{
   videos = $videoOut.ToArray()
   longvideos = $longOut.ToArray()
   jobs = $jobsOut.ToArray()
+  exams = @($examOut)
   stats = [ordered]@{
     fetched = $fetched; sources = $allSources.Count; stories = $stories.Count
     duplicates = $exactDuplicates + $merged; lowQuality = $lowQuality; old = $tooOld; held = $held
