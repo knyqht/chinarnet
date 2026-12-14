@@ -182,6 +182,14 @@ async function saveSecret(name, value) {
 async function collect(acc) {
   const today = L.istDate(now);
   if (acc.followers != null) { state.followers = state.followers.filter(f => f.d !== today); state.followers.push({ d: today, n: acc.followers }); state.followers = state.followers.slice(-120) }
+  // posts deleted in the Instagram app: no longer in the account's media list, so marked "deleted" (not counted or shown as live)
+  try {
+    const live = new Set(); let next = `/${acc.id}/media`, params = { fields: 'id', limit: '100' };
+    for (let page = 0; next && page < 5; page++) { const j = await ig('GET', next, params); (j.data || []).forEach(m => live.add(String(m.id))); next = j.paging && j.paging.next; params = {} }
+    if (live.size) for (const p of state.posts) if (p.status === 'published' && p.mediaId && !live.has(String(p.mediaId)) && now - Date.parse(p.time) > 15 * 60e3) {
+      p.status = 'deleted'; p.deletedSeen = new Date().toISOString(); log('deleted on Instagram:', p.type, p.permalink || p.mediaId);
+    }
+  } catch (e) { log('could not list the account\'s posts:', e.message) }
   for (const p of state.posts) {
     if (p.status !== 'published' || !p.mediaId) continue;
     const age = now - Date.parse(p.time);
