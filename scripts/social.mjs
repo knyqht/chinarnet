@@ -35,6 +35,20 @@ const REPO = process.env.GITHUB_REPOSITORY || 'knyqht/chinarnet';
 const now = Date.now();
 const problem = msg => { log('PROBLEM:', msg); state.errors.push({ time: new Date().toISOString(), msg: String(msg).slice(0, 300) }); state.errors = state.errors.slice(-20) };
 
+/* ---------- phone notifications through ntfy (https://ntfy.sh), free, no account ----------
+   The topic name is kept in the NTFY_TOPIC secret: anyone who knows it can read the messages, so it is long and random.
+   A notification failing never stops a post. */
+const NTFY = process.env.NTFY_TOPIC || '';
+async function notify(title, message, { tags = [], click = '', priority = 3 } = {}) {
+  if (!NTFY) return;
+  try {
+    const r = await fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topic: NTFY, title, message: String(message).slice(0, 3500), tags, priority, ...(click ? { click } : {}) }) });
+    if (!r.ok) log('notification not sent:', r.status);
+  } catch (e) { log('notification not sent:', e.message) }
+}
+const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
+
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
 const YTC = cfg.youtube || {};
@@ -359,6 +373,12 @@ async function main() {
     }
     if (rec.status !== 'failed') L.markUsed(state, it);
     state.posts.push(rec);
+    // tell the phone what happened
+    const what = L.cleanTitle(rec.title || String(it.caption || '').split('\n')[0]);
+    const yt = rec.youtube && rec.youtube.url ? `\nYouTube Short (${rec.youtube.privacy}): ${rec.youtube.url}` : '';
+    if (rec.status === 'published') await notify(`Posted: ${KIND(it.type)}`, `${what}${yt}`, { tags: ['white_check_mark'], click: rec.permalink || '' });
+    else if (rec.status === 'held') await notify(`Held back: ${KIND(it.type)}`, `${what}\n\nNot posted because:\n- ${rec.held.join('\n- ')}`, { tags: ['warning'], priority: 4, click: `https://github.com/${REPO}/blob/main/social/report.md` });
+    else if (rec.status === 'failed') await notify(`Posting failed: ${KIND(it.type)}`, `${what}\n\n${(state.errors[state.errors.length - 1] || {}).msg || ''}`, { tags: ['x'], priority: 4, click: `https://github.com/${REPO}/actions` });
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${it.type} (${rec.status})\n\n\`\`\`\n${it.caption}\n\`\`\`\n\n`);
   }
   save();

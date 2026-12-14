@@ -69,3 +69,13 @@ Image posts are not sent to YouTube.
   because YouTube keeps uploads from unreviewed apps private anyway; then set it to `public`.
 - At most `maxPerDay` uploads a day (YouTube's free allowance is about 6). A YouTube failure never stops
   the Instagram post; it is listed under "Recent problems" in report.md, and views appear in a YouTube table.
+
+## Phone notifications
+
+After each post the robot sends a notification through [ntfy](https://ntfy.sh), a free app with no account:
+"Posted" (tap to open the post), "Held back" (with the reasons the checks found) or "Posting failed".
+
+1. Install the ntfy app on the phone and subscribe to a topic with a long, random name (anyone who knows the name can read the messages).
+2. In GitHub: Settings → Secrets and variables → Actions → New repository secret, name `NTFY_TOPIC`, value the same topic name.
+
+Without the secret nothing is sent.
