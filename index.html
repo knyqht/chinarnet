@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ChinarNet · Kashmir's own social dynamics and news network</title>
-<link rel="icon" href="icons/app-icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/app-icon.svg?v=5" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -620,7 +620,7 @@ main{min-width:0}
 <body>
 <div class="app">
   <nav class="side" aria-label="Main">
-    <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg" alt=""><b>Chinar<span>Net</span></b></a>
+    <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg?v=5" alt=""><b>Chinar<span>Net</span></b></a>
     <div id="sidenav" style="display:grid;gap:2px"></div>
     <div class="grow"></div>
     <div class="upd"><i class="dot" aria-hidden="true"></i><span id="upd1">Loading</span></div>
@@ -629,7 +629,7 @@ main{min-width:0}
 
   <main>
     <header class="topbar">
-      <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg" alt=""><b>Chinar<span>Net</span></b></a>
+      <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg?v=5" alt=""><b>Chinar<span>Net</span></b></a>
       <button type="button" data-go="reports" aria-label="Official reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></button>
       <button type="button" data-go="saved" aria-label="Saved posts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
       <button type="button" data-refresh aria-label="Refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
@@ -792,7 +792,19 @@ const saveSaved=()=>{try{localStorage.setItem('cn-saved',JSON.stringify(saved))}
 let seenS={},seenFor=null;
 const seenKey=()=>'cn-seen-slides-'+(typeof user!=='undefined'&&user&&user.id?user.id:'guest');
 function loadSeen(){const k=seenKey();if(seenFor===k)return;seenFor=k;try{seenS=JSON.parse(localStorage.getItem(k))||{}}catch(e){seenS={}}const old=Date.now()-4*864e5;for(const x in seenS)if(seenS[x]<old)delete seenS[x]}
-function saveSeen(){try{localStorage.setItem(seenKey(),JSON.stringify(seenS))}catch(e){}}
+function saveSeen(){try{localStorage.setItem(seenKey(),JSON.stringify(seenS))}catch(e){}clearTimeout(saveSeen.t);if(user&&sb)saveSeen.t=setTimeout(()=>syncSeen(false),4000)}
+// signed in: merge with the copy kept in Supabase (supabase/update-4-stories.sql) so every device agrees
+async function syncSeen(rebuild){
+  if(!user||!sb)return;loadSeen();
+  const r=await sb.from('story_seen').select('seen').eq('user_id',user.id).maybeSingle();if(r.error)return;
+  const srv=(r.data&&r.data.seen)||{},old=Date.now()-4*864e5;let mine=0,theirs=0;
+  for(const k in srv)if(srv[k]>=old&&!(seenS[k]>=srv[k])){seenS[k]=srv[k];theirs++}
+  for(const k in seenS)if(!(srv[k]>=seenS[k]))mine++;
+  for(const k in seenS)if(seenS[k]<old)delete seenS[k];
+  if(theirs){try{localStorage.setItem(seenKey(),JSON.stringify(seenS))}catch(e){}if(rebuild&&data&&!$('sov').classList.contains('on'))buildStories()}
+  if(mine)await sb.from('story_seen').upsert({user_id:user.id,seen:seenS,updated_at:new Date().toISOString()});
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncSeen(true)});
 
 const initials=n=>{const w=String(n).replace(/^The\s+/i,'').split(/\s+/).filter(Boolean);return((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase()};
 const srcCol=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return`hsl(${h%360} 55% 45%)`};
@@ -836,7 +848,7 @@ function postHTML(s){
   const slides=[];
   if(s.video){const v=s.video;slides.push(`<div class="sl vid" data-yt="${esc(v.id)}"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="shade"></span><button type="button" class="vplay" data-vplay aria-label="Play video: ${esc(v.title)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></button><span class="vtag">${ic('reels')}Video · ${esc(v.channel)}</span><span class="vtitle">${esc(v.title)}</span></div>`)}
   slides.push(`<div class="sl cover">${ph?`<img src="${esc(safeUrl(ph.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"${lib2?` data-fb="${esc(lib2.url)}" data-fbc="${esc(esc(lib2.credit))}"`:''}><span class="cr">${esc(ph.credit)}</span>`:''}<span class="shade"></span>
-    <span class="brand"><img src="icons/logo.svg" alt="">ChinarNet</span>
+    <span class="brand"><img src="icons/logo.svg?v=5" alt="">ChinarNet</span>
     <div class="bot"><div class="tags"><span class="tc">${esc(clsName(k))}</span>${pl?`<span>${esc(pl)}</span>`:''}<span class="tn">${n} source${n>1?'s':''}</span></div>
       <h2>${esc(s.title)}</h2>${coverage(s)}</div></div>`);
   // each slide holds only what fits in the card: 2 sources per overview slide, 4 links per sources slide
@@ -988,7 +1000,7 @@ function renderRight(){
   const cold=W.filter(w=>w.group!=='Ladakh').map(w=>({w,t:Math.min(...w.days.slice(0,2).map(x=>x.min))})).sort((a,b)=>a.t-b.t)[0];
   const snowy=W.filter(w=>w.days[0].snow+w.days[1].snow>=1);
   const R=(d.reports||[]).filter(r=>r.updated).sort((a,b)=>new Date(b.updated)-new Date(a.updated)).slice(0,3);
-  $('right').innerHTML=`<div class="me"><img src="icons/logo.svg" alt=""><div><b>ChinarNet</b><small>One for all · updated ${esc(agoLong(d.updated))}</small></div></div>
+  $('right').innerHTML=`<div class="me"><img src="icons/logo.svg?v=5" alt=""><div><b>ChinarNet</b><small>One for all · updated ${esc(agoLong(d.updated))}</small></div></div>
     <div><div class="rh"><span>Valley now</span><a href="#/map" style="color:var(--link)">Map</a></div>
       <div class="stat">${wIcon(cold.w.days[0].code,0)}<div><b>${esc(cold.w.place)} ${deg(cold.t)}</b><small>Coldest night ahead</small></div></div>
       <div class="stat">${wIcon(73,1)}<div><b>${snowy.length?esc(snowy.slice(0,3).map(w=>w.place).join(', '))+(snowy.length>3?'…':''):'No snow expected'}</b><small>Snow in the next two days</small></div></div>
@@ -1397,6 +1409,7 @@ async function afterAuth(){
     try{const c=JSON.parse(localStorage.getItem('cn-prefs-'+user.id));if(c&&!profile.onboarded_at)Object.assign(profile,c)}catch(e){}
     const a=await sb.from('agencies').select('*').eq('owner',user.id).maybeSingle();agency=a.data||null;
     await syncSaved();
+    await syncSeen(false);
     if(/[?&]code=/.test(location.search))history.replaceState(null,'',location.pathname+'#/account');
   }
   setup=null;applyPrefs();
