@@ -1,6 +1,6 @@
 {
- "enabled": false,
- "note": "Posting is OFF until the owner says start. Then set enabled to true and add the IG_ACCESS_TOKEN secret (see social/README.md).",
+ "enabled": true,
+ "note": "Posting is ON (owner said start on 2026-12-14). Set enabled to false to pause; drafts continue either way.",
  "handle": "chinarnet",
  "igUserId": "17841477519775291",
  "apiVersion": "v24.0",
