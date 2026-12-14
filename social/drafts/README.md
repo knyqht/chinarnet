@@ -2,9 +2,9 @@
 
 Posting is ON.
 
-## 2026-12-14 16:30 · news reel · published · [open](https://www.instagram.com/reel/Dg7TC_hpWob/)
+## 2026-12-14 16:38 · news reel · published · [open](https://www.instagram.com/reel/Dg7T94FpA8d/)
 
-![](202612141629-news_reel.jpg)
+![](202612141637-news_reel.jpg)
 
 ```
 Today in J&K 👇
@@ -12,8 +12,6 @@ Today in J&K 👇
 Ladakh initiates new bypass network linking Srinagar-Leh highway corridor to decongest Kargil town
 
 Source: News On AIR. Official.
-
-📷 Photo: Mahesh Gudladona, CC BY 3.0, via Wikimedia Commons
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
