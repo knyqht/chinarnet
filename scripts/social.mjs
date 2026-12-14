@@ -194,6 +194,19 @@ async function addPictures(it) {
     const place = L.findPlace(it.story.title + ' ' + L.lede(it.story), false);
     if (place) { try { const p = await L.commonsPhoto(place.name, it.key); if (p) { it.photo = { ...p, src: await dataUrl(p.url) }; log('photo:', p.title, p.credit) } } catch (e) { log('no photo:', e.message) } }
   }
+  if ((it.type === 'ca_carousel' || it.type === 'weekly_roundup') && cfg.photos !== false) {
+    // a freely licensed photo for each story whose headline names a place; never the same photo twice in one post
+    const titles = it.type === 'weekly_roundup' ? it.week.map(x => x.t) : it.stories.map(s => s.title);
+    const used = new Set(); it.photos = [];
+    for (const [i, t] of titles.entries()) {
+      const place = L.findPlace(L.cleanTitle(t), false); it.photos[i] = null;
+      if (!place) continue;
+      for (const seed of [it.key + i, it.key + i + 'b']) {
+        try { const p = await L.commonsPhoto(place.name, seed); if (p && !used.has(p.url)) { used.add(p.url); it.photos[i] = { ...p, src: await dataUrl(p.url) }; log('photo', i + 1, p.title); break } }
+        catch (e) { log('no photo for', place.name, e.message); break }
+      }
+    }
+  }
   if (it.type === 'weather_reel') {
     const bbox = [29.0, 72.7, 36.8, 78.0];   // south, west, north, east
     const wms = (layer, fmt, date) => `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&CRS=EPSG:4326&BBOX=${bbox.join(',')}&WIDTH=1100&HEIGHT=1950&FORMAT=${fmt}&TRANSPARENT=TRUE&TIME=${date}`;

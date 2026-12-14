@@ -249,8 +249,21 @@ function reelScene(t){
 }
 /* ---------- cards (1080 x 1350) ---------- */
 const CW=1080,CH=1350;
-R.cards=spec=>{cv.width=CW;cv.height=CH;const out=[];const n=spec.slides.length;
+R.cards=async spec=>{cv.width=CW;cv.height=CH;const out=[];const n=spec.slides.length;
+  // story photos (freely licensed place photos) are loaded first, then every slide is drawn
+  for(const s of spec.slides)s.img=s.photo&&s.photo.src?await img(s.photo.src).catch(()=>null):null;
   spec.slides.forEach((s,i)=>{drawCard(s,i,n,spec);out.push(cv.toDataURL('image/jpeg',.92))});return out};
+// a story slide's photo: fills the top, fades into the dark text area, with the place tag and a one-line credit
+function cardPhoto(s){
+  const ph=s.img,bottom=640,sc=Math.max(CW/ph.width,bottom/ph.height),w=ph.width*sc,h=ph.height*sc;
+  g.drawImage(ph,(CW-w)/2,(bottom-h)/2,w,h);
+  let gr=g.createLinearGradient(0,0,0,300);gr.addColorStop(0,'rgba(0,0,0,.78)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,CW,300);
+  gr=g.createLinearGradient(0,330,0,bottom);gr.addColorStop(0,'rgba(5,6,8,0)');gr.addColorStop(1,'rgba(5,6,8,1)');g.fillStyle=gr;g.fillRect(0,330,CW,bottom-330);
+  g.fillStyle='#050608';g.fillRect(0,bottom-1,CW,CH);
+  g.fillStyle=GOLD;g.fillRect(0,0,12,CH);brand(1,CW,110,44);
+  if(s.placeName)redTag('◉ '+s.placeName.toUpperCase(),80,180);
+  g.font='400 17px Poppins';g.fillStyle='rgba(235,238,244,.55)';g.textAlign='right';g.fillText(s.photo.short||'',CW-60,bottom-150);g.textAlign='left';
+}
 function cardBase(place,ey,dim,towns=true){
   const M=makeMap(CW,CH,1,place,CW/2,ey);mapLayer(M,4,1.02,0,1,()=>towns?.9:0);
   shade(CW,CH,320,ey+90,ey+330,dim);
@@ -269,8 +282,9 @@ function drawCard(s,i,n,spec){
     layout([{t:s.sub,font:'400 32px Poppins',color:'#c3c8d1'}],900).forEach((l,j)=>drawWords(l,80,y+300+j*46));
     footNote();
   }else if(s.k==='story'){
-    cardBase(s.place||spec.place,330,.95);
-    g.save();g.globalAlpha=.9;emblem(2,CW-230,360,1,.55);g.restore();
+    if(s.img)cardPhoto(s);
+    else{cardBase(s.place||spec.place,330,.95,false);   // no neighbouring-town labels: they read as the story's place
+      g.save();g.globalAlpha=.9;emblem(2,CW-230,360,1,.55);g.restore()}
     let y=560;g.font='800 120px "Space Grotesk"';g.fillStyle=GOLD;g.fillText(String(s.no).padStart(2,'0'),80,y);
     g.font='600 24px Poppins';g.fillStyle='rgba(230,233,238,.8)';spaced(s.meta.toUpperCase(),80,y+56,3,'left');
     const head=fitHead(s.title,s.hi,920,5,[60,54,48,44]);let hy=y+150;head.lines.forEach((l,j)=>drawWords(l,80,hy+j*head.lh));
