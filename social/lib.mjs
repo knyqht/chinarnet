@@ -13,6 +13,39 @@ export const PLACES = [
 
 // Not news: radio bulletins, live blogs and similar.
 const NOT_NEWS = /news on air|bulletin|\blive\b|live updates|horoscope|quiz/i;
+// Too minor for a reel or a round-up slide: ceremonies, gifts, greetings, courtesy visits, wishes.
+export const TRIVIAL = /\bgift(s|ed|ing)?\b|felicitat|\bgreet(s|ed|ings)?\b|condol|birthday|anniversary|pays? (rich )?tribute|courtesy (call|visit)|\bcalls? on\b|congratulat|extends? wishes|\bwishes\b|hosts? (dinner|lunch|reception)|bids? farewell|photo ?op|selfie|celebrit|bollywood|\bactor\b|\bactress\b|reel star|influencer|souvenir|memento|shawl|\bhonou?rs?\b (him|her)|lauds?\b|hails?\b|praises?\b/i;
+// What makes a story matter to an aspirant or to daily life in J&K: a reel needs one of these (or a category that always matters)
+const MATTERS = /recruit|vacanc|\bposts?\b.*(advertis|notif|fill)|exam|result|answer key|admit card|syllabus|merit list|jkssb|jkpsc|jkbose|\bboard\b|university|admission|scholarship|scheme|policy|budget|cabinet|\border(s|ed)?\b|\bban(s|ned)?\b|closed|closure|suspend|reopen|highway|\broads?\b|tunnel|bridge|railway|\btrain|flight|airport|snow|rain|weather|advisory|alert|warning|flood|landslide|avalanche|earthquake|\bfire\b|accident|rescue|stranded|power|electricity|water supply|ration|\bfares?\b|price|\btax|court|verdict|election|bypoll|assembly|\blg\b|lieutenant governor|chief minister|cabinet|launch|project|hospital|health|doctor|vaccin|school|teacher|student|farmer|crop|horticult|apple|saffron|tourism|tourist|record|census|survey|gi tag|security|\bopen(s|ed|ing)?\b|inaugurat|reservation|domicile|\bland\b|statehood|internet|\bfraud\b|arrest|chargesheet|terror|encounter|militan|attack|border|ceasefire|crore|lakh/i;
+const ALWAYS = new Set(['weather', 'roads', 'education', 'employment']);
+export const matters = s => !TRIVIAL.test(s.title) && (ALWAYS.has(s.cat) || MATTERS.test(s.title + ' ' + lede(s)));
+
+/* Topics with their own freely licensed photos (Wikimedia Commons) and stock video search words (Pexels).
+   [what the story says, Commons search, words the photo title must have, tag on screen, Pexels search] */
+export const TOPICS = [
+  [/zoji-?la tunnel/i, 'Zojila tunnel', /zoji-?la/i, 'ZOJILA TUNNEL', 'mountain road tunnel snow'],
+  [/z-?morh|sonamarg tunnel/i, 'Z-Morh tunnel Sonamarg', /z-?morh|sonamarg/i, 'Z-MORH TUNNEL', 'mountain road tunnel snow'],
+  [/chenab (rail(way)? )?bridge|anji (khad )?bridge/i, 'Chenab Rail Bridge', /chenab/i, 'CHENAB BRIDGE', 'railway bridge mountains'],
+  [/\b(rail(way)?|trains?|vande bharat|usbrl)\b/i, 'Kashmir railway train', /rail|train|station/i, 'KASHMIR RAIL', 'train mountains snow'],
+  [/mughal road/i, 'Mughal Road', /mughal road/i, 'MUGHAL ROAD', 'mountain road snow'],
+  [/jammu[- ]srinagar|srinagar[- ]jammu|nh[- ]?44|national highway|ramban|banihal/i, 'Jammu Srinagar National Highway', /highway|nh|road|banihal|ramban/i, 'NATIONAL HIGHWAY 44', 'mountain highway traffic'],
+  [/srinagar[- ]leh|leh highway|zoji-?la/i, 'Zojila pass road', /zoji-?la|leh|highway|road/i, 'SRINAGAR–LEH HIGHWAY', 'mountain pass road snow'],
+  [/airport|flights?\b|indigo|air india|airline/i, 'Srinagar airport', /airport/i, 'SRINAGAR AIRPORT', 'airplane runway winter'],
+  [/dal lake/i, 'Dal Lake', /\bdal\b/i, 'DAL LAKE', 'lake boats mountains'],
+  [/wular/i, 'Wular Lake', /wular/i, 'WULAR LAKE', 'lake mountains'],
+  [/saffron/i, 'Saffron Pampore', /saffron|crocus/i, 'SAFFRON', 'saffron crocus flowers'],
+  [/apple|orchard|horticult/i, 'Kashmir apple orchard', /apple|orchard/i, 'ORCHARDS', 'apple orchard'],
+  [/tulip/i, 'Tulip garden Srinagar', /tulip/i, 'TULIP GARDEN', 'tulip field'],
+  [/university of kashmir|kashmir university/i, 'University of Kashmir', /kashmir university|university of kashmir/i, 'UNIVERSITY OF KASHMIR', 'university library books'],
+  [/jammu university|university of jammu/i, 'University of Jammu', /jammu university|university of jammu/i, 'UNIVERSITY OF JAMMU', 'university library books'],
+  [/skuast/i, 'SKUAST Kashmir Shalimar', /skuast|shalimar/i, 'SKUAST', 'agriculture field research'],
+  [/avalanche|snow(fall|bound)?|blizzard|cold wave|freez|chillai/i, 'Kashmir snow', /snow|winter/i, 'WINTER IN J&K', 'heavy snowfall mountains'],
+  [/power|electricity|kpdcl|jpdcl|transformer/i, null, null, '', 'power lines snow'],
+  [/recruit|vacanc|exam|jkssb|jkpsc|jkbose|result|admit card|answer key|syllabus|merit list/i, null, null, '', 'pen writing exam paper'],
+  [/flood|heavy rain|downpour|cloudburst/i, null, null, '', 'heavy rain river'],
+  [/hospital|health|doctor|vaccin/i, null, null, '', 'hospital corridor'],
+].map(([re, commons, must, tag, video]) => ({ re, commons, must, tag, video }));
+export const findTopic = text => TOPICS.find(t => t.re.test(text)) || null;
 const STOP = new Set('the a an and or of to in on at for by with from as is are was were be been this that these those its it into over under after before about amid than then new says said will would can could has have had not no yes his her their our your j&k jk jammu kashmir kashmir\'s srinagar ladakh govt government'.split(' '));
 
 /* ---------- time in India ---------- */
@@ -75,13 +108,13 @@ export function storyCandidates(data, state, now, { hours = 8, minScore = 85 } =
   const cut = now - hours * 3600e3;
   return (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && s.score >= minScore &&
     new Date(s.first).getTime() > cut && cleanTitle(s.title).split(' ').length >= 6 &&
-    !NOT_NEWS.test(s.title) && !used.has(s.link) && !recent.some(t => overlap(t, s.title) >= 0.5))
+    !NOT_NEWS.test(s.title) && matters(s) && !used.has(s.link) && !recent.some(t => overlap(t, s.title) >= 0.5))
     .sort((a, b) => b.score - a.score || Date.parse(b.first) - Date.parse(a.first));
 }
 export function digestStories(data, now) {
   const out = [];
   for (const s of (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && now - Date.parse(s.latest) < 30 * 3600e3 &&
-    !NOT_NEWS.test(s.title) && cleanTitle(s.title).split(' ').length >= 6).sort((a, b) => b.score - a.score)) {
+    !NOT_NEWS.test(s.title) && !TRIVIAL.test(s.title) && cleanTitle(s.title).split(" ").length >= 6).sort((a, b) => b.score - a.score)) {
     if (!out.some(o => overlap(o.title, s.title) >= 0.5)) out.push(s);
     if (out.length >= 5) break;
   }
@@ -223,7 +256,7 @@ export function spec(item) {
       kind: 'reel', place, intro: s.sensitive ? 'ALERT' : 'TODAY', tag: s.sensitive ? 'BREAKING · J&K' : 'TODAY IN J&K', title: t, hi: highlightIndex(t),
       label: 'WHAT HAPPENED: ', body: words(summary(s), 34),
       foot: (s.label === 'official' ? 'OFFICIAL SOURCE' : `CONFIRMED BY ${n} REPORTS`) + ' · ' + shortDay(istDate(s.first)).toUpperCase(),
-      photo: item.photo || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news'
+      photo: item.photo || null, video: item.video || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news'
     };
   }
   if (item.type === 'weather_reel') {
@@ -270,7 +303,7 @@ export function caption(item, config) {
   const bio = 'Follow ' + (config.handle ? '@' + config.handle.replace(/^@/, '') : 'ChinarNet') + ' for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.';
   const r = seeded('cap' + item.date + item.type + (item.key || ''));
   const pickOne = a => a[Math.floor(r() * a.length)];
-  const credit = item.photo ? `\n\n📷 ${item.photo.credit}` : '';
+  const credit = (item.video ? `\n\n🎥 ${item.video.credit}` : '') + (item.photo ? `\n\n📷 ${item.photo.credit}` : '');
   let c = '';
   if (item.type === 'news_reel') {
     const s = item.story, n = (s.sources || []).length, l = summary(s);
@@ -321,7 +354,15 @@ export function check(item, caption, state = {}, now = Date.now()) {
   if ((item.type === 'ca_carousel' || item.type === 'weekly_roundup') && titles.length < 3) out.push('fewer than 3 stories');
   // a place label or photo must match a place the headline names
   for (const s of sp.slides || []) if (s.placeName && !new RegExp('\\b' + s.placeName + '\\b', 'i').test(s.title)) out.push(`slide ${s.no}: tagged ${s.placeName}, which the headline does not name`);
-  if (item.type === 'news_reel' && item.photo && sp.place && !new RegExp('\\b' + sp.place.name + '\\b', 'i').test(sp.title + ' ' + lede(item.story))) out.push(`photo of ${sp.place.name}, which the story does not name`);
+  const storyText = item.story ? sp.title + ' ' + lede(item.story) : '';
+  if (item.type === 'news_reel' && item.photo && !item.photo.topic && sp.place && !new RegExp('\\b' + sp.place.name + '\\b', 'i').test(storyText)) out.push(`photo of ${sp.place.name}, which the story does not name`);
+  // a topic photo or stock video must fit what the story is about
+  // (m.topic is the topic's pattern, saved when the photo or video was chosen)
+  const fits = (m, text) => (findTopic(text) || {}).re?.source === m.topic;
+  if (item.type === 'news_reel') for (const m of [item.photo, item.video]) if (m && m.topic && !fits(m, storyText)) out.push(`${m === item.video ? 'video' : 'photo'} (${m.tag || m.query}) does not fit the story`);
+  for (const s of sp.slides || []) if (s.photo && s.photo.topic && !fits(s.photo, s.title)) out.push(`slide ${s.no}: photo (${s.photo.tag}) does not fit the headline`);
+  if (item.type === 'news_reel' && item.story && TRIVIAL.test(item.story.title)) out.push('story is too minor for a reel (ceremony, gift, greeting)');
+  if (item.video && !caption.includes(String(item.video.credit || '').replace(/^Video: /, '').split(' on Pexels')[0])) out.push('the video is missing its credit in the caption');
   // photo credits (the licences require them)
   const photos = [item.photo, ...(item.photos || [])].filter(Boolean);
   for (const p of photos) { const who = String(p.credit || '').replace(/^Photo: /, '').split(',')[0].trim(); if (!who || !caption.includes(who)) out.push('a photo is missing its credit in the caption') }
@@ -340,10 +381,12 @@ export function check(item, caption, state = {}, now = Date.now()) {
 
 /* ---------- freely licensed photos (Wikimedia Commons), only with a licence that allows reuse ---------- */
 const OK_LICENCE = /^(cc0|public domain|pd|cc by(-sa)? \d(\.\d)?)/i;
-export async function commonsPhoto(placeName, seed = '', fetchFn = fetch, ua = 'ChinarNet-social/1.0 (https://github.com/knyqht/chinarnet)') {
-  const nameRe = new RegExp('\\b' + placeName + '\\b', 'i');
-  // Quality images first (reviewed by Commons for sharpness and composition), then any large photo of the place
-  for (const q of [`${placeName} incategory:Quality_images`, `${placeName} incategory:Featured_pictures_on_Wikimedia_Commons`, `${placeName} landscape filetype:bitmap`]) {
+// placeName: a place from PLACES; with topic (a TOPICS entry) the photo is of that topic instead
+export async function commonsPhoto(placeName, seed = '', fetchFn = fetch, ua = 'ChinarNet-social/1.0 (https://github.com/knyqht/chinarnet)', topic = null) {
+  const term = topic ? topic.commons : placeName;
+  const nameRe = topic ? topic.must : new RegExp('\\b' + placeName + '\\b', 'i');
+  // Quality images first (reviewed by Commons for sharpness and composition), then only very large photos
+  for (const [qi, q] of [`${term} incategory:Quality_images`, `${term} incategory:Featured_pictures_on_Wikimedia_Commons`, `${term}${topic ? '' : ' landscape'} filetype:bitmap`].entries()) {
     const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30' +
       `&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600`;
     const r = await fetchFn(u, { headers: { 'User-Agent': ua, 'Api-User-Agent': ua } });
@@ -353,20 +396,20 @@ export async function commonsPhoto(placeName, seed = '', fetchFn = fetch, ua = '
       const ii = (p.imageinfo || [])[0]; if (!ii) continue;
       const m = ii.extmetadata || {}, lic = (m.LicenseShortName && m.LicenseShortName.value) || '';
       if (!OK_LICENCE.test(lic) || /\b(nc|nd)\b/i.test(lic)) continue;
-      if (ii.mime !== 'image/jpeg' || ii.width < 1600 || ii.height < 1000 || ii.width / ii.height > 2.2) continue;
-      if (!nameRe.test(p.title) || /map|logo|flag|diagram|chart|coat of arms|seal|portrait|people|abandoned|tomb|grave|mosque|temple|shrine|church|gurdwara|monastery|gompa|stupa|statue|prayer|idol|army|police|protest/i.test(p.title)) continue;
+      if (ii.mime !== 'image/jpeg' || ii.width < (qi < 2 ? 1600 : 2400) || ii.height < 1000 || ii.width / ii.height > 2.2) continue;
+      if (!nameRe.test(p.title) || /map|logo|flag|diagram|chart|coat of arms|seal|portrait|people|painting|lithograph|engraving|sketch|drawing|recollections|\(1[0-8][0-9]{2}\)|abandoned|tomb|grave|mosque|temple|shrine|church|gurdwara|monastery|gompa|stupa|statue|prayer|idol|army|police|protest/i.test(p.title)) continue;
       // must really be the J&K / Ladakh place, not another "Samba" (a flower in Canada) or "Kargil" elsewhere:
       // the title, description or Commons categories have to say Jammu, Kashmir or Ladakh
       const where = [p.title, m.ImageDescription && m.ImageDescription.value, m.Categories && m.Categories.value, m.ObjectName && m.ObjectName.value].join(' ').replace(/<[^>]+>/g, ' ');
       if (!/jammu|kashmir|ladakh|\bJ&K\b/i.test(where)) continue;
       // places that share a name with somewhere else nearby, and photos of people
-      if (new RegExp(`\\w+\\s*[–-]\\s*${placeName}\\b|\\b${placeName}\\s*[–-]\\s*\\w+`, 'i').test(p.title)) continue;   // "Sonamarg–Kargil Road" is not Kargil
+      if (!topic && new RegExp(`\\w+\\s*[–-]\\s*${placeName}\\b|\\b${placeName}\\s*[–-]\\s*\\w+`, 'i').test(p.title)) continue;   // "Sonamarg–Kargil Road" is not Kargil
       if ((placeName === 'Doda' && /zanskar|padum/i.test(where)) || /monks?|\bm[ae]n\b|wom[ae]n|boys?|girls?|child|children|students?|players?|playing|dancers?|dancing|festival|crowd|portrait|selfie|wedding/i.test(p.title)) continue;
       // just the photographer's name: drop "Original:", "Derivative work by …", "own work", links and notes in brackets
       const artist = clean(String((m.Artist && m.Artist.value) || '').replace(/<[^>]+>/g, ' ').replace(/\b(original|photo(graph)?|author|by)\s*:\s*/gi, '')
         .replace(/\s*(derivative work|own work|edited by|cropped by|\(talk\)|uploaded by).*$/i, '').replace(/\([^)]*\)/g, '').replace(/[,;:.\-\s]+$/, '')).split(' ').slice(0, 4).join(' ') || 'Wikimedia Commons';
       const licShort = lic.replace(/^Creative Commons\s*/i, 'CC ').replace(/^Public domain$/i, 'public domain');
-      ok.push({ url: ii.thumburl || ii.url, page: ii.descriptionurl, credit: `Photo: ${artist}, ${licShort}, via Wikimedia Commons`, short: `© ${artist} · ${licShort}`, title: p.title });
+      ok.push({ url: ii.thumburl || ii.url, page: ii.descriptionurl, tag: topic ? topic.tag : placeName.toUpperCase(), topic: topic ? topic.re.source : undefined, credit: `Photo: ${artist}, ${licShort}, via Wikimedia Commons`, short: `© ${artist} · ${licShort}`, title: p.title });
     }
     if (ok.length) return ok[Math.floor(seeded('ph' + seed)() * ok.length)];
   }
@@ -400,4 +443,23 @@ export function report(state, now) {
   if (D.length) { L.push('', '## Recent drafts (not posted)', ''); D.forEach(p => L.push(`- ${istDate(p.time)} ${new Date(Date.parse(p.time) + IST).toISOString().slice(11, 16)} · ${p.type.replace('_', ' ')}${p.title ? ': ' + cleanTitle(p.title) : ''}`)) }
   if ((state.errors || []).length) { L.push('', '## Recent problems', ''); state.errors.slice(-5).reverse().forEach(e => L.push(`- ${e.time.slice(0, 16)}: ${e.msg}`)) }
   return L.join('\n') + '\n';
+}
+
+/* ---------- stock video (Pexels, free licence; credit given anyway) ---------- */
+// A portrait clip for a topic: at least 10 s, sharp (1080 wide or more), no faces asked for in the search words.
+export async function pexelsVideo(topic, seed = '', key, fetchFn = fetch) {
+  if (!key || !topic || !topic.video) return null;
+  const u = `https://api.pexels.com/videos/search?query=${encodeURIComponent(topic.video)}&orientation=portrait&size=medium&per_page=20`;
+  const r = await fetchFn(u, { headers: { Authorization: key } });
+  if (!r.ok) throw new Error('pexels ' + r.status);
+  const ok = [];
+  for (const v of (await r.json()).videos || []) {
+    if (v.duration < 10 || v.height < v.width) continue;
+    const f = (v.video_files || []).filter(f => f.file_type === 'video/mp4' && f.width >= 1080 && f.height > f.width && f.width <= 2160)
+      .sort((a, b) => Math.abs(a.width - 1080) - Math.abs(b.width - 1080))[0];
+    if (!f) continue;
+    const who = clean((v.user && v.user.name) || 'Pexels').split(' ').slice(0, 4).join(' ');
+    ok.push({ url: f.link, page: v.url, id: v.id, query: topic.video, tag: topic.tag, topic: topic.re.source, credit: `Video: ${who} on Pexels`, short: `Video · ${who} / Pexels` });
+  }
+  return ok.length ? ok[Math.floor(seeded('vid' + seed)() * Math.min(ok.length, 6))] : null;
 }

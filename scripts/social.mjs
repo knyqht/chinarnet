@@ -211,21 +211,48 @@ async function dataUrl(u, type) {
   const b = Buffer.from(await r.arrayBuffer()); if (b.length < 2000) throw new Error('image too small');
   return `data:${type || r.headers.get('content-type') || 'image/jpeg'};base64,` + b.toString('base64');
 }
+// A stock clip made ready for the drawing page: 1080×1920, 30 fps, 20 s (looped if shorter), no sound, WebM so any Chrome plays it.
+// Returns the path the page loads it from (served by staticServer).
+async function videoClip(u, id) {
+  const r = await fetch(u); if (!r.ok) throw new Error('video download ' + r.status);
+  const b = Buffer.from(await r.arrayBuffer()); if (b.length < 100000) throw new Error('video too small');
+  if (b.length > 200e6) throw new Error('video too large');
+  const dir = path.join(ROOT, 'out/social', id); fs.mkdirSync(dir, { recursive: true });
+  const src = path.join(dir, 'stock.mp4'), out = path.join(dir, 'stock.webm'); fs.writeFileSync(src, b);
+  await new Promise((resolve, reject) => {
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-stream_loop', '-1', '-i', src, '-t', '20', '-an',
+      '-vf', 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30', '-c:v', 'libvpx', '-b:v', '8M', '-deadline', 'realtime', '-cpu-used', '4', '-auto-alt-ref', '0', out], { stdio: 'inherit' });
+    ff.on('error', reject); ff.on('close', c => c === 0 ? resolve() : reject(new Error('ffmpeg (stock clip) exited with ' + c)));
+  });
+  fs.rmSync(src, { force: true });
+  return '/' + path.relative(ROOT, out).split(path.sep).join('/');
+}
 async function addPictures(it) {
   if (it.type === 'news_reel' && cfg.photos !== false) {
-    const place = L.findPlace(it.story.title + ' ' + L.lede(it.story), false);
-    if (place) { try { const p = await L.commonsPhoto(place.name, it.key); if (p) { it.photo = { ...p, src: await dataUrl(p.url) }; log('photo:', p.title, p.credit) } } catch (e) { log('no photo:', e.message) } }
+    const text = L.cleanTitle(it.story.title) + ' ' + L.lede(it.story);
+    const topic = L.findTopic(text), place = L.findPlace(text, false);
+    // 1. a moving clip for the topic (free stock video), 2. a photo of the topic itself, 3. a photo of the place
+    if (topic && cfg.video !== false && process.env.PEXELS_API_KEY) {
+      try { const v = await L.pexelsVideo(topic, it.key, process.env.PEXELS_API_KEY); if (v) { it.video = { ...v, src: await videoClip(v.url, it.id) }; log('video:', v.query, v.credit) } }
+      catch (e) { log('no video:', e.message); delete it.video }
+    }
+    if (!it.video && topic && topic.commons) { try { const p = await L.commonsPhoto(topic.commons, it.key, fetch, undefined, topic); if (p) { it.photo = { ...p, src: await dataUrl(p.url) }; log('topic photo:', p.title, p.credit) } } catch (e) { log('no topic photo:', e.message) } }
+    if (!it.video && !it.photo && place) { try { const p = await L.commonsPhoto(place.name, it.key); if (p) { it.photo = { ...p, src: await dataUrl(p.url) }; log('photo:', p.title, p.credit) } } catch (e) { log('no photo:', e.message) } }
   }
   if ((it.type === 'ca_carousel' || it.type === 'weekly_roundup') && cfg.photos !== false) {
     // a freely licensed photo for each story whose headline names a place; never the same photo twice in one post
     const titles = it.type === 'weekly_roundup' ? it.week.map(x => x.t) : it.stories.map(s => s.title);
     const used = new Set(); it.photos = [];
     for (const [i, t] of titles.entries()) {
-      const place = L.findPlace(L.cleanTitle(t), false); it.photos[i] = null;
-      if (!place) continue;
-      for (const seed of [it.key + i, it.key + i + 'b']) {
-        try { const p = await L.commonsPhoto(place.name, seed); if (p && !used.has(p.url)) { used.add(p.url); it.photos[i] = { ...p, src: await dataUrl(p.url) }; log('photo', i + 1, p.title); break } }
-        catch (e) { log('no photo for', place.name, e.message); break }
+      const place = L.findPlace(L.cleanTitle(t), false), topic = L.findTopic(L.cleanTitle(t)); it.photos[i] = null;
+      // a photo of the story's topic first (the tunnel, the airport), then of its place
+      const tries = [...(topic && topic.commons ? [[topic.commons, topic]] : []), ...(place ? [[place.name, null]] : [])];
+      for (const [term, tp] of tries) {
+        for (const seed of [it.key + i, it.key + i + 'b']) {
+          try { const p = await L.commonsPhoto(term, seed, fetch, undefined, tp); if (p && !used.has(p.url)) { used.add(p.url); it.photos[i] = { ...p, src: await dataUrl(p.url) }; log('photo', i + 1, p.title); break } }
+          catch (e) { log('no photo for', term, e.message); break }
+        }
+        if (it.photos[i]) break;
       }
     }
   }
@@ -246,7 +273,7 @@ async function addPictures(it) {
 
 /* ---------- drawing posts in Chrome ---------- */
 function staticServer() {
-  const types = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.geojson': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
+  const types = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.geojson': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webm': 'video/webm' };
   const srv = http.createServer((req, res) => {
     const p = path.normalize(path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
     if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end() }
