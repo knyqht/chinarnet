@@ -16,4 +16,5 @@ No posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-14 16:03 · idea card: GEM Women's Report Reveals Entrepreneurs' Untapped Potential
 - 2026-12-14 14:03 · exam alert
