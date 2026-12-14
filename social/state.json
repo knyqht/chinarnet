@@ -1,1 +1,24 @@
-{"posts":[],"used":{"stories":[],"exams":[],"ideas":[],"weather":[]},"token":{},"followers":[],"errors":[],"live":false}
+{
+ "posts": [
+  {
+   "id": "202612141402-exam_alert",
+   "type": "exam_alert",
+   "time": "2026-12-14T08:33:10.714Z",
+   "title": "",
+   "caption": "🚨 JKSSB · Answer key\n\nProvisional Answer Key for the OMR Based Written Examination for the post of Constable (Executive), Home Department, held on 13.12.2026\n\nDated 13 December. Official notice on jkssb.nic.in.\n\nFollow ChinarNet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft"
+  }
+ ],
+ "used": {
+  "stories": [],
+  "exams": [
+   "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf"
+  ],
+  "ideas": [],
+  "weather": []
+ },
+ "token": {},
+ "followers": [],
+ "errors": [],
+ "live": false
+}
