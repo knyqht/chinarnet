@@ -27,7 +27,12 @@ export const shortDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-I
 export function hashStr(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) } return (h >>> 0).toString(36) }
 export function seeded(seed) { let a = parseInt(hashStr(seed), 36) || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
 const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
-export const cleanTitle = t => clean(t).replace(/\s+[|–—-]\s+[^|–—-]{2,40}$/, '').replace(/\s+·\s+[^·]{2,40}$/, '').replace(/^["'“‘]+|["'”’]+$/g, '');
+export const cleanTitle = t => {
+  let s = clean(t).replace(/\s+[|–—-]\s+[^|–—-]{2,40}$/, '').replace(/\s+·\s+[^·]{2,40}$/, '').replace(/^["'“‘]+|["'”’]+$/g, '');
+  // a quote mark left without its partner ("Cold, dry weather … Dec 16”: MeT" loses only the first one above): drop the stray one
+  if ((s.match(/["“”]/g) || []).length % 2) s = s.replace(/["“”]/, '');
+  return s.replace(/\s+([:;,])/g, '$1').trim();
+};
 export function words(s, n) { const w = clean(s).split(' '); return w.length <= n ? clean(s) : w.slice(0, n).join(' ').replace(/[,;:.\-–]+$/, '') + '…' }
 const wordSet = t => new Set(clean(t).toLowerCase().match(/[a-z0-9]{4,}/g) || []);
 function overlap(a, b) { const A = wordSet(a), B = wordSet(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.min(A.size, B.size) }
@@ -234,7 +239,13 @@ export function spec(item) {
     const list = weekly ? item.week.map(x => ({ t: cleanTitle(x.t), l: x.l, d: x.d, n: x.n, o: x.o }))
       : item.stories.map(s => ({ t: cleanTitle(s.title), l: lede(s), d: istDate(s.first), n: (s.sources || []).length, o: s.label === 'official' }));
     const slides = [{ k: 'cover', tag: weekly ? 'THIS WEEK IN J&K' : 'J&K CURRENT AFFAIRS', light: weekly ? 'This week,' : niceDate(item.date) + ',', bold: `top ${list.length} stories`, sub: 'For JKSSB, JKPSC and other exam aspirants. Swipe →' }];
-    list.forEach((x, i) => slides.push({ k: 'story', no: i + 1, title: x.t, hi: highlightIndex(x.t), body: words(x.l || '', 30), meta: `${shortDay(x.d)} · ${x.o ? 'Official source' : x.n + ' sources'}`, place: findPlace(x.t + ' ' + (x.l || '')) }));
+    // each slide names its own place (only when the story names one) and drops a summary that just repeats the headline
+    list.forEach((x, i) => {
+      const pl = findPlace(x.t, false);   // headline only: summaries mention offices ("MeT Centre Srinagar") that aren't the story's place
+      const body = x.l && overlap(x.l, x.t) < 0.75 ? words(x.l, 30) : '';
+      slides.push({ k: 'story', no: i + 1, title: x.t, hi: highlightIndex(x.t), body, meta: `${shortDay(x.d)}${pl ? ' · ' + pl.name : ''} · ${x.o ? 'Official source' : x.n === 1 ? '1 source' : x.n + ' sources'}`, place: pl || PLACES[0],
+        placeName: pl ? pl.name : '', photo: (item.photos || [])[i] || null });
+    });
     slides.push({ k: 'cta', title: 'Revise J&K current affairs in 5 minutes a day', sub: 'Follow for daily current affairs, weather and exam updates. Website and app launching soon.' });
     return { kind: 'cards', place: PLACES[0], slides };
   }
@@ -249,6 +260,11 @@ export function spec(item) {
 }
 
 /* ---------- captions ---------- */
+// carousel photo credits, one line per slide that has a photo (the licences require naming the author)
+function photoCredits(item) {
+  const P = (item.photos || []).map((p, i) => p && `${i + 2}: ${p.credit.replace(/^Photo: /, '').replace(/, via Wikimedia Commons$/, '')}`).filter(Boolean);
+  return P.length ? `\n\n📷 Photos via Wikimedia Commons (slide: author, licence)\n${P.join('\n')}` : '';
+}
 export function caption(item, config) {
   const tags = (config.hashtags || []).join(' ');
   const bio = 'Follow ' + (config.handle ? '@' + config.handle.replace(/^@/, '') : 'ChinarNet') + ' for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.';
@@ -266,7 +282,7 @@ export function caption(item, config) {
   } else if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
     const weekly = item.type === 'weekly_roundup';
     const list = weekly ? item.week.map(x => cleanTitle(x.t)) : item.stories.map(s => cleanTitle(s.title));
-    c = `${weekly ? 'This week in J&K' : 'J&K current affairs · ' + niceDate(item.date)} 📚\n\n${list.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\nSave this for revision 📌 Swipe for details.\n\n${bio}`;
+    c = `${weekly ? 'This week in J&K' : 'J&K current affairs · ' + niceDate(item.date)} 📚\n\n${list.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\nSave this for revision 📌 Swipe for details.${photoCredits(item)}\n\n${bio}`;
   } else if (item.type === 'idea_card') {
     const g = item.idea;
     c = `🌍 ${ideaKind(g.title).toLowerCase().replace(/^./, x => x.toUpperCase())} from around the world\n\n${cleanTitle(g.title)}\n\nSource: ${g.source || 'see Global lens'}.\n\nCould this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇\n\n${bio}`;
@@ -293,7 +309,14 @@ export async function commonsPhoto(placeName, seed = '', fetchFn = fetch, ua = '
       const m = ii.extmetadata || {}, lic = (m.LicenseShortName && m.LicenseShortName.value) || '';
       if (!OK_LICENCE.test(lic) || /\b(nc|nd)\b/i.test(lic)) continue;
       if (ii.mime !== 'image/jpeg' || ii.width < 1600 || ii.height < 1000 || ii.width / ii.height > 2.2) continue;
-      if (!nameRe.test(p.title) || /map|logo|flag|diagram|chart|coat of arms|seal|portrait|people|abandoned|tomb|grave|mosque|temple|shrine|church|gurdwara|army|police|protest/i.test(p.title)) continue;
+      if (!nameRe.test(p.title) || /map|logo|flag|diagram|chart|coat of arms|seal|portrait|people|abandoned|tomb|grave|mosque|temple|shrine|church|gurdwara|monastery|gompa|stupa|statue|prayer|idol|army|police|protest/i.test(p.title)) continue;
+      // must really be the J&K / Ladakh place, not another "Samba" (a flower in Canada) or "Kargil" elsewhere:
+      // the title, description or Commons categories have to say Jammu, Kashmir or Ladakh
+      const where = [p.title, m.ImageDescription && m.ImageDescription.value, m.Categories && m.Categories.value, m.ObjectName && m.ObjectName.value].join(' ').replace(/<[^>]+>/g, ' ');
+      if (!/jammu|kashmir|ladakh|\bJ&K\b/i.test(where)) continue;
+      // places that share a name with somewhere else nearby, and photos of people
+      if (new RegExp(`\\w+\\s*[–-]\\s*${placeName}\\b|\\b${placeName}\\s*[–-]\\s*\\w+`, 'i').test(p.title)) continue;   // "Sonamarg–Kargil Road" is not Kargil
+      if ((placeName === 'Doda' && /zanskar|padum/i.test(where)) || /monks?|\bm[ae]n\b|wom[ae]n|boys?|girls?|child|children|students?|players?|playing|dancers?|dancing|festival|crowd|portrait|selfie|wedding/i.test(p.title)) continue;
       // just the photographer's name: drop "Original:", "Derivative work by …", "own work", links and notes in brackets
       const artist = clean(String((m.Artist && m.Artist.value) || '').replace(/<[^>]+>/g, ' ').replace(/\b(original|photo(graph)?|author|by)\s*:\s*/gi, '')
         .replace(/\s*(derivative work|own work|edited by|cropped by|\(talk\)|uploaded by).*$/i, '').replace(/\([^)]*\)/g, '').replace(/[,;:.\-\s]+$/, '')).split(' ').slice(0, 4).join(' ') || 'Wikimedia Commons';
