@@ -186,7 +186,7 @@ export function plan({ data, ca, state, config, now, force }) {
   return { items: [Object.assign({ date: today }, pick)] };
 
   function forceBuild(t) {
-    if (t === 'news_reel') { const s = storyCandidates(data, { used: {}, posts: [] }, now, { hours: 30, minScore: 0 })[0]; return s && { type: t, story: s, key: s.link, title: s.title } }
+    if (t === 'news_reel') { const s = storyCandidates(data, state, now, { hours: 30, minScore: 0 })[0]; return s && { type: t, story: s, key: s.link, title: s.title } }
     if (t === 'weather_reel') return wb && { type: t, weather: wb, key: today };
     if (t === 'ca_carousel') return dg.length && { type: t, stories: dg };
     if (t === 'weekly_roundup') return wk.length && { type: t, week: wk };
