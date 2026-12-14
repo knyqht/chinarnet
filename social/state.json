@@ -27,8 +27,16 @@
   ],
   "weather": []
  },
- "token": {},
- "followers": [],
+ "token": {
+  "kind": "system-user",
+  "expiresAt": "never"
+ },
+ "followers": [
+  {
+   "d": "2026-12-14",
+   "n": 1
+  }
+ ],
  "errors": [],
  "live": false
 }
