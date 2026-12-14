@@ -80,7 +80,11 @@
    "youtube": {
     "id": "0mt8qRVcUio",
     "url": "https://youtube.com/shorts/0mt8qRVcUio",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 46,
+    "likes": 1,
+    "comments": 0,
+    "metricsAt": "2026-12-14T18:03:06.328Z"
    },
    "deletedSeen": "2026-12-14T17:32:51.241Z"
   }
