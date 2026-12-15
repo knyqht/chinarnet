@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ChinarNet">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: light)">
 <meta name="description" content="Kashmir's own social dynamics and news network. One for all. News checked against several sources, in a photo feed with stories: weather for every district, roads, agriculture, education, employment and global analysis, plus a live satellite map.">
 <meta property="og:title" content="ChinarNet">
 <meta property="og:description" content="Kashmir's own social dynamics and news network. One for all. Checked news, weather, roads, education and jobs.">
@@ -23,7 +23,7 @@
 <meta name="claude:search" content="ChinarNet, a Kashmir news app laid out like a photo-sharing social app: a row of circular section stories (alerts, weather, roads, news, agri, education, employment, daily life, global) that open full-screen tap-through stories, a photo feed of checked news posts with save and share, an explore grid, a live satellite map with roads and district weather, animated weather cards for every district, a global lens with World Bank charts and analysis of self-employment and education for Kashmir, and official reports sorted by class. Light and dark themes with a blue chinar-leaf logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{color-scheme:light dark;
@@ -632,6 +632,60 @@ main{min-width:0}
 .exsites a{border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit;text-decoration:none;display:grid}.exsites small{color:var(--soft);font-size:12.5px}
 .pmod{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .pmod a{border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit;text-decoration:none;display:grid;gap:2px}.pmod small{color:var(--soft);font-size:12.5px}
+
+/* ================= Control-room look: dark glass, thin type, big light numbers =================
+   One dark theme everywhere. Panels are frosted glass over a near-black page; headings and figures
+   use the thin Outfit face; small square markers take the season's colour. */
+:root{color-scheme:dark;--bg:#0b0c0e;--bg2:#131418;--el:rgba(255,255,255,.035);--ink:#eceef1;--soft:#8b9199;--line:rgba(255,255,255,.08);
+  --hover:rgba(255,255,255,.06);--chip:rgba(255,255,255,.05);--link:#9fd3ff;--glass:rgba(24,26,30,.62);--glass-b:rgba(255,255,255,.09);--disp:Outfit,Inter,system-ui,sans-serif}
+body{background:radial-gradient(1100px 620px at 72% -8%,#1b1e23 0%,rgba(11,12,14,0) 62%),var(--bg);background-attachment:fixed}
+.side{background:rgba(10,11,13,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.logo b{font:500 24px var(--disp);letter-spacing:-.02em}
+.nav-i{border-radius:999px;font-size:15px;color:#c9cdd3}.nav-i[aria-current=page]{background:rgba(255,255,255,.08);color:#fff;font-weight:500}
+.nav-i[aria-current=page] svg.i{stroke-width:2}
+h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
+.ptitle{font:300 clamp(32px,4.4vw,46px)/1.05 var(--disp);margin-bottom:10px}
+.mod,.card,.tbrief{background:var(--glass);border:1px solid var(--glass-b);border-radius:22px;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.mod{padding:16px 18px}.mod h3{font:400 16px var(--disp);letter-spacing:.01em}
+.mod h3::before,.tbrief h2::before{content:'';width:6px;height:6px;background:var(--w3);flex:none;margin-right:2px}
+.tbrief{padding:18px 20px 8px}.tbrief h2{font:300 22px var(--disp)}.tbrief h2 small{font:400 12.5px Inter,sans-serif}
+.tbrief li{border-top:1px dashed var(--line)}
+.tbrief li::before{background:transparent;border:1px solid var(--cc);color:var(--cc);font:400 12px/20px Inter,sans-serif}
+.tbrief li a{font-weight:500}
+.chip{border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--glass-b);font-weight:500;color:#cfd3d8}
+.chip[aria-pressed=true]{background:#eceef1;color:#0b0c0e;border-color:#eceef1}
+.post{border-bottom:1px dashed var(--line)}
+.sto .av{border-color:var(--bg)}
+.me img{background:#15171b;border-color:var(--glass-b)}
+.btn{border-radius:999px}
+
+/* J&K live: map with glass panels, the top of Home */
+.live{position:relative;margin:20px 20px 6px;border-radius:28px;overflow:hidden;min-height:460px;border:1px solid var(--glass-b);background:#0e1013;isolation:isolate}
+.live .lmap{position:absolute;inset:0;z-index:0;background:#0e1013;filter:grayscale(.5) brightness(.8) contrast(1.15) saturate(1.25)}
+.live .lmap .leaflet-control-attribution{background:rgba(0,0,0,.45);color:#9aa0a8;font-size:10px}.live .lmap .leaflet-control-attribution a{color:#c6cbd1}
+.live::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,12,14,.94) 0%,rgba(11,12,14,.55) 30%,rgba(11,12,14,0) 58%),linear-gradient(0deg,rgba(11,12,14,.9) 0%,rgba(11,12,14,0) 42%)}
+.lin{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,330px);gap:14px;padding:24px;min-height:460px;pointer-events:none}
+.lin>*{pointer-events:auto}
+.lcol{display:flex;flex-direction:column;gap:12px}.lcol.r{grid-column:3;justify-content:flex-end}
+.lmark{display:flex;align-items:center;gap:10px;font-size:13px;color:#aab0b8;padding-bottom:12px;border-bottom:1px dashed rgba(255,255,255,.14)}
+.lmark::before{content:'';width:6px;height:6px;background:var(--w3)}.lmark span{margin-left:auto}
+.lttl{font:200 clamp(34px,4vw,50px)/1.02 var(--disp);letter-spacing:-.025em;margin:14px 0 6px;color:#fff}.lttl em{font-style:normal;color:#8d939b}
+.gl{background:rgba(22,24,28,.58);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:14px 16px;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.lstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lst{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 8px;min-height:92px}
+.lst .ic{grid-column:1/-1;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 Inter;color:#0b0c0e}
+.lst small{color:#c3c8ce;font-size:13px}.lst b{font:200 34px/1 var(--disp);color:#fff;letter-spacing:-.02em}
+.lchart h4,.lbig h4{margin:0;font:400 14px var(--disp);display:flex;align-items:center;gap:8px;color:#dfe2e6}.lchart h4 span,.lbig h4 span{margin-left:auto;color:#8b9199;font:400 12px Inter}
+.lchart svg{width:100%;height:auto;display:block;margin-top:6px}
+.lbig b{display:block;font:200 46px/1 var(--disp);letter-spacing:-.03em;color:#fff;margin-top:8px}.lbig b i{font-style:normal;color:#6f757d}
+.lbig small{color:#8b9199;font-size:12.5px}
+.lpin{display:flex;align-items:center;gap:6px;transform:translate(-7px,-7px);white-space:nowrap}
+.lpin i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 5px rgba(255,255,255,.16)}
+.lpin b{font:400 12px Inter;color:#fff;background:rgba(15,17,20,.72);border:1px solid rgba(255,255,255,.14);padding:3px 8px;border-radius:999px;backdrop-filter:blur(8px)}
+@media (max-width:1100px){.lin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lcol.r{grid-column:2}}
+@media (max-width:760px){.live{margin:10px 10px 4px;border-radius:22px}.live .lmap{bottom:auto;height:300px}.lin{grid-template-columns:1fr;padding:16px;padding-top:250px}.lcol.r{grid-column:1}
+  .live::after{background:linear-gradient(0deg,rgba(11,12,14,.97) 0%,rgba(11,12,14,.9) 48%,rgba(11,12,14,0) 72%)}.lmap-tall{display:none}}
 </style>
 <script>/* open in the last season's colours before the data arrives */try{const s=localStorage.getItem('cn-season');if(s)document.documentElement.dataset.season=s}catch(e){}</script>
 </head>
@@ -655,6 +709,7 @@ main{min-width:0}
     <div class="offline" id="offline"></div>
 
     <section class="view" id="v-home" aria-label="Home">
+      <section class="live" id="live" aria-label="J&amp;K right now"><div class="lmap" id="livemap"></div><div class="lin" id="livein"></div></section>
       <div class="home">
         <div>
           <div class="stories" id="storyrow" aria-label="Stories"></div>
@@ -1897,6 +1952,66 @@ function render(d){
   d.stories.forEach(s=>s.cat=normCat(s.cat));data=d;attachVideos(d);
   $('upd1').textContent='Updated '+agoLong(d.updated);
   buildStories();renderBrief();renderFeed(true);renderRight();alertDot();route();
+  try{renderLive(d)}catch(e){console.error('live panel',e)}
+}
+
+/* ---------- J&K right now: a terrain map with glass panels (top of Home) ---------- */
+let liveMap=null,livePins=null;
+function liveChart(w){
+  // Srinagar, next five days: highs as a thin white line, lows in the season colour, freezing as a dashed line
+  const D=(w&&w.days||[]).slice(0,5);if(D.length<2)return'';
+  const W=300,H=120,px=8,top=14,bot=24,vals=D.flatMap(x=>[x.max,x.min]).concat(0);
+  const lo=Math.floor(Math.min(...vals))-1,hi=Math.ceil(Math.max(...vals))+1;
+  const X=i=>px+i*(W-2*px)/(D.length-1),Y=v=>top+(hi-v)/(hi-lo)*(H-top-bot);
+  const line=k=>D.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(x[k]).toFixed(1)}`).join(' ');
+  const acc=getComputedStyle(document.documentElement).getPropertyValue('--w3').trim()||'#ef7a2c';
+  const day=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'});
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Srinagar temperature, next five days">
+    <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.28)" stroke-dasharray="4 5"/>
+    <text x="${W-2}" y="${Y(0)-5}" text-anchor="end" fill="#8b9199" font-size="10" font-family="Inter">0°</text>
+    <path d="${line('max')}" fill="none" stroke="#fff" stroke-width="1.4"/><path d="${line('min')}" fill="none" stroke="${acc}" stroke-width="1.4"/>
+    ${D.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.max)}" r="2.6" fill="#fff"/><circle cx="${X(i)}" cy="${Y(x.min)}" r="2.6" fill="${acc}"/>
+      <text x="${X(i)}" y="${Y(x.max)-7}" text-anchor="middle" fill="#fff" font-size="10.5" font-family="Inter">${Math.round(x.max)}°</text>
+      <text x="${X(i)}" y="${H-6}" text-anchor="${i?(i===D.length-1?'end':'middle'):'start'}" fill="#8b9199" font-size="10" font-family="Inter">${i?day(x.date):'Today'}</text>`).join('')}
+  </svg>`;
+}
+function renderLive(d){
+  const box=$('livein');if(!box)return;
+  const W=d.weather||[],R=d.roads||[],A=d.alerts||[];
+  const open=R.filter(r=>r.status==='open').length,shut=R.filter(r=>r.status==='closed').length;
+  const cold=W.filter(w=>w.days&&w.days[0]).slice().sort((a,b)=>a.days[0].min-b.days[0].min)[0];
+  const sx=W.find(w=>w.place==='Srinagar')||W[0];
+  const st=d.stats||{},fmt=n=>Number(n||0).toLocaleString('en-IN');
+  const big=String(fmt(st.fetched)),cut=big.lastIndexOf(',');
+  box.innerHTML=`<div class="lcol">
+      <div class="lmark">J&amp;K right now<span>${esc(agoLong(d.updated))}</span></div>
+      <h2 class="lttl">Kashmir,<br><em>live and checked</em></h2>
+      <div class="lstats">
+        <a class="gl lst" href="#/map"><span class="ic" style="background:#2fbf71">✓</span><small>Roads open</small><b>${open}</b></a>
+        <a class="gl lst" href="#/map"><span class="ic" style="background:#ff4d4d">!</span><small>Closed</small><b>${shut}</b></a>
+        <a class="gl lst" href="#/weather"><span class="ic" style="background:#9fdcff">❄</span><small>${esc(cold?cold.place:'Coldest')}</small><b>${cold?deg(cold.days[0].min):'–'}</b></a>
+        <a class="gl lst" href="#/weather"><span class="ic" style="background:#f5a524">!</span><small>Weather alerts</small><b>${A.length}</b></a>
+      </div>
+    </div>
+    <div class="lcol r">
+      ${sx?`<div class="gl lchart"><h4>Srinagar · 5 days<span>${deg(sx.temp)} now</span></h4>${liveChart(sx)}</div>`:''}
+      <div class="gl lbig"><h4>Reports checked<span>this update</span></h4><b>${cut>0?`${big.slice(0,cut)}<i>${big.slice(cut)}</i>`:big}</b>
+        <small>${fmt(st.sources)} sources → ${fmt(st.stories)} stories · ${fmt(st.duplicates)} duplicates removed</small></div>
+    </div>`;
+  // the map: J&K's terrain from satellite imagery, with today's temperatures pinned
+  if(!window.L||!$('livemap'))return;
+  if(!liveMap){
+    liveMap=L.map('livemap',{zoomControl:false,attributionControl:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false,zoomSnap:0.1})
+      .setView([33.95,75.25],8);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'}).addTo(liveMap);
+    livePins=L.layerGroup().addTo(liveMap);
+    const fit=()=>{liveMap.invalidateSize();const wide=$('live').offsetWidth>900;liveMap.setView(wide?[34.02,75.0]:[34.08,74.92],wide?8.6:7.7)};
+    if('ResizeObserver'in window)new ResizeObserver(fit).observe($('live'));else setTimeout(fit,300);
+  }
+  livePins.clearLayers();
+  ['Srinagar','Gulmarg','Pahalgam','Sonamarg','Kupwara','Anantnag','Gurez','Banihal'].map(p=>W.find(w=>w.place===p)).filter(Boolean).forEach(w=>{
+    if(w.lat==null||w.lon==null)return;
+    L.marker([w.lat,w.lon],{interactive:false,icon:L.divIcon({className:'',html:`<span class="lpin"><i></i><b>${esc(w.place)} ${deg(w.temp)}</b></span>`,iconSize:[0,0]})}).addTo(livePins)});
 }
 async function load(){
   document.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=true);
