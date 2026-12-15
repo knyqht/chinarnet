@@ -47,7 +47,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
+const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', jobs_card: 'Exams & jobs', roads_card: 'Roads status', gk_card: 'GK quiz', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -228,7 +228,7 @@ async function videoClip(u, id) {
   return '/' + path.relative(ROOT, out).split(path.sep).join('/');
 }
 // Today's official bulletins from IMD Meteorological Centre Srinagar, as text (pdftotext from poppler-utils), then read by social/lib.mjs
-async function imdData() {
+async function imdData(stateOnly = false) {
   const dir = path.join(ROOT, 'out/social/imd'); fs.mkdirSync(dir, { recursive: true });
   const text = async name => {
     const r = await fetch(`https://mausam.imd.gov.in/srinagar/mcdata/${name}.pdf`, { headers: { 'User-Agent': 'Mozilla/5.0 (ChinarNet-social/1.0)' } });
@@ -238,7 +238,9 @@ async function imdData() {
     return fs.readFileSync(pdf.replace(/\.pdf$/, '.txt'), 'utf8');
   };
   try {
-    const brief = L.imdBrief(L.parseImdDaily(await text('daily')), L.parseImdState(await text('state')), L.istDate(now));
+    const st = L.parseImdState(await text('state'));
+    if (stateOnly) return st;
+    const brief = L.imdBrief(L.parseImdDaily(await text('daily')), st, L.istDate(now));
     log('IMD:', brief.problem || brief.title);
     return brief;
   } catch (e) { return { problem: e.message } }
@@ -386,8 +388,8 @@ async function main() {
     if (TOKEN) { try { await refreshToken(); const acc = await igAccount(); log('Account @' + acc.username, acc.followers, 'followers'); await collect(acc) } catch (e) { problem(e.message) } }
     log(`YouTube Shorts are ${YT_ON ? 'ON (' + (YTC.privacy || 'private') + ')' : 'OFF'}.`);
     if (YT_ON) { try { await ytCollect() } catch (e) { problem(e.message) } }
-    const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {});
-    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force: arg.type && arg.type !== true ? arg.type : '' });
+    const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {}), gk = readJSON('gk.json', {});
+    const { items, note } = L.plan({ data, ca, gk, state, config: cfg, now, force: arg.type && arg.type !== true ? arg.type : '' });
     if (note) log(note);
     const stamp = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 16).replace(/[-:T]/g, '');
     items.forEach(it => { it.id = `${stamp}-${it.type}` });
@@ -403,11 +405,20 @@ async function main() {
       // not out yet (IMD is late) or not readable: try again on a later run, and give up after 3:30 pm
       if (it.imd.problem && !/read wrongly/.test(it.imd.problem)) {
         log('IMD reel skipped:', it.imd.problem);
-        if (L.istHour(now) >= 15.5) { L.markUsed(state, it); problem('IMD reel skipped today: ' + it.imd.problem) }
+        if (L.istHour(now) >= 14) { L.markUsed(state, it); problem('IMD reel skipped today: ' + it.imd.problem) }
         continue;
       }
       it.title = it.imd.title || 'IMD weather data';
     }
+    if (it.type === 'morning_brief') {
+      // IMD's 7-day outlook, explained: today's bulletin is not out at 9 am, so yesterday's (or today's if early) is used
+      try { const st = await imdData(true); if (st && st.days && st.date >= L.istDate(now - 864e5)) it.brief.imd = st; else log('morning brief: no recent IMD outlook') } catch (e) { log('morning brief: IMD', e.message) }
+      it.title = 'Morning brief · ' + L.niceDate(it.brief.date);
+    }
+    if (it.type === 'jobs_card') it.title = 'Exams & jobs · ' + L.niceDate(it.date);
+    if (it.type === 'roads_card') it.title = 'Highway status · ' + L.niceDate(it.date);
+    if (it.type === 'gk_card') it.title = 'GK quiz: ' + it.gk.q;
+    if (it.type === 'tomorrow_card') it.title = 'Tomorrow’s weather · ' + L.niceDate(it.fc.date);
     await addPictures(it);
     it.caption = L.caption(it, cfg);
     await render(it);
