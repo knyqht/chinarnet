@@ -29,7 +29,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-15 | agromet reel | public |  |  |  | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
+| 2026-12-15 | agromet reel | public | 2 | 1 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
 | 2026-12-15 | brief reel | public | 15 | 2 | 0 | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/D6W6mxpo-ow) |
@@ -44,8 +44,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-15T14:07: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T13:44: agromet_reel: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T13:41: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T13:37: agromet_reel: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T13:33: Instagram GET /17841477519775291: API access blocked.
-- 2026-12-15T13:09: agromet_reel: Reel upload failed: Request processing failed
