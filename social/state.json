@@ -389,6 +389,18 @@
    "mediaId": "17925116601459979",
    "permalink": "https://www.instagram.com/p/Dg-NYhFjbHt/",
    "mediaType": "CAROUSEL_ALBUM"
+  },
+  {
+   "id": "202612152103-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-15T15:38:26.433Z",
+   "title": "LG Manoj Sinha Nominates Five Members to Jammu Kashmir Legislative Assembly",
+   "caption": "J&K news you should know 👇\n\nLG Manoj Sinha Nominates Five Members to Jammu Kashmir Legislative Assembly\n\nLieutenant Governor Manoj Sinha on Tuesday nominated five members, including three women, to the Jammu and Kashmir Legislative Assembly, exercising powers vested in him under the Jammu and Kashmir Reorganisation Act, 2019.\n\nSource: Kashmir Life, Kashmir Reader and 1 more. Checked against 3 reports.\n\n🎥 Video: Amirirani on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "held",
+   "requested": false,
+   "held": [
+    "the summary repeats the headline"
+   ]
   }
  ],
  "used": {
@@ -397,7 +409,8 @@
    "https://news.google.com/rss/articles/CBMiwgFBVV95cUxONkwxaXctUTdnYTZMS1J2MXdsaDNFc2dVaWdBMDBuTDZHdnlFNDZTVDhSOUxfM3pGRUxLS2ZTT1BranVkck50cFM5dW5VR3pjRUVwV0N4YzVYZTI4Y0h5bUtqemh6bUlKS3k3WUd1Y05yZlhRRWhOcFZZYmRnUjNDSmJDck5pNDNDOVEtRUtacXVCZjNvMHpiZWVkanVnZ1BkaWdiVFc2aUNFYmtaVmdpZWFVOC10STVjV1F4czhOMHgyUQ?oc=5",
    "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeHZGYndLUmNZeFRLdDFBc2JrVGo1RVZnc0NEb0pPWFp3WkF6aWFXOXlnTFlfYlNFcGhwT2J5UkFkSHllT1ZVLXdpZHU5OFJIX1JUMlJSd2NkaWlZQmlIODZTVU8zQUxiYUpWUHFfNnhRTzVSeFpBYXNxNkZiOEU3TU5jVEoxdDRsbGlyajZkWkVibjFzZzNVakhwNEFLSnVBUWd2S3lrbWJEMXV2R3c?oc=5",
    "https://www.greaterkashmir.com/videos/freezing-cold-tightens-grip-over-jk-srinagar-records-seasons-coldest-night-at-45c-12910001",
-   "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUEpObzFhZWNkNjV5T0RXbkY4d2VuNi1CWFVKMDM0ekdTd2tUb0RZVG41UWIyVVhwX0VLeG5zVmJCdkQ4dHdMSWFfSGtPSTZHMng4WFFIRC1IeTc3SVNLMC1ERDdaZnEtd2xNSTI3OThWanl2anJyVXBaVGZjSUZJSjg0cFJPckM1ZlE2dW9mUlNnbDZJ?oc=5"
+   "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUEpObzFhZWNkNjV5T0RXbkY4d2VuNi1CWFVKMDM0ekdTd2tUb0RZVG41UWIyVVhwX0VLeG5zVmJCdkQ4dHdMSWFfSGtPSTZHMng4WFFIRC1IeTc3SVNLMC1ERDdaZnEtd2xNSTI3OThWanl2anJyVXBaVGZjSUZJSjg0cFJPckM1ZlE2dW9mUlNnbDZJ?oc=5",
+   "https://kashmirlife.net/lg-manoj-sinha-nominates-five-members-to-jammu-kashmir-legislative-assembly-465423/"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf"
@@ -487,6 +500,14 @@
   {
    "time": "2026-12-15T15:04:11.275Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-15T15:33:46.758Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-15T15:38:26.437Z",
+   "msg": "news_reel held back, not posted: the summary repeats the headline"
   }
  ],
  "live": true,
