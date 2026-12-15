@@ -659,6 +659,29 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 .me img{background:#15171b;border-color:var(--glass-b)}
 .btn{border-radius:999px}
 
+/* inner pages in the same glass look: Weather & safety, Global lens, JK Aspirants, Explore, Reports, Account */
+.wsec,.rsec{background:var(--glass);border:1px solid var(--glass-b);border-radius:24px;padding:20px 22px;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.wsec h2,.rsec h2,.acct h2{font:300 24px var(--disp);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px dashed var(--line)}
+.wsec h2::before,.acct h2::before{content:'';width:6px;height:6px;background:var(--w3);flex:none}
+.wjump{background:rgba(11,12,14,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:999px;padding:8px}
+.wjump a{background:rgba(255,255,255,.05);border:1px solid var(--glass-b);font-weight:500}
+.walert{border-radius:18px;border:1px solid rgba(245,165,36,.28);background:rgba(245,165,36,.08)}
+.walert.lv-high{border-color:rgba(229,72,77,.35);background:rgba(229,72,77,.09)}
+.wroad,.trow,.nrow{border-bottom-style:dashed}.rep,.hl a,.mjob{border-top-style:dashed}
+.wcard,.jcard,.kfig,.sosn,.card{background:var(--glass);border:1px solid var(--glass-b);border-radius:22px;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+.wcard{padding:16px}.wcard:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.18)}
+.wcard .now b{font:200 44px/1 var(--disp);letter-spacing:-.03em}
+.wcard h3,.jcard h3{font:400 17px var(--disp)}
+.kfig{padding:16px 18px}.kfig b{font:200 38px/1.05 var(--disp);letter-spacing:-.03em}
+.sosn b{font:300 30px var(--disp);letter-spacing:-.02em}
+.seg{background:rgba(255,255,255,.05);border:1px solid var(--glass-b);border-radius:999px;padding:4px}
+.seg button{border-radius:999px}.seg button[aria-pressed=true]{background:#eceef1;color:#0b0c0e;box-shadow:none}
+.h4{font:400 12px Inter,sans-serif;letter-spacing:.12em;display:flex;align-items:center;gap:8px}.h4::before{content:'';width:5px;height:5px;background:var(--w3)}
+.brief h2{font-family:var(--disp)!important;font-weight:300!important;letter-spacing:-.015em}
+.brief .lead{font:300 19px/1.55 var(--disp);color:#d6dade}
+.thead h1,.acct h1{font:300 34px/1.1 var(--disp);letter-spacing:-.02em}
+.empty{border:1px dashed var(--line);border-radius:20px}
+
 /* J&K live: map with glass panels, the top of Home */
 .live{position:relative;margin:20px 20px 6px;border-radius:28px;overflow:hidden;min-height:460px;border:1px solid var(--glass-b);background:#0e1013;isolation:isolate}
 .live .lmap{position:absolute;inset:0;z-index:0;background:#0e1013;filter:grayscale(.5) brightness(.8) contrast(1.15) saturate(1.25)}
