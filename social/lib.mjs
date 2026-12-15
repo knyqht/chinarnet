@@ -196,7 +196,7 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card'];
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel'];
 // hour (India time) → what that hour posts, first choice first. Reels on even hours, other posts on odd hours.
 export const SLOTS = {
   8: ['weather_reel'], 9: ['morning_brief'], 10: ['news_reel'], 11: ['jobs_card', 'exam_alert'], 12: ['imd_reel', 'news_reel'],
@@ -212,7 +212,7 @@ export function plan({ data, ca, state, config, now, force }) {
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ exam_alert: 3, news_reel: 6, weather_reel: 1, imd_reel: 1, ca_carousel: 1, idea_card: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1 }, P.perType || {});
+  const limits = Object.assign({ exam_alert: 3, news_reel: 6, weather_reel: 1, imd_reel: 1, ca_carousel: 1, idea_card: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -231,6 +231,7 @@ export function plan({ data, ca, state, config, now, force }) {
     ca_carousel: () => dg.length >= 3 && { type: 'ca_carousel', stories: dg },
     weekly_roundup: () => dow === 0 && wk.length >= 5 && { type: 'weekly_roundup', week: wk },
     morning_brief: () => { const b = morningBrief(data, now); return b && { type: 'morning_brief', brief: b, key: 'brief-' + today } },
+    brief_reel: () => { const b = morningBrief(data, now); return b && { type: 'brief_reel', brief: b, key: 'briefreel-' + today } },
     jobs_card: () => { const j = jobsUpdates(data, state, now); return j.length >= 2 && { type: 'jobs_card', jobs: j, key: 'jobs-' + today } },
     roads_card: () => { const r = roadRows(data, now); return r.length >= 2 && { type: 'roads_card', roads: r, key: 'roads-' + today } },
     startup_card: () => { const s = startupStories(data, state, now); return s.length >= 2 && { type: 'startup_card', stories: s, key: 'startup-' + today } },
@@ -250,7 +251,7 @@ export function plan({ data, ca, state, config, now, force }) {
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', weather_reel: 'weather', imd_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
@@ -262,8 +263,9 @@ const ORGS = { JKSSB: 'jkssb.nic.in', JKPSC: 'jkpsc.nic.in' };
 export function spec(item) {
   const cta = { k: 'cta', title: 'J&K news, weather and exam updates every hour', sub: 'Follow for the morning brief, IMD weather data, exam alerts and the evening round-up. Website and app launching soon.' };
   const dayName = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
-  if (item.type === 'morning_brief') {
-    const b = item.brief, slides = [{ k: 'cover', tag: 'GOOD MORNING, J&K', light: niceDate(b.date) + ',', bold: 'your morning brief', sub: 'Today’s weather, the IMD forecast explained, top news and exam updates. Swipe →' }];
+  if (item.type === 'morning_brief' || item.type === 'brief_reel') {
+    const reel = item.type === 'brief_reel';
+    const b = item.brief, slides = [{ k: 'cover', tag: 'GOOD MORNING, J&K', light: niceDate(b.date) + ',', bold: 'your morning brief', sub: 'Today’s weather, the IMD forecast explained, top news and exam updates.' + (reel ? '' : ' Swipe →') }];
     slides.push({ k: 'list', tag: 'TODAY’S WEATHER', title: 'Today across J&K', sub: b.alerts[0] || 'Lowest / highest temperature for today', rows: b.rows, foot: 'FORECAST: OPEN-METEO' });
     const m = b.imd;
     if (m && m.days) {
@@ -274,6 +276,8 @@ export function spec(item) {
     if (b.top.length) slides.push({ k: 'list', tag: 'TOP STORIES', title: 'In the news', sub: 'Confirmed by official sources or several reports', rows: b.top.map((t, i) => ({ left: `${i + 1}. ${t}` })), foot: 'FULL ROUND-UP AT 7 PM' });
     if (b.jobs.length) slides.push({ k: 'list', tag: 'EXAMS & JOBS', title: 'Latest notices', sub: 'From the last two days', rows: b.jobs.map(j => ({ left: `${j.org} · ${j.label}`, mid: j.text, right: shortDay(j.date) })), foot: 'OFFICIAL NOTICES: JKSSB.NIC.IN · JKPSC.NIC.IN' });
     slides.push(cta);
+    // the reel plays the same slides one after another (no photo or stock video: the slides are the picture)
+    if (reel) return { kind: 'reel', place: PLACES[0], slides, intro: 'GOOD MORNING', title: `Good morning, J&K: your morning brief for ${niceDate(b.date)}`, sound: 'news' };
     return { kind: 'cards', place: PLACES[0], slides };
   }
   if (item.type === 'jobs_card') {
@@ -361,7 +365,7 @@ export function caption(item, config) {
     const m = item.imd || {}, deg = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '°C';
     const lows = (m.stations || []).slice(0, 8).map(s => `${s.name} ${deg(s.min)}${s.minD != null ? ` (${s.minD > 0 ? '+' : s.minD < 0 ? '−' : '±'}${Math.abs(s.minD).toFixed(1)} vs normal)` : ''}`).join('\n');
     c = `📊 J&K weather in numbers · ${m.date ? niceDate(m.date) : ''}\n\n${m.title}\n\nLast night's lowest temperatures:\n${lows}\n\n${m.body}\n\nSource: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of ${m.date ? niceDate(m.date) : 'today'}).\n\n${bio}`;
-  } else if (item.type === 'morning_brief') {
+  } else if (item.type === 'morning_brief' || item.type === 'brief_reel') {
     const b = item.brief, m = b.imd;
     const wx = b.rows.slice(0, 6).map(r => `${r.left}: ${r.right}, ${r.mid.toLowerCase()}`).join('\n');
     const imd = m && m.days ? '\n\nIMD forecast, explained:\n' + m.days.map((d, i) => ({ d, k: m.kashmir[i], j: m.jammu[i] })).filter(x => x.d >= b.date).slice(0, 4)
