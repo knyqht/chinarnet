@@ -393,8 +393,9 @@ async function main() {
     let force = arg.type && arg.type !== true ? arg.type : '', requested = false;
     const req = readJSON('social/request.json', {});
     if (!force && req.date === L.istDate(now) && Array.isArray(req.types) && L.istHour(now) < 22) {
-      const done = new Set(state.posts.filter(p => L.istDate(p.time) === req.date && p.requested).map(p => p.type));
-      force = req.types.find(t => L.TYPES.includes(t) && !done.has(t)) || '';
+      // a type listed twice is made twice: count what was already made for the request today
+      const made = {}; state.posts.filter(p => L.istDate(p.time) === req.date && p.requested).forEach(p => { made[p.type] = (made[p.type] || 0) + 1 });
+      const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
     const { items, note } = L.plan({ data, ca, state, config: cfg, now, force });
