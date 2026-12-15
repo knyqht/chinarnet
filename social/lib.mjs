@@ -1,6 +1,22 @@
 // ChinarNet Instagram: choosing what to post, captions, scoring and the report.
 // Plain JavaScript with no Node imports, so scripts/social.mjs and a browser test can both use it.
 
+/** ChinarNet's colours for each Kashmiri season. build.ps1 decides the season from Srinagar's weather
+ *  (data.json -> season.name); the reels, posts and website all follow it.
+ *  accent: tags and bars · hi: highlighted words · word: the "Net" of the name · glow/glow2: logo halo
+ *  road/roadGlow: road lines on maps · dot: town markers · logo: which leaf (icons/logo<logo>.svg) */
+export const SEASONS = {
+  autumn: { name: 'Autumn', local: 'Harud', accent: '#e0242b', hi: '#ffc93c', word: ['#c41e2e', '#e2452a', '#ef7a2c', '#f2a13a'],
+    glow: [212, 42, 38], glow2: [247, 165, 60], road: '255,201,80', roadGlow: '255,170,60', dot: '255,90,80', logo: '' },
+  winter: { name: 'Winter', local: 'Wandeh', accent: '#2f6bff', hi: '#9fdcff', word: ['#2f6bff', '#4f8cff', '#7fb8ff', '#bfe6ff'],
+    glow: [47, 107, 255], glow2: [159, 220, 255], road: '159,220,255', roadGlow: '90,160,255', dot: '120,180,255', logo: '-winter' },
+  spring: { name: 'Spring', local: 'Sonth', accent: '#c93d7a', hi: '#f7b6cf', word: ['#c23a74', '#d94f8a', '#ec7fae', '#f7b6cf'],
+    glow: [217, 79, 138], glow2: [123, 201, 111], road: '247,182,207', roadGlow: '236,127,174', dot: '240,110,160', logo: '-spring' },
+  summer: { name: 'Summer', local: 'Grishm', accent: '#0f8f7e', hi: '#5ee0c8', word: ['#0f8f7e', '#1aa88f', '#3fc9a8', '#b7e36b'],
+    glow: [15, 143, 126], glow2: [94, 224, 200], road: '94,224,200', roadGlow: '30,170,150', dot: '70,210,180', logo: '-summer' },
+};
+export const seasonOf = data => (data && data.season && SEASONS[data.season.name]) ? data.season.name : 'autumn';
+
 export const PLACES = [
   ['Srinagar', 74.80, 34.08], ['Baramulla', 74.34, 34.20], ['Anantnag', 75.15, 33.73], ['Pulwama', 74.93, 33.87],
   ['Shopian', 74.83, 33.72], ['Kulgam', 75.02, 33.64], ['Budgam', 74.72, 34.02], ['Ganderbal', 74.78, 34.23],
