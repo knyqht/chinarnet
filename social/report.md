@@ -38,6 +38,10 @@ Not enough posts yet.
 | 2026-12-15 | weather reel | public | 192 | 2 | 1 | [open](https://youtube.com/shorts/dXPHTQyp3Gs) |
 | 2026-12-14 | news reel | public | 112 | 2 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
 
+## Held back by the checks (not posted)
+
+- 2026-12-15 21:08 · news reel: the summary repeats the headline
+
 ## Recent drafts (not posted)
 
 - 2026-12-14 16:03 · idea card: GEM Women's Report Reveals Entrepreneurs' Untapped Potential
@@ -45,8 +49,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-15T15:38: news_reel held back, not posted: the summary repeats the headline
+- 2026-12-15T15:33: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T15:04: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T14:33: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T14:07: agromet_reel: Reel upload failed: Request processing failed
-- 2026-12-15T13:44: agromet_reel: Instagram GET /17841477519775291: API access blocked.
-- 2026-12-15T13:41: Instagram GET /17841477519775291: API access blocked.

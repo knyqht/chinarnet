@@ -2,6 +2,30 @@
 
 Posting is ON.
 
+## 2026-12-15 21:08 · news reel · held
+
+![](202612152103-news_reel.jpg)
+
+**Held back, not posted:**
+
+- the summary repeats the headline
+
+```
+J&K news you should know 👇
+
+LG Manoj Sinha Nominates Five Members to Jammu Kashmir Legislative Assembly
+
+Lieutenant Governor Manoj Sinha on Tuesday nominated five members, including three women, to the Jammu and Kashmir Legislative Assembly, exercising powers vested in him under the Jammu and Kashmir Reorganisation Act, 2019.
+
+Source: Kashmir Life, Kashmir Reader and 1 more. Checked against 3 reports.
+
+🎥 Video: Amirirani on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-15 19:38 · ca carousel · published · [open](https://www.instagram.com/p/Dg-NYhFjbHt/)
 
 ![](202612151937-ca_carousel.jpg)
