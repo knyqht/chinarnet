@@ -13,7 +13,7 @@
   "note": "Every reel is also uploaded as a YouTube Short, public (Google said on 2026-12-14 that public uploads need no audit; if YouTube locks one as private, appeal in YouTube Studio). Set enabled to false to stop."
  },
  "pacing": {
-  "note": "Hourly timetable 8 am to 9 pm (India time), see SLOTS in social/lib.mjs: reels on even hours, other posts on odd hours. A slot with nothing good enough is skipped.",
+  "note": "Hourly timetable 8 am to 9 pm (India time), see SLOTS in social/lib.mjs: reels on even hours, other posts on odd hours (8 am: morning brief reel, the weather reel only if the brief cannot be made). A slot with nothing good enough is skipped.",
   "maxPerDay": 14,
   "minGapMinutes": 30,
   "quietFrom": 22,

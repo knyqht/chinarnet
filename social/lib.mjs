@@ -199,7 +199,7 @@ export function typeLimit(type, base, stats) {
 export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel'];
 // hour (India time) → what that hour posts, first choice first. Reels on even hours, other posts on odd hours.
 export const SLOTS = {
-  8: ['weather_reel'], 9: ['morning_brief'], 10: ['news_reel'], 11: ['jobs_card', 'exam_alert'], 12: ['imd_reel', 'news_reel'],
+  8: ['brief_reel', 'weather_reel'], 9: ['morning_brief'], 10: ['news_reel'], 11: ['jobs_card', 'exam_alert'], 12: ['imd_reel', 'news_reel'],
   13: ['idea_card', 'exam_alert'], 14: ['imd_reel', 'news_reel'], 15: ['roads_card', 'exam_alert'], 16: ['news_reel'], 17: ['startup_card'],
   18: ['news_reel'], 19: ['ca_carousel'], 20: ['news_reel'], 21: ['tomorrow_card']
 };
