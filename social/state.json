@@ -81,10 +81,10 @@
     "id": "0mt8qRVcUio",
     "url": "https://youtube.com/shorts/0mt8qRVcUio",
     "privacy": "public",
-    "views": 108,
+    "views": 110,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-15T00:03:24.044Z"
+    "metricsAt": "2026-12-15T06:33:06.937Z"
    },
    "deletedSeen": "2026-12-14T17:32:51.241Z"
   },
@@ -179,12 +179,31 @@
    "time": "2026-12-15T06:03:47.748Z",
    "title": "Morning brief · 15 December",
    "caption": "☀️ Morning brief · J&K · 15 December\n\nToday's weather (lowest / highest):\nSrinagar: −9° / 5°, partly cloudy\nJammu: 4° / 16°, cloudy\nGulmarg: −12° / 0°, partly cloudy\nPahalgam: −13° / 3°, cloudy\nAnantnag: −3° / 9°, cloudy\nBaramulla: −3° / 8°, partly cloudy\n\nIMD forecast, explained:\n15 Dec: Kashmir dry, Jammu dry\n16 Dec: Kashmir rain/snow at many places, Jammu rain/snow at many places\n17 Dec: Kashmir dry, Jammu dry\n18 Dec: Kashmir rain/snow at a few places, Jammu dry\n\nIn the news:\n1. JKBOSE Declares Class 10 Annual Regular 2026 Results for Kashmir, Jammu Winter Zone\n2. Kashmir Freezes as Srinagar Records Season’s Coldest Night at -4.5°C\n3. J&K Govt seeks Rs 11,760 crore additional Central assistance for 2027-28\n\nExams & jobs:\n• JKSSB Answer key: Provisional Answer Key for the OMR Based Written Examination for the post of Constable (Executive), Home…\n\nSources: Open-Meteo forecast, IMD Meteorological Centre Srinagar, official notices and news reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "published",
+   "status": "deleted",
    "requested": true,
    "followersAtPost": 3,
    "mediaId": "18005801898031071",
    "permalink": "https://www.instagram.com/p/Dg9V45qjcjp/",
-   "mediaType": "CAROUSEL_ALBUM"
+   "mediaType": "CAROUSEL_ALBUM",
+   "deletedSeen": "2026-12-15T06:32:58.789Z"
+  },
+  {
+   "id": "202612151202-brief_reel",
+   "type": "brief_reel",
+   "time": "2026-12-15T06:34:27.289Z",
+   "title": "Morning brief · 15 December",
+   "caption": "☀️ Morning brief · J&K · 15 December\n\nToday's weather (lowest / highest):\nSrinagar: −9° / 5°, partly cloudy\nJammu: 4° / 16°, cloudy\nGulmarg: −12° / 0°, partly cloudy\nPahalgam: −13° / 3°, cloudy\nAnantnag: −3° / 9°, cloudy\nBaramulla: −3° / 8°, partly cloudy\n\nIMD forecast, explained:\n15 Dec: Kashmir dry, Jammu dry\n16 Dec: Kashmir rain/snow at many places, Jammu rain/snow at many places\n17 Dec: Kashmir dry, Jammu dry\n18 Dec: Kashmir rain/snow at a few places, Jammu dry\n\nIn the news:\n1. Freezing cold tightens grip over J&K, Srinagar records season's coldest night at -4.5°C\n2. Gulmarg freezes at minus 9°C, remains coldest in JK\n3. Centre tightens rules for J&K’s Rs 28,400 cr industrial scheme\n\nExams & jobs:\n• JKSSB Answer key: Provisional Answer Key for the OMR Based Written Examination for the post of Constable (Executive), Home…\n\nSources: Open-Meteo forecast, IMD Meteorological Centre Srinagar, official notices and news reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": true,
+   "followersAtPost": 3,
+   "mediaId": "18119145506124019",
+   "permalink": "https://www.instagram.com/reel/Dg9ZWmyq-Rk/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "8-edMAf1txE",
+    "url": "https://youtube.com/shorts/8-edMAf1txE",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -204,7 +223,8 @@
    "2026-12-15",
    "briefreel-2026-12-15",
    "briefreel-2026-12-15",
-   "brief-2026-12-15"
+   "brief-2026-12-15",
+   "briefreel-2026-12-15"
   ]
  },
  "token": {

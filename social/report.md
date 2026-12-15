@@ -16,7 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-15 | 11:33 | morning brief |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg9V45qjcjp/) |
+| 2026-12-15 | 12:04 | brief reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9ZWmyq-Rk/) |
 | 2026-12-15 | 11:13 | brief reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9TiMmK7HB/) |
 | 2026-12-15 | 10:07 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9L_rFB9eD/) |
 | 2026-12-15 | 07:34 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg86f1nOUPQ/) |
@@ -27,11 +27,12 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/D6W6mxpo-ow) |
 | 2026-12-15 | news reel | public |  |  |  | [open](https://youtube.com/shorts/yoicP21hVHU) |
 | 2026-12-15 | weather reel | public | 17 | 2 | 1 | [open](https://youtube.com/shorts/dXPHTQyp3Gs) |
-| 2026-12-14 | news reel | public | 108 | 1 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
+| 2026-12-14 | news reel | public | 110 | 1 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
 
 ## Recent drafts (not posted)
 
