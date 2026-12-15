@@ -481,9 +481,8 @@ function drawCard(s,i,n,spec){
     hy+=(head.lines.length-1)*head.lh+70;
     if(s.src){g.font='500 26px Poppins';g.fillStyle='rgba(225,229,236,.75)';g.fillText('Source: '+s.src,80,hy);hy+=80}
     // the question sits on a frosted-glass panel
-    const ay=Math.min(CH-150,hy+20);glass(56,ay-76,968,168,30,1);
+    const ay=Math.min(CH-150,hy+20);glass(56,ay-76,968,112,30,1);
     g.font='800 52px "Space Grotesk"';g.fillStyle=GOLD;g.fillText(s.ask,92,ay);
-    g.font='500 28px Poppins';g.fillStyle='#e6e9ee';g.fillText('Tell us in the comments \u2193',92,ay+50);
     footNote();  }else if(s.k==='exam'){
     cardBase(spec.place,330,.96);emblem(2,CW/2,330,1,.8);
     let y=640;redTag(s.tag,80,y);

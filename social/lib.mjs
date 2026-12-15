@@ -451,9 +451,9 @@ export function caption(item, config) {
     const story = cx.summary ? `📰 What's the story: ${cx.summary}` : '';
     const others = cx.related.length ? `${cx.summary ? 'How others reported it' : "📰 What's being reported"}:\n${cx.related.map(r => `• ${r.title} (${r.source})`).join('\n')}` : '';
     const why = `💡 Why it matters: ${(debate && WHY_DEBATE[g.topic]) || WHY[g.topic] || WHY.startup}`;
-    const ask = debate ? 'Do you agree? Tell us what you have seen in your own district in the comments 👇'
-      : g.topic === 'kmarket' ? 'Would you start something like this? What would it take? Tell us in the comments 👇'
-      : 'Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇';
+    const ask = debate ? 'Do you agree?'
+      : g.topic === 'kmarket' ? 'Would you start something like this?'
+      : 'Could this work in J&K?';
     const srcs = [g.source, ...cx.related.map(r => r.source)].filter(Boolean);
     c = [`${g.topic === 'kmarket' ? "🏔️ From J&K's market" : '🌍 ' + kind + ' from around the world'}`, cleanTitle(g.title), story, others, why,
       `Source${srcs.length > 1 ? 's' : ''}: ${srcs.join(', ') || 'see Global lens'}.`, ask, bio].filter(Boolean).join('\n\n');
