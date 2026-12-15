@@ -44,6 +44,7 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-15T12:07: agromet_reel: fetch failed
 - 2026-12-15T12:00: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T05:33: morning_brief: Command failed: git pull -q --rebase origin main
 error: cannot pull with rebase: You have unstaged changes.
