@@ -433,7 +433,7 @@ export function caption(item, config) {
   } else if (item.type === 'roads_card') {
     c = `🚗 J&K highway status · ${niceDate(item.date)}\n\n${item.roads.map(r => `• ${r.left}: ${r.status.toLowerCase()} (${r.note})`).join('\n')}\n\nThis is from the latest news reports, not live traffic. Always check with the J&K Traffic Police before you travel.\n\n${bio}`;
   } else if (item.type === 'startup_card') {
-    c = `🚀 Startups & jobs in J&K · ${niceDate(item.date)}\n\n${item.stories.map(s => `• ${cleanTitle(s.title)}${words(summary(s), 30) && summary(s) !== s.title ? '\n  ' + words(summary(s), 30) : ''}\n  (${(s.sources || []).map(x => x.name).slice(0, 2).join(', ') || 'official release'})`).join('\n\n')}\n\nThinking of starting something of your own? Tell us in the comments what help you need 👇\n\n${bio}`;
+    c = `🚀 Startups & jobs in J&K · ${niceDate(item.date)}\n\n${item.stories.map(s => `• ${cleanTitle(s.title)}${words(summary(s), 30) && summary(s) !== s.title ? '\n  ' + words(summary(s), 30) : ''}\n  (${(s.sources || []).map(x => x.name).slice(0, 2).join(', ') || 'official release'})`).join('\n\n')}\n\nThinking of starting something of your own?\n\n${bio}`;
   } else if (item.type === 'tomorrow_card') {
     const f = item.fc;
     c = `🌙 Tomorrow's weather in J&K · ${niceDate(f.date)}\n\n${f.rows.map(r => `${r.left}: ${r.right}, ${r.mid.toLowerCase()}`).join('\n')}\n\nLowest / highest temperature. Forecast: Open-Meteo.\n\n${bio}`;
