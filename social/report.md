@@ -35,7 +35,7 @@ Not enough posts yet.
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/D6W6mxpo-ow) |
 | 2026-12-15 | news reel | public | 6 | 1 | 0 | [open](https://youtube.com/shorts/yoicP21hVHU) |
 | 2026-12-15 | weather reel | public | 192 | 2 | 1 | [open](https://youtube.com/shorts/dXPHTQyp3Gs) |
-| 2026-12-14 | news reel | public | 110 | 1 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
+| 2026-12-14 | news reel | public | 112 | 2 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
 
 ## Recent drafts (not posted)
 
@@ -44,11 +44,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-15T12:40: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T12:35: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T12:19: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T12:07: agromet_reel: fetch failed
 - 2026-12-15T12:00: agromet_reel: Reel upload failed: Request processing failed
-- 2026-12-15T05:33: morning_brief: Command failed: git pull -q --rebase origin main
-error: cannot pull with rebase: You have unstaged changes.
-error: Please commit or stash them.
-
