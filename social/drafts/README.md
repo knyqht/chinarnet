@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-15 10:07 · news reel · published · [open](https://www.instagram.com/reel/Dg9L_rFB9eD/)
+
+![](202612151002-news_reel.jpg)
+
+```
+Today in J&K 👇
+
+Freezing cold tightens grip over J&K, Srinagar records season's coldest night at -4.5°C
+
+Intense cold tightened its grip across Kashmir as Srinagar recorded the coldest night of the ongoing winter season, with the minimum temperature plunging to minus 4.5 degrees Celsius, marking a sharp intensification of winter conditions across the Valley.
+
+Source: Greater Kashmir, Rising Kashmir and 1 more. Checked against 3 reports.
+
+🎥 Video: adege on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-15 07:34 · weather reel · published · [open](https://www.instagram.com/reel/Dg86f1nOUPQ/)
 
 ![](202612150733-weather_reel.jpg)
