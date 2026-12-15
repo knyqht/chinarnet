@@ -47,7 +47,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
+const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -324,7 +324,7 @@ async function render(it) {
       it.files = [path.join(dir, 'reel.mp4')]; it.cover = path.join(dir, 'cover.jpg');
       fs.writeFileSync(it.cover, Buffer.from((await page.evaluate(() => window.R.frame(7, .9))).split(',')[1], 'base64'));
       const pins = await page.evaluate(() => typeof RS !== 'undefined' && RS.pins ? RS.pins.length : 0).catch(() => 0);
-      await encode(page, info, it.files[0], { mood: sp.sound || 'news', pins, seed: parseInt(L.hashStr(it.id), 36) });
+      await encode(page, info, it.files[0], { mood: sp.sound || 'news', pins, seed: parseInt(L.hashStr(it.id), 36), outro: info.outro, cues: info.cues });
     } else {
       const urls = await page.evaluate(s => window.R.cards(s), sp);
       it.files = urls.map((u, i) => { const f = path.join(dir, `${i + 1}.jpg`); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); return f });
@@ -346,7 +346,8 @@ async function encode(page, info, out, snd) {
     fs.writeFileSync(wav, soundtrack({ ...snd, duration: dur }));
     args.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000');
   } else args.push('-an');
-  args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-maxrate', '20M', '-bufsize', '40M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(fps), '-shortest', '-movflags', '+faststart', out);
+  const long = dur > 30;   // a long reel (the 90 s farm advisory) is kept well under Instagram's 300 MB
+  args.push('-c:v', 'libx264', '-preset', long ? 'medium' : 'slow', '-crf', long ? '19' : '16', '-maxrate', long ? '10M' : '20M', '-bufsize', long ? '20M' : '40M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(fps), '-shortest', '-movflags', '+faststart', out);
   await new Promise(async (resolve, reject) => {
     const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
     ff.on('error', reject);
@@ -435,6 +436,7 @@ async function main() {
       try { const st = await imdData(true); if (st && st.days && st.date >= L.istDate(now - 864e5)) it.brief.imd = st; else log('morning brief: no recent IMD outlook') } catch (e) { log('morning brief: IMD', e.message) }
       it.title = 'Morning brief · ' + L.niceDate(it.brief.date);
     }
+    if (it.type === 'agromet_reel') { it.agro = readJSON('social/agromet.json', {}); it.title = it.agro.title || 'Agromet advisory for J&K farmers' }
     if (it.type === 'jobs_card') it.title = 'Exams & jobs · ' + L.niceDate(it.date);
     if (it.type === 'roads_card') it.title = 'Highway status · ' + L.niceDate(it.date);
     if (it.type === 'startup_card') it.title = 'Startups & jobs in J&K · ' + L.niceDate(it.date);
