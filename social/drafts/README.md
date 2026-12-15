@@ -2,6 +2,30 @@
 
 Posting is ON.
 
+## 2026-12-15 19:38 · ca carousel · published · [open](https://www.instagram.com/p/Dg-NYhFjbHt/)
+
+![](202612151937-ca_carousel.jpg)
+
+```
+J&K current affairs · 15 December 📚
+
+1. J&K Class 10 results: Girls outshine boys with over 87 pass percentage
+2. JKBOSE to declare Class 11, 12 results in first week of Jan, says Board secretary
+3. Cold Wave Intensifies in Kashmir, Srinagar Records Coldest Night
+4. Dogs on runway, Delhi-Srinagar flight aborts landing
+5. Kashmir Sees Rise In Winter Heart Attack Cases, Says Sakina Itoo
+
+Save this for revision 📌 Swipe for details.
+
+📷 Photos via Wikimedia Commons (slide: author, licence)
+4: This Photo was taken, CC BY-SA 4.0
+5: Vinayaraj, CC BY-SA 4.0
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-15 17:08 · news reel · published · [open](https://www.instagram.com/reel/Dg98Jv2TyAX/)
 
 ![](202612151703-news_reel.jpg)

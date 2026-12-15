@@ -175,10 +175,10 @@
     "id": "PPT8vcCMp0E",
     "url": "https://youtube.com/shorts/PPT8vcCMp0E",
     "privacy": "public",
-    "views": 15,
-    "likes": 2,
+    "views": 60,
+    "likes": 3,
     "comments": 0,
-    "metricsAt": "2026-12-15T08:03:41.472Z"
+    "metricsAt": "2026-12-15T14:08:04.068Z"
    }
   },
   {
@@ -376,6 +376,19 @@
    "status": "failed",
    "requested": true,
    "followersAtPost": 3
+  },
+  {
+   "id": "202612151937-ca_carousel",
+   "type": "ca_carousel",
+   "time": "2026-12-15T14:08:33.144Z",
+   "title": "",
+   "caption": "J&K current affairs · 15 December 📚\n\n1. J&K Class 10 results: Girls outshine boys with over 87 pass percentage\n2. JKBOSE to declare Class 11, 12 results in first week of Jan, says Board secretary\n3. Cold Wave Intensifies in Kashmir, Srinagar Records Coldest Night\n4. Dogs on runway, Delhi-Srinagar flight aborts landing\n5. Kashmir Sees Rise In Winter Heart Attack Cases, Says Sakina Itoo\n\nSave this for revision 📌 Swipe for details.\n\n📷 Photos via Wikimedia Commons (slide: author, licence)\n4: This Photo was taken, CC BY-SA 4.0\n5: Vinayaraj, CC BY-SA 4.0\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 3,
+   "mediaId": "17925116601459979",
+   "permalink": "https://www.instagram.com/p/Dg-NYhFjbHt/",
+   "mediaType": "CAROUSEL_ALBUM"
   }
  ],
  "used": {
