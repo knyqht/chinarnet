@@ -47,7 +47,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', jobs_card: 'Exams & jobs', roads_card: 'Roads status', gk_card: 'GK quiz', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
+const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -388,8 +388,8 @@ async function main() {
     if (TOKEN) { try { await refreshToken(); const acc = await igAccount(); log('Account @' + acc.username, acc.followers, 'followers'); await collect(acc) } catch (e) { problem(e.message) } }
     log(`YouTube Shorts are ${YT_ON ? 'ON (' + (YTC.privacy || 'private') + ')' : 'OFF'}.`);
     if (YT_ON) { try { await ytCollect() } catch (e) { problem(e.message) } }
-    const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {}), gk = readJSON('gk.json', {});
-    const { items, note } = L.plan({ data, ca, gk, state, config: cfg, now, force: arg.type && arg.type !== true ? arg.type : '' });
+    const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {});
+    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force: arg.type && arg.type !== true ? arg.type : '' });
     if (note) log(note);
     const stamp = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 16).replace(/[-:T]/g, '');
     items.forEach(it => { it.id = `${stamp}-${it.type}` });
@@ -417,7 +417,7 @@ async function main() {
     }
     if (it.type === 'jobs_card') it.title = 'Exams & jobs · ' + L.niceDate(it.date);
     if (it.type === 'roads_card') it.title = 'Highway status · ' + L.niceDate(it.date);
-    if (it.type === 'gk_card') it.title = 'GK quiz: ' + it.gk.q;
+    if (it.type === 'startup_card') it.title = 'Startups & jobs in J&K · ' + L.niceDate(it.date);
     if (it.type === 'tomorrow_card') it.title = 'Tomorrow’s weather · ' + L.niceDate(it.fc.date);
     await addPictures(it);
     it.caption = L.caption(it, cfg);
