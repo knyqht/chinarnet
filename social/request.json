@@ -1,5 +1,5 @@
 {
  "note": "Posts the owner asked for on this date (India time). The robot makes one per run, each once, then this file can stay as it is.",
  "date": "2026-12-15",
- "types": ["agromet_reel"]
+ "types": []
 }
