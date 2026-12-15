@@ -359,21 +359,6 @@ function listCard(s,spec){
     ry+=h});
   if(s.foot){g.font='600 20px Poppins';g.fillStyle='rgba(255,201,60,.85)';spaced(s.foot,80,CH-60,3,'left')}
 }
-/* GK quiz: the question with four options, then the answer with IMD-style highlight and the explanation */
-function quizCard(s,spec){
-  cardBase(spec.place,330,.97,false);g.fillStyle='rgba(5,6,8,.6)';g.fillRect(0,0,CW,CH);brand(1,CW,110,44);
-  let y=170;redTag(s.tag,80,y);
-  const head=fitHead(s.title,-1,920,4,[52,46,42,38]);let hy=y+44+40+head.size;head.lines.forEach((l,j)=>drawWords(l,80,hy+j*head.lh));hy+=(head.lines.length-1)*head.lh+50;
-  const ans=s.k==='quiza';
-  s.opts.forEach((o,i)=>{const bh=84,by=hy+i*(bh+18),ok=ans&&i===s.ans;
-    g.fillStyle=ok?'rgba(31,157,85,.9)':ans?'rgba(255,255,255,.05)':'rgba(255,255,255,.09)';g.beginPath();g.roundRect(80,by,920,bh,14);g.fill();
-    g.font='800 34px "Space Grotesk"';g.fillStyle=ok?'#fff':GOLD;g.fillText('ABCD'[i],108,by+bh/2+12);
-    const L=fits(layout([{t:o,font:'600 30px Poppins',color:ans&&!ok?'rgba(230,233,238,.55)':'#fff'}],820)).slice(0,2);L.forEach((l,j)=>drawWords(l,160,by+bh/2+11-(L.length-1)*18+j*36))});
-  let ey=hy+4*102+30;
-  if(ans){if(s.body){const B=fits(layout([{t:s.body,font:'400 27px Poppins',color:'#d3d7de'}],920)).slice(0,Math.floor((CH-120-ey)/38));B.forEach((l,j)=>drawWords(l,80,ey+j*38))}}
-  else{g.font='700 30px Poppins';g.fillStyle=GOLD;g.fillText('Answer in the comments, then swipe →',80,Math.min(CH-110,ey+10))}
-  footNote();
-}
 function drawCard(s,i,n,spec){
   g.fillStyle='#050608';g.fillRect(0,0,CW,CH);
   if(s.k==='cover'){
@@ -417,7 +402,6 @@ function drawCard(s,i,n,spec){
     const yy=y+270+Math.min(6,T.length)*48+30;g.font='600 26px Poppins';g.fillStyle=GOLD;spaced(`DATED ${s.date.toUpperCase()}${s.src?'  ·  OFFICIAL NOTICE: '+s.src.toUpperCase():''}`,80,yy,3,'left');
     footNote();
   }else if(s.k==='list')listCard(s,spec);
-  else if(s.k==='quizq'||s.k==='quiza')quizCard(s,spec);
   pager(i,n);
 }
 </script></body></html>
