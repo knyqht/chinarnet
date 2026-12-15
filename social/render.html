@@ -333,6 +333,47 @@ function cardBase(place,ey,dim,towns=true){
 function pager(i,n){if(n<2)return;g.font='600 22px Poppins';g.fillStyle='rgba(230,233,238,.7)';spaced(`${i+1} / ${n}`,CW-80,CH-60,3,'right');
   if(i<n-1){g.fillStyle=GOLD;g.beginPath();g.moveTo(CW-62,CH-76);g.lineTo(CW-46,CH-68);g.lineTo(CW-62,CH-60);g.fill()}}
 function footNote(){g.font='600 21px Poppins';g.fillStyle='rgba(255,201,60,.85)';spaced('WEBSITE & APP LAUNCHING SOON',80,CH-60,3.6,'left')}
+/* a heading and rows (weather by place, notices, road status, IMD days): sizes shrink until the rows fit */
+const PILL={OPEN:'#1f9d55',CLOSED:'#e0242b','ONE-WAY':'#e8a317',RESTRICTED:'#e8a317'};
+function listCard(s,spec){
+  cardBase(spec.place,330,.97,false);g.fillStyle='rgba(5,6,8,.62)';g.fillRect(0,0,CW,CH);brand(1,CW,110,44);
+  let y=170;redTag(s.tag,80,y);
+  const head=fitHead(s.title,-1,920,2,[62,56,50]);let hy=y+44+34+head.size;head.lines.forEach((l,j)=>drawWords(l,80,hy+j*head.lh));hy+=(head.lines.length-1)*head.lh+46;
+  if(s.sub){const S=fits(layout([{t:s.sub,font:'400 25px Poppins',color:'rgba(225,229,236,.78)'}],920)).slice(0,3);S.forEach((l,j)=>drawWords(l,80,hy+j*35));hy+=S.length*35+18}
+  const avail=CH-120-hy;let plan=null;
+  for(const k of [1,.92,.84,.76,.68]){   // measure every row at this size; take the first size where all of them fit
+    const fL=Math.round(30*k),fM=Math.round(24*k),pad=Math.round(22*k),rows=[];let tot=0;
+    for(const r of s.rows){g.font=`700 ${Math.round(30*k)}px "Space Grotesk"`;const rw=r.right?g.measureText(r.right).width+24:0;g.font=`700 ${Math.round(20*k)}px Poppins`;const pw=r.pill?g.measureText(r.pill).width+40:0;
+      const L=layout([{t:r.left,font:`600 ${fL}px Poppins`,color:'#fff'}],920-rw-pw).slice(0,2),M=r.mid?layout([{t:r.mid,font:`400 ${fM}px Poppins`,color:r.snow||r.wet?'#bfe8ff':'rgba(225,229,236,.85)'}],920-rw).slice(0,2):[],N=r.note?layout([{t:r.note,font:`400 ${fM}px Poppins`,color:'rgba(225,229,236,.7)'}],920-rw).slice(0,2):[];
+      const h=pad+L.length*fL*1.25+(M.length+N.length)*fM*1.4+(M.length+N.length?fM*.25:0);rows.push({r,L,M,N,h,rw,pw});tot+=h}
+    plan={k,fL,fM,pad,rows};if(tot<=avail)break}
+  if(plan.rows.reduce((a,b)=>a+b.h,0)>avail+2)R.issue(`list "${s.title}" does not fit`);
+  let ry=hy;plan.rows.forEach(({r,L,M,N,h},i)=>{
+    if(i){g.fillStyle='rgba(255,255,255,.14)';g.fillRect(80,ry,920,1.5)}
+    let y=ry+plan.pad/2;const first=y+plan.fL;
+    L.forEach(l=>{y+=plan.fL*1.25;drawWords(l,80,y-plan.fL*.25)});
+    if(M.length+N.length)y+=plan.fM*.25;
+    [...M,...N].forEach(l=>{y+=plan.fM*1.4;drawWords(l,80,y-plan.fM*.35)});
+    if(r.pill){g.font=`700 ${Math.round(20*plan.k)}px Poppins`;const w=g.measureText(r.pill).width+28,x=1000-w,yy=first-plan.fL*.92;g.fillStyle=PILL[r.pill]||'#556';g.beginPath();g.roundRect(x,yy,w,plan.fL*1.15,8);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(r.pill,x+w/2,yy+plan.fL*.82);g.textAlign='left'}
+    if(r.right){g.font=`700 ${Math.round(30*plan.k)}px "Space Grotesk"`;g.fillStyle=r.snow?'#bfe8ff':'#fff';g.textAlign='right';g.fillText(r.right,1000,first);g.textAlign='left'}
+    ry+=h});
+  if(s.foot){g.font='600 20px Poppins';g.fillStyle='rgba(255,201,60,.85)';spaced(s.foot,80,CH-60,3,'left')}
+}
+/* GK quiz: the question with four options, then the answer with IMD-style highlight and the explanation */
+function quizCard(s,spec){
+  cardBase(spec.place,330,.97,false);g.fillStyle='rgba(5,6,8,.6)';g.fillRect(0,0,CW,CH);brand(1,CW,110,44);
+  let y=170;redTag(s.tag,80,y);
+  const head=fitHead(s.title,-1,920,4,[52,46,42,38]);let hy=y+44+40+head.size;head.lines.forEach((l,j)=>drawWords(l,80,hy+j*head.lh));hy+=(head.lines.length-1)*head.lh+50;
+  const ans=s.k==='quiza';
+  s.opts.forEach((o,i)=>{const bh=84,by=hy+i*(bh+18),ok=ans&&i===s.ans;
+    g.fillStyle=ok?'rgba(31,157,85,.9)':ans?'rgba(255,255,255,.05)':'rgba(255,255,255,.09)';g.beginPath();g.roundRect(80,by,920,bh,14);g.fill();
+    g.font='800 34px "Space Grotesk"';g.fillStyle=ok?'#fff':GOLD;g.fillText('ABCD'[i],108,by+bh/2+12);
+    const L=fits(layout([{t:o,font:'600 30px Poppins',color:ans&&!ok?'rgba(230,233,238,.55)':'#fff'}],820)).slice(0,2);L.forEach((l,j)=>drawWords(l,160,by+bh/2+11-(L.length-1)*18+j*36))});
+  let ey=hy+4*102+30;
+  if(ans){if(s.body){const B=fits(layout([{t:s.body,font:'400 27px Poppins',color:'#d3d7de'}],920)).slice(0,Math.floor((CH-120-ey)/38));B.forEach((l,j)=>drawWords(l,80,ey+j*38))}}
+  else{g.font='700 30px Poppins';g.fillStyle=GOLD;g.fillText('Answer in the comments, then swipe →',80,Math.min(CH-110,ey+10))}
+  footNote();
+}
 function drawCard(s,i,n,spec){
   g.fillStyle='#050608';g.fillRect(0,0,CW,CH);
   if(s.k==='cover'){
@@ -375,7 +416,8 @@ function drawCard(s,i,n,spec){
     const T=fits(layout([{t:s.title,font:'400 34px Poppins',color:'#d3d7de'}],920));T.slice(0,6).forEach((l,j)=>drawWords(l,80,y+270+j*48));
     const yy=y+270+Math.min(6,T.length)*48+30;g.font='600 26px Poppins';g.fillStyle=GOLD;spaced(`DATED ${s.date.toUpperCase()}${s.src?'  ·  OFFICIAL NOTICE: '+s.src.toUpperCase():''}`,80,yy,3,'left');
     footNote();
-  }
+  }else if(s.k==='list')listCard(s,spec);
+  else if(s.k==='quizq'||s.k==='quiza')quizCard(s,spec);
   pager(i,n);
 }
 </script></body></html>
