@@ -30,7 +30,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-15 | agromet reel | public | 2 | 1 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
+| 2026-12-15 | agromet reel | public | 3 | 2 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
 | 2026-12-15 | brief reel | public | 60 | 3 | 0 | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/D6W6mxpo-ow) |
@@ -49,8 +49,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-15T20:03: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T19:34: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T19:24: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T19:04: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T18:33: Instagram GET /17841477519775291: API access blocked.
-- 2026-12-15T18:04: Instagram GET /17841477519775291: API access blocked.
