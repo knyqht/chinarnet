@@ -646,34 +646,45 @@ $channels = @(
 )
 $placeWords = 'kashmir|srinagar|jammu|j&k|ladakh|gulmarg|pahalgam|sonamarg|baramulla|anantnag|sopore|kupwara|pulwama|shopian|budgam|ganderbal|kulgam|bandipora|zojila|banihal|kishtwar|doda|ramban|rajouri|poonch|kathua|udhampur|kargil|\bleh\b|jkssb|jkbose|omar abdullah|lg sinha'
 $videoCandidates = New-Object System.Collections.Generic.List[object]
+$seenVideo = @{}
+# ChinarNet's own Shorts are shown too (its channel has only Shorts, so only its Shorts feed is read)
+$channels += @{ id = 'UC3FrSVkCbbhICt2wxKPNMbQ'; name = 'ChinarNet'; own = $true }
 foreach ($ch in $channels) {
-  try {
-    $vfeed = [xml](Get-Text "https://www.youtube.com/feeds/videos.xml?channel_id=$($ch.id)")
-    foreach ($ve in @($vfeed.feed.entry)) {
-      if ($null -eq $ve) { continue }
-      $vt = [Net.WebUtility]::HtmlDecode([string]$ve.title).Trim()
-      try { $vp = [DateTimeOffset]::Parse([string]$ve.published) } catch { continue }
-      $hrs = ($now - $vp).TotalHours
-      $isShort = [string]$ve.link.href -match '/shorts/'
-      if ($hrs -gt $(if ($isShort) { 168 } else { 72 })) { continue }
-      if ($vt -imatch 'lyrics|\bsong\b|music video|naat|manqabat|lafz lafz|\bdrama\b|serial|episode \d|memories|\bpromo\b') { continue }
-      if ($ch.filter -and ($vt -replace '\|\s*News18.*$', '') -notmatch "(?i)$placeWords") { continue }
-      $views = 0; try { $views = [int]$ve.group.community.statistics.views } catch { }
-      $videoCandidates.Add([pscustomobject]@{
-        id = [string]$ve.videoId; title = $vt; channel = $ch.name; when = $vp.ToUniversalTime().ToString('o'); short = $isShort
-        views = $views; score = [Math]::Round(($views + 20) / [Math]::Pow($hrs + 3, 0.8), 2)
-      })
-    }
-  } catch { $fetchErrors.Add("video $($ch.name): $($_.Exception.Message)") }
+  # Each channel has two public feeds: its latest 15 uploads (mostly long videos), and its latest 15 Shorts (playlist UUSH...).
+  $vfeeds = @(@{ url = "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH$($ch.id.Substring(2))"; shorts = $true })
+  if (-not $ch.own) { $vfeeds += @{ url = "https://www.youtube.com/feeds/videos.xml?channel_id=$($ch.id)"; shorts = $false } }
+  foreach ($vf in $vfeeds) {
+    try {
+      $vfeed = [xml](Get-Text $vf.url)
+      foreach ($ve in @($vfeed.feed.entry)) {
+        if ($null -eq $ve) { continue }
+        $vid = [string]$ve.videoId
+        if (-not $vid -or $seenVideo.ContainsKey($vid)) { continue }
+        $vt = [Net.WebUtility]::HtmlDecode([string]$ve.title).Trim()
+        try { $vp = [DateTimeOffset]::Parse([string]$ve.published) } catch { continue }
+        $hrs = ($now - $vp).TotalHours
+        $isShort = $vf.shorts -or ([string]$ve.link.href -match '/shorts/')
+        if ($hrs -gt $(if ($isShort) { 120 } else { 72 })) { continue }
+        if ($vt -imatch 'lyrics|\bsong\b|music video|naat|manqabat|lafz lafz|\bdrama\b|serial|episode \d|memories|\bpromo\b') { continue }
+        if ($ch.filter -and ($vt -replace '\|\s*News18.*$', '') -notmatch "(?i)$placeWords") { continue }
+        $views = 0; try { $views = [int]$ve.group.community.statistics.views } catch { }
+        $seenVideo[$vid] = 1
+        $videoCandidates.Add([pscustomobject]@{
+          id = $vid; title = $vt; channel = $ch.name; when = $vp.ToUniversalTime().ToString('o'); short = $isShort
+          views = $views; score = [Math]::Round(($views + 20) / [Math]::Pow($hrs + 3, 0.8), 2)
+        })
+      }
+    } catch { $fetchErrors.Add("video $($ch.name): $($_.Exception.Message)") }
+  }
 }
-# Shorts go to Reels; long videos are matched to related stories in the app.
+# Shorts go to Reels, newest first (up to 60, at most 12 from one channel); long videos are matched to related stories in the app.
 $perChannel = @{}
 $videoOut = New-Object System.Collections.Generic.List[object]
-foreach ($vc in ($videoCandidates | Where-Object { $_.short } | Sort-Object score -Descending)) {
-  if ($videoOut.Count -ge 30) { break }
+foreach ($vc in ($videoCandidates | Where-Object { $_.short } | Sort-Object when -Descending)) {
+  if ($videoOut.Count -ge 60) { break }
   if ($vc.id -notmatch '^[\w-]{11}$') { continue }
   $perChannel[$vc.channel] = 1 + [int]$perChannel[$vc.channel]
-  if ($perChannel[$vc.channel] -gt 6) { continue }
+  if ($perChannel[$vc.channel] -gt 12) { continue }
   $videoOut.Add(($vc | Select-Object id, title, channel, when, views, score))
 }
 $longOut = New-Object System.Collections.Generic.List[object]

@@ -23,6 +23,8 @@
 <meta name="claude:search" content="ChinarNet, a Kashmir news app laid out like a photo-sharing social app: a row of circular section stories (alerts, weather, roads, news, agri, education, employment, daily life, global) that open full-screen tap-through stories, a photo feed of checked news posts with save and share, an explore grid, a live satellite map with roads and district weather, animated weather cards for every district, a global lens with World Bank charts and analysis of self-employment and education for Kashmir, and official reports sorted by class. Light and dark themes with a blue chinar-leaf logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
@@ -254,6 +256,27 @@ main{min-width:0}
 .reel .racts button,.reel .racts a{display:grid;justify-items:center;gap:3px;color:#fff}
 .reel .racts svg.i{width:28px;height:28px;stroke:#fff}
 .reels-empty{height:100%;display:grid;place-items:center;color:#aaa;padding:30px;text-align:center}
+.reel img.rbg{width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover}
+.reel .rsnd{position:absolute;top:14px;right:14px;z-index:3;display:none;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(20,22,26,.72);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:500}
+.reel .rsnd.on{display:inline-flex}
+@media(min-width:768px){.reel .rsnd{right:calc(50% - 240px)}}
+.reels-more{height:40px}
+.reel .racts [data-rmute]{font-size:24px;line-height:1}.reel .racts [data-rmute] span{font-size:11px}
+/* share sheet: any app, or copy the link */
+.shov{position:fixed;inset:0;z-index:2600;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.shov.on{display:flex}
+@media(min-width:768px){.shov{align-items:center}}
+.shs{width:min(460px,100%);background:#16181c;color:#eceef1;border:1px solid rgba(255,255,255,.1);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+@media(min-width:768px){.shs{border-radius:24px}}
+.shs h3{margin:0 0 4px;font:300 22px var(--disp,Inter),sans-serif;display:flex;justify-content:space-between;align-items:center}
+.shs h3 button{color:#aaa;font-size:24px;line-height:1;padding:4px 8px}
+.shs .sht{margin:0 0 14px;font-size:13.5px;color:#b9bec5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shs .shl{display:flex;gap:8px;margin-bottom:16px}
+.shs .shl input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#eceef1;padding:10px 12px;font-size:13px}
+.shs .shl button{padding:10px 16px;border-radius:12px;background:#eceef1;color:#0b0c0e;font-weight:600;font-size:13.5px;white-space:nowrap}
+.shs .sha{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px}
+.shs .sha a,.shs .sha button{display:grid;justify-items:center;gap:6px;font-size:12px;color:#d9dde2}
+.shs .sha b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:600 15px Inter,sans-serif;color:#fff;background:var(--c)}
 /* account tab, profile and setup */
 .nlist{display:grid}
 .nrow{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);width:100%}
@@ -828,6 +851,7 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 </div>
 <div class="ov" id="pov" role="dialog" aria-modal="true" aria-label="Post"><div class="pm" id="pm"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="shov" id="shov" role="dialog" aria-modal="true" aria-label="Share"><div class="shs" id="shs"></div></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
@@ -1128,32 +1152,100 @@ function renderBrief(){
 }
 
 /* ---------- reels: videos from Kashmir news channels ---------- */
-let reelIO=null;
-function renderReels(){
-  const V=reelList=myReels((data&&data.videos)||[]),box=$('reels');
-  if(!V.length){box.innerHTML='<div class="reels-empty">No videos right now. Check back after the next update.</div>';return}
-  const thumb=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+let reelIO=null,reelMoreIO=null,reelShown=0,reelFocus=null;
+const REEL_BATCH=8,YT='https://www.youtube-nocookie.com';
+const reelUrl=id=>location.origin+location.pathname+'#/reels/'+encodeURIComponent(id);
+// sound is on unless the reader turns it off; browsers only allow sound once the reader has tapped the page
+let reelSound=localStorage.getItem('cn-reel-sound')!=='0',tapped=!!(navigator.userActivation&&navigator.userActivation.hasBeenActive);
+addEventListener('pointerdown',()=>{tapped=true},{capture:true});addEventListener('keydown',()=>{tapped=true},{capture:true});
+/* newest first, without one channel filling the top: the next reel comes from another channel when one of the next few is */
+function mixReels(V){
+  const rest=V.slice(),out=[];
+  while(rest.length){const last=out.length?out[out.length-1].channel:null;let k=rest.findIndex((v,i)=>i<5&&v.channel!==last);if(k<0)k=0;out.push(rest.splice(k,1)[0])}
+  return out;
+}
+function reelHtml(v,i){
+  const thumb=`https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg`,small=`https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/default.jpg`;
   const views=n=>n>=1e5?(n/1e5).toFixed(1).replace(/\.0$/,'')+' lakh':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(n);
-  box.innerHTML=V.map((v,i)=>`<article class="reel" data-vid="${esc(v.id)}" data-i="${i}">
-    <span class="rbg" style="background-image:url('${thumb(v.id)}')"></span>
-    <div class="rv"><img src="${thumb(v.id)}" alt="" loading="lazy"><button type="button" class="play" data-play aria-label="Play ${esc(v.title)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></button></div>
-    <div class="rinfo"><div class="rch"><span class="ava" style="--cc:${srcCol(v.channel)}">${esc(initials(v.channel))}</span>${esc(v.channel)}</div><h3>${esc(v.title)}</h3><div class="rmeta">${esc(views(v.views))} views · ${esc(ago(v.when))} · YouTube</div></div>
-    <div class="racts"><button type="button" data-rshare="${i}">${ic('share')}Share</button><a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${ic('open')}YouTube</a></div>
-  </article>`).join('');
-  box.scrollTop=0;
-  if(reelIO)reelIO.disconnect();
+  const meta=[v.views!=null?views(v.views)+' views':'',v.when?ago(v.when):'','YouTube'].filter(Boolean).join(' · ');
+  return `<article class="reel" data-vid="${esc(v.id)}" data-i="${i}">
+    <img class="rbg" src="${small}" alt="" loading="lazy" decoding="async">
+    <div class="rv"><img src="${thumb}" alt="" loading="${i<2?'eager':'lazy'}" decoding="async"><button type="button" class="play" data-play aria-label="Play ${esc(v.title||'video')}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></button></div>
+    <button type="button" class="rsnd" data-rsnd>🔊 Tap for sound</button>
+    <div class="rinfo">${v.channel?`<div class="rch"><span class="ava" style="--cc:${srcCol(v.channel)}">${esc(initials(v.channel))}</span>${esc(v.channel)}</div>`:''}<h3>${esc(v.title||'')}</h3><div class="rmeta">${esc(meta)}</div></div>
+    <div class="racts"><button type="button" data-rmute aria-label="Sound">${reelSound?'🔊':'🔇'}<span>${reelSound?'Sound on':'Muted'}</span></button><button type="button" data-rshare="${i}">${ic('share')}Share</button><a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${ic('open')}YouTube</a></div>
+  </article>`;
+}
+function renderReels(){
+  let V=mixReels(myReels((data&&data.videos)||[])),box=$('reels');
+  // a shared link opens on its own reel, even one that has since left the list
+  if(reelFocus&&/^[\w-]{11}$/.test(reelFocus)){const k=V.findIndex(v=>v.id===reelFocus);const f=k>=0?V.splice(k,1)[0]:{id:reelFocus,title:'',channel:'',when:null,views:null};V.unshift(f);if(k<0)reelTitle(f)}
+  reelList=V;
+  if(!V.length){box.innerHTML='<div class="reels-empty">No videos right now. Check back after the next update.</div>';return}
+  if(reelIO)reelIO.disconnect();if(reelMoreIO)reelMoreIO.disconnect();
+  reelShown=0;box.innerHTML='<div class="reels-more" id="reelsmore"></div>';box.scrollTop=0;
   if('IntersectionObserver' in window){
     reelIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.7)playReel(e.target);else if(!e.isIntersecting||e.intersectionRatio<.3)stopReel(e.target)}),{root:box,threshold:[0,.3,.7]});
-    box.querySelectorAll('.reel').forEach(r=>reelIO.observe(r));
+    reelMoreIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))moreReels()},{root:box,rootMargin:'0px 0px 200% 0px'});
+    reelMoreIO.observe($('reelsmore'));
   }
+  moreReels();
+  box.onscroll=()=>{if(box.scrollTop+box.clientHeight*3>=box.scrollHeight)moreReels()};
 }
+// reels are added a few at a time as the reader scrolls, so the first one opens quickly
+function moreReels(){
+  const box=$('reels'),end=$('reelsmore');if(!end||reelShown>=reelList.length)return;
+  const n=Math.min(reelList.length,reelShown+REEL_BATCH);
+  end.insertAdjacentHTML('beforebegin',reelList.slice(reelShown,n).map((v,j)=>reelHtml(v,reelShown+j)).join(''));
+  if(reelIO)box.querySelectorAll('.reel:not([data-o])').forEach(r=>{r.dataset.o=1;reelIO.observe(r)});
+  reelShown=n;
+}
+async function reelTitle(v){
+  try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/shorts/'+v.id));if(!r.ok)return;const j=await r.json();
+    v.title=j.title||'';v.channel=j.author_name||'';const el=document.querySelector(`.reel[data-vid="${CSS.escape(v.id)}"]`);if(el){el.querySelector('h3').textContent=v.title;if(v.channel&&!el.querySelector('.rch'))el.querySelector('.rinfo').insertAdjacentHTML('afterbegin',`<div class="rch"><span class="ava" style="--cc:${srcCol(v.channel)}">${esc(initials(v.channel))}</span>${esc(v.channel)}</div>`)}}catch(e){}
+}
+const ytCmd=(f,func,args=[])=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),YT)}catch(e){}};
 function playReel(r){
   if(view!=='reels'||r.querySelector('iframe'))return;
-  const id=r.dataset.vid,rv=r.querySelector('.rv');
-  rv.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
+  const id=r.dataset.vid,rv=r.querySelector('.rv'),loud=reelSound&&tapped;
+  rv.insertAdjacentHTML('beforeend',`<iframe src="${YT}/embed/${encodeURIComponent(id)}?autoplay=1&mute=${loud?0:1}&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
+  const f=rv.querySelector('iframe');f._loud=loud;
+  f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),YT)}catch(e){}
+    if(f._loud)setTimeout(()=>{if(f.isConnected&&f._loud&&!f._playing)soundRefused(f)},3500)});
+  r.querySelector('.rsnd').classList.toggle('on',reelSound&&!loud);
+  if(history.replaceState&&location.hash!=='#/reels/'+id)history.replaceState(null,'','#/reels/'+encodeURIComponent(id));
 }
-function stopReel(r){const f=r.querySelector('iframe');if(f)f.remove()}
+// if the browser refuses to start a reel with sound, start it muted and offer "Tap for sound"
+addEventListener('message',e=>{
+  if(e.origin!==YT)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+  const f=[...document.querySelectorAll('.reel iframe')].find(x=>x.contentWindow===e.source);if(!f||!f._loud)return;
+  if(d.info&&d.info.playerState===1)f._playing=true;
+});
+function soundRefused(f){f._loud=false;ytCmd(f,'mute');ytCmd(f,'playVideo');const r=f.closest('.reel');if(r)r.querySelector('.rsnd').classList.add('on')}
+function setReelSound(on){
+  reelSound=on;localStorage.setItem('cn-reel-sound',on?'1':'0');
+  document.querySelectorAll('.reel [data-rmute]').forEach(b=>{b.innerHTML=(on?'🔊':'🔇')+`<span>${on?'Sound on':'Muted'}</span>`});
+  document.querySelectorAll('.reel iframe').forEach(f=>{ytCmd(f,on?'unMute':'mute');if(on){f._loud=true;ytCmd(f,'playVideo')}});
+  document.querySelectorAll('.reel .rsnd').forEach(b=>b.classList.remove('on'));
+}
+function stopReel(r){const f=r.querySelector('iframe');if(f)f.remove();const s=r.querySelector('.rsnd');if(s)s.classList.remove('on')}
 function stopAllReels(){document.querySelectorAll('.reel iframe').forEach(f=>f.remove())}
+
+/* ---------- share sheet: the phone's own share menu, the usual apps, or copy the link ---------- */
+function openShare({title,url,text}){
+  const msg=text||title||'',enc=encodeURIComponent,full=msg?msg+' '+url:url;
+  const apps=[['WhatsApp','#25d366','W',`https://wa.me/?text=${enc(full)}`],['Facebook','#1877f2','f',`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`],['X','#000','X',`https://twitter.com/intent/tweet?text=${enc(msg)}&url=${enc(url)}`],
+    ['Telegram','#29a9eb','T',`https://t.me/share/url?url=${enc(url)}&text=${enc(msg)}`],['LinkedIn','#0a66c2','in',`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`],['Reddit','#ff4500','r',`https://www.reddit.com/submit?url=${enc(url)}&title=${enc(msg)}`],['Email','#6b7280','@',`mailto:?subject=${enc(title||'ChinarNet')}&body=${enc(full)}`]];
+  $('shs').innerHTML=`<h3>Share<button type="button" data-shclose aria-label="Close">×</button></h3>${title?`<p class="sht">${esc(title)}</p>`:''}
+    <div class="shl"><input id="shurl" readonly value="${esc(url)}" aria-label="Link"><button type="button" data-shcopy>Copy link</button></div>
+    <div class="sha">${navigator.share?`<button type="button" data-shmore><b style="--c:#3a3d44">⋯</b>More apps</button>`:''}${apps.map(([n,c,l,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener" data-shapp><b style="--c:${c}">${esc(l)}</b>${esc(n)}</a>`).join('')}</div>`;
+  openShare.cur={title,url,text:msg,copy:arguments[0].copy};$('shov').classList.add('on');setTimeout(()=>{const b=document.querySelector('[data-shcopy]');if(b)b.focus()},50);
+}
+function closeShare(){$('shov').classList.remove('on')}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('shov').classList.contains('on'))closeShare()});
+async function copyLink(u){
+  try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){const i=$('shurl');if(i){i.select();try{document.execCommand('copy');toast('Link copied')}catch(x){toast('Select the link and copy it')}}}
+}
 
 /* ---------- explore: topic categories ---------- */
 const TOPICS=[
@@ -1328,7 +1420,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const clipT=(s,n)=>(s=String(s||'')).length>n?s.slice(0,n-1).trimEnd()+'…':s;
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const cleanHead=t=>String(t).replace(/\s+\|\s+[^|]*$/,'').trim();
-const shareText=text=>{if(navigator.share){navigator.share({text}).catch(()=>{});return}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};
+const shareText=text=>{const u=location.origin+location.pathname;openShare({title:'',url:u,text,copy:text})};
 let prepTab='today',gk=null,exf='all';
 
 /* today's current affairs: the most important checked stories of the last 36 hours, at most 4 per section */
@@ -1924,6 +2016,7 @@ function route(){
   if(view==='explore')xtopic=parts[1]?decodeURIComponent(parts[1]):null;
   if(view==='prep'&&['today','month','quiz','exams'].includes(parts[1]))prepTab=parts[1];
   if(view==='insights'){if(parts[1]){icls=parts[1];iclsChosen=true}else if(!iclsChosen)icls=prefIcls()}
+  reelFocus=view==='reels'&&parts[1]?decodeURIComponent(parts[1]):null;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(!data){if(view==='insights')renderInsights();return}
@@ -2080,7 +2173,13 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-closepost]')||t===$('pov')){closePost();return}
   const pr=t.closest('[data-play]');if(pr){playReel(pr.closest('.reel'));return}
   const vp=t.closest('[data-vplay]');if(vp){playInline(vp.closest('.sl.vid'));return}
-  const rs=t.closest('[data-rshare]');if(rs){const v=reelList[+rs.dataset.rshare];const u='https://www.youtube.com/watch?v='+v.id;if(navigator.share)navigator.share({title:v.title,url:u}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(v.title+' '+u),'_blank','noopener');return}
+  const rs=t.closest('[data-rshare]');if(rs){const v=reelList[+rs.dataset.rshare];openShare({title:v.title||'A reel on ChinarNet',url:reelUrl(v.id),text:(v.title?v.title+' · ':'')+'ChinarNet reels'});return}
+  if(t.closest('[data-rsnd]')){setReelSound(true);return}
+  if(t.closest('[data-rmute]')){setReelSound(!reelSound);return}
+  if(t.closest('[data-shclose]')||t===$('shov')){closeShare();return}
+  if(t.closest('[data-shcopy]')){copyLink(openShare.cur.copy||openShare.cur.url);return}
+  if(t.closest('[data-shmore]')){const c=openShare.cur;navigator.share({title:c.title,text:c.text,url:c.url}).then(closeShare).catch(()=>{});return}
+  if(t.closest('[data-shapp]')){setTimeout(closeShare,300);return}
   if(t.closest('[data-brief]')){briefOpen=!briefOpen;renderBrief();return}
   const nv=t.closest('[data-nv]');if(nv){const tr=nv.parentNode.querySelector('.track');tr.scrollBy({left:+nv.dataset.nv*tr.clientWidth,behavior:'smooth'});return}
   const post=t.closest('.post');
@@ -2099,9 +2198,7 @@ function toggleSave(post){
 }
 async function share(link){
   const s=byLink[link]||saved[link];if(!s)return;
-  const text=`${s.title} (via ChinarNet)`;
-  if(navigator.share){try{await navigator.share({title:s.title,text,url:link})}catch(e){}return}
-  window.open('https://wa.me/?text='+encodeURIComponent(text+' '+link),'_blank','noopener');
+  openShare({title:s.title,url:link,text:`${s.title} (via ChinarNet)`});
 }
 $('q').addEventListener('input',()=>data&&renderExplore());
 /* story card swipe: keep the dots and arrows in step */
