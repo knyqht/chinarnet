@@ -25,13 +25,23 @@ $searches = @(
   @{ cat = 'life';    q = 'Kashmir (KPDCL OR "power supply" OR curtailment OR "water supply" OR ration OR hospital OR "Smart City" OR SMC) when:4d' }
 )
 
-# Global developments in self-employment and education (not Kashmir-specific).
+# Developments young people in J&K can learn from: startups, self-employment, AI and cyber careers,
+# Kashmir's own modern market, and education. Ideas and ways forward, not plain unemployment news.
+# topic: startup | selfemp | ai | cyber | kmarket | edu  (cat stays employment/education for the website's Global lens)
 $globalSearches = @(
-  @{ cat = 'employment'; q = '("self-employment" OR "gig economy" OR freelancing OR entrepreneurship OR "small businesses") (report OR survey OR study OR trend) when:7d' },
-  @{ cat = 'employment'; q = '("future of jobs" OR "youth unemployment" OR "ILO" OR "skills gap" OR "remote work") (report OR study) when:7d' },
-  @{ cat = 'education';  q = '(education OR universities OR schools) (AI OR "online learning" OR skills OR "higher education" OR edtech) (report OR study OR policy) when:7d' }
+  @{ cat = 'employment'; topic = 'startup'; q = '(startup OR "start-up" OR founders OR "business model" OR "small business") (idea OR launches OR raises OR rural OR youth OR village OR "low-cost" OR bootstrapped) when:7d' },
+  @{ cat = 'employment'; topic = 'startup'; q = '(India OR Indian) (startup OR entrepreneur) ("tier-2" OR "tier 2" OR "small town" OR women OR farmers OR students OR agritech OR D2C) when:7d' },
+  @{ cat = 'employment'; topic = 'startup'; q = '("business idea" OR "startup idea" OR "started a business" OR "turned her" OR "turned his" OR "from village" OR "rural entrepreneur" OR "young entrepreneur" OR "women entrepreneurs") when:7d' },
+  @{ cat = 'employment'; topic = 'selfemp'; q = '(freelancing OR freelancers OR "self-employed" OR "self-employment" OR "side hustle" OR "creator economy" OR "home-based" OR "self-help group" OR SHG OR "small business owners" OR MSME) when:7d' },
+  @{ cat = 'employment'; topic = 'ai';      q = '(AI OR "artificial intelligence" OR "generative AI") (jobs OR careers OR skills OR freelancers OR "new roles" OR upskilling OR reskilling) (how OR learn OR training OR courses OR demand) when:7d' },
+  @{ cat = 'employment'; topic = 'cyber';   q = '(cybersecurity OR "cyber security" OR "ethical hacking") (jobs OR careers OR skills OR training OR workforce OR talent OR certification) when:7d' },
+  @{ cat = 'employment'; topic = 'kmarket'; q = '(Kashmir OR "J&K" OR "Jammu and Kashmir") (startup OR entrepreneur OR "e-commerce" OR agritech OR "food processing" OR "IT park" OR export OR handicraft OR saffron OR "high-density" OR horticulture OR homestay) (youth OR market OR business OR unit OR young) when:7d' },
+  @{ cat = 'education';  topic = 'edu';     q = '(education OR universities OR schools) (AI OR "online learning" OR skills OR "higher education" OR edtech) (report OR study OR policy) when:7d' }
 )
-$globalTrusted = 'Reuters|BBC|Brookings|Pew Research|McKinsey|Deloitte|PwC|Nature|Science|Scroll|ThePrint|The Print|Down To Earth|India Today|NDTV|Deccan Herald|The Wire|Times of India|The Times of India|Global Entrepreneurship Monitor|Babson|Chronicle of Higher Education|University World News|The Conversation|Devex|UNICEF|United Nations|UN News|IMF|Nikkei|South China Morning Post|Rest of World|The Guardian|Bloomberg|Financial Times|The Economist|World Economic Forum|UNESCO|ILO|International Labour|World Bank|OECD|Associated Press|AP News|CNBC|Forbes|Al Jazeera|The Hindu|Indian Express|Hindustan Times|Mint|Livemint|Economic Times|Business Standard|Times Higher Education|Inside Higher Ed|EdSurge|Harvard Business Review|MIT Technology Review|NPR|The New York Times|Washington Post|Fortune|Axios|TechCrunch'
+# plain bad-news about jobs (layoffs, unemployment rates elsewhere) is left out: only J&K's own figures are kept
+$jobsGloom = 'unemploy|jobless|layoffs?|laid off|job cuts?|job losses|lose (their )?jobs|retrench|redundanc|hiring freeze|out of work'
+$jkWords = 'Kashmir|J&K|Jammu|Ladakh|Srinagar'
+$globalTrusted = 'Reuters|BBC|Brookings|Pew Research|McKinsey|Deloitte|PwC|Nature|Science|Scroll|ThePrint|The Print|Down To Earth|India Today|NDTV|Deccan Herald|The Wire|Times of India|The Times of India|Global Entrepreneurship Monitor|Babson|Chronicle of Higher Education|University World News|The Conversation|Devex|UNICEF|United Nations|UN News|IMF|Nikkei|South China Morning Post|Rest of World|The Guardian|Bloomberg|Financial Times|The Economist|World Economic Forum|UNESCO|ILO|International Labour|World Bank|OECD|Associated Press|AP News|CNBC|Forbes|Al Jazeera|The Hindu|Indian Express|Hindustan Times|Mint|Livemint|Economic Times|Business Standard|Times Higher Education|Inside Higher Ed|EdSurge|Harvard Business Review|MIT Technology Review|NPR|The New York Times|Washington Post|Fortune|Axios|TechCrunch|Inc42|YourStory|Entrackr|Moneycontrol|Financial Express|The Hindu BusinessLine|BusinessLine|Business Today|Wired|WIRED|The Verge|VentureBeat|Fast Company|Inc\.|Entrepreneur|Business Insider|Sifted|ZDNET|ZDNet|Dark Reading|CSO Online|SecurityWeek|The Record|Infosecurity Magazine|Analytics India Magazine|Greater Kashmir|Rising Kashmir|Kashmir Observer|Daily Excelsior|Kashmir Life|Kashmir Times|State Times|PIB|Press Information Bureau'
 
 # World Bank indicators: India compared with the world (free, no key).
 $wbIndicators = @(
@@ -503,9 +513,21 @@ foreach ($s in $globalSearches) {
       if (($now - $when).TotalDays -gt 8 -or $title -imatch $junk -or @($title -split '\s+').Count -lt 6) { continue }
       $trusted = $src -imatch "^($globalTrusted)"
       if (-not $trusted) { continue }
-      $topic = if ($s.cat -eq 'education') { 'educat|school|universit|student|learn|college|teacher|degree|classroom|curriculum|edtech|literacy' } else { 'employ|\bjobs?\b|work|business|entrepreneur|skill|gig|freelanc|startup|start-up|labou?r|wage|hiring|career|self-employ' }
+      $topic = switch ($s.topic) {
+        'edu'     { 'educat|school|universit|student|learn|college|teacher|degree|classroom|curriculum|edtech|literacy' }
+        'startup' { 'startup|start-up|founder|entrepreneur|business|venture|launch|raises|funding|D2C|brand' }
+        'selfemp' { 'self-employ|freelanc|side hustle|creator|micro|self-help|SHG|home-based|home business|earn|gig|own business|small business|MSME' }
+        'ai'      { '\bAI\b|artificial intelligence|GenAI|generative|machine learning' }
+        'cyber'   { 'cyber|security|hack|infosec' }
+        'kmarket' { $jkWords }
+        default   { 'employ|\bjobs?\b|business|entrepreneur|skill|startup' }
+      }
       if ($title -notmatch "(?i)$topic") { continue }
-      $found.Add([pscustomobject]@{ cat = $s.cat; title = $title.Trim(); source = $src.Trim(); link = [string]$it.link; when = $when.ToUniversalTime().ToString('o'); trusted = [bool]$trusted })
+      if ($s.topic -in 'ai', 'cyber' -and $title -notmatch '(?i)job|career|skill|work|talent|hiring|learn|train|course|role|freelanc|earn|startup|workforce|certif') { continue }   # careers, not product news
+      if ($title -match "(?i)$jobsGloom" -and $title -notmatch "(?i)$jkWords") { continue }   # job-loss news from elsewhere teaches nothing
+      # money raised, IPOs and trackers are deal news, not ideas to learn from (J&K's own stays)
+      if ($s.topic -eq 'startup' -and $title -match '(?i)\braises?\b|\braised\b|funding round|\bIPO\b|unicorn|valuation|tracker|acquir|this week \[|controvers|daily roundup|news and updates' -and $title -notmatch "(?i)$jkWords|rural|village|women|farmer|student") { continue }
+      $found.Add([pscustomobject]@{ cat = $s.cat; topic = $s.topic; title = $title.Trim(); source = $src.Trim(); link = [string]$it.link; when = $when.ToUniversalTime().ToString('o'); trusted = [bool]$trusted })
     }
     foreach ($g in @($found | Sort-Object @{ e = { $_.trusted }; Descending = $true }, @{ e = { $_.when }; Descending = $true } | Select-Object -First 8)) {
       if (-not ($globalOut | Where-Object { $_.title -eq $g.title })) { $globalOut.Add($g) }
