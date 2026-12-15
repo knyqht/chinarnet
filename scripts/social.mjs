@@ -47,7 +47,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
+const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -227,6 +227,22 @@ async function videoClip(u, id) {
   fs.rmSync(src, { force: true });
   return '/' + path.relative(ROOT, out).split(path.sep).join('/');
 }
+// Today's official bulletins from IMD Meteorological Centre Srinagar, as text (pdftotext from poppler-utils), then read by social/lib.mjs
+async function imdData() {
+  const dir = path.join(ROOT, 'out/social/imd'); fs.mkdirSync(dir, { recursive: true });
+  const text = async name => {
+    const r = await fetch(`https://mausam.imd.gov.in/srinagar/mcdata/${name}.pdf`, { headers: { 'User-Agent': 'Mozilla/5.0 (ChinarNet-social/1.0)' } });
+    if (!r.ok) throw new Error(`IMD ${name}.pdf: ${r.status}`);
+    const pdf = path.join(dir, name + '.pdf'); fs.writeFileSync(pdf, Buffer.from(await r.arrayBuffer()));
+    execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', pdf, pdf.replace(/\.pdf$/, '.txt')]);
+    return fs.readFileSync(pdf.replace(/\.pdf$/, '.txt'), 'utf8');
+  };
+  try {
+    const brief = L.imdBrief(L.parseImdDaily(await text('daily')), L.parseImdState(await text('state')), L.istDate(now));
+    log('IMD:', brief.problem || brief.title);
+    return brief;
+  } catch (e) { return { problem: e.message } }
+}
 async function addPictures(it) {
   if (it.type === 'news_reel' && cfg.photos !== false) {
     const text = L.cleanTitle(it.story.title) + ' ' + L.lede(it.story);
@@ -382,6 +398,16 @@ async function main() {
   }
   const items = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
   for (const it of items) {
+    if (it.type === 'imd_reel') {
+      it.imd = await imdData();
+      // not out yet (IMD is late) or not readable: try again on a later run, and give up after 3:30 pm
+      if (it.imd.problem && !/read wrongly/.test(it.imd.problem)) {
+        log('IMD reel skipped:', it.imd.problem);
+        if (L.istHour(now) >= 15.5) { L.markUsed(state, it); problem('IMD reel skipped today: ' + it.imd.problem) }
+        continue;
+      }
+      it.title = it.imd.title || 'IMD weather data';
+    }
     await addPictures(it);
     it.caption = L.caption(it, cfg);
     await render(it);
