@@ -446,10 +446,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-15T12:40:49.979Z",
-   "msg": "agromet_reel: Reel upload failed: Request processing failed"
-  },
-  {
    "time": "2026-12-15T13:09:03.596Z",
    "msg": "agromet_reel: Reel upload failed: Request processing failed"
   },
@@ -523,6 +519,10 @@
   },
   {
    "time": "2026-12-15T19:04:46.598Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-15T19:24:56.859Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
   }
  ],
