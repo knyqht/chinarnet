@@ -2,6 +2,22 @@
 
 Posting is ON.
 
+## 2026-12-15 07:34 · weather reel · published · [open](https://www.instagram.com/reel/Dg86f1nOUPQ/)
+
+![](202612150733-weather_reel.jpg)
+
+```
+❄️ Snow likely in Sonamarg, Kupwara and Shopian in the next 48 hours
+
+Coldest tonight: Gurez −23.2°C, Kargil −23.1°C, Sonamarg −21.2°C. Srinagar −8.8°C to 4.9°C, Jammu 4.4°C to 15.5°C. Snow expected: Sonamarg 9.7 cm, Kupwara 6.7 cm, Shopian 6.6 cm, Gulmarg 5.9 cm.
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (14 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-14 21:27 · news reel · deleted · [open](https://www.instagram.com/reel/Dg71BChtypU/)
 
 ![](202612142126-news_reel.jpg)
