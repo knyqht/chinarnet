@@ -265,7 +265,7 @@ export function spec(item) {
   const dayName = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
   if (item.type === 'morning_brief' || item.type === 'brief_reel') {
     const reel = item.type === 'brief_reel';
-    const b = item.brief, slides = [{ k: 'cover', tag: 'GOOD MORNING, J&K', light: niceDate(b.date) + ',', bold: 'your morning brief', sub: 'Today’s weather, the IMD forecast explained, top news and exam updates.' + (reel ? '' : ' Swipe →') }];
+    const b = item.brief, slides = [{ k: 'cover', tag: 'MORNING BRIEF · J&K', light: niceDate(b.date) + ',', bold: 'your morning brief', sub: 'Today’s weather, the IMD forecast explained, top news and exam updates.' + (reel ? '' : ' Swipe →') }];
     slides.push({ k: 'list', tag: 'TODAY’S WEATHER', title: 'Today across J&K', sub: b.alerts[0] || 'Lowest / highest temperature for today', rows: b.rows, foot: 'FORECAST: OPEN-METEO' });
     const m = b.imd;
     if (m && m.days) {
@@ -369,7 +369,7 @@ export function caption(item, config) {
     const wx = b.rows.slice(0, 6).map(r => `${r.left}: ${r.right}, ${r.mid.toLowerCase()}`).join('\n');
     const imd = m && m.days ? '\n\nIMD forecast, explained:\n' + m.days.map((d, i) => ({ d, k: m.kashmir[i], j: m.jammu[i] })).filter(x => x.d >= b.date).slice(0, 4)
       .map(x => `${shortDay(x.d)}: Kashmir ${IMD_WORDS[x.k].toLowerCase()}, Jammu ${IMD_WORDS[x.j].toLowerCase()}`).join('\n') : '';
-    c = `☀️ Good morning, J&K · ${niceDate(b.date)}\n\nToday's weather (lowest / highest):\n${wx}${imd}${b.top.length ? '\n\nIn the news:\n' + b.top.map((t, i) => `${i + 1}. ${t}`).join('\n') : ''}${b.jobs.length ? '\n\nExams & jobs:\n' + b.jobs.map(j => `• ${j.org} ${j.label}: ${j.text}`).join('\n') : ''}\n\nSources: Open-Meteo forecast${m ? ', IMD Meteorological Centre Srinagar' : ''}, official notices and news reports.\n\n${bio}`;
+    c = `☀️ Morning brief · J&K · ${niceDate(b.date)}\n\nToday's weather (lowest / highest):\n${wx}${imd}${b.top.length ? '\n\nIn the news:\n' + b.top.map((t, i) => `${i + 1}. ${t}`).join('\n') : ''}${b.jobs.length ? '\n\nExams & jobs:\n' + b.jobs.map(j => `• ${j.org} ${j.label}: ${j.text}`).join('\n') : ''}\n\nSources: Open-Meteo forecast${m ? ', IMD Meteorological Centre Srinagar' : ''}, official notices and news reports.\n\n${bio}`;
   } else if (item.type === 'jobs_card') {
     c = `📝 Exams & jobs · ${niceDate(item.date)}\n\n${item.jobs.slice(0, 5).map(j => `• ${j.org} ${j.label} (${shortDay(j.date)}): ${j.text}`).join('\n')}\n\nFull notices on the official websites, jkssb.nic.in and jkpsc.nic.in.\n\nSave this and share it with someone preparing 📌\n\n${bio}`;
   } else if (item.type === 'roads_card') {
@@ -692,7 +692,7 @@ export function briefReel(b, m) {
     m && m.forecast ? `IMD: ${m.forecast}` : '', m && m.warnings && m.warnings.length ? `Warning: ${m.warnings[0]}.` : '',
     b.jobs.length ? `New for aspirants: ${b.jobs[0].org} ${b.jobs[0].label.toLowerCase()}.` : ''].filter(Boolean);
   return {
-    kind: 'reel', place: PLACES[0], intro: 'GOOD MORNING', tag: `GOOD MORNING, J&K · ${shortDay(b.date).toUpperCase()}`,
+    kind: 'reel', place: PLACES[0], intro: 'MORNING BRIEF', tag: `MORNING BRIEF · J&K · ${shortDay(b.date).toUpperCase()}`,
     title, hi: highlightIndex(title), label: 'TODAY: ', body: words(bodyBits.join(' ') || 'Weather, the IMD outlook and the latest exam notices for J&K.', 32),
     foot: `SOURCES: OPEN-METEO${m && m.days ? ' · IMD SRINAGAR' : ''} · OFFICIAL NOTICES`, outro: 'ChinarNet', sound: 'news',
     brief: { rows, imd: fcast.length ? { days: fcast.map(x => x.d).slice(0, 7), kashmir: fcast.map(x => x.k).slice(0, 7), jammu: fcast.map(x => x.j).slice(0, 7), warnings: m.warnings || [] } : null, top: b.top.slice(0, b.jobs.length ? 2 : 3), jobs: b.jobs.slice(0, 2) }
