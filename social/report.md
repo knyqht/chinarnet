@@ -49,8 +49,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-15T16:10: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T16:04: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T15:38: news_reel held back, not posted: the summary repeats the headline
 - 2026-12-15T15:33: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T15:04: Instagram GET /17841477519775291: API access blocked.
-- 2026-12-15T14:33: Instagram GET /17841477519775291: API access blocked.
