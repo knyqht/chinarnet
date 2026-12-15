@@ -2,7 +2,7 @@
 
 Posting is ON.
 
-## 2026-12-15 10:34 · brief reel · published · [open](https://www.instagram.com/reel/Dg9PCA1BJLE/)
+## 2026-12-15 10:34 · brief reel · deleted · [open](https://www.instagram.com/reel/Dg9PCA1BJLE/)
 
 ![](202612151033-brief_reel.jpg)
 
