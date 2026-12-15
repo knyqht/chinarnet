@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-15 14:04 · idea card · published · [open](https://www.instagram.com/p/Dg9nCluj2f7/)
+
+![](202612151402-idea_card.jpg)
+
+```
+🌍 Jobs trend from around the world
+
+64% of Nigerian graduates remain unemployed as skills gap widens
+
+Source: The Guardian Nigeria News.
+
+Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-15 12:34 · imd reel · published · [open](https://www.instagram.com/reel/Dg9c1y6JyxE/)
 
 ![](202612151233-imd_reel.jpg)
