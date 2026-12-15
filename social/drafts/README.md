@@ -2,7 +2,25 @@
 
 Posting is ON.
 
-## 2026-12-15 14:04 · idea card · published · [open](https://www.instagram.com/p/Dg9nCluj2f7/)
+## 2026-12-15 14:32 · idea card · published · [open](https://www.instagram.com/p/Dg9qR_inO2J/)
+
+![](202612151431-idea_card.jpg)
+
+```
+🌍 Education trend from around the world
+
+Voice AI in education needs to move beyond chatbots, focus on authentication and infrastructure: Report
+
+Source: Livemint.
+
+Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-15 14:04 · idea card · deleted · [open](https://www.instagram.com/p/Dg9nCluj2f7/)
 
 ![](202612151402-idea_card.jpg)
 
