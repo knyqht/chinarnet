@@ -446,10 +446,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-15T05:33:52.208Z",
-   "msg": "morning_brief: Command failed: git pull -q --rebase origin main\nerror: cannot pull with rebase: You have unstaged changes.\nerror: Please commit or stash them.\n"
-  },
-  {
    "time": "2026-12-15T12:00:44.354Z",
    "msg": "agromet_reel: Reel upload failed: Request processing failed"
   },
@@ -523,6 +519,10 @@
   },
   {
    "time": "2026-12-15T17:03:53.858Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-15T17:33:37.887Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
   }
  ],
