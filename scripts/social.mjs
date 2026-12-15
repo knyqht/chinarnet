@@ -344,10 +344,10 @@ async function encode(page, info, out, snd) {
     const { soundtrack } = await import('../social/sound.mjs');
     const wav = path.join(path.dirname(out), 'sound.wav');
     fs.writeFileSync(wav, soundtrack({ ...snd, duration: dur }));
-    args.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000');
+    args.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', dur > 30 ? '128k' : '160k', '-ar', '48000');
   } else args.push('-an');
-  const long = dur > 30;   // a long reel (the 90 s farm advisory) is kept well under Instagram's 300 MB
-  args.push('-c:v', 'libx264', '-preset', long ? 'medium' : 'slow', '-crf', long ? '19' : '16', '-maxrate', long ? '10M' : '20M', '-bufsize', long ? '20M' : '40M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(fps), '-shortest', '-movflags', '+faststart', out);
+  const long = dur > 30;   // a long reel (the 89 s farm advisory) is kept small: Instagram's one-piece upload failed on a 45 MB file
+  args.push('-c:v', 'libx264', '-preset', long ? 'medium' : 'slow', '-crf', long ? '23' : '16', '-maxrate', long ? '3M' : '20M', '-bufsize', long ? '6M' : '40M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(fps), '-shortest', '-movflags', '+faststart', out);
   await new Promise(async (resolve, reject) => {
     const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
     ff.on('error', reject);
@@ -405,7 +405,8 @@ async function main() {
     const req = readJSON('social/request.json', {});
     if (!force && req.date === L.istDate(now) && Array.isArray(req.types) && L.istHour(now) < 22) {
       // a type listed twice is made twice: count what was already made for the request today
-      const made = {}; state.posts.filter(p => L.istDate(p.time) === req.date && p.requested && p.status !== 'failed').forEach(p => { made[p.type] = (made[p.type] || 0) + 1 });   // a failed one is tried again
+      // "retry": false in the file: a requested post that failed is not tried again (one try only)
+      const made = {}; state.posts.filter(p => L.istDate(p.time) === req.date && ((p.requested && p.status !== 'failed') || (req.retry === false && p.status === 'failed' && Date.parse(p.time) >= Date.parse(req.since || 0)))).forEach(p => { made[p.type] = (made[p.type] || 0) + 1 });   // a failed one is tried again
       const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
@@ -462,7 +463,8 @@ async function main() {
     }
     // the same reel as a YouTube Short (a YouTube failure never stops the Instagram post)
     if (YT_ON && it.type.endsWith('_reel') && rec.status !== 'held') {
-      if (ytUploadsToday() >= (YTC.maxPerDay || 5)) log('YouTube: daily limit reached, skipped');
+      if (state.posts.some(p => p.type === it.type && p.title === rec.title && p.youtube && p.youtube.id)) log('YouTube: this reel is already on YouTube, skipped');
+      else if (ytUploadsToday() >= (YTC.maxPerDay || 5)) log('YouTube: daily limit reached, skipped');
       else try { rec.youtube = await postShort(it, it.files[0]); log('YouTube', rec.youtube.privacy, rec.youtube.url) } catch (e) { problem(`youtube ${it.type}: ${e.message}`) }
     }
     if (rec.status !== 'failed') L.markUsed(state, it);
