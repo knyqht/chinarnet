@@ -197,12 +197,6 @@ export function typeLimit(type, base, stats) {
 
 /* ---------- the plan for one run (called after every data update) ---------- */
 export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel'];
-// hour (India time) → what that hour posts, first choice first. Reels on even hours, other posts on odd hours.
-export const SLOTS = {
-  8: ['brief_reel', 'weather_reel'], 9: ['morning_brief'], 10: ['news_reel'], 11: ['jobs_card', 'exam_alert'], 12: ['imd_reel', 'news_reel'],
-  13: ['idea_card', 'exam_alert'], 14: ['imd_reel', 'news_reel'], 15: ['roads_card', 'exam_alert'], 16: ['news_reel'], 17: ['startup_card'],
-  18: ['news_reel'], 19: ['ca_carousel'], 20: ['news_reel'], 21: ['tomorrow_card']
-};
 export function plan({ data, ca, state, config, now, force }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
@@ -218,7 +212,7 @@ export function plan({ data, ca, state, config, now, force }) {
   const gapMin = (now - last) / 60e3;
   if (!force) {
     if (quiet) return { items: [], note: 'Quiet hours' };
-    if (todays.length >= (P.maxPerDay ?? 14)) return { items: [], note: 'Daily limit reached' };
+    if (todays.length >= (P.maxPerDay ?? 8)) return { items: [], note: 'Daily limit reached' };
   }
   const wb = weatherBrief(data), dg = digestStories(data, now), wk = weekItems(ca, now);
   // what each kind of post would be right now (null when there is nothing good enough)
@@ -238,15 +232,17 @@ export function plan({ data, ca, state, config, now, force }) {
     tomorrow_card: () => { const f = tomorrowRows(data, now); return f && { type: 'tomorrow_card', fc: f, key: 'tomorrow-' + today } },
   };
   if (force) { const it = build[force] ? build[force]() : null; return it ? { items: [Object.assign({ date: today }, it)] } : { items: [], note: 'Nothing to make for ' + force } }
-  // the hourly timetable: one post per hour from 8 am to 9 pm, reels on even hours, other posts on odd hours;
-  // a slot whose post is not good enough today is skipped, never filled with something weaker
-  const hr = Math.floor(h), slot = (dow === 0 && hr === 19 ? ['weekly_roundup', 'ca_carousel'] : SLOTS[hr]) || [];
-  if (!slot.length) return { items: [], note: 'No slot this hour' };
-  const hourStart = now - (h - hr) * 3600e3;
-  if (posts.some(p => Date.parse(p.time) >= hourStart)) return { items: [], note: `The ${hr}:00 slot is done` };
-  if (gapMin < (P.minGapMinutes ?? 30)) return { items: [], note: `Waiting: last post ${Math.round(gapMin)} min ago` };
-  for (const t of slot) { if (!can(t)) continue; const it = build[t](); if (it) return { items: [Object.assign({ date: today }, it)] } }
-  return { items: [], note: `Nothing good enough for the ${hr}:00 slot (${slot.join(' or ')}), skipped` };
+  // posting windows (the schedule in use before and again since 15 Dec): the first post worth making whose time window is open
+  // and whose gap since the last post has passed. Each entry: type, window [from, to) in India hours, minimum gap in minutes.
+  // (The other post types, such as the morning brief, are made only on request: social/request.json.)
+  const WINDOWS = [['exam_alert', 0, 24, 30], ['weather_reel', 7, 11, 45], ['imd_reel', 12, 16, 45], ['ca_carousel', 18, 22, 60],
+    ['weekly_roundup', 19, 22.5, 60], ['idea_card', 12, 17, 75], ['news_reel', 0, 24, P.minGapMinutes ?? 75]];
+  const want = WINDOWS.filter(([t, from, to]) => h >= from && h < to && can(t) && (t !== 'weekly_roundup' || dow === 0))
+    .map(([t, , , gap]) => { const it = build[t](); return it && Object.assign(it, { gap }) }).filter(Boolean);
+  const pick = want.find(w => gapMin >= w.gap);
+  if (!pick) return { items: [], note: want.length ? `Waiting: last post ${Math.round(gapMin)} min ago` : 'Nothing new worth posting' };
+  delete pick.gap;
+  return { items: [Object.assign({ date: today }, pick)] };
 
 }
 /** Mark a planned item as done so it is not made again. */
