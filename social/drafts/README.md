@@ -2,7 +2,25 @@
 
 Posting is ON.
 
-## 2026-12-15 14:32 · idea card · published · [open](https://www.instagram.com/p/Dg9qR_inO2J/)
+## 2026-12-15 15:34 · idea card · published · [open](https://www.instagram.com/p/Dg9xXRzDth-/)
+
+![](202612151533-idea_card.jpg)
+
+```
+🏔️ From J&K's market
+
+Zero applicants for Rs 1.2 lakh job in Kashmir': Entrepreneur questions unemployment narrative...
+
+Source: Moneycontrol.com.
+
+Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-15 14:32 · idea card · deleted · [open](https://www.instagram.com/p/Dg9qR_inO2J/)
 
 ![](202612151431-idea_card.jpg)
 
