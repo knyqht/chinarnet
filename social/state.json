@@ -294,10 +294,10 @@
     "id": "7fFBiGLx7Rg",
     "url": "https://youtube.com/shorts/7fFBiGLx7Rg",
     "privacy": "public",
-    "views": 2,
-    "likes": 1,
+    "views": 3,
+    "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-15T14:02:24.674Z"
+    "metricsAt": "2026-12-15T20:03:58.002Z"
    }
   },
   {
@@ -446,10 +446,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-15T13:33:55.166Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
-  {
    "time": "2026-12-15T13:37:04.554Z",
    "msg": "agromet_reel: Instagram GET /17841477519775291: API access blocked."
   },
@@ -523,6 +519,10 @@
   },
   {
    "time": "2026-12-15T19:34:01.252Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-15T20:03:57.754Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
   }
  ],
