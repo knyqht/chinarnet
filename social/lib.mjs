@@ -77,7 +77,10 @@ export function hashStr(s) { let h = 2166136261; for (const c of String(s)) { h 
 export function seeded(seed) { let a = parseInt(hashStr(seed), 36) || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
 const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
 export const cleanTitle = t => {
-  let s = clean(t).replace(/\s+[|–—-]\s+[^|–—-]{2,40}$/, '').replace(/\s+·\s+[^·]{2,40}$/, '').replace(/^["'“‘]+|["'”’]+$/g, '');
+  // a quoted opening ('Zero applicants …': Entrepreneur …) keeps both its marks, as curly quotes; a title wrapped whole in quotes loses them
+  let s = clean(t).replace(/\s+[|–—-]\s+[^|–—-]{2,40}$/, '').replace(/\s+·\s+[^·]{2,40}$/, '').replace(/^['‘]([^'’]{3,}?)['’](?=[:,\s])/, '“$1”').replace(/^"([^"]{3,}?)"(?=[:,\s])/, '“$1”').replace(/\s*(\.\.\.|…)$/, '');
+  if (/^["“].*["”]$/.test(s) && (s.match(/["“”]/g) || []).length === 2) s = s.slice(1, -1);
+  s = s.replace(/^['‘]+|['’]+$/g, '');
   // a quote mark left without its partner ("Cold, dry weather … Dec 16”: MeT" loses only the first one above): drop the stray one
   if ((s.match(/["“”]/g) || []).length % 2) s = s.replace(/["“”]/, '');
   return s.replace(/\s+([:;,])/g, '$1').trim();
@@ -154,15 +157,47 @@ const IDEA = /startup|start-up|entrepreneur|founder|business|self-employ|self-he
 // job-loss and unemployment news teaches nothing to act on: left out unless it is J&K's own figures
 export const JOBS_GLOOM = /unemploy|jobless|lay-?offs?|laid off|job cuts?|job losses|lose (their )?jobs|retrench|redundanc|hiring freeze|out of work/i;
 export const JK_WORDS = /kashmir|j&k|jammu|ladakh|srinagar/i;
+/* What an idea post can say about its story: a summary (from the publisher's own feed or our Kashmir feeds)
+   and how other outlets headlined the same story. Matching counts shared uncommon words, and shared numbers twice. */
+const COMMON = new Set(['kashmir', 'kashmiri', 'jammu', 'srinagar', 'india', 'indian', 'says', 'said', 'with', 'from', 'that', 'this', 'will', 'have', 'their', 'after', 'over', 'into', 'more', 'about', 'report', 'news', 'year', 'years', 'what', 'when', 'than', 'they', 'were', 'been', 'just']);
+const toks = t => { const s = clean(t).toLowerCase(); return { w: new Set((s.match(/[a-z]{4,}/g) || []).filter(x => !COMMON.has(x)).map(x => x.replace(/(ies|es|s)$/, ''))), n: new Set((s.match(/\d+(?:[.,]\d+)?/g) || []).filter(x => x.length > 1 || x.includes('.'))) } };
+function sameStory(a, b) { const A = toks(a), B = toks(b); let n = 0; for (const w of A.w) if (B.w.has(w)) n++; for (const x of A.n) if (B.n.has(x)) n += 2; return n }
+const cutTitle = t => { t = cleanTitle(t); return t.length >= 100 && !/[.!?)"”’]$/.test(t) ? t.replace(/[\s;,:-]+\S*$/, '') + '…' : t };
+export function ideaContext(g, data) {
+  const pool = [...(data.global || []).map(x => ({ title: x.title, source: x.source || '', lede: x.lede || '', link: x.link })),
+    ...(data.stories || []).flatMap(s => (s.sources || []).map(x => ({ title: x.title || s.title, source: x.name || '', lede: x.lede || '', link: x.link || s.link })))];
+  const near = pool.filter(x => x.link !== g.link && x.title && sameStory(g.title, x.title) >= 3);
+  const summary = clean(g.lede || (near.find(x => x.lede) || {}).lede || '');
+  const seen = new Set([g.source]), related = [];
+  for (const x of near.sort((a, b) => sameStory(g.title, b.title) - sameStory(g.title, a.title))) {
+    if (!x.source || seen.has(x.source) || cleanTitle(x.title) === cleanTitle(g.title)) continue;
+    seen.add(x.source); related.push({ title: cutTitle(x.title), source: x.source }); if (related.length >= 3) break;
+  }
+  return { summary, related };
+}
+// a story that argues or questions something (rather than describing an idea) gets "what do you think", not "could this work here"
+export const isDebate = t => /\?|question|narrative|debate|myth|argue|claims?\b|versus|\bvs\.?\s|^["“‘']/i.test(clean(t));
+const WHY = {
+  startup: "Small, low-cost business models like this can be tried in J&K's towns and villages.",
+  selfemp: 'Self-employment is one of the quickest ways for young people in J&K to start earning.',
+  ai: 'AI is changing which skills employers pay for, and many of them can be learned online for free.',
+  cyber: 'Cyber security jobs are growing fast, and many can be done remotely from J&K.',
+  kmarket: "It shows where J&K's own market is creating work, and where it is short of people.",
+  edu: 'What students learn today decides which jobs are open to them tomorrow.',
+};
+const WHY_DEBATE = { kmarket: 'Many young people in J&K wait years for government jobs, while some skilled private work finds few takers. Is the gap in jobs, in pay, or in skills?' };
 export function ideaCandidates(data, state, now) {
   const used = new Set(state.used.ideas || []);
+  const postedTitles = (state.posts || []).filter(p => p.type === 'idea_card' || p.type === 'news_reel').map(p => p.title || '');   // the same story from another outlet is not posted again
   // startup ideas and ways to earn rank first, then AI/cyber careers and Kashmir's market; event announcements last
   const TOPIC = { startup: 3, selfemp: 3, kmarket: 3, ai: 2, cyber: 2, edu: 0 };
   const rank = g => (g.topic != null ? TOPIC[g.topic] ?? 0 : 0) + (/startup|entrepreneur|business|\bshg|self-employ|freelanc|scheme|model|how |why |idea|skills?/i.test(g.title) ? 2 : 0)
     - (/to host|conclave|summit|webinar|ceremony|inaugurat|felicitat/i.test(g.title) ? 3 : 0)
     - (/\braises?\b|\braised\b|funding round|\bipo\b|unicorn|valuation/i.test(g.title) ? 2 : 0);   // deal news teaches little
   return (data.global || []).filter(g => g.trusted !== false && IDEA.test(g.title) && !used.has(g.link) && now - Date.parse(g.when) < 6 * 864e5 && rank(g) >= 0
-      && !(JOBS_GLOOM.test(g.title) && !JK_WORDS.test(g.title)))
+      && !(JOBS_GLOOM.test(g.title) && !JK_WORDS.test(g.title))
+      && !postedTitles.some(t => sameStory(g.title, t) >= 3)
+      && (c => c.summary || c.related.length)(ideaContext(g, data)))   // a post must be able to explain its story
     .sort((a, b) => rank(b) - rank(a) || Date.parse(b.when) - Date.parse(a.when));
 }export const ideaKind = (t, topic) => ({ startup: 'STARTUP IDEA', selfemp: 'SELF-EMPLOYMENT', ai: 'AI CAREERS', cyber: 'CYBER CAREERS', kmarket: "KASHMIR'S MARKET", edu: 'EDUCATION TREND' })[topic]
   || (/startup|start-up|entrepreneur|founder|business|self-employ|\bshg|enterprise|gig/i.test(t) ? 'STARTUP IDEA' : /school|college|universit|education|student/i.test(t) ? 'EDUCATION TREND' : 'JOBS TREND');
@@ -245,7 +280,7 @@ export function plan({ data, ca, state, config, now, force }) {
     imd_reel: () => !state.used.weather.includes('imd-' + today) && { type: 'imd_reel', key: 'imd-' + today },
     news_reel: () => { const s = storyCandidates(data, state, now, { minScore: P.minStoryScore ?? 85 })[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
-    idea_card: () => { const i = ideaCandidates(data, state, now)[0]; return i && { type: 'idea_card', idea: i, key: i.link } },
+    idea_card: () => { const i = ideaCandidates(data, state, now)[0]; return i && { type: 'idea_card', idea: i, key: i.link, context: ideaContext(i, data) } },
     ca_carousel: () => dg.length >= 3 && { type: 'ca_carousel', stories: dg },
     weekly_roundup: () => dow === 0 && wk.length >= 5 && { type: 'weekly_roundup', week: wk },
     morning_brief: () => { const b = morningBrief(data, now); return b && { type: 'morning_brief', brief: b, key: 'brief-' + today } },
@@ -358,7 +393,7 @@ export function spec(item) {
   if (item.type === 'idea_card') {
     const g = item.idea, t = cleanTitle(g.title);
     return { kind: 'cards', place: PLACES[0], slides: [{ k: 'idea', tag: g.topic === 'kmarket' ? "KASHMIR'S MARKET" : 'GLOBAL LENS · ' + ideaKind(t, g.topic), title: t, hi: highlightIndex(t), src: g.source || '',
-      ask: g.topic === 'kmarket' ? 'WOULD YOU START THIS?' : 'COULD THIS WORK IN J&K?' }] };
+      ask: isDebate(g.title) ? 'WHAT DO YOU THINK?' : g.topic === 'kmarket' ? 'WOULD YOU START THIS?' : 'COULD THIS WORK IN J&K?' }] };
   }
   if (item.type === 'exam_alert') {
     const e = item.exam;
@@ -412,7 +447,16 @@ export function caption(item, config) {
   } else if (item.type === 'idea_card') {
     const g = item.idea;
     const kind = ideaKind(g.title, g.topic).toLowerCase().replace(/^./, x => x.toUpperCase()).replace(/\bai\b/i, 'AI');
-    c = `${g.topic === 'kmarket' ? "🏔️ From J&K's market" : '🌍 ' + kind + ' from around the world'}\n\n${cleanTitle(g.title)}\n\nSource: ${g.source || 'see Global lens'}.\n\nCould this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇\n\n${bio}`;
+    const cx = item.context || { summary: '', related: [] }, debate = isDebate(g.title);
+    const story = cx.summary ? `📰 What's the story: ${cx.summary}` : '';
+    const others = cx.related.length ? `${cx.summary ? 'How others reported it' : "📰 What's being reported"}:\n${cx.related.map(r => `• ${r.title} (${r.source})`).join('\n')}` : '';
+    const why = `💡 Why it matters: ${(debate && WHY_DEBATE[g.topic]) || WHY[g.topic] || WHY.startup}`;
+    const ask = debate ? 'Do you agree? Tell us what you have seen in your own district in the comments 👇'
+      : g.topic === 'kmarket' ? 'Would you start something like this? What would it take? Tell us in the comments 👇'
+      : 'Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇';
+    const srcs = [g.source, ...cx.related.map(r => r.source)].filter(Boolean);
+    c = [`${g.topic === 'kmarket' ? "🏔️ From J&K's market" : '🌍 ' + kind + ' from around the world'}`, cleanTitle(g.title), story, others, why,
+      `Source${srcs.length > 1 ? 's' : ''}: ${srcs.join(', ') || 'see Global lens'}.`, ask, bio].filter(Boolean).join('\n\n');
   } else if (item.type === 'exam_alert') {
     const e = item.exam;
     c = `🚨 ${e.org} · ${e.label || e.kind}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}. Official notice on ${ORGS[e.org] || 'the official website'}.\n\n${bio}`;
@@ -428,6 +472,7 @@ export function check(item, caption, state = {}, now = Date.now()) {
   for (const s of sp.slides || []) for (const k of ['title', 'body', 'sub', 'meta']) if (s[k]) texts.push(String(s[k]));
   for (const s of sp.slides || []) for (const r of s.rows || []) for (const k of ['left', 'mid', 'note', 'right']) if (r[k]) texts.push(String(r[k]));
   for (const s of sp.slides || []) if (s.k === 'list' && !(s.rows || []).length) out.push(`slide "${s.title}" has nothing in it`);
+  if (item.type === 'idea_card' && !/What's (the story|being reported)/.test(caption)) out.push('idea post does not explain its story');
   const all = texts.concat(caption);
   // our own links, and "link in bio", are never posted
   if (/knyqht|github|link in bio|https?:\/\/|www\./i.test(caption)) out.push('caption has a link or "link in bio"');

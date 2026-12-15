@@ -535,6 +535,48 @@ foreach ($s in $globalSearches) {
   } catch { $fetchErrors.Add("global '$($s.q)': $($_.Exception.Message)") }
 }
 
+# Publishers' own feeds give each story a summary (Google News gives only headlines), so posts can explain the story.
+$globalFeeds = @(
+  @{ name = 'Inc42'; url = 'https://inc42.com/feed/' },
+  @{ name = 'YourStory'; url = 'https://yourstory.com/feed' },
+  @{ name = 'TechCrunch'; url = 'https://techcrunch.com/category/startups/feed/' },
+  @{ name = 'Analytics India Magazine'; url = 'https://analyticsindiamag.com/feed/' },
+  @{ name = 'Dark Reading'; url = 'https://www.darkreading.com/rss.xml' },
+  @{ name = 'Fast Company'; url = 'https://www.fastcompany.com/latest/rss' },
+  @{ name = 'Entrepreneur'; url = 'https://www.entrepreneur.com/latest.rss' }
+)
+foreach ($f in $globalFeeds) {
+  try {
+    [xml]$x = Get-Text $f.url
+    $kept = 0
+    foreach ($it in @($x.rss.channel.item)) {
+      if ($null -eq $it -or $kept -ge 4) { continue }
+      $node = { param($n) $e = $it.SelectSingleNode($n); if ($e) { $e.InnerText.Trim() } else { '' } }
+      $title = [Net.WebUtility]::HtmlDecode([Net.WebUtility]::HtmlDecode((& $node 'title'))).Trim()
+      if (-not $title -or @($title -split '\s+').Count -lt 6 -or $title -imatch $junk) { continue }
+      try { $when = [DateTimeOffset]::Parse((& $node 'pubDate')) } catch { $when = $now }
+      if (($now - $when).TotalDays -gt 8) { continue }
+      $lede = Get-Lede (& $node 'description')
+      if (-not $lede) { continue }   # the point of these feeds is the summary
+      $all = "$title $lede"
+      $topic = if ($title -match "(?i)$jkWords") { 'kmarket' }
+        elseif ($all -match '(?i)cyber|infosec|ethical hack') { 'cyber' }
+        elseif ($all -match '(?i)\bAI\b|artificial intelligence|GenAI|generative|machine learning') { 'ai' }
+        elseif ($all -match '(?i)self-employ|freelanc|side hustle|creator|self-help|\bSHG\b|home-based|small business|MSME|gig work') { 'selfemp' }
+        elseif ($all -match '(?i)startup|start-up|founder|entrepreneur|small business|venture|D2C') { 'startup' }
+        elseif ($all -match '(?i)school|universit|college|student|edtech') { 'edu' }
+        else { $null }
+      if (-not $topic) { continue }
+      if ($topic -in 'ai', 'cyber' -and $title -notmatch '(?i)\bjobs?\b|career|skill|\bwork\b|workers?|workplace|talent|hiring|learn|train|course|\broles?\b|freelanc|\bearn|workforce|certif') { continue }
+      if ($title -match "(?i)$jobsGloom" -and $title -notmatch "(?i)$jkWords") { continue }
+      if ($title -match '(?i)\braises?\b|\braised\b|funding round|\bIPO\b|unicorn|valuation|tracker|acquir|this week \[|daily roundup|news and updates|funding galore|\bbags\b|\bnabs\b|\bsecures\b|\blands\b|\bsells\b|\bshares\b|\bstake\b|funding boom|series [a-e]\b|\$\s?\d+(\.\d+)?\s?(m|mn|million|b|bn|billion)\b|₹\s?\d+(\.\d+)?\s?(cr|crore)\b' -and $title -notmatch "(?i)$jkWords|rural|women|farmer|student") { continue }
+      if ($globalOut | Where-Object { $_.title -eq $title }) { continue }
+      $globalOut.Add([pscustomobject]@{ cat = $(if ($topic -eq 'edu') { 'education' } else { 'employment' }); topic = $topic; title = $title; source = $f.name; link = (& $node 'link'); when = $when.ToUniversalTime().ToString('o'); trusted = $true; lede = $lede })
+      $kept++
+    }
+  } catch { $fetchErrors.Add("global feed $($f.name): $($_.Exception.Message)") }
+}
+
 # Keep last run's figures if the World Bank is slow today.
 $oldWb = @{}
 if ($pd -and $pd.worldbank) { foreach ($wbx in @($pd.worldbank)) { $oldWb[[string]$wbx.id] = $wbx } }
