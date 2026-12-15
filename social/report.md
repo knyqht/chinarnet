@@ -23,7 +23,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-14 | news reel | public | 46 | 1 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
+| 2026-12-14 | news reel | public | 108 | 1 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
 
 ## Recent drafts (not posted)
 
