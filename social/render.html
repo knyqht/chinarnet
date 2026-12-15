@@ -166,8 +166,8 @@ function closing(cx,cy,a,t,title){
 /* ---------- reel ---------- */
 let RS=null,RM=null;const RW=1080,RH=1920,SX=540,SY=640;
 const JK={name:'J&K',lon:75.35,lat:33.95},WY=700,WPK=2.25;
-R.reel=async spec=>{if(spec.slides)return slideReel(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
-  RM=wx||spec.imd?makeMap(RW,RH,1,JK,SX,WY,WPK):makeMap(RW,RH,1.25,spec.place,SX,SY);
+R.reel=async spec=>{RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
+  RM=wx||spec.imd||spec.brief?makeMap(RW,RH,1,JK,SX,WY,WPK):makeMap(RW,RH,1.25,spec.place,SX,SY);
   if(spec.imd&&!(spec.imd.stations||[]).length)R.issue('no IMD stations to draw');
   RS.ph=spec.photo&&spec.photo.src?await img(spec.photo.src).catch(()=>null):null;if(spec.photo&&!RS.ph)R.issue('the place photo did not load');
   RS.vid=spec.video&&spec.video.src?await loadVideo(spec.video.src).catch(e=>{R.issue('the video clip did not load: '+e.message);return null}):null;
@@ -177,32 +177,7 @@ R.reel=async spec=>{if(spec.slides)return slideReel(spec);RS=spec;cv.width=RW;cv
   RS.L={head,body,tagY:top,headY:top+44+30+head.size,bodyY:top+44+30+head.lines.length*head.lh+30+24,footY:top+total};
   if(wx)RS.pins=placePins(spec.weather.pins||[],top-40);
   RS.intro=spec.intro||'TODAY';return{fps:30,duration:20}};
-R.frame=async(t,q=.9)=>{if(RS&&RS.cards){slideFrame(t);return cv.toDataURL('image/jpeg',q)}if(RS&&RS.vid&&t>=1.1)await seekVideo(RS.vid,t);reelFrame(t);return cv.toDataURL('image/jpeg',q)};
-/* a reel made of card slides (the morning brief): each slide is drawn once as a 1080×1350 card, then shown in turn,
-   scaled to sit clear of Instagram's buttons and caption, with story-style progress bars above it */
-async function slideReel(spec){
-  cv.width=CW;cv.height=CH;const n=spec.slides.length,cards=[];
-  spec.slides.forEach((s,i)=>{drawCard(s,i,1,spec);const c=document.createElement('canvas');c.width=CW;c.height=CH;c.getContext('2d').drawImage(cv,0,0);cards.push(c)});   // n=1: no "1 / 6" pager or swipe arrow
-  const dur=spec.slides.map(s=>s.k==='cover'||s.k==='cta'?3.2:Math.min(7,4+.35*((s.rows||[]).length)));   // more rows, more time to read
-  const starts=[];let t0=1.2;dur.forEach(d=>{starts.push(t0);t0+=d});
-  RS=Object.assign(spec,{cards,dur,starts,total:t0});cv.width=RW;cv.height=RH;RM=makeMap(RW,RH,1,JK,SX,WY,WPK);
-  return{fps:30,duration:Math.ceil(t0*10)/10}}
-function slideFrame(t){
-  const W=RW,H=RH,S=.86,cw=CW*S,ch=CH*S,cx=(W-cw)/2,cy=235;
-  g.fillStyle='#050608';g.fillRect(0,0,W,H);g.save();g.globalAlpha=.28;g.drawImage(RM.canvas,0,0,RM.canvas.width,RM.canvas.height,0,0,W,H);g.restore();
-  if(t<1.2){   // intro word
-    const a=ss(0,.25,t)*(1-ss(.95,1.2,t));g.save();g.globalAlpha=a;g.font='800 120px Poppins';g.fillStyle=GOLD;g.textAlign='center';g.fillText(RS.intro||'TODAY',W/2,930);g.restore();g.textAlign='left';brand(a,W);return}
-  let i=RS.starts.findLastIndex(s=>t>=s);if(i<0)i=0;const p=clamp((t-RS.starts[i])/RS.dur[i]);
-  // progress bars
-  const n=RS.cards.length,gap=10,bw=(cw-gap*(n-1))/n;
-  for(let k=0;k<n;k++){const x=cx+k*(bw+gap);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x,cy-34,bw,6);g.fillStyle=GOLD;g.fillRect(x,cy-34,bw*(k<i?1:k>i?0:p),6)}
-  // the slide, sliding in from the right over its first 0.35 s
-  const inn=eio(clamp((t-RS.starts[i])/.35)),prev=i>0&&inn<1?RS.cards[i-1]:null;
-  g.save();g.beginPath();g.roundRect(cx,cy,cw,ch,22);g.clip();
-  if(prev)g.drawImage(prev,cx-cw*inn*.25,cy,cw,ch);
-  g.globalAlpha=prev?inn:1;g.drawImage(RS.cards[i],cx+cw*(1-inn)*.25,cy,cw,ch);g.restore();
-  g.strokeStyle='rgba(255,201,60,.35)';g.lineWidth=2;g.beginPath();g.roundRect(cx,cy,cw,ch,22);g.stroke();
-}
+R.frame=async(t,q=.9)=>{if(RS&&RS.vid&&t>=1.1)await seekVideo(RS.vid,t);reelFrame(t);return cv.toDataURL('image/jpeg',q)};
 // stock clip: loaded whole as a blob so every frame can be sought exactly
 async function loadVideo(src){
   const b=await (await fetch(src)).blob(),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(b);
@@ -286,13 +261,17 @@ function imdCharts(t,bottom){
       if(s.minD!=null){g.font='700 24px "Space Grotesk"';g.fillStyle=s.minD<0?ICE:s.minD>0?WARM:'#ddd';g.textAlign='right';g.fillText((s.minD>0?'+':s.minD<0?'−':'±')+Math.abs(s.minD).toFixed(1),1002,cy+9);g.textAlign='left'}
       g.globalAlpha=1});
   }
-  if(aB>0&&m.days){
-    chartTitle('NEXT 7 DAYS · RAIN OR SNOW','How many places get rain or snow, by IMD',top+10,aB);
-    const x0=230,cw=(1002-x0)/7,y0=top+125,ch=Math.min(120,(bottom-top-200)/2),gap=28,DN=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  if(aB>0&&m.days)outlookChart(m,t,top,bottom,aB,10);
+}
+// IMD's 7-day outlook: one row each for Kashmir and Jammu, the bar height is how many places get rain or snow; t0 is when the bars start to grow
+function outlookChart(m,t,top,bottom,aB,t0){
+  {
+    chartTitle(`NEXT ${m.days.length} DAYS · RAIN OR SNOW`,'How many places get rain or snow, by IMD',top+10,aB);
+    const x0=230,cw=(1002-x0)/m.days.length,y0=top+125,ch=Math.min(120,(bottom-top-200)/2),gap=28,DN=['SUN','MON','TUE','WED','THU','FRI','SAT'];
     g.globalAlpha=aB;g.textAlign='center';
     m.days.forEach((d,i)=>{const dt=new Date(d+'T00:00:00Z'),cx=x0+cw*i+cw/2;g.font='700 21px Poppins';g.fillStyle=i===0?GOLD:'rgba(240,243,248,.9)';g.fillText(i===0?'TODAY':DN[dt.getUTCDay()],cx,y0-48);g.font='400 19px Poppins';g.fillStyle='rgba(230,233,238,.7)';g.fillText(String(dt.getUTCDate()),cx,y0-22)});
     [['Kashmir',m.kashmir],['Jammu',m.jammu]].forEach(([nm,row],r)=>{const y=y0+r*(ch+gap);g.textAlign='left';g.font='600 25px Poppins';g.fillStyle='#fff';g.fillText(nm,78,y+ch/2+9);g.textAlign='center';
-      row.forEach((c,i)=>{const a=ss(10+i*.1+r*.3,10.5+i*.1+r*.3,t);const x=x0+cw*i+8,w=cw-16,f=COVER[c]||0;
+      row.forEach((c,i)=>{const a=ss(t0+i*.1+r*.3,t0+.5+i*.1+r*.3,t);const x=x0+cw*i+8,w=cw-16,f=COVER[c]||0;
         g.globalAlpha=aB;g.fillStyle='rgba(255,255,255,.07)';g.beginPath();g.roundRect(x,y,w,ch,8);g.fill();
         const hh=ch*f*eo(a);if(hh>0){const gr=g.createLinearGradient(0,y+ch-hh,0,y+ch);gr.addColorStop(0,'rgba(159,220,255,.95)');gr.addColorStop(1,'rgba(47,107,255,.85)');g.fillStyle=gr;g.beginPath();g.roundRect(x,y+ch-hh,w,hh,8);g.fill()}
         g.globalAlpha=aB*a;g.font='700 20px Poppins';g.fillStyle=f>=.5?'#06121f':'rgba(240,243,248,.85)';g.fillText(c==='DRY'?'DRY':c,x+w/2,f>=.5?y+ch-14:y+ch-14-hh)});
@@ -302,15 +281,53 @@ function imdCharts(t,bottom){
     g.textAlign='left';g.globalAlpha=1;
   }
 }
+/* morning brief reel: the scenes share 1.7–15.6 s equally: today's temperatures, IMD's outlook (when read), top stories and exam notices */
+function briefCharts(t,bottom){
+  const B=RS.brief,top=330,scenes=['temps'];if(B.imd&&B.imd.days.length)scenes.push('outlook');if(B.top.length||B.jobs.length)scenes.push('news');
+  const t1=1.7,span=(15.6-t1)/scenes.length;
+  scenes.forEach((sc,k)=>{const s0=t1+k*span,s1=s0+span,a=ss(s0,s0+.5,t)*(1-(k<scenes.length-1?ss(s1-.5,s1,t):ss(15.3,15.8,t)));if(a<=0)return;
+    if(sc==='temps')tempsChart(B.rows,t,top,bottom,a,s0+.3);
+    else if(sc==='outlook')outlookChart(B.imd,t,top,bottom,a,s0+.4);
+    else newsList(B,t,top,bottom,a,s0+.3)});
+}
+// today's lowest to highest for each place: one bar from min to max on a shared scale, zero marked
+function tempsChart(rows,t,top,bottom,aA,t0){
+  chartTitle('TODAY · LOWEST TO HIGHEST (°C)','Each bar runs from tonight’s low to today’s high',top+10,aA);
+  const y0=top+100,rh=Math.min(58,(bottom-y0)/rows.length),X0=330,X1=840;
+  const lo=Math.min(0,...rows.map(r=>r.min)),hi=Math.max(0,...rows.map(r=>r.max)),sx=v=>X0+(v-lo)/(hi-lo||1)*(X1-X0),z=sx(0);
+  g.globalAlpha=aA;g.setLineDash([6,6]);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.beginPath();g.moveTo(z,y0-10);g.lineTo(z,y0+rows.length*rh-14);g.stroke();g.setLineDash([]);
+  g.font='600 18px Poppins';g.fillStyle='rgba(230,233,238,.7)';g.textAlign='center';g.fillText('0°',z,y0-16);g.textAlign='right';g.fillText('LOW / HIGH',1002,y0-16);g.textAlign='left';g.globalAlpha=1;
+  rows.forEach((r,i)=>{const a=aA*ss(t0+i*.1,t0+.45+i*.1,t),grow=eo(clamp((t-t0-i*.1)/.7)),y=y0+i*rh,bh=Math.min(26,rh-18),cy=y+bh/2;if(a<=0)return;g.globalAlpha=a;
+    g.font='600 25px Poppins';g.fillStyle='#fff';g.fillText(r.left,78,cy+9);
+    if(r.snowCm>=.5||r.rainMm>=1){const nw=g.measureText(r.left).width;g.font='700 15px Poppins';g.fillStyle=r.snowCm>=.5?ICE:'#7fb6ff';g.fillText(r.snowCm>=.5?`SNOW ${Math.round(r.snowCm*10)/10} CM`:`RAIN ${Math.round(r.rainMm)} MM`,78+nw+10,cy+7)}
+    g.fillStyle='rgba(255,255,255,.07)';g.beginPath();g.roundRect(X0,y,X1-X0,bh,bh/2);g.fill();
+    const a0=sx(r.min),a1=a0+(sx(r.max)-a0)*grow,gr=g.createLinearGradient(sx(lo),0,sx(hi),0);gr.addColorStop(0,ICE);gr.addColorStop(clamp((z-X0)/(X1-X0)),'#e9f4ff');gr.addColorStop(1,WARM);
+    g.fillStyle=gr;g.beginPath();g.roundRect(a0,y,Math.max(bh,a1-a0),bh,bh/2);g.fill();
+    g.font='700 25px "Space Grotesk"';g.textAlign='right';const deg=v=>{const n=Math.round(v);return(n<0?'−':'')+Math.abs(n)+'°'};
+    g.fillStyle=ICE;const hiTxt=deg(r.max),hw=g.measureText(' / '+hiTxt).width;g.fillText(deg(r.min),1002-hw,cy+9);g.fillStyle='#fff';g.fillText(' / ',1002-g.measureText(hiTxt).width,cy+9);g.fillStyle=WARM;g.fillText(hiTxt,1002,cy+9);g.textAlign='left';
+    g.globalAlpha=1});
+}
+// top stories, numbered, then the newest exam and job notices
+function newsList(B,t,top,bottom,a,t0){
+  chartTitle('IN THE NEWS','Confirmed by official sources or several reports',top+10,a);
+  let y=top+120,k=0;
+  B.top.forEach((s,i)=>{const L=fits(layout([{t:s,font:'600 34px Poppins',color:'#fff'}],820)).slice(0,2);const e=a*ss(t0+k*.25,t0+.45+k*.25,t);k++;
+    g.globalAlpha=e;g.font='800 44px "Space Grotesk"';g.fillStyle=GOLD;g.fillText(String(i+1),78,y+8);g.globalAlpha=1;
+    L.forEach((l,j)=>drawWords(l,150,y+j*44,e));y+=L.length*44+30});
+  if(B.jobs.length&&y+120<bottom){y+=10;chartTitle('EXAMS & JOBS','',y,a*ss(t0+k*.25,t0+.45+k*.25,t));y+=56;
+    B.jobs.forEach(j=>{const e=a*ss(t0+k*.25,t0+.45+k*.25,t);k++;if(y+40>bottom)return;
+      g.globalAlpha=e;g.font='700 28px Poppins';g.fillStyle='#fff';g.fillText(`${j.org} · ${j.label}`,78,y);g.textAlign='right';g.font='600 22px Poppins';g.fillStyle='rgba(230,233,238,.7)';g.fillText(j.date.slice(8)+' '+['','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][+j.date.slice(5,7)],1002,y);g.textAlign='left';g.globalAlpha=1;
+      const L=fits(layout([{t:j.text,font:'400 24px Poppins',color:'rgba(225,229,236,.85)'}],920)).slice(0,1);L.forEach(l=>drawWords(l,78,y+36,e));y+=88})}
+}
 function reelScene(t){
   const W=RW,H=RH,L=RS.L,wx=!!RS.weather,z=1+(wx?.06:.11)*eio(clamp((t-1.2)/14.5)),py=wx?0:-18*eio(clamp((t-1.2)/14.5));
   const out=ss(15.5,16.1,t);
   if(wx)weatherLayer(t,z);
-  else if(RS.imd){mapLayer(RM,t,z,0,1,()=>0);g.fillStyle='rgba(3,4,8,.72)';g.fillRect(0,0,W,H)}
+  else if(RS.imd||RS.brief){mapLayer(RM,t,z,0,1,()=>0);g.fillStyle='rgba(3,4,8,.72)';g.fillRect(0,0,W,H)}
   else{mapLayer(RM,t,z,py,eo(clamp((t-2.2)/3.2)),i=>ss(2.6+i*.25,3.1+i*.25,t));if(RS.vid)videoLayer(t,L.tagY+120);else if(RS.ph)photoLayer(t,L.tagY+120)}
   shade(W,H,420,L.tagY-(wx?200:260),L.tagY+80,.93);
-  if(RS.imd)imdCharts(t,L.tagY-70);
-  if(!wx&&!RS.imd){const ea=eo(clamp((t-1.75)/.6))*(1-ss(15.5,16,t));
+  if(RS.imd)imdCharts(t,L.tagY-70);else if(RS.brief)briefCharts(t,L.tagY-70);
+  if(!wx&&!RS.imd&&!RS.brief){const ea=eo(clamp((t-1.75)/.6))*(1-ss(15.5,16,t));
     if(RS.vid||RS.ph){const m=RS.vid?RS.video:RS.photo,tg=m.tag!==undefined?m.tag:RS.place.name.toUpperCase();
       if(ea>0&&tg){g.globalAlpha=ea;redTag('\u25c9 '+tg,78,330,1,1);g.globalAlpha=1}
       g.font='400 17px Poppins';g.fillStyle='rgba(235,238,244,.55)';g.fillText(m.short||m.credit||'',78,L.tagY-20)}

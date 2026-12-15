@@ -276,8 +276,7 @@ export function spec(item) {
     if (b.top.length) slides.push({ k: 'list', tag: 'TOP STORIES', title: 'In the news', sub: 'Confirmed by official sources or several reports', rows: b.top.map((t, i) => ({ left: `${i + 1}. ${t}` })), foot: 'FULL ROUND-UP AT 7 PM' });
     if (b.jobs.length) slides.push({ k: 'list', tag: 'EXAMS & JOBS', title: 'Latest notices', sub: 'From the last two days', rows: b.jobs.map(j => ({ left: `${j.org} · ${j.label}`, mid: j.text, right: shortDay(j.date) })), foot: 'OFFICIAL NOTICES: JKSSB.NIC.IN · JKPSC.NIC.IN' });
     slides.push(cta);
-    // the reel plays the same slides one after another (no photo or stock video: the slides are the picture)
-    if (reel) return { kind: 'reel', place: PLACES[0], slides, intro: 'GOOD MORNING', title: `Good morning, J&K: your morning brief for ${niceDate(b.date)}`, sound: 'news' };
+    if (reel) return briefReel(b, m);
     return { kind: 'cards', place: PLACES[0], slides };
   }
   if (item.type === 'jobs_card') {
@@ -634,7 +633,7 @@ const dayOf = (w, d) => (w.days || []).find(x => x.date === d);
 const tdeg = v => { if (v == null) return '–'; const r = Math.round(v); return (r < 0 ? '−' : '') + Math.abs(r) + '°' };
 function placeRows(data, d) {
   return BRIEF_PLACES.map(n => (data.weather || []).find(w => w.place === n)).filter(Boolean).map(w => ({ w, x: dayOf(w, d) })).filter(o => o.x)
-    .map(({ w, x }) => ({ left: w.place, mid: sky(x.code) + (x.snow >= 0.5 ? ` · snow ${Math.round(x.snow * 10) / 10} cm` : x.rain >= 1 ? ` · rain ${Math.round(x.rain)} mm` : ''), right: `${tdeg(x.min)} / ${tdeg(x.max)}`, snow: x.snow >= 0.5, rain: x.rain >= 1 }));
+    .map(({ w, x }) => ({ left: w.place, mid: sky(x.code) + (x.snow >= 0.5 ? ` · snow ${Math.round(x.snow * 10) / 10} cm` : x.rain >= 1 ? ` · rain ${Math.round(x.rain)} mm` : ''), right: `${tdeg(x.min)} / ${tdeg(x.max)}`, snow: x.snow >= 0.5, rain: x.rain >= 1, min: x.min, max: x.max, snowCm: x.snow, rainMm: x.rain }));
 }
 // IMD's 7-day categories in plain words
 export const IMD_WORDS = { DRY: 'Dry', ISOL: 'Rain/snow at a few places', SCT: 'Rain/snow at some places', FWS: 'Rain/snow at many places', WS: 'Rain/snow at most places' };
@@ -675,4 +674,27 @@ export function startupStories(data, state, now, days = 4) {
 export function tomorrowRows(data, now) {
   const d = istDate(now + 864e5), rows = placeRows(data, d);
   return rows.length >= 6 ? { date: d, rows } : null;
+}
+
+/* the morning brief as a reel, in the usual reel style: charts above (today's temperatures, IMD's 7-day outlook,
+   top stories and exam notices), the headline and summary below */
+export function briefReel(b, m) {
+  const rows = b.rows.filter(r => r.min != null && r.max != null);
+  const jk = rows.filter(r => !['Leh', 'Kargil'].includes(r.left));   // Leh and Kargil are Ladakh: on the chart, not in the J&K headline
+  const cold = jk.reduce((a, r) => r.min < a.min ? r : a, jk[0]);
+  const sgr = rows.find(r => r.left === 'Srinagar');
+  const fcast = m && m.days ? m.days.map((d, i) => ({ d, k: m.kashmir[i], j: m.jammu[i] })).filter(x => x.d >= b.date) : [];
+  const wet = fcast.find(x => x.k !== 'DRY' || x.j !== 'DRY');
+  const day = d => d === b.date ? 'today' : new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { weekday: 'long', timeZone: 'UTC' });
+  const snowing = rows.filter(r => r.snowCm >= 0.5).map(r => r.left);
+  const title = `${cold.left} coldest at ${tdeg(cold.min)}${sgr && sgr !== cold ? `, Srinagar ${tdeg(sgr.min)}` : ''}; ${wet ? `rain or snow likely ${day(wet.d)}` : 'dry days ahead'}`;
+  const bodyBits = [snowing.length ? `Snow expected today in ${snowing.slice(0, 3).join(', ')}.` : '',
+    m && m.forecast ? `IMD: ${m.forecast}` : '', m && m.warnings && m.warnings.length ? `Warning: ${m.warnings[0]}.` : '',
+    b.jobs.length ? `New for aspirants: ${b.jobs[0].org} ${b.jobs[0].label.toLowerCase()}.` : ''].filter(Boolean);
+  return {
+    kind: 'reel', place: PLACES[0], intro: 'GOOD MORNING', tag: `GOOD MORNING, J&K · ${shortDay(b.date).toUpperCase()}`,
+    title, hi: highlightIndex(title), label: 'TODAY: ', body: words(bodyBits.join(' ') || 'Weather, the IMD outlook and the latest exam notices for J&K.', 32),
+    foot: `SOURCES: OPEN-METEO${m && m.days ? ' · IMD SRINAGAR' : ''} · OFFICIAL NOTICES`, outro: 'ChinarNet', sound: 'news',
+    brief: { rows, imd: fcast.length ? { days: fcast.map(x => x.d).slice(0, 7), kashmir: fcast.map(x => x.k).slice(0, 7), jammu: fcast.map(x => x.j).slice(0, 7), warnings: m.warnings || [] } : null, top: b.top.slice(0, b.jobs.length ? 2 : 3), jobs: b.jobs.slice(0, 2) }
+  };
 }
