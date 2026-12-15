@@ -33,7 +33,7 @@ Not enough posts yet.
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
 | 2026-12-15 | brief reel | public | 15 | 2 | 0 | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/D6W6mxpo-ow) |
-| 2026-12-15 | news reel | public | 6 | 1 | 0 | [open](https://youtube.com/shorts/yoicP21hVHU) |
+| 2026-12-15 | news reel | public | 97 | 1 | 0 | [open](https://youtube.com/shorts/yoicP21hVHU) |
 | 2026-12-15 | weather reel | public | 192 | 2 | 1 | [open](https://youtube.com/shorts/dXPHTQyp3Gs) |
 | 2026-12-14 | news reel | public | 112 | 2 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
 
@@ -44,8 +44,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-15T13:09: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T12:40: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T12:35: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T12:19: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T12:07: agromet_reel: fetch failed
-- 2026-12-15T12:00: agromet_reel: Reel upload failed: Request processing failed
