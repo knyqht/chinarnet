@@ -1,6 +1,6 @@
 # ChinarNet on Instagram
 
-Updated 2026-12-15. Made automatically by scripts/social.mjs.
+Updated 2026-12-16. Made automatically by scripts/social.mjs.
 
 **Posting:** ON
 **Followers:** 3 (+1 in 7 days)
@@ -49,8 +49,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-15T18:33: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T18:04: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T17:59: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T17:33: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T17:03: Instagram GET /17841477519775291: API access blocked.
-- 2026-12-15T16:33: Instagram GET /17841477519775291: API access blocked.
