@@ -44,8 +44,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-15T13:37: agromet_reel: Instagram GET /17841477519775291: API access blocked.
+- 2026-12-15T13:33: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-15T13:09: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T12:40: agromet_reel: Reel upload failed: Request processing failed
 - 2026-12-15T12:35: agromet_reel: Reel upload failed: Request processing failed
-- 2026-12-15T12:19: agromet_reel: Reel upload failed: Request processing failed
-- 2026-12-15T12:07: agromet_reel: fetch failed

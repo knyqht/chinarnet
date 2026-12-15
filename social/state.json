@@ -344,6 +344,15 @@
    "status": "failed",
    "requested": true,
    "followersAtPost": 3
+  },
+  {
+   "id": "202612151903-agromet_reel",
+   "type": "agromet_reel",
+   "time": "2026-12-15T13:37:04.332Z",
+   "title": "Agromet advisory for J&K farmers, 16–20 Dec",
+   "caption": "🌾 Farm advisory for J&K · 16–20 Dec\n\nWhat this week's weather means for your fields, orchards and animals, from the latest agromet bulletin of IMD and SKUAST.\n\n🌦️ Weather: light rain or snow is likely on 17 and 20 Dec in Kashmir and the hills (Kupwara also on the 19th). Jammu, Samba and Kathua stay dry. Nights fall below freezing in Srinagar, Anantnag and Kupwara (down to −3°C). No weather warnings.\n\n🍎 Kashmir orchards: prune dry, diseased, broken and crossing branches; paste every cut wider than 1–2 cm (Bordeaux paint or Chaubattia paste); don't prune in freezing cold; clear away pruned wood and mummified fruit.\n\n🌱 Field crops: mulch sarson and peas against frost, keep drainage channels clear, no irrigation at night, and stay out of fields in early-morning frost.\n\n🌾 Jammu plains: top-dress urea on wheat at the CRI stage, harvest toria when 75–80% of pods turn brown, earth up potatoes.\n\n⛰️ Hills: postpone hoeing on rain days; 1.5 kg extra concentrate for cows after the 7th month of pregnancy.\n\n🏔️ Ladakh: harvest greenhouse greens between 11 am and 2 pm; no watering 24–48 hours before harvest.\n\n🐄 Animals: lukewarm water; no whole apples, radish or turnips. Lumpy skin disease (fever up to 41°C, skin nodules): isolate the animal and disinfect the shed.\n\n🐟 Fish ponds: cut feed by 30–40%, keep dissolved oxygen above 6 mg/L and pH between 6.5 and 8.5.\n\nSource: India Meteorological Department (Meteorological Centre Srinagar) with SKUAST-Kashmir and SKUAST-Jammu, Agromet Advisory Bulletin No. 100, 15 December. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "failed",
+   "requested": true
   }
  ],
  "used": {
@@ -414,6 +423,14 @@
   {
    "time": "2026-12-15T13:09:03.596Z",
    "msg": "agromet_reel: Reel upload failed: Request processing failed"
+  },
+  {
+   "time": "2026-12-15T13:33:55.166Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-15T13:37:04.554Z",
+   "msg": "agromet_reel: Instagram GET /17841477519775291: API access blocked."
   }
  ],
  "live": true,
