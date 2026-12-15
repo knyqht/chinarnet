@@ -319,7 +319,9 @@ export function spec(item) {
       kind: 'reel', place, intro: s.sensitive ? 'ALERT' : 'TODAY', tag: s.sensitive ? 'BREAKING · J&K' : 'TODAY IN J&K', title: t, hi: highlightIndex(t),
       label: 'WHAT HAPPENED: ', body: words(summary(s), 34),
       foot: (s.label === 'official' ? 'OFFICIAL SOURCE' : `CONFIRMED BY ${n} REPORTS`) + ' · ' + shortDay(istDate(s.first)).toUpperCase(),
-      photo: item.photo || null, video: item.video || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news'
+      photo: item.photo || null, video: item.video || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news',
+      // shown on glass cards over the map: how many reports confirm it, and when (IST) it was first reported
+      stats: { reports: n, official: s.label === 'official', first: s.first ? new Date(Date.parse(s.first) + 5.5 * 3600e3).toISOString().slice(11, 16) : '' }
     };
   }
   if (item.type === 'imd_reel') {

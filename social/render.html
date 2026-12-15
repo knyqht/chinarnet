@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>ChinarNet Instagram designs</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Outfit:wght@200;300;400&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>html,body{margin:0;background:#111}canvas{display:block;max-height:96vh;width:auto;margin:1vh auto}</style>
 </head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
@@ -76,7 +76,7 @@ const R=window.R={};
 // problems found while drawing (text that does not fit, a photo that will not load): the robot holds the post if any
 R.problems=[];R.issue=m=>{if(!R.problems.includes(m))R.problems.push(m)};
 R.ready=(async()=>{
-  await Promise.all(['300','400','500','600','700','800'].map(w=>document.fonts.load(w+' 40px Poppins')).concat(document.fonts.load('700 40px "Space Grotesk"')));
+  await Promise.all(['300','400','500','600','700','800'].map(w=>document.fonts.load(w+' 40px Poppins')).concat(document.fonts.load('700 40px "Space Grotesk"'),['200','300','400'].map(w=>document.fonts.load(w+' 40px Outfit'))));
   const lib=await import('./lib.mjs');PLACES=lib.PLACES;
   SEA=lib.SEASONS[SEASON]||lib.SEASONS.autumn;GOLD=SEA.hi;RED=SEA.accent;
   LOGO=await img(`../icons/logo${SEA.logo}.svg?v=5`);
@@ -118,6 +118,27 @@ function fitBody(label,text,maxW,maxLines,size){let w=String(text||'').split(' '
   for(;;){const L=layout([{t:label,font:`600 ${size}px Poppins`,color:GOLD},{t:w.join(' ')+(w.length<String(text).split(' ').length?'…':''),font:`400 ${size}px Poppins`,color:'#c3c8d1'}],maxW);if(L.length<=maxLines||w.length<4)return fits(L);w=w.slice(0,-1)}}
 
 /* ---------- shared pieces ---------- */
+// frosted glass: whatever is already drawn underneath, blurred, tinted and edged with a thin light line
+const GLC=document.createElement('canvas'),glc=GLC.getContext('2d');
+function glass(x,y,w,h,r,a=1){
+  if(a<=0)return;const p=36;GLC.width=Math.ceil(w+2*p);GLC.height=Math.ceil(h+2*p);
+  glc.filter='blur(18px)';glc.drawImage(cv,x-p,y-p,w+2*p,h+2*p,0,0,w+2*p,h+2*p);glc.filter='none';
+  g.save();g.globalAlpha*=a;g.beginPath();g.roundRect(x,y,w,h,r);g.clip();
+  g.drawImage(GLC,p,p,w,h,x,y,w,h);g.fillStyle='rgba(26,28,33,.5)';g.fillRect(x,y,w,h);
+  const hl=g.createLinearGradient(0,y,0,y+h);hl.addColorStop(0,'rgba(255,255,255,.11)');hl.addColorStop(1,'rgba(255,255,255,.02)');g.fillStyle=hl;g.fillRect(x,y,w,h);
+  g.restore();
+  g.save();g.globalAlpha*=a;g.strokeStyle='rgba(255,255,255,.17)';g.lineWidth=1.5;g.beginPath();g.roundRect(x+.75,y+.75,w-1.5,h-1.5,r);g.stroke();g.restore();
+}
+// a glass card with a small round icon, a label below it and a large thin figure on the right
+function statCard(x,y,w,h,col,icon,label,value,a=1){
+  if(a<=0)return;glass(x,y,w,h,30,a);
+  g.save();g.globalAlpha*=a;
+  g.fillStyle=col;g.beginPath();g.arc(x+44,y+46,17,0,7);g.fill();
+  g.fillStyle='#0b0c0e';g.font='700 20px Poppins';g.textAlign='center';g.textBaseline='middle';g.fillText(icon,x+44,y+47);
+  g.textAlign='left';g.textBaseline='alphabetic';g.font='400 27px Poppins';g.fillStyle='#d9dde2';g.fillText(label,x+28,y+h-30);
+  let fs=84;g.font=`200 ${fs}px Outfit`;while(g.measureText(value).width>w*.5&&fs>40){fs-=4;g.font=`200 ${fs}px Outfit`}
+  g.fillStyle='#fff';g.textAlign='right';g.fillText(value,x+w-30,y+h-26);g.textAlign='left';g.restore();
+}
 function brand(alpha,W,y=250,size=50){   // reels: below Instagram's top bar; cards pass their own y
   g.save();g.globalAlpha=alpha;g.font=`700 ${size}px "Space Grotesk"`;const wn=g.measureText('Net').width,wc=g.measureText('Chinar').width;const right=W-80;
   g.drawImage(LOGO,right-wn-wc-size*1.32,y-size*.96,size*1.16,size*1.16);
@@ -333,15 +354,20 @@ function reelScene(t){
   const W=RW,H=RH,L=RS.L,wx=!!RS.weather,z=1+(wx?.06:.11)*eio(clamp((t-1.2)/14.5)),py=wx?0:-18*eio(clamp((t-1.2)/14.5));
   const out=ss(15.5,16.1,t);
   if(wx)weatherLayer(t,z);
-  else if(RS.imd||RS.brief){mapLayer(RM,t,z,0,1,()=>0);g.fillStyle='rgba(3,4,8,.72)';g.fillRect(0,0,W,H)}
+  else if(RS.imd||RS.brief){mapLayer(RM,t,z,0,1,()=>0);g.fillStyle='rgba(3,4,8,.5)';g.fillRect(0,0,W,H)}
   else{mapLayer(RM,t,z,py,eo(clamp((t-2.2)/3.2)),i=>ss(2.6+i*.25,3.1+i*.25,t));if(RS.vid)videoLayer(t,L.tagY+120);else if(RS.ph)photoLayer(t,L.tagY+120)}
   shade(W,H,420,L.tagY-(wx?200:260),L.tagY+80,.93);
+  if(RS.imd||RS.brief){const ga_=ss(1.4,1.9,t)*(1-ss(15.3,15.8,t));glass(44,300,992,L.tagY-70-300+34,36,ga_)}   // the charts sit on one glass panel over the terrain
   if(RS.imd)imdCharts(t,L.tagY-70);else if(RS.brief)briefCharts(t,L.tagY-70);
   if(!wx&&!RS.imd&&!RS.brief){const ea=eo(clamp((t-1.75)/.6))*(1-ss(15.5,16,t));
     if(RS.vid||RS.ph){const m=RS.vid?RS.video:RS.photo,tg=m.tag!==undefined?m.tag:RS.place.name.toUpperCase();
       if(ea>0&&tg){g.globalAlpha=ea;redTag('\u25c9 '+tg,78,330,1,1);g.globalAlpha=1}
       g.font='400 17px Poppins';g.fillStyle='rgba(235,238,244,.55)';g.fillText(m.short||m.credit||'',78,L.tagY-20)}
-    else{emblem(t,SX,SY+py,ea);if(ea>0){g.globalAlpha=ea;g.font='600 24px Poppins';g.fillStyle=GOLD;spaced(RS.place.name.toUpperCase(),SX,SY+py+200,6,'center');g.globalAlpha=1}}}
+    else{emblem(t,SX,SY+py,ea);if(ea>0){g.globalAlpha=ea;g.font='600 24px Poppins';g.fillStyle=GOLD;spaced(RS.place.name.toUpperCase(),SX,SY+py+200,6,'center');g.globalAlpha=1}
+      // two frosted-glass figures over the map: how many reports confirm it, and when it was first reported
+      if(RS.stats){const a=ss(2.3,2.9,t)*(1-ss(15.3,15.8,t)),lift=(1-eo(clamp((t-2.3)/.7)))*24;
+        statCard(78,338+lift,440,140,'#2fbf71','✓',RS.stats.official?'Official source':'Confirmed by',RS.stats.official?'1':String(RS.stats.reports),a);
+        if(RS.stats.first)statCard(562,338+lift,440,140,GOLD,'◷','First reported',RS.stats.first,a*ss(2.5,3.1,t))}}}
   brand(1,W);
   // red tag: a white bar grows, then red sweeps across it
   const s=1.45;if(t>=s){const wg=eo(clamp((t-s)/.25)),rd=eo(clamp((t-s-.35)/.32));const tw=redTag(RS.tag,78,L.tagY,wg,rd);
@@ -443,8 +469,10 @@ function drawCard(s,i,n,spec){
     const head=fitHead(s.title,s.hi,920,5,[58,52,46,42]);let hy=y+44+40+head.size;head.lines.forEach((l,j)=>drawWords(l,80,hy+j*head.lh));
     hy+=(head.lines.length-1)*head.lh+70;
     if(s.src){g.font='500 26px Poppins';g.fillStyle='rgba(225,229,236,.75)';g.fillText('Source: '+s.src,80,hy);hy+=80}
-    g.font='800 52px "Space Grotesk"';g.fillStyle=GOLD;g.fillText(s.ask,80,Math.min(CH-150,hy+20));
-    g.font='500 28px Poppins';g.fillStyle='#e6e9ee';g.fillText('Tell us in the comments \u2193',80,Math.min(CH-100,hy+70));
+    // the question sits on a frosted-glass panel
+    const ay=Math.min(CH-150,hy+20);glass(56,ay-76,968,168,30,1);
+    g.font='800 52px "Space Grotesk"';g.fillStyle=GOLD;g.fillText(s.ask,92,ay);
+    g.font='500 28px Poppins';g.fillStyle='#e6e9ee';g.fillText('Tell us in the comments \u2193',92,ay+50);
     footNote();  }else if(s.k==='exam'){
     cardBase(spec.place,330,.96);emblem(2,CW/2,330,1,.8);
     let y=640;redTag(s.tag,80,y);
