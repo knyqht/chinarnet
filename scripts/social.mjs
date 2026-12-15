@@ -47,7 +47,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
+const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -410,7 +410,7 @@ async function main() {
       }
       it.title = it.imd.title || 'IMD weather data';
     }
-    if (it.type === 'morning_brief') {
+    if (it.type === 'morning_brief' || it.type === 'brief_reel') {
       // IMD's 7-day outlook, explained: today's bulletin is not out at 9 am, so yesterday's (or today's if early) is used
       try { const st = await imdData(true); if (st && st.days && st.date >= L.istDate(now - 864e5)) it.brief.imd = st; else log('morning brief: no recent IMD outlook') } catch (e) { log('morning brief: IMD', e.message) }
       it.title = 'Morning brief · ' + L.niceDate(it.brief.date);

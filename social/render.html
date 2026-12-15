@@ -166,7 +166,7 @@ function closing(cx,cy,a,t,title){
 /* ---------- reel ---------- */
 let RS=null,RM=null;const RW=1080,RH=1920,SX=540,SY=640;
 const JK={name:'J&K',lon:75.35,lat:33.95},WY=700,WPK=2.25;
-R.reel=async spec=>{RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
+R.reel=async spec=>{if(spec.slides)return slideReel(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   RM=wx||spec.imd?makeMap(RW,RH,1,JK,SX,WY,WPK):makeMap(RW,RH,1.25,spec.place,SX,SY);
   if(spec.imd&&!(spec.imd.stations||[]).length)R.issue('no IMD stations to draw');
   RS.ph=spec.photo&&spec.photo.src?await img(spec.photo.src).catch(()=>null):null;if(spec.photo&&!RS.ph)R.issue('the place photo did not load');
@@ -177,7 +177,32 @@ R.reel=async spec=>{RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   RS.L={head,body,tagY:top,headY:top+44+30+head.size,bodyY:top+44+30+head.lines.length*head.lh+30+24,footY:top+total};
   if(wx)RS.pins=placePins(spec.weather.pins||[],top-40);
   RS.intro=spec.intro||'TODAY';return{fps:30,duration:20}};
-R.frame=async(t,q=.9)=>{if(RS&&RS.vid&&t>=1.1)await seekVideo(RS.vid,t);reelFrame(t);return cv.toDataURL('image/jpeg',q)};
+R.frame=async(t,q=.9)=>{if(RS&&RS.cards){slideFrame(t);return cv.toDataURL('image/jpeg',q)}if(RS&&RS.vid&&t>=1.1)await seekVideo(RS.vid,t);reelFrame(t);return cv.toDataURL('image/jpeg',q)};
+/* a reel made of card slides (the morning brief): each slide is drawn once as a 1080×1350 card, then shown in turn,
+   scaled to sit clear of Instagram's buttons and caption, with story-style progress bars above it */
+async function slideReel(spec){
+  cv.width=CW;cv.height=CH;const n=spec.slides.length,cards=[];
+  spec.slides.forEach((s,i)=>{drawCard(s,i,1,spec);const c=document.createElement('canvas');c.width=CW;c.height=CH;c.getContext('2d').drawImage(cv,0,0);cards.push(c)});   // n=1: no "1 / 6" pager or swipe arrow
+  const dur=spec.slides.map(s=>s.k==='cover'||s.k==='cta'?3.2:Math.min(7,4+.35*((s.rows||[]).length)));   // more rows, more time to read
+  const starts=[];let t0=1.2;dur.forEach(d=>{starts.push(t0);t0+=d});
+  RS=Object.assign(spec,{cards,dur,starts,total:t0});cv.width=RW;cv.height=RH;RM=makeMap(RW,RH,1,JK,SX,WY,WPK);
+  return{fps:30,duration:Math.ceil(t0*10)/10}}
+function slideFrame(t){
+  const W=RW,H=RH,S=.86,cw=CW*S,ch=CH*S,cx=(W-cw)/2,cy=235;
+  g.fillStyle='#050608';g.fillRect(0,0,W,H);g.save();g.globalAlpha=.28;g.drawImage(RM.canvas,0,0,RM.canvas.width,RM.canvas.height,0,0,W,H);g.restore();
+  if(t<1.2){   // intro word
+    const a=ss(0,.25,t)*(1-ss(.95,1.2,t));g.save();g.globalAlpha=a;g.font='800 120px Poppins';g.fillStyle=GOLD;g.textAlign='center';g.fillText(RS.intro||'TODAY',W/2,930);g.restore();g.textAlign='left';brand(a,W);return}
+  let i=RS.starts.findLastIndex(s=>t>=s);if(i<0)i=0;const p=clamp((t-RS.starts[i])/RS.dur[i]);
+  // progress bars
+  const n=RS.cards.length,gap=10,bw=(cw-gap*(n-1))/n;
+  for(let k=0;k<n;k++){const x=cx+k*(bw+gap);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x,cy-34,bw,6);g.fillStyle=GOLD;g.fillRect(x,cy-34,bw*(k<i?1:k>i?0:p),6)}
+  // the slide, sliding in from the right over its first 0.35 s
+  const inn=eio(clamp((t-RS.starts[i])/.35)),prev=i>0&&inn<1?RS.cards[i-1]:null;
+  g.save();g.beginPath();g.roundRect(cx,cy,cw,ch,22);g.clip();
+  if(prev)g.drawImage(prev,cx-cw*inn*.25,cy,cw,ch);
+  g.globalAlpha=prev?inn:1;g.drawImage(RS.cards[i],cx+cw*(1-inn)*.25,cy,cw,ch);g.restore();
+  g.strokeStyle='rgba(255,201,60,.35)';g.lineWidth=2;g.beginPath();g.roundRect(cx,cy,cw,ch,22);g.stroke();
+}
 // stock clip: loaded whole as a blob so every frame can be sought exactly
 async function loadVideo(src){
   const b=await (await fetch(src)).blob(),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(b);
