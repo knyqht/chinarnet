@@ -81,10 +81,10 @@
     "id": "0mt8qRVcUio",
     "url": "https://youtube.com/shorts/0mt8qRVcUio",
     "privacy": "public",
-    "views": 112,
+    "views": 114,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-15T12:36:13.011Z"
+    "metricsAt": "2026-12-15T19:04:46.828Z"
    },
    "deletedSeen": "2026-12-14T17:32:51.241Z"
   },
@@ -124,10 +124,10 @@
     "id": "yoicP21hVHU",
     "url": "https://youtube.com/shorts/yoicP21hVHU",
     "privacy": "public",
-    "views": 97,
+    "views": 93,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-15T13:03:52.472Z"
+    "metricsAt": "2026-12-15T19:04:46.828Z"
    }
   },
   {
@@ -446,10 +446,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-15T12:35:45.721Z",
-   "msg": "agromet_reel: Reel upload failed: Request processing failed"
-  },
-  {
    "time": "2026-12-15T12:40:49.979Z",
    "msg": "agromet_reel: Reel upload failed: Request processing failed"
   },
@@ -523,6 +519,10 @@
   },
   {
    "time": "2026-12-15T18:33:39.904Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-15T19:04:46.598Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
   }
  ],
