@@ -389,7 +389,16 @@ async function main() {
     log(`YouTube Shorts are ${YT_ON ? 'ON (' + (YTC.privacy || 'private') + ')' : 'OFF'}.`);
     if (YT_ON) { try { await ytCollect() } catch (e) { problem(e.message) } }
     const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {});
-    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force: arg.type && arg.type !== true ? arg.type : '' });
+    // social/request.json {"date": "YYYY-MM-DD", "types": [...]}: posts asked for by the owner that day, made one per run, each once
+    let force = arg.type && arg.type !== true ? arg.type : '', requested = false;
+    const req = readJSON('social/request.json', {});
+    if (!force && req.date === L.istDate(now) && Array.isArray(req.types) && L.istHour(now) < 22) {
+      const done = new Set(state.posts.filter(p => L.istDate(p.time) === req.date && p.requested).map(p => p.type));
+      force = req.types.find(t => L.TYPES.includes(t) && !done.has(t)) || '';
+      if (force) { log('Asked for by the owner today:', force); requested = true }
+    }
+    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force });
+    if (requested) items.forEach(i => { i.requested = true });
     if (note) log(note);
     const stamp = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 16).replace(/[-:T]/g, '');
     items.forEach(it => { it.id = `${stamp}-${it.type}` });
@@ -422,7 +431,7 @@ async function main() {
     await addPictures(it);
     it.caption = L.caption(it, cfg);
     await render(it);
-    const rec = { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft' };
+    const rec = { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft', requested: !!it.requested };
     // preview and caption kept in the repository (social/drafts); full files in the run's download
     const dd = path.join(ROOT, 'social/drafts'); fs.mkdirSync(dd, { recursive: true });
     fs.writeFileSync(path.join(dd, it.id + '.jpg'), it.thumb);
