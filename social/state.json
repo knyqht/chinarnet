@@ -102,6 +102,27 @@
    "youtube": {
     "id": "dXPHTQyp3Gs",
     "url": "https://youtube.com/shorts/dXPHTQyp3Gs",
+    "privacy": "public",
+    "views": 17,
+    "likes": 2,
+    "comments": 1,
+    "metricsAt": "2026-12-15T04:33:10.818Z"
+   }
+  },
+  {
+   "id": "202612151002-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-15T04:37:43.525Z",
+   "title": "Freezing cold tightens grip over J&K, Srinagar records season's coldest night at -4.5°C",
+   "caption": "Today in J&K 👇\n\nFreezing cold tightens grip over J&K, Srinagar records season's coldest night at -4.5°C\n\nIntense cold tightened its grip across Kashmir as Srinagar recorded the coldest night of the ongoing winter season, with the minimum temperature plunging to minus 4.5 degrees Celsius, marking a sharp intensification of winter conditions across the Valley.\n\nSource: Greater Kashmir, Rising Kashmir and 1 more. Checked against 3 reports.\n\n🎥 Video: adege on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "followersAtPost": 3,
+   "mediaId": "17939540199147286",
+   "permalink": "https://www.instagram.com/reel/Dg9L_rFB9eD/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "yoicP21hVHU",
+    "url": "https://youtube.com/shorts/yoicP21hVHU",
     "privacy": "public"
    }
   }
@@ -110,7 +131,8 @@
   "stories": [
    "https://risingkashmir.com/weather/kashmirfreezessonamargshivers-12905940",
    "https://news.google.com/rss/articles/CBMiwgFBVV95cUxONkwxaXctUTdnYTZMS1J2MXdsaDNFc2dVaWdBMDBuTDZHdnlFNDZTVDhSOUxfM3pGRUxLS2ZTT1BranVkck50cFM5dW5VR3pjRUVwV0N4YzVYZTI4Y0h5bUtqemh6bUlKS3k3WUd1Y05yZlhRRWhOcFZZYmRnUjNDSmJDck5pNDNDOVEtRUtacXVCZjNvMHpiZWVkanVnZ1BkaWdiVFc2aUNFYmtaVmdpZWFVOC10STVjV1F4czhOMHgyUQ?oc=5",
-   "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeHZGYndLUmNZeFRLdDFBc2JrVGo1RVZnc0NEb0pPWFp3WkF6aWFXOXlnTFlfYlNFcGhwT2J5UkFkSHllT1ZVLXdpZHU5OFJIX1JUMlJSd2NkaWlZQmlIODZTVU8zQUxiYUpWUHFfNnhRTzVSeFpBYXNxNkZiOEU3TU5jVEoxdDRsbGlyajZkWkVibjFzZzNVakhwNEFLSnVBUWd2S3lrbWJEMXV2R3c?oc=5"
+   "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeHZGYndLUmNZeFRLdDFBc2JrVGo1RVZnc0NEb0pPWFp3WkF6aWFXOXlnTFlfYlNFcGhwT2J5UkFkSHllT1ZVLXdpZHU5OFJIX1JUMlJSd2NkaWlZQmlIODZTVU8zQUxiYUpWUHFfNnhRTzVSeFpBYXNxNkZiOEU3TU5jVEoxdDRsbGlyajZkWkVibjFzZzNVakhwNEFLSnVBUWd2S3lrbWJEMXV2R3c?oc=5",
+   "https://www.greaterkashmir.com/videos/freezing-cold-tightens-grip-over-jk-srinagar-records-seasons-coldest-night-at-45c-12910001"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf"
