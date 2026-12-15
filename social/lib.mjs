@@ -150,14 +150,22 @@ export function weekItems(ca, now) {
   }
   return out.sort((a, b) => a.d.localeCompare(b.d));
 }
-const IDEA = /startup|start-up|entrepreneur|founder|business|self-employ|\bshg|enterprise|gig|freelanc|hire|hiring|jobs?\b|skills?|career|employ|wage|income|upskill|ai\b|university|universit|college|school/i;
+const IDEA = /startup|start-up|entrepreneur|founder|business|self-employ|self-help|\bshg|msme|side hustle|creator|enterprise|gig|freelanc|cyber|kesar|saffron|artisan|handicraft|export|hire|hiring|jobs?\b|skills?|career|employ|wage|income|upskill|ai\b|university|universit|college|school/i;
+// job-loss and unemployment news teaches nothing to act on: left out unless it is J&K's own figures
+export const JOBS_GLOOM = /unemploy|jobless|lay-?offs?|laid off|job cuts?|job losses|lose (their )?jobs|retrench|redundanc|hiring freeze|out of work/i;
+export const JK_WORDS = /kashmir|j&k|jammu|ladakh|srinagar/i;
 export function ideaCandidates(data, state, now) {
   const used = new Set(state.used.ideas || []);
-  // ideas and trends rank first; event announcements (conclaves, webinars) last
-  const rank = t => (/startup|entrepreneur|business|\bshg|self-employ|gig|trend|scheme|model|how |why |report|skills?/i.test(t) ? 2 : 0) - (/to host|conclave|summit|webinar|ceremony|inaugurat|felicitat/i.test(t) ? 3 : 0);
-  return (data.global || []).filter(g => g.trusted !== false && IDEA.test(g.title) && !used.has(g.link) && now - Date.parse(g.when) < 6 * 864e5 && rank(g.title) >= 0)
-    .sort((a, b) => rank(b.title) - rank(a.title) || Date.parse(b.when) - Date.parse(a.when));
-}export const ideaKind = t => /startup|start-up|entrepreneur|founder|business|self-employ|\bshg|enterprise|gig/i.test(t) ? 'STARTUP IDEA' : /school|college|universit|education|student/i.test(t) ? 'EDUCATION TREND' : 'JOBS TREND';
+  // startup ideas and ways to earn rank first, then AI/cyber careers and Kashmir's market; event announcements last
+  const TOPIC = { startup: 3, selfemp: 3, kmarket: 3, ai: 2, cyber: 2, edu: 0 };
+  const rank = g => (g.topic != null ? TOPIC[g.topic] ?? 0 : 0) + (/startup|entrepreneur|business|\bshg|self-employ|freelanc|scheme|model|how |why |idea|skills?/i.test(g.title) ? 2 : 0)
+    - (/to host|conclave|summit|webinar|ceremony|inaugurat|felicitat/i.test(g.title) ? 3 : 0)
+    - (/\braises?\b|\braised\b|funding round|\bipo\b|unicorn|valuation/i.test(g.title) ? 2 : 0);   // deal news teaches little
+  return (data.global || []).filter(g => g.trusted !== false && IDEA.test(g.title) && !used.has(g.link) && now - Date.parse(g.when) < 6 * 864e5 && rank(g) >= 0
+      && !(JOBS_GLOOM.test(g.title) && !JK_WORDS.test(g.title)))
+    .sort((a, b) => rank(b) - rank(a) || Date.parse(b.when) - Date.parse(a.when));
+}export const ideaKind = (t, topic) => ({ startup: 'STARTUP IDEA', selfemp: 'SELF-EMPLOYMENT', ai: 'AI CAREERS', cyber: 'CYBER CAREERS', kmarket: "KASHMIR'S MARKET", edu: 'EDUCATION TREND' })[topic]
+  || (/startup|start-up|entrepreneur|founder|business|self-employ|\bshg|enterprise|gig/i.test(t) ? 'STARTUP IDEA' : /school|college|universit|education|student/i.test(t) ? 'EDUCATION TREND' : 'JOBS TREND');
 
 /** Weather summary for a reel: what to expect across J&K today and tomorrow. */
 export function weatherBrief(data) {
@@ -347,7 +355,8 @@ export function spec(item) {
   }
   if (item.type === 'idea_card') {
     const g = item.idea, t = cleanTitle(g.title);
-    return { kind: 'cards', place: PLACES[0], slides: [{ k: 'idea', tag: 'GLOBAL LENS · ' + ideaKind(t), title: t, hi: highlightIndex(t), src: g.source || '', ask: 'COULD THIS WORK IN J&K?' }] };
+    return { kind: 'cards', place: PLACES[0], slides: [{ k: 'idea', tag: g.topic === 'kmarket' ? "KASHMIR'S MARKET" : 'GLOBAL LENS · ' + ideaKind(t, g.topic), title: t, hi: highlightIndex(t), src: g.source || '',
+      ask: g.topic === 'kmarket' ? 'WOULD YOU START THIS?' : 'COULD THIS WORK IN J&K?' }] };
   }
   if (item.type === 'exam_alert') {
     const e = item.exam;
@@ -400,7 +409,8 @@ export function caption(item, config) {
     c = `${weekly ? 'This week in J&K' : 'J&K current affairs · ' + niceDate(item.date)} 📚\n\n${list.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\nSave this for revision 📌 Swipe for details.${photoCredits(item)}\n\n${bio}`;
   } else if (item.type === 'idea_card') {
     const g = item.idea;
-    c = `🌍 ${ideaKind(g.title).toLowerCase().replace(/^./, x => x.toUpperCase())} from around the world\n\n${cleanTitle(g.title)}\n\nSource: ${g.source || 'see Global lens'}.\n\nCould this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇\n\n${bio}`;
+    const kind = ideaKind(g.title, g.topic).toLowerCase().replace(/^./, x => x.toUpperCase()).replace(/\bai\b/i, 'AI');
+    c = `${g.topic === 'kmarket' ? "🏔️ From J&K's market" : '🌍 ' + kind + ' from around the world'}\n\n${cleanTitle(g.title)}\n\nSource: ${g.source || 'see Global lens'}.\n\nCould this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇\n\n${bio}`;
   } else if (item.type === 'exam_alert') {
     const e = item.exam;
     c = `🚨 ${e.org} · ${e.label || e.kind}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}. Official notice on ${ORGS[e.org] || 'the official website'}.\n\n${bio}`;

@@ -780,6 +780,7 @@ const tick='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 
 const CLS=[['all','All'],['news','News'],['weather','Weather'],['roads','Roads'],['agri','Agri'],['education','Education'],['employment','Employment'],['life','Daily life']];
 const clsName=k=>k==='foryou'?'For you':(CLS.find(c=>c[0]===k)||[k,k])[1];
+const GTOPIC={startup:'Startup idea',selfemp:'Self-employment',ai:'AI careers',cyber:'Cyber careers',kmarket:'J&K market',edu:'Education'};
 const cc=k=>`var(--c-${k})`;
 const normCat=c=>c==='farming'?'agri':c==='civic'?'life':c;
 
@@ -979,7 +980,7 @@ function buildStories(){
   // signed in and set up: a For you story first, made from the stories that match their answers
   if(prefs()){const L=feedList('foryou').filter(s=>personalBoost(s)>0).slice(0,8);if(L.length)G.unshift({id:'foryou',name:'For you',k:'account',slides:newsSlides(L,'account')})}
   for(const k of mySections(['news','agri','education','employment','life'])){const L=feedList(k).slice(0,6);if(L.length)G.push({id:k,name:clsName(k),k,slides:newsSlides(L,k)})}
-  if((d.global||[]).length)G.push({id:'global',name:'Global',k:'global',slides:d.global.slice(0,8).map(g=>({bg:'linear-gradient(165deg,#062a2a,#14b8a6)',k:`World · ${clsName(g.cat)} · ${g.source}`,h:g.title,link:g.link,when:g.when}))});
+  if((d.global||[]).length)G.push({id:'global',name:'Global',k:'global',slides:d.global.slice(0,8).map(g=>({bg:'linear-gradient(165deg,#062a2a,#14b8a6)',k:`${g.topic==='kmarket'?'J&K':'World'} · ${GTOPIC[g.topic]||clsName(g.cat)} · ${g.source}`,h:g.title,link:g.link,when:g.when}))});
   // like Instagram: a story leaves the bar once every slide is watched, and comes back when it gets a new slide
   loadSeen();const today=new Date(Date.now()+5.5*36e5).toISOString().slice(0,10);
   G.forEach(g=>g.slides.forEach(s=>s.key=g.id+':'+hashStr(s.weather?s.weather.place+today:(s.link||s.h||'')+'|'+(s.k||'')+'|'+(s.p||'').slice(0,60))));
@@ -1221,7 +1222,9 @@ function renderInsights(){
   const b=ins.briefs.find(x=>x.cls===bk);if(!b)return;
   const wb=(data&&data.worldbank||[]).filter(x=>x.cls===bk);
   const max=x=>Math.max(x.india.value,x.world.value,1);
-  const glob=(data&&data.global||[]).filter(g=>g.cat===bk).slice(0,8);
+  // startups tab: a mix of topics (startups, self-employment, AI, cyber, J&K market), newest first within each
+  const gl=(data&&data.global||[]).filter(g=>g.cat===bk),glob=[];
+  for(let r=0;glob.length<(bk==='employment'?14:8)&&r<14;r++)for(const t of [...new Set(gl.map(g=>g.topic))]){const x=gl.filter(g=>g.topic===t)[r];if(x&&glob.length<(bk==='employment'?14:8))glob.push(x)}
   const loc=data?(bk==='employment'?topicStories('business'):feedList('education')).slice(0,8):[];
   const off=(data&&data.reports||[]).filter(r=>r.cat===bk);
   $('brief').innerHTML=`<div class="brief" style="--cc:${cc(bk)}">
@@ -1233,7 +1236,7 @@ function renderInsights(){
       <div class="wbbar w"><span>World</span><div><i style="width:${x.world.value/max(x)*100}%"></i></div><em>${esc(x.world.value)}${esc(x.unit)}</em></div></div>
       <small class="soft">India ${esc(x.india.year)}, world ${esc(x.world.year)}</small></div>`).join('')}</div></div>`:''}
     <div><p class="h4">What it means for Kashmir</p><div class="pts">${b.points.map(p=>`<div><b>${esc(p.head)}</b><p>${esc(p.text)}</p></div>`).join('')}</div></div>
-    ${glob.length?`<div class="hl"><p class="h4">Around the world this week</p>${glob.map(g=>`<a href="${esc(safeUrl(g.link))}" target="_blank" rel="noopener"><b>${esc(g.title)}</b><small>${esc(g.source)} · ${esc(ago(g.when))}</small></a>`).join('')}</div>`:''}
+    ${glob.length?`<div class="hl"><p class="h4">${bk==='employment'?'Startups, self-employment, AI and cyber careers, and J&amp;K\'s market':'Around the world this week'}</p>${glob.map(g=>`<a href="${esc(safeUrl(g.link))}" target="_blank" rel="noopener"><b>${esc(g.title)}</b><small>${GTOPIC[g.topic]?esc(GTOPIC[g.topic])+' · ':''}${esc(g.source)} ·${esc(ago(g.when))}</small></a>`).join('')}</div>`:''}
     ${loc.length?`<div class="hl"><p class="h4">${bk==='employment'?'Startups and self-employment in Kashmir':'Education in Kashmir this week'}</p>${loc.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><small>${esc(s.sources[0].name)} · ${esc(ago(s.latest))}</small></a>`).join('')}</div>`:''}
     ${off.length?`<div><p class="h4">Official links</p>${off.map(repRow).join('')}</div>`:''}
     <div><p class="h4">What to watch</p><div class="watch">${b.watch.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>
