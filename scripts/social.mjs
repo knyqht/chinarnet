@@ -365,7 +365,7 @@ async function hostImages(it) {
   fs.mkdirSync(path.join(ROOT, rel), { recursive: true });
   const names = it.files.map((f, i) => { const n = `${i + 1}.jpg`; fs.copyFileSync(f, path.join(ROOT, rel, n)); return n });
   git('add', rel); git('commit', '-q', '-m', `Instagram images for ${it.id}`);
-  for (let i = 0; ; i++) { try { git('pull', '-q', '--rebase', 'origin', 'main'); git('push', '-q', 'origin', 'HEAD:main'); break } catch (e) { if (i >= 3) throw e; await sleep(4000) } }
+  for (let i = 0; ; i++) { try { git('pull', '-q', '--rebase', '--autostash', 'origin', 'main'); git('push', '-q', 'origin', 'HEAD:main'); break } catch (e) { if (i >= 3) throw e; await sleep(4000) } }
   const sha = git('rev-parse', 'HEAD');
   const urls = names.map(n => `https://raw.githubusercontent.com/${REPO}/${sha}/${rel}/${n}`);
   for (const u of urls) { for (let i = 0; i < 20; i++) { const r = await fetch(u, { method: 'HEAD' }); if (r.ok) break; await sleep(3000) } }
@@ -394,7 +394,7 @@ async function main() {
     const req = readJSON('social/request.json', {});
     if (!force && req.date === L.istDate(now) && Array.isArray(req.types) && L.istHour(now) < 22) {
       // a type listed twice is made twice: count what was already made for the request today
-      const made = {}; state.posts.filter(p => L.istDate(p.time) === req.date && p.requested).forEach(p => { made[p.type] = (made[p.type] || 0) + 1 });
+      const made = {}; state.posts.filter(p => L.istDate(p.time) === req.date && p.requested && p.status !== 'failed').forEach(p => { made[p.type] = (made[p.type] || 0) + 1 });   // a failed one is tried again
       const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
