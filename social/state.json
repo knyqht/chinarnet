@@ -483,6 +483,10 @@
   {
    "time": "2026-12-15T14:33:45.970Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-15T15:04:11.275Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
   }
  ],
  "live": true,
