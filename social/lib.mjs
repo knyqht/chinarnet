@@ -255,7 +255,7 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel'];
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel'];
 export function plan({ data, ca, state, config, now, force }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
@@ -265,7 +265,7 @@ export function plan({ data, ca, state, config, now, force }) {
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ exam_alert: 3, news_reel: 6, weather_reel: 1, imd_reel: 1, ca_carousel: 1, idea_card: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1 }, P.perType || {});
+  const limits = Object.assign({ exam_alert: 3, news_reel: 6, weather_reel: 1, imd_reel: 1, ca_carousel: 1, idea_card: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -278,6 +278,7 @@ export function plan({ data, ca, state, config, now, force }) {
   const build = {
     weather_reel: () => wb && !state.used.weather.includes(today) && { type: 'weather_reel', weather: wb, key: today },
     imd_reel: () => !state.used.weather.includes('imd-' + today) && { type: 'imd_reel', key: 'imd-' + today },
+    agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
     news_reel: () => { const s = storyCandidates(data, state, now, { minScore: P.minStoryScore ?? 85 })[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
     idea_card: () => { const i = ideaCandidates(data, state, now)[0]; return i && { type: 'idea_card', idea: i, key: i.link, context: ideaContext(i, data) } },
@@ -306,7 +307,7 @@ export function plan({ data, ca, state, config, now, force }) {
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
@@ -366,6 +367,10 @@ export function spec(item) {
       title: m.title || '', hi: highlightIndex(m.title || ''), label: 'IMD SAYS: ', body: words(m.body || '', 40),
       foot: `SOURCE: IMD MET CENTRE SRINAGAR · ${m.date ? shortDay(m.date).toUpperCase() : ''}`, outro: 'ChinarNet', sound: 'weather'
     };
+  }
+  if (item.type === 'agromet_reel') {
+    const A = item.agro || {};
+    return { kind: 'reel', place: PLACES[0], agro: A, intro: 'AGROMET', tag: 'FARM ADVISORY', title: item.title || A.title || '', hi: 0, outro: 'ChinarNet', sound: 'farm' };
   }
   if (item.type === 'weather_reel') {
     const w = item.weather;
@@ -437,9 +442,12 @@ export function caption(item, config) {
   } else if (item.type === 'tomorrow_card') {
     const f = item.fc;
     c = `🌙 Tomorrow's weather in J&K · ${niceDate(f.date)}\n\n${f.rows.map(r => `${r.left}: ${r.right}, ${r.mid.toLowerCase()}`).join('\n')}\n\nLowest / highest temperature. Forecast: Open-Meteo.\n\n${bio}`;
+  } else if (item.type === 'agromet_reel') {
+    const A = item.agro || {}, day = s => +String(s).slice(8, 10);
+    c = `🌾 Farm advisory for J&K · ${day(A.from)}–${shortDay(A.to)}\n\nWhat this week's weather means for your fields, orchards and animals, from the latest agromet bulletin of IMD and SKUAST.\n\n${(A.caption || []).join('\n\n')}\n\nSource: ${A.source}, Agromet Advisory Bulletin No. ${A.no}, ${niceDate(A.issued)}. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.\n\n${bio}`;
   } else if (item.type === 'weather_reel') {
     const w = item.weather;
-    c = `${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : '🌤️'} ${w.title}\n\n${w.body}\n\nForecast: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
+    c =`${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : '🌤️'} ${w.title}\n\n${w.body}\n\nForecast: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
   } else if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
     const weekly = item.type === 'weekly_roundup';
     const list = weekly ? item.week.map(x => cleanTitle(x.t)) : item.stories.map(s => cleanTitle(s.title));
@@ -501,6 +509,15 @@ export function check(item, caption, state = {}, now = Date.now()) {
       if ((m.stations || []).length < 4) out.push('fewer than 4 IMD stations read');
       if (m.date !== istDate(now)) out.push(`IMD bulletin is not today's (${m.date})`);
       for (const s of m.stations || []) if (s.min < -35 || s.min > 35 || (s.minN != null && Math.abs(s.min - s.minN) > 15)) out.push(`odd IMD reading: ${s.name} ${s.min}°C`);
+    }
+  }
+  // farm advisory reel: needs the bulletin, and a forecast that has not run out
+  if (item.type === 'agromet_reel') {
+    const A = item.agro || {};
+    if (!A.no || !(A.districts || []).length || !A.scenes) out.push('no agromet advisory data (social/agromet.json)');
+    else {
+      if (A.to < istDate(now)) out.push(`agromet advisory is out of date (for ${A.from} to ${A.to})`);
+      if (A.issued < istDate(now - 4 * 864e5)) out.push(`agromet bulletin is more than 4 days old (${A.issued})`);
     }
   }
   // a place label or photo must match a place the headline names

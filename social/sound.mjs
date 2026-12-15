@@ -6,7 +6,7 @@ const SR = 48000;
 function rng(seed) { let a = seed >>> 0 || 1; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 * 2 - 1 } }
 const midi = n => 440 * Math.pow(2, (n - 69) / 12);
 
-export function soundtrack({ mood = 'news', duration = 20, pins = 0, towns = 3, seed = 7 } = {}) {
+export function soundtrack({ mood = 'news', duration = 20, pins = 0, towns = 3, seed = 7, outro = 15.3, cues = [] } = {}) {
   const N = Math.round(SR * duration), L = new Float32Array(N), R = new Float32Array(N), rnd = rng(seed);
   const add = (i, v, pan = 0) => { if (i < 0 || i >= N) return; L[i] += v * Math.min(1, 1 - pan); R[i] += v * Math.min(1, 1 + pan) };
 
@@ -45,8 +45,8 @@ export function soundtrack({ mood = 'news', duration = 20, pins = 0, towns = 3, 
   function riser(t0, len, gain = .12) { whoosh(t0, len, gain, 500, 7000) }
 
   /* ---------- music bed ---------- */
-  const chords = { news: [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]], tense: [[45, 48, 52], [45, 48, 53], [44, 48, 51], [45, 48, 52]], weather: [[52, 56, 59, 63], [49, 52, 56, 59], [45, 49, 52, 56], [47, 51, 54, 57]] }[mood] || [[50, 53, 57]];
-  const bar = mood === 'weather' ? 4.8 : 4;
+  const chords = { news: [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]], tense: [[45, 48, 52], [45, 48, 53], [44, 48, 51], [45, 48, 52]], weather: [[52, 56, 59, 63], [49, 52, 56, 59], [45, 49, 52, 56], [47, 51, 54, 57]], farm: [[48, 52, 55, 59], [45, 48, 52, 55], [41, 45, 48, 52], [43, 47, 50, 55]] }[mood] || [[50, 53, 57]];
+  const bar = mood === 'weather' ? 4.8 : mood === 'farm' ? 4.4 : 4;
   const phase = new Float64Array(12);
   let wl = 0, wb = 0;
   for (let i = 0; i < N; i++) {
@@ -65,8 +65,12 @@ export function soundtrack({ mood = 'news', duration = 20, pins = 0, towns = 3, 
     let bed = (v * .05 + bass * .09) * (mood === 'tense' ? .8 : 1);
     if (mood === 'weather') { const x = rnd(), fc = 640 + 300 * Math.sin(2 * Math.PI * .09 * t) + 150 * Math.sin(2 * Math.PI * .31 * t), f = 2 * Math.sin(Math.PI * fc / SR); wl += f * wb; const h = x - wl - .9 * wb; wb += f * h; bed += wb * .05 * (.6 + .4 * Math.sin(2 * Math.PI * .13 * t)) }
     // rhythm from the moment the scene lands until the closing card
-    if (t > 1.6 && t < 15.5) {
-      const bpm = mood === 'tense' ? 84 : mood === 'weather' ? 0 : 100;
+    if (t > 1.6 && t < outro + .2) {
+      const bpm = mood === 'tense' ? 84 : mood === 'weather' || mood === 'farm' ? 0 : 100;
+      if (mood === 'farm') {   // a soft plucked arpeggio over the chords
+        const step = 60 / 96 / 2, k = Math.floor((t - 1.6) / step), tb = (t - 1.6) - k * step, n = nt[[0, 1, 2, 3, 2, 1, 0, 2][k % 8] % nt.length] + 24;
+        bed += Math.sin(2 * Math.PI * midi(n) * tb) * Math.exp(-tb * 9) * Math.min(1, tb * 600) * .035;
+      }
       if (bpm) {
         const beat = 60 / bpm, tb = (t - 1.6) % beat;
         if (mood === 'tense' ? (Math.floor((t - 1.6) / beat) % 2 === 0) : true) bed += Math.sin(2 * Math.PI * (45 + 60 * Math.exp(-tb * 30)) * tb) * Math.exp(-tb * 9) * .22;
@@ -85,7 +89,8 @@ export function soundtrack({ mood = 'news', duration = 20, pins = 0, towns = 3, 
   click(2.5, .08, 3400);
   if (mood === 'weather') { riser(2.2, 1.9, .1); for (let i = 0; i < pins; i++) blip(3 + i * .22, midi(84 + [0, 3, 7, 10, 12, 15, 19, 22, 24][i % 9]), .12, (i % 3 - 1) * .5) }
   else { riser(2.2, 3.2, .07); for (let i = 0; i < towns; i++) blip(2.6 + i * .25, [1320, 1568, 1760][i % 3], .13, (i - 1) * .5) }
-  whoosh(15.3, .7, .5); impact(15.85, .7); chime(16.0, mood === 'tense' ? 659.3 : 880);
+  for (const c of cues) { whoosh(c - .25, .6, .16, 400, 2600); blip(c + .5, 1568, .06) }   // scene changes in a long reel
+  whoosh(outro, .7, .5); impact(outro + .55, .7); chime(outro + .7, mood === 'tense' ? 659.3 : 880);
 
   /* ---------- level and WAV ---------- */
   let peak = 0; for (let i = 0; i < N; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));

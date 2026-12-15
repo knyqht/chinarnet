@@ -9,7 +9,7 @@
  "youtube": {
   "enabled": true,
   "privacy": "public",
-  "maxPerDay": 5,
+  "maxPerDay": 6,
   "note": "Every reel is also uploaded as a YouTube Short, public (Google said on 2026-12-14 that public uploads need no audit; if YouTube locks one as private, appeal in YouTube Studio). Set enabled to false to stop."
  },
  "pacing": {
