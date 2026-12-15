@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | 17:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg98Jv2TyAX/) |
 | 2026-12-15 | 15:34 | idea card |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg9xXRzDth-/) |
 | 2026-12-15 | 12:34 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9c1y6JyxE/) |
 | 2026-12-15 | 11:13 | brief reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9TiMmK7HB/) |

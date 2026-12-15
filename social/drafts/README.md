@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-15 17:08 · news reel · published · [open](https://www.instagram.com/reel/Dg98Jv2TyAX/)
+
+![](202612151703-news_reel.jpg)
+
+```
+Note this one for your exam prep 📝
+
+JKBOSE declares Class 10 results; pass percentage stands at 86.40%
+
+Source: News On AIR, Brighter Kashmir and 2 more. Official.
+
+🎥 Video: aso_2003 on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-15 15:34 · idea card · published · [open](https://www.instagram.com/p/Dg9xXRzDth-/)
 
 ![](202612151533-idea_card.jpg)
