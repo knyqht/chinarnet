@@ -51,7 +51,7 @@ jobs:
       - name: Tools
         if: steps.plan.outputs.make == '1'
         run: |
-          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          (command -v ffmpeg && command -v pdftotext) || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils)
           npm install --no-save --no-package-lock --ignore-scripts puppeteer-core@26.1.0 libsodium-wrappers@0.8.4
 
       - name: Make and post

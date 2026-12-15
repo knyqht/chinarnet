@@ -196,7 +196,7 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'ca_carousel', 'idea_card', 'weekly_roundup'];
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'weekly_roundup'];
 export function plan({ data, ca, state, config, now, force }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
@@ -206,7 +206,7 @@ export function plan({ data, ca, state, config, now, force }) {
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ exam_alert: 4, news_reel: 4, weather_reel: 1, ca_carousel: 1, idea_card: 1, weekly_roundup: 1 }, P.perType || {});
+  const limits = Object.assign({ exam_alert: 4, news_reel: 4, weather_reel: 1, imd_reel: 1, ca_carousel: 1, idea_card: 1, weekly_roundup: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -219,6 +219,8 @@ export function plan({ data, ca, state, config, now, force }) {
   if (exams.length && can('exam_alert')) want.push({ type: 'exam_alert', exam: exams[0], key: exams[0].url, gap: 30 });
   const wb = weatherBrief(data);
   if (wb && can('weather_reel') && h >= 7 && h < 11 && !state.used.weather.includes(today)) want.push({ type: 'weather_reel', weather: wb, key: today, gap: 45 });
+  // second weather reel: charts from the official IMD Srinagar bulletins (issued around 10–11 am), read when the post is made
+  if (can('imd_reel') && h >= 12 && h < 16 && !state.used.weather.includes('imd-' + today)) want.push({ type: 'imd_reel', key: 'imd-' + today, gap: 45 });
   const dg = digestStories(data, now);
   if (dg.length >= 3 && can('ca_carousel') && h >= 18 && h < 22) want.push({ type: 'ca_carousel', stories: dg, gap: 60 });
   const wk = weekItems(ca, now);
@@ -234,6 +236,7 @@ export function plan({ data, ca, state, config, now, force }) {
   function forceBuild(t) {
     if (t === 'news_reel') { const s = storyCandidates(data, state, now, { hours: 30, minScore: 0 })[0]; return s && { type: t, story: s, key: s.link, title: s.title } }
     if (t === 'weather_reel') return wb && { type: t, weather: wb, key: today };
+    if (t === 'imd_reel') return { type: t, key: 'imd-' + today };
     if (t === 'ca_carousel') return dg.length && { type: t, stories: dg };
     if (t === 'weekly_roundup') return wk.length && { type: t, week: wk };
     if (t === 'idea_card') { const i = ideaCandidates(data, { used: {} }, now)[0]; return i && { type: t, idea: i, key: i.link } }
@@ -242,7 +245,7 @@ export function plan({ data, ca, state, config, now, force }) {
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', weather_reel: 'weather' }[it.type];
+  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', weather_reel: 'weather', imd_reel: 'weather' }[it.type];
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
 }
 
@@ -257,6 +260,14 @@ export function spec(item) {
       label: 'WHAT HAPPENED: ', body: words(summary(s), 34),
       foot: (s.label === 'official' ? 'OFFICIAL SOURCE' : `CONFIRMED BY ${n} REPORTS`) + ' · ' + shortDay(istDate(s.first)).toUpperCase(),
       photo: item.photo || null, video: item.video || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news'
+    };
+  }
+  if (item.type === 'imd_reel') {
+    const m = item.imd || {};
+    return {
+      kind: 'reel', place: PLACES[0], imd: m, intro: 'IMD DATA', tag: `OFFICIAL IMD DATA · ${m.date ? shortDay(m.date).toUpperCase() : ''}`,
+      title: m.title || '', hi: highlightIndex(m.title || ''), label: 'IMD SAYS: ', body: words(m.body || '', 40),
+      foot: `SOURCE: IMD MET CENTRE SRINAGAR · ${m.date ? shortDay(m.date).toUpperCase() : ''}`, outro: 'ChinarNet', sound: 'weather'
     };
   }
   if (item.type === 'weather_reel') {
@@ -309,6 +320,10 @@ export function caption(item, config) {
     const s = item.story, n = (s.sources || []).length, l = summary(s);
     const hook = s.sensitive ? pickOne(['⚠️ Developing in J&K', 'Breaking from J&K']) : pickOne(['Today in J&K 👇', 'J&K news you should know 👇', 'Note this one for your exam prep 📝']);
     c = `${hook}\n\n${cleanTitle(s.title)}\n\n${l ? words(l, 45) + '\n\n' : ''}Source: ${sourcesLine(s)}.${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
+  } else if (item.type === 'imd_reel') {
+    const m = item.imd || {}, deg = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '°C';
+    const lows = (m.stations || []).slice(0, 8).map(s => `${s.name} ${deg(s.min)}${s.minD != null ? ` (${s.minD > 0 ? '+' : s.minD < 0 ? '−' : '±'}${Math.abs(s.minD).toFixed(1)} vs normal)` : ''}`).join('\n');
+    c = `📊 J&K weather in numbers · ${m.date ? niceDate(m.date) : ''}\n\n${m.title}\n\nLast night's lowest temperatures:\n${lows}\n\n${m.body}\n\nSource: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of ${m.date ? niceDate(m.date) : 'today'}).\n\n${bio}`;
   } else if (item.type === 'weather_reel') {
     const w = item.weather;
     c = `${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : '🌤️'} ${w.title}\n\n${w.body}\n\nForecast: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
@@ -352,6 +367,16 @@ export function check(item, caption, state = {}, now = Date.now()) {
   for (let i = 0; i < titles.length; i++) for (let j = i + 1; j < titles.length; j++)
     if (overlap(titles[i], titles[j]) >= 0.6) out.push(`stories ${i + 1} and ${j + 1} look like the same news`);
   if ((item.type === 'ca_carousel' || item.type === 'weekly_roundup') && titles.length < 3) out.push('fewer than 3 stories');
+  // IMD data reel: needs today's bulletin, enough stations, believable numbers
+  if (item.type === 'imd_reel') {
+    const m = item.imd || {};
+    if (m.problem) out.push(m.problem);
+    else {
+      if ((m.stations || []).length < 4) out.push('fewer than 4 IMD stations read');
+      if (m.date !== istDate(now)) out.push(`IMD bulletin is not today's (${m.date})`);
+      for (const s of m.stations || []) if (s.min < -35 || s.min > 35 || (s.minN != null && Math.abs(s.min - s.minN) > 15)) out.push(`odd IMD reading: ${s.name} ${s.min}°C`);
+    }
+  }
   // a place label or photo must match a place the headline names
   for (const s of sp.slides || []) if (s.placeName && !new RegExp('\\b' + s.placeName + '\\b', 'i').test(s.title)) out.push(`slide ${s.no}: tagged ${s.placeName}, which the headline does not name`);
   const storyText = item.story ? sp.title + ' ' + lede(item.story) : '';
@@ -467,4 +492,78 @@ export async function stockVideo(topic, seed = '', key, fetchFn = fetch) {
     ok.push({ url: f.url, page: v.pageURL, id: v.id, query: topic.video, tag: topic.tag, topic: topic.re.source, credit: `Video: ${who} on Pixabay`, short: `Video · ${who} / Pixabay` });
   }
   return ok.length ? ok[Math.floor(seeded('vid' + seed)() * Math.min(ok.length, 6))] : null;
+}
+
+/* ---------- official IMD bulletins (Meteorological Centre Srinagar), read from their PDF text ---------- */
+// The text comes from `pdftotext -layout`. Table rows can come out with a station's name and its numbers on different
+// lines, so names and number rows are collected separately, in order, and paired up only when the counts match.
+// The result is then checked against IMD's own written summary (state bulletin) before anything is posted.
+const IMD_SKIP = /^(STATIONS|MAX|MIN|PREVIOUS|DIVISION|AWS|CMS|DEPTH|SNOW|NOTE|SUNSET|SUNRISE)$/;
+const IMD_OUT = new Set(['MUZAFARABAD', 'MIRPUR']);   // usually "NA" in the bulletin
+const num = s => (s === undefined || s === '-' || s === 'NA' || s === '' ? null : Number.isFinite(+s) ? +s : null);
+const imdDate = s => { const m = String(s).match(/(\d{2})[-.](\d{2})[-.](\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null };
+export const prettyStation = n => ({ SHOPAIN: 'Shopian', BHADERWAH: 'Bhaderwah', BHADARWAH: 'Bhaderwah', SONEMARG: 'Sonamarg', BADGAM: 'Budgam' }[n] || n.charAt(0) + n.slice(1).toLowerCase());
+function imdBlock(lines, div) {
+  const names = [], rows = [];
+  for (const ln of lines) {
+    const m = ln.match(/^\s*([A-Z]{4,})\b(.*)$/);
+    const name = m && !IMD_SKIP.test(m[1]) ? m[1] : null;
+    const rest = (name ? m[2] : ln).trim();
+    const t = rest.split(/\s+/);
+    const isRow = /^(-?\d+(\.\d+)?|NA)$/.test(t[0] || '') && t.length >= 4;
+    if (name) names.push(name);
+    if (isRow) rows.push(t);
+  }
+  if (!names.length || names.length !== rows.length) return null;
+  return names.map((n, i) => { const t = rows[i]; return { name: prettyStation(n), raw: n, div, max: num(t[0]), maxN: num(t[1]), maxD: num(t[2]), min: num(t[3]), minN: num(t[4]), minD: num(t[5]) } })
+    .filter(s => !IMD_OUT.has(s.raw) && s.min !== null);
+}
+export function parseImdDaily(text) {
+  const L = String(text).split(/\r?\n/);
+  const date = imdDate((L.find(l => /WEATHER PARAMETERS/i.test(l)) || ''));
+  const iK = L.findIndex(l => /KASHMIR\s+DIVISION/i.test(l)), iJ = L.findIndex(l => /J\s*A\s*M\s*M\s*U\s+D\s*I\s*V/i.test(l)), iA = L.findIndex(l => /AWS\s*\/\s*OTHER/i.test(l));
+  if (!date || iK < 0 || iJ < iK || iA < iJ) return null;
+  const k = imdBlock(L.slice(iK + 1, iJ), 'Kashmir') || [], j = imdBlock(L.slice(iJ + 1, iA), 'Jammu') || [];
+  return k.length >= 4 ? { date, stations: [...k, ...j] } : null;
+}
+const CATS = ['DRY', 'ISOL', 'SCT', 'FWS', 'WS'];
+export function parseImdState(text) {
+  const T = String(text), date = imdDate((T.match(/Dated:\s*[\d-]+/i) || [''])[0]);
+  const low = {}, sent = s => clean(s).toLowerCase().replace(/^./, c => c.toUpperCase()).replace(/\bj&k\b/g, 'J&K').replace(/\b(jammu|kashmir|ladakh|srinagar|january|february|march|april|may|june|july|august|september|october|november|december)\b/g, w => w[0].toUpperCase() + w.slice(1));
+  const lm = T.replace(/\s+/g, ' ').match(/LOWEST MINIMUM TEMPERATURE WAS AT ([A-Z]+) \((-?[\d.]+)\) IN KASHMIR DIVISION AND AT ([A-Z]+) \((-?[\d.]+)\) IN JAMMU/i);
+  if (lm) { low.Kashmir = { name: lm[1].toUpperCase(), v: +lm[2] }; low.Jammu = { name: lm[3].toUpperCase(), v: +lm[4] } }
+  const f24 = (T.match(/FORECAST FOR NEXT 24 Hrs:\s*([\s\S]*?)(?:\n\s*\n|OUTLOOK)/i) || [])[1];
+  const out = (T.match(/OUTLOOK FOR SUBSEQUENT 2 DAYS:\s*([\s\S]*?)\(FORECAST FROM/i) || [])[1];
+  // 7-day spatial distribution: the 7 category words after each row label (the last 7 before the next label)
+  let days = null, kashmir = null, jammu = null;
+  const a0 = T.search(/\(FORECAST FROM/i), a = a0 < 0 ? -1 : T.indexOf('\n', a0), b = T.search(/SPATIAL DISTRIBUTION/i);
+  if (a > 0 && b > a) {
+    const sec = T.slice(a, b), dates = [...new Set(sec.match(/\d{2}-\d{2}-\d{4}/g) || [])].map(imdDate).filter(Boolean).sort().slice(-7);
+    const iK = sec.search(/\n\s*KASHMIR\b/), iJ = sec.search(/\n\s*JAMMU\b/), iS = sec.search(/J&K SUB/i);
+    const cats = s => (s.match(/\b(DRY|ISOL|SCT|FWS|WS)\b/g) || []).slice(-7);
+    if (dates.length === 7 && dates[0] === date && iK > 0 && iJ > iK && iS > iJ) { const k = cats(sec.slice(iK, iJ)), j = cats(sec.slice(iJ, iS)); if (k.length === 7 && j.length === 7) { days = dates; kashmir = k; jammu = j } }
+  }
+  // warnings for the next days, in plain words
+  const w = (T.match(/WEATHER WARNING\/IMPACT([\s\S]*?)No Warning/i) || [])[1] || '';
+  const wk = w.split(/\bJAMMU\b/i)[0], wj = w.split(/\bJAMMU\b/i)[1] || '';
+  const warn = (s, where) => [['DENSE FOG', 'dense fog'], ['COLD WAVE', 'cold wave'], ['COLD DAY', 'cold day'], ['HEAVY SNOW', 'heavy snow'], ['HEAVY RAIN', 'heavy rain'], ['THUNDER', 'thunderstorms'], ['AVALANCHE', 'avalanche risk'], ['GROUND FROST', 'ground frost']]
+    .filter(([k]) => new RegExp(k, 'i').test(s.replace(/\s+/g, ' '))).map(([, v]) => `${where}: ${v}${/PLAINS/i.test(s) && v === 'dense fog' ? ' over the plains' : ''}`);
+  return { date, low, forecast: f24 ? sent(f24) : '', outlook: out ? sent(out) : '', days, kashmir, jammu, warnings: [...warn(wk, 'Kashmir'), ...warn(wj, 'Jammu')] };
+}
+// Ready-to-draw summary, or { problem } when the table and IMD's written summary disagree
+export function imdBrief(daily, st, today) {
+  if (!daily || !st) return { problem: 'IMD bulletin could not be read' };
+  if (daily.date !== today) return { problem: `IMD daily bulletin is dated ${daily.date}, not today` };
+  for (const div of ['Kashmir', 'Jammu']) {
+    const said = st.low[div]; if (!said) continue;
+    const s = daily.stations.find(x => x.div === div && x.raw.slice(0, 4) === said.name.slice(0, 4));
+    if (s && s.min !== said.v) return { problem: `IMD table read wrongly: ${s.name} ${s.min}°C, IMD summary says ${said.v}°C` };
+  }
+  const st2 = daily.stations.filter(s => s.min !== null).sort((a, b) => a.min - b.min);
+  const cold = st2[0], k = daily.stations.find(s => s.raw === 'SRINAGAR');
+  const wet = st.days ? st.days.map((d, i) => ({ d, k: st.kashmir[i], j: st.jammu[i] })).filter(x => x.d > today && (x.k !== 'DRY' || x.j !== 'DRY')) : [];
+  const deg = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '°C';
+  const title = `${cold.name} coldest at ${deg(cold.min)}${k && k !== cold ? `, Srinagar ${deg(k.min)}` : ''}${wet.length ? `; rain or snow likely on ${shortDay(wet[0].d)}` : ''}`;
+  const body = [st.forecast && 'Next 24 hours: ' + st.forecast.replace(/\.?$/, '.'), st.outlook && 'Then: ' + st.outlook.replace(/\.?$/, '.'), st.warnings.length && 'Warnings: ' + st.warnings.join('; ') + '.'].filter(Boolean).join(' ');
+  return { date: daily.date, stations: st2.slice(0, 12), days: st.days, kashmir: st.kashmir, jammu: st.jammu, warnings: st.warnings, title, body, cold };
 }
