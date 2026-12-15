@@ -2,7 +2,35 @@
 
 Posting is ON.
 
-## 2026-12-15 12:04 · brief reel · published · [open](https://www.instagram.com/reel/Dg9ZWmyq-Rk/)
+## 2026-12-15 12:34 · imd reel · published · [open](https://www.instagram.com/reel/Dg9c1y6JyxE/)
+
+![](202612151233-imd_reel.jpg)
+
+```
+📊 J&K weather in numbers · 15 December
+
+Gulmarg coldest at −9.2°C, Srinagar −4.5°C; rain or snow likely on 16 Dec
+
+Last night's lowest temperatures:
+Gulmarg −9.2°C (−4.2 vs normal)
+Pahalgam −8.0°C (−3.9 vs normal)
+Kupwara −4.8°C (−2.8 vs normal)
+Konibal −4.8°C
+Srinagar −4.5°C (−3.3 vs normal)
+Qazigund −4.3°C (−2.9 vs normal)
+Bhaderwah −3.4°C (−4.1 vs normal)
+Kukernag −2.9°C (−1.4 vs normal)
+
+Next 24 hours: Mainly dry weather over J&K. Then: Fairly widespread light rain/snow on 16th December, 2026. Warnings: Jammu: dense fog over the plains.
+
+Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 15 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-15 12:04 · brief reel · deleted · [open](https://www.instagram.com/reel/Dg9ZWmyq-Rk/)
 
 ![](202612151202-brief_reel.jpg)
 
