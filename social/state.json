@@ -125,6 +125,24 @@
     "url": "https://youtube.com/shorts/yoicP21hVHU",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612151033-brief_reel",
+   "type": "brief_reel",
+   "time": "2026-12-15T05:04:16.712Z",
+   "title": "Morning brief · 15 December",
+   "caption": "☀️ Good morning, J&K · 15 December\n\nToday's weather (lowest / highest):\nSrinagar: −9° / 5°, partly cloudy\nJammu: 4° / 16°, cloudy\nGulmarg: −12° / 0°, partly cloudy\nPahalgam: −13° / 3°, cloudy\nAnantnag: −3° / 9°, cloudy\nBaramulla: −3° / 8°, partly cloudy\n\nIMD forecast, explained:\n15 Dec: Kashmir dry, Jammu dry\n16 Dec: Kashmir rain/snow at many places, Jammu rain/snow at many places\n17 Dec: Kashmir dry, Jammu dry\n18 Dec: Kashmir rain/snow at a few places, Jammu dry\n\nIn the news:\n1. Gulmarg freezes at minus 9°C, remains coldest in JK\n2. Winter heart attacks rise in Kashmir: Min Sakina\n3. Centre tightens rules for J&K’s Rs 28,400 cr industrial scheme\n\nExams & jobs:\n• JKSSB Answer key: Provisional Answer Key for the OMR Based Written Examination for the post of Constable (Executive), Home…\n\nSources: Open-Meteo forecast, IMD Meteorological Centre Srinagar, official notices and news reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": true,
+   "followersAtPost": 3,
+   "mediaId": "17910000621353327",
+   "permalink": "https://www.instagram.com/reel/Dg9PCA1BJLE/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "D6W6mxpo-ow",
+    "url": "https://youtube.com/shorts/D6W6mxpo-ow",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -141,7 +159,8 @@
    "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yWGN6bWdCUTROU3lmcTVwU3RsbHY0UktXOVBvSXpYZUEwZTBpRFkyZHIySmY3QVE0TjhTN2k3T1djT0Z2WHBHOTJyVTNESnhsLWk5Nzk4NDhhbWVYWEh5VlVYcWZZYXczUzY0?oc=5"
   ],
   "weather": [
-   "2026-12-15"
+   "2026-12-15",
+   "briefreel-2026-12-15"
   ]
  },
  "token": {
