@@ -313,7 +313,9 @@ async function render(it) {
     await page.setViewport({ width: 1080, height: 1920 });
     const pageErrors = [];
     page.on('pageerror', e => { log('page error:', e.message); pageErrors.push('drawing error: ' + e.message) });
-    await page.goto(`http://127.0.0.1:${srv.address().port}/social/render.html`, { waitUntil: 'networkidle0', timeout: 60e3 });
+    // colours follow the season build.ps1 found from Srinagar's weather (data.json); a test can pass it.season
+    const season = it.season || L.seasonOf(readJSON('data.json', {}));
+    await page.goto(`http://127.0.0.1:${srv.address().port}/social/render.html?season=${season}`, { waitUntil: 'networkidle0', timeout: 60e3 });
     await page.evaluate(() => window.R.ready);
     const dir = path.join(ROOT, 'out/social', it.id); fs.mkdirSync(dir, { recursive: true });
     const sp = Object.assign(L.spec(it), { photo: it.photo || null, sat: it.sat || null });
@@ -389,6 +391,14 @@ async function main() {
     log(`YouTube Shorts are ${YT_ON ? 'ON (' + (YTC.privacy || 'private') + ')' : 'OFF'}.`);
     if (YT_ON) { try { await ytCollect() } catch (e) { problem(e.message) } }
     const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {});
+    // a new season changes every colour: say so once on the phone
+    const season = L.seasonOf(data);
+    if (state.season && state.season !== season) {
+      const S = L.SEASONS[season];
+      log('Season changed to', season);
+      await notify(`ChinarNet is now in ${S.name} colours`, `${S.name} (${S.local}) has begun: ${(data.season && data.season.why) || 'new season'}. The website, reels and posts now use the ${S.name.toLowerCase()} colours.`, { tags: ['art'] });
+    }
+    state.season = season;
     // social/request.json {"date": "YYYY-MM-DD", "types": [...]}: posts asked for by the owner that day, made one per run, each once
     let force = arg.type && arg.type !== true ? arg.type : '', requested = false;
     const req = readJSON('social/request.json', {});

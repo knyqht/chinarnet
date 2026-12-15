@@ -206,6 +206,7 @@ $prev = Join-Path $here 'data.json'
 if (Test-Path $prev) {
   try {
     $pd = [IO.File]::ReadAllText($prev, [Text.Encoding]::UTF8) | ConvertFrom-Json
+    $oldSeason = $pd.season
     foreach ($s in @($pd.stories)) {
       if ($s.image) { foreach ($x in @($s.sources)) { $oldImages[[string]$x.link] = $s.image.url } }
       foreach ($x in @($s.sources)) { if ($x.lede) { $oldLedes[[string]$x.link] = $x.lede } }
@@ -808,11 +809,75 @@ function Update-CaArchive($list, [string]$path, [double]$hours) {
 }
 try { [void](Update-CaArchive $stories (Join-Path $here 'ca-archive.json') 36) } catch { $fetchErrors.Add("Current affairs archive: $($_.Exception.Message)") }
 
+# ---------- 9f. Season (sets the colours of the website, reels and posts) ----------
+# Kashmir's seasons follow the real weather in Srinagar, not fixed dates, and only move forward:
+#   autumn (chinar crimson) -> winter (snow blue): at least 2 cm of snow in Srinagar in the last 3 days (Nov-Feb),
+#                                                 or Chillai Kalan (21 Dec) arrives without snow
+#   winter -> spring (almond pink): 5 days in a row warmer than 15 C by day with no snow (Feb-May), or 1 April
+#   spring -> summer (Dal lake teal): 5 days in a row warmer than 27 C by day (May-Aug), or 1 July
+#   summer -> autumn: 5 nights in a row colder than 10 C (Aug-Nov), or 15 October
+# season.json can set one by hand: {"force":"winter"}; leave force empty for the weather to decide.
+$seasonOut = $null
+try {
+  $order = @('autumn', 'winter', 'spring', 'summer')
+  $cur = if ($oldSeason -and ($order -contains [string]$oldSeason.name)) { $oldSeason } else { [pscustomobject]@{ name = 'autumn'; since = '2026-09-15'; why = 'Chinar leaves turning' } }
+  $ist = $now.ToUniversalTime().AddHours(5.5)
+  $today = $ist.ToString('yyyy-MM-dd'); $m = $ist.Month; $dd = $ist.Day
+  $next = ''; $why = ''
+  $force = ''
+  $sf = Join-Path $here 'season.json'
+  if (Test-Path $sf) { try { $force = [string](([IO.File]::ReadAllText($sf, [Text.Encoding]::UTF8) | ConvertFrom-Json).force) } catch { } }
+  if ($force -and ($order -contains $force)) {
+    if ($force -ne $cur.name) { $next = $force; $why = 'Set by hand' }
+  } else {
+    $s = Invoke-RestMethod -Uri 'https://api.open-meteo.com/v1/forecast?latitude=34.08&longitude=74.80&hourly=temperature_2m,snowfall&timezone=Asia%2FKolkata&past_days=7&forecast_days=1' -TimeoutSec 30
+    $nowKey = $ist.ToString('yyyy-MM-ddTHH:00'); $from72 = $ist.AddHours(-72).ToString('yyyy-MM-ddTHH:00')
+    $snow72 = 0.0; $byDay = [ordered]@{}
+    for ($i = 0; $i -lt $s.hourly.time.Count; $i++) {
+      $t = [string]$s.hourly.time[$i]; if ($t -gt $nowKey) { break }
+      $sn = if ($null -ne $s.hourly.snowfall[$i]) { [double]$s.hourly.snowfall[$i] } else { 0 }
+      if ($t -gt $from72) { $snow72 += $sn }
+      $day = $t.Substring(0, 10)
+      if ($day -lt $today -and $null -ne $s.hourly.temperature_2m[$i]) {
+        $v = [double]$s.hourly.temperature_2m[$i]
+        if (-not $byDay.Contains($day)) { $byDay[$day] = [pscustomobject]@{ max = $v; min = $v; snow = 0.0 } }
+        $o = $byDay[$day]; if ($v -gt $o.max) { $o.max = $v }; if ($v -lt $o.min) { $o.min = $v }; $o.snow += $sn
+      }
+    }
+    $last5 = @($byDay.Values | Select-Object -Last 5)
+    $five = $last5.Count -ge 5
+    switch ($cur.name) {
+      'autumn' {
+        if ($m -in 11, 12, 1, 2 -and $snow72 -ge 2) { $next = 'winter'; $why = "$([Math]::Round($snow72, 1)) cm of snow in Srinagar" }
+        elseif (($m -eq 12 -and $dd -ge 21) -or $m -in 1, 2, 3) { $next = 'winter'; $why = 'Chillai Kalan began' }
+      }
+      'winter' {
+        if ($m -in 2, 3, 4, 5 -and $five -and -not ($last5 | Where-Object { $_.max -le 15 -or $_.snow -gt 0 })) { $next = 'spring'; $why = 'Five days warmer than 15 C in Srinagar' }
+        elseif ($m -in 4, 5, 6) { $next = 'spring'; $why = 'April arrived' }
+      }
+      'spring' {
+        if ($m -in 5, 6, 7, 8 -and $five -and -not ($last5 | Where-Object { $_.max -le 27 })) { $next = 'summer'; $why = 'Five days warmer than 27 C in Srinagar' }
+        elseif ($m -in 7, 8) { $next = 'summer'; $why = 'July arrived' }
+      }
+      'summer' {
+        if ($m -in 8, 9, 10, 11 -and $five -and -not ($last5 | Where-Object { $_.min -ge 10 })) { $next = 'autumn'; $why = 'Five nights colder than 10 C in Srinagar' }
+        elseif (($m -eq 10 -and $dd -ge 15) -or $m -in 11, 12) { $next = 'autumn'; $why = 'Mid-October arrived' }
+      }
+    }
+  }
+  if ($next) { $seasonOut = [ordered]@{ name = $next; since = $today; why = $why; changed = $now.ToString('o') } }
+  else { $seasonOut = $cur }
+} catch {
+  $fetchErrors.Add("Season: $($_.Exception.Message)")
+  $seasonOut = if ($oldSeason) { $oldSeason } else { [ordered]@{ name = 'autumn'; since = '2026-09-15'; why = 'Chinar leaves turning' } }
+}
+
 # ---------- 10. Write data.json ----------
 
 $allSources = @($stories | ForEach-Object { $_.sources } | ForEach-Object { $_.name } | Sort-Object -Unique)
 $out = [ordered]@{
   updated = $now.ToString('o')
+  season = $seasonOut
   alerts = $alerts.ToArray()
   weather = $weatherOut.ToArray()
   roads = $roadOut.ToArray()

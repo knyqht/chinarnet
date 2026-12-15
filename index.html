@@ -30,7 +30,12 @@
 --bg:light-dark(#ffffff,#000000);--bg2:light-dark(#fafafa,#121212);--el:light-dark(#ffffff,#121212);--ink:light-dark(#0a0a0a,#f5f5f5);--soft:light-dark(#737373,#a8a8a8);
 --line:light-dark(#dbdbdb,#262626);--hover:light-dark(#f2f2f2,#1a1a1a);--link:light-dark(#1a6fa3,#4fd1ff);--chip:light-dark(#efefef,#262626);
 --ring:conic-gradient(from 210deg,#ff5d4d,#ffb04d,#4fd1ff,#1a6fa3,#ff5d4d);--red:#ff4d4d;--green:#2fbf71;--amber:#f5a524;
---c-news:#4f8cff;--c-weather:#2bb7e6;--c-roads:#f5a524;--c-agri:#2fbf71;--c-education:#9b6bff;--c-employment:#ff6b5a;--c-life:#e05fa8;--c-global:#14b8a6;--c-alerts:#ff4d4d}
+--c-news:#4f8cff;--c-weather:#2bb7e6;--c-roads:#f5a524;--c-agri:#2fbf71;--c-education:#9b6bff;--c-employment:#ff6b5a;--c-life:#e05fa8;--c-global:#14b8a6;--c-alerts:#ff4d4d;
+--w1:#c41e2e;--w2:#e2452a;--w3:#ef7a2c;--w4:#f2a13a}
+/* seasonal colours (data.json season, from Srinagar's weather): the name and the story rings */
+html[data-season=winter]{--w1:#1f5be0;--w2:#2f6bff;--w3:#4f8cff;--w4:#5fb4ff;--ring:conic-gradient(from 210deg,#2f6bff,#9fdcff,#e6f4ff,#4f8cff,#2f6bff)}
+html[data-season=spring]{--w1:#c23a74;--w2:#d94f8a;--w3:#e2689c;--w4:#ec7fae;--ring:conic-gradient(from 210deg,#d94f8a,#f7b6cf,#7bc96f,#c23a74,#d94f8a)}
+html[data-season=summer]{--w1:#0f8f7e;--w2:#1aa88f;--w3:#3fc9a8;--w4:#7cc45a;--ring:conic-gradient(from 210deg,#0f8f7e,#5ee0c8,#b7e36b,#1aa88f,#0f8f7e)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
@@ -48,7 +53,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:4px}
 .logo{display:flex;align-items:center;gap:10px;padding:6px 12px 26px}
 .logo img{width:34px;height:34px}
-.logo b{font:700 23px 'Space Grotesk',sans-serif;letter-spacing:-.01em}.logo b span{background:linear-gradient(100deg,#c41e2e 0%,#e2452a 45%,#ef7a2c 75%,#f2a13a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{font:700 23px 'Space Grotesk',sans-serif;letter-spacing:-.01em}.logo b span{background:linear-gradient(100deg,var(--w1) 0%,var(--w2) 45%,var(--w3) 75%,var(--w4) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nav-i{display:flex;align-items:center;gap:16px;padding:12px;border-radius:10px;font-size:15.5px;width:100%;text-align:left}
 .nav-i:hover{background:var(--hover)}
 .nav-i[aria-current=page]{font-weight:700}
@@ -628,6 +633,7 @@ main{min-width:0}
 .pmod{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .pmod a{border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit;text-decoration:none;display:grid;gap:2px}.pmod small{color:var(--soft);font-size:12.5px}
 </style>
+<script>/* open in the last season's colours before the data arrives */try{const s=localStorage.getItem('cn-season');if(s)document.documentElement.dataset.season=s}catch(e){}</script>
 </head>
 <body>
 <div class="app">
@@ -860,7 +866,7 @@ function postHTML(s){
   const slides=[];
   if(s.video){const v=s.video;slides.push(`<div class="sl vid" data-yt="${esc(v.id)}"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="shade"></span><button type="button" class="vplay" data-vplay aria-label="Play video: ${esc(v.title)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></button><span class="vtag">${ic('reels')}Video · ${esc(v.channel)}</span><span class="vtitle">${esc(v.title)}</span></div>`)}
   slides.push(`<div class="sl cover">${ph?`<img src="${esc(safeUrl(ph.url))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"${lib2?` data-fb="${esc(lib2.url)}" data-fbc="${esc(esc(lib2.credit))}"`:''}><span class="cr">${esc(ph.credit)}</span>`:''}<span class="shade"></span>
-    <span class="brand"><img src="icons/logo.svg?v=5" alt="">ChinarNet</span>
+    <span class="brand"><img src="${logoSrc()}" alt="">ChinarNet</span>
     <div class="bot"><div class="tags"><span class="tc">${esc(clsName(k))}</span>${pl?`<span>${esc(pl)}</span>`:''}<span class="tn">${n} source${n>1?'s':''}</span></div>
       <h2>${esc(s.title)}</h2>${coverage(s)}</div></div>`);
   // each slide holds only what fits in the card: 2 sources per overview slide, 4 links per sources slide
@@ -1012,7 +1018,7 @@ function renderRight(){
   const cold=W.filter(w=>w.group!=='Ladakh').map(w=>({w,t:Math.min(...w.days.slice(0,2).map(x=>x.min))})).sort((a,b)=>a.t-b.t)[0];
   const snowy=W.filter(w=>w.days[0].snow+w.days[1].snow>=1);
   const R=(d.reports||[]).filter(r=>r.updated).sort((a,b)=>new Date(b.updated)-new Date(a.updated)).slice(0,3);
-  $('right').innerHTML=`<div class="me"><img src="icons/logo.svg?v=5" alt=""><div><b>ChinarNet</b><small>One for all · updated ${esc(agoLong(d.updated))}</small></div></div>
+  $('right').innerHTML=`<div class="me"><img src="${logoSrc()}" alt=""><div><b>ChinarNet</b><small>One for all · updated ${esc(agoLong(d.updated))}</small></div></div>
     <div><div class="rh"><span>Valley now</span><a href="#/map" style="color:var(--link)">Map</a></div>
       <div class="stat">${wIcon(cold.w.days[0].code,0)}<div><b>${esc(cold.w.place)} ${deg(cold.t)}</b><small>Coldest night ahead</small></div></div>
       <div class="stat">${wIcon(73,1)}<div><b>${snowy.length?esc(snowy.slice(0,3).map(w=>w.place).join(', '))+(snowy.length>3?'…':''):'No snow expected'}</b><small>Snow in the next two days</small></div></div>
@@ -1872,7 +1878,19 @@ if(matchMedia('(hover:hover)').matches){
 document.addEventListener('focusin',e=>{const el=e.target.closest(TIP_SEL);if(el&&el.matches(':focus-visible'))showTip(el);else hideTip()});
 
 /* ---------- data ---------- */
+// season colours: autumn (chinar crimson), winter (snow blue), spring (almond pink), summer (Dal lake teal)
+const SEASON_LEAF={autumn:'',winter:'-winter',spring:'-spring',summer:'-summer'};
+let season=document.documentElement.dataset.season||'autumn';
+const logoSrc=()=>`icons/logo${SEASON_LEAF[season]||''}.svg?v=5`;
+function setSeason(s){
+  if(!(s in SEASON_LEAF))s='autumn';season=s;
+  if(s==='autumn')delete document.documentElement.dataset.season;else document.documentElement.dataset.season=s;
+  try{localStorage.setItem('cn-season',s)}catch(e){}
+  document.querySelectorAll('img[src^="icons/logo"]').forEach(i=>{if(i.getAttribute('src')!==logoSrc())i.src=logoSrc()});
+}
+setSeason(season);
 function render(d){
+  setSeason(d.season&&d.season.name);
   d.stories.forEach(s=>s.cat=normCat(s.cat));data=d;attachVideos(d);
   $('upd1').textContent='Updated '+agoLong(d.updated);
   buildStories();renderBrief();renderFeed(true);renderRight();alertDot();route();

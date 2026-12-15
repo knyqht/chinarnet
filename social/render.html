@@ -8,7 +8,11 @@
 /* Draws ChinarNet's Instagram reels and cards. scripts/social.mjs drives it with puppeteer:
    await R.ready; R.reel(spec); R.frame(t) -> JPEG data URL; R.cards(spec) -> [JPEG data URLs]
    Specs come from social/lib.mjs (spec()). Drawn here, plus (when given) a freely licensed place photo and NASA satellite imagery. */
-const GOLD='#ffc93c',RED='#e0242b',PXKM=4.5;
+// colours follow the season (render.html?season=winter); SEA is filled from SEASONS in lib.mjs once ready
+let GOLD='#ffc93c',RED='#e0242b',SEA=null;const PXKM=4.5;
+const SEASON=new URLSearchParams(location.search).get('season')||'autumn';
+const rgba=(c,a)=>`rgba(${c},${a})`;
+const ga=a=>GOLD+Math.round(clamp(a)*255).toString(16).padStart(2,'0');   // the highlight colour, see-through
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
@@ -73,9 +77,15 @@ const R=window.R={};
 R.problems=[];R.issue=m=>{if(!R.problems.includes(m))R.problems.push(m)};
 R.ready=(async()=>{
   await Promise.all(['300','400','500','600','700','800'].map(w=>document.fonts.load(w+' 40px Poppins')).concat(document.fonts.load('700 40px "Space Grotesk"')));
-  LOGO=await img('../icons/logo.svg?v=5');ICON=await img('../icons/icon-512.png?v=6');
+  const lib=await import('./lib.mjs');PLACES=lib.PLACES;
+  SEA=lib.SEASONS[SEASON]||lib.SEASONS.autumn;GOLD=SEA.hi;RED=SEA.accent;
+  LOGO=await img(`../icons/logo${SEA.logo}.svg?v=5`);
+  if(!SEA.logo)ICON=await img('../icons/icon-512.png?v=6');
+  else{ // the app icon in this season's colours: the leaf on the same dark tile
+    ICON=document.createElement('canvas');ICON.width=ICON.height=512;const ig=ICON.getContext('2d');
+    const bg=ig.createLinearGradient(0,0,0,512);bg.addColorStop(0,'#3a3b40');bg.addColorStop(1,'#1c1d20');ig.fillStyle=bg;ig.fillRect(0,0,512,512);
+    ig.drawImage(LOGO,64,67,384,384)}
   const geo=await (await fetch('../roads.geojson')).json();geo.features.forEach(f=>ROADS_LL.push(f.geometry.coordinates));
-  PLACES=(await import('./lib.mjs')).PLACES;
   return 'ready';
 })();
 
@@ -112,13 +122,13 @@ function brand(alpha,W,y=250,size=50){   // reels: below Instagram's top bar; ca
   g.save();g.globalAlpha=alpha;g.font=`700 ${size}px "Space Grotesk"`;const wn=g.measureText('Net').width,wc=g.measureText('Chinar').width;const right=W-80;
   g.drawImage(LOGO,right-wn-wc-size*1.32,y-size*.96,size*1.16,size*1.16);
   g.fillStyle='#fff';g.fillText('Chinar',right-wn-wc,y);
-  const gr=g.createLinearGradient(right-wn,0,right,0);gr.addColorStop(0,'#c41e2e');gr.addColorStop(.45,'#e2452a');gr.addColorStop(.75,'#ef7a2c');gr.addColorStop(1,'#f2a13a');g.fillStyle=gr;g.fillText('Net',right-wn,y);
+  const gr=g.createLinearGradient(right-wn,0,right,0);[0,.45,.75,1].forEach((o,i)=>gr.addColorStop(o,SEA.word[i]));g.fillStyle=gr;g.fillText('Net',right-wn,y);
   g.font=`600 ${Math.round(size*.34)}px Poppins`;g.fillStyle='rgba(225,229,236,.85)';spaced('JK ASPIRANTS',right,y+size*.68,size*.144,'right');
   g.restore();
 }
 function emblem(t,x,y,a,sc=1){
   if(a<=0)return;g.save();g.translate(x,y);g.scale(sc*(.82+.18*a),sc*(.82+.18*a));g.globalAlpha=a;
-  const gl=g.createRadialGradient(0,0,20,0,0,210);gl.addColorStop(0,'rgba(212,42,38,.42)');gl.addColorStop(.6,'rgba(212,42,38,.12)');gl.addColorStop(1,'rgba(212,42,38,0)');g.fillStyle=gl;g.beginPath();g.arc(0,0,210,0,7);g.fill();
+  const gl=g.createRadialGradient(0,0,20,0,0,210);const gc=SEA.glow.join();gl.addColorStop(0,rgba(gc,.42));gl.addColorStop(.6,rgba(gc,.12));gl.addColorStop(1,rgba(gc,0));g.fillStyle=gl;g.beginPath();g.arc(0,0,210,0,7);g.fill();
   g.fillStyle='rgba(8,10,14,.55)';g.beginPath();g.arc(0,0,150,0,7);g.fill();
   g.strokeStyle='rgba(255,255,255,.62)';g.lineWidth=2;g.beginPath();g.arc(0,0,112,0,7);g.stroke();
   g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1.5;g.beginPath();g.arc(0,0,154,0,7);g.stroke();
@@ -134,14 +144,14 @@ function mapLayer(M,t,z,py,roadP,townA){
   g.save();g.translate(ox,oy);g.scale(z,z);
   M.roads.forEach((r,ri)=>{const show=r.len*clamp(roadP*1.15-ri*.05);if(show<=0)return;
     g.setLineDash([show,r.len+10]);g.lineCap='round';g.lineJoin='round';
-    g.strokeStyle='rgba(255,170,60,.16)';g.lineWidth=11;path(r.pts);g.stroke();
-    g.strokeStyle='rgba(255,201,80,.85)';g.lineWidth=2.6;path(r.pts);g.stroke();g.setLineDash([])});
+    g.strokeStyle=rgba(SEA.roadGlow,.16);g.lineWidth=11;path(r.pts);g.stroke();
+    g.strokeStyle=rgba(SEA.road,.85);g.lineWidth=2.6;path(r.pts);g.stroke();g.setLineDash([])});
   // nearby towns: up to three, clear of the emblem and of each other
   if(!M.towns){const got=[];for(const p of PLACES){if(p.name===M.place.name)continue;const q=M.P(p.lon,p.lat);
       if(q[0]<90||q[0]>W-90||q[1]<260||q[1]>M.cy+430)continue;if(Math.hypot(q[0]-M.cx,q[1]-M.cy)<275)continue;if(Math.abs(q[0]-M.cx)<220&&q[1]>M.cy+150&&q[1]<M.cy+260)continue;if(got.some(o=>Math.hypot(o.q[0]-q[0],o.q[1]-q[1])<170))continue;got.push({p,q});if(got.length>=3)break}M.towns=got}
   M.towns.forEach(({p,q},i)=>{const a=townA(i);if(a<=0)return;const ph=((t*.7+i*.37)%1),side=q[0]>W*.62?-1:1;
-    g.strokeStyle=`rgba(255,70,70,${(1-ph)*.7*a})`;g.lineWidth=2;g.beginPath();g.arc(q[0],q[1],6+ph*26,0,7);g.stroke();
-    g.fillStyle=`rgba(255,90,80,${a})`;g.beginPath();g.arc(q[0],q[1],5,0,7);g.fill();
+    g.strokeStyle=rgba(SEA.dot,(1-ph)*.7*a);g.lineWidth=2;g.beginPath();g.arc(q[0],q[1],6+ph*26,0,7);g.stroke();
+    g.fillStyle=rgba(SEA.dot,a);g.beginPath();g.arc(q[0],q[1],5,0,7);g.fill();
     g.font='600 22px Poppins';g.fillStyle=`rgba(235,238,244,${.78*a})`;g.textBaseline='middle';spaced(p.name.toUpperCase(),q[0]+side*16,q[1],3.2,side<0?'right':'left');g.textBaseline='alphabetic'});
   g.restore();
 }
@@ -159,7 +169,7 @@ function redTag(text,x,y,wPart=1,rPart=1){
 }
 function closing(cx,cy,a,t,title){
   // the app icon with a glow, the name, and "website and app launching soon"
-  const hue=(Math.sin(t*2.2)+1)/2,col=`rgba(${Math.round(lerp(212,247,hue))},${Math.round(lerp(42,165,hue))},${Math.round(lerp(38,60,hue))},`;
+  const hue=(Math.sin(t*2.2)+1)/2,col=`rgba(${[0,1,2].map(i=>Math.round(lerp(SEA.glow[i],SEA.glow2[i],hue))).join()},`;
   const gl=g.createRadialGradient(cx,cy,40,cx,cy,250);gl.addColorStop(0,col+'.55)');gl.addColorStop(1,col+'0)');g.fillStyle=gl;g.globalAlpha=a;g.beginPath();g.arc(cx,cy,250,0,7);g.fill();g.globalAlpha=1;
 }
 
@@ -214,7 +224,7 @@ function reelFrame(t){
   const cl=t<.72?[0,bx]:[bx,W];g.save();g.beginPath();g.rect(cl[0],0,Math.max(0,cl[1]-cl[0]),H);g.clip();
   let fs=150;g.font=`800 ${fs}px Poppins`;while(g.measureText(RS.intro).width>900&&fs>80){fs-=8;g.font=`800 ${fs}px Poppins`}
   const ww=g.measureText(RS.intro).width,x=W/2-ww/2-(t>.72?(t-.72)*60:0),y=930;
-  [-2,-1,1,2].forEach(k=>{g.fillStyle=`rgba(255,201,60,${k*k===1?.22:.1})`;g.fillText(RS.intro,x,y+k*fs)});g.fillStyle=GOLD;g.fillText(RS.intro,x,y);g.restore();
+  [-2,-1,1,2].forEach(k=>{g.fillStyle=ga(k*k===1?.22:.1);g.fillText(RS.intro,x,y+k*fs)});g.fillStyle=GOLD;g.fillText(RS.intro,x,y);g.restore();
   if(t>=1.12){g.save();g.beginPath();g.rect(0,0,Math.max(0,bx),H);g.clip();reelScene(t);g.restore()}
   g.fillStyle=GOLD;g.fillRect(bx,0,40,H);brand(ss(.2,.6,t),W);
 }
@@ -231,7 +241,7 @@ function weatherLayer(t,z){
       if(r<1){g.fillStyle='rgba(170,230,255,.7)';g.fillRect(W*r-3,0,3,H)}}}}
   else g.drawImage(RM.canvas,0,0,RM.canvas.width,RM.canvas.height,0,0,W,H);
   (RS.pins||[]).forEach((o,i)=>{const a=ss(3+i*.22,3.4+i*.22,t);if(a<=0)return;const{p,q,side}=o,cold=p.min<=-5,sn=p.snow>=.5;
-    const ph=((t*.6+i*.29)%1);g.strokeStyle=`rgba(${sn?'170,230,255':'255,201,60'},${(1-ph)*.7*a})`;g.lineWidth=2;g.beginPath();g.arc(q[0],q[1],6+ph*24,0,7);g.stroke();
+    const ph=((t*.6+i*.29)%1);g.strokeStyle=sn?`rgba(170,230,255,${(1-ph)*.7*a})`:ga((1-ph)*.7*a);g.lineWidth=2;g.beginPath();g.arc(q[0],q[1],6+ph*24,0,7);g.stroke();
     g.fillStyle=sn?'rgba(170,230,255,1)':GOLD;g.globalAlpha=a;g.beginPath();g.arc(q[0],q[1],6,0,7);g.fill();
     const x0=side>0?q[0]+18:q[0]-18,al=side>0?'left':'right';g.shadowColor='rgba(0,0,0,.95)';g.shadowBlur=14;
     g.font='600 22px Poppins';g.fillStyle='rgba(240,243,248,.95)';spaced(p.name.toUpperCase(),x0,q[1]-6,3,al);
@@ -374,7 +384,7 @@ function cardBase(place,ey,dim,towns=true){
 }
 function pager(i,n){if(n<2)return;g.font='600 22px Poppins';g.fillStyle='rgba(230,233,238,.7)';spaced(`${i+1} / ${n}`,CW-80,CH-60,3,'right');
   if(i<n-1){g.fillStyle=GOLD;g.beginPath();g.moveTo(CW-62,CH-76);g.lineTo(CW-46,CH-68);g.lineTo(CW-62,CH-60);g.fill()}}
-function footNote(){g.font='600 21px Poppins';g.fillStyle='rgba(255,201,60,.85)';spaced('WEBSITE & APP LAUNCHING SOON',80,CH-60,3.6,'left')}
+function footNote(){g.font='600 21px Poppins';g.fillStyle=GOLD+'d9';spaced('WEBSITE & APP LAUNCHING SOON',80,CH-60,3.6,'left')}
 /* a heading and rows (weather by place, notices, road status, IMD days): sizes shrink until the rows fit */
 const PILL={OPEN:'#1f9d55',CLOSED:'#e0242b','ONE-WAY':'#e8a317',RESTRICTED:'#e8a317'};
 function listCard(s,spec){
@@ -399,7 +409,7 @@ function listCard(s,spec){
     if(r.pill){g.font=`700 ${Math.round(20*plan.k)}px Poppins`;const w=g.measureText(r.pill).width+28,x=1000-w,yy=first-plan.fL*.92;g.fillStyle=PILL[r.pill]||'#556';g.beginPath();g.roundRect(x,yy,w,plan.fL*1.15,8);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(r.pill,x+w/2,yy+plan.fL*.82);g.textAlign='left'}
     if(r.right){g.font=`700 ${Math.round(30*plan.k)}px "Space Grotesk"`;g.fillStyle=r.snow?'#bfe8ff':'#fff';g.textAlign='right';g.fillText(r.right,1000,first);g.textAlign='left'}
     ry+=h});
-  if(s.foot){g.font='600 20px Poppins';g.fillStyle='rgba(255,201,60,.85)';spaced(s.foot,80,CH-60,3,'left')}
+  if(s.foot){g.font='600 20px Poppins';g.fillStyle=GOLD+'d9';spaced(s.foot,80,CH-60,3,'left')}
 }
 function drawCard(s,i,n,spec){
   g.fillStyle='#050608';g.fillRect(0,0,CW,CH);
