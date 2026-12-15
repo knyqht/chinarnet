@@ -106,7 +106,7 @@
     "views": 192,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-15T10:33:25.504Z"
+    "metricsAt": "2026-12-15T16:33:54.371Z"
    }
   },
   {
@@ -515,6 +515,10 @@
   },
   {
    "time": "2026-12-15T16:10:04.046Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-15T16:33:54.175Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
   }
  ],
