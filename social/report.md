@@ -16,7 +16,6 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-15 | 10:34 | brief reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9PCA1BJLE/) |
 | 2026-12-15 | 10:07 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9L_rFB9eD/) |
 | 2026-12-15 | 07:34 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg86f1nOUPQ/) |
 | 2026-12-14 | 18:48 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg7i3kQDfos/) |
@@ -35,3 +34,10 @@ Not enough posts yet.
 
 - 2026-12-14 16:03 · idea card: GEM Women's Report Reveals Entrepreneurs' Untapped Potential
 - 2026-12-14 14:03 · exam alert
+
+## Recent problems
+
+- 2026-12-15T05:33: morning_brief: Command failed: git pull -q --rebase origin main
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+
