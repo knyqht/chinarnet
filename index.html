@@ -56,6 +56,11 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .logo{display:flex;align-items:center;gap:10px;padding:6px 12px 26px}
 .logo img{width:34px;height:34px}
 .logo b{font:700 23px 'Space Grotesk',sans-serif;letter-spacing:-.01em}.logo b span{background:linear-gradient(100deg,var(--w1) 0%,var(--w2) 45%,var(--w3) 75%,var(--w4) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* under the name: the season's edition, and live snow or rain drawn around it (Baramulla's reading) */
+.logo{position:relative}.logo .lt{display:flex;flex-direction:column;line-height:1.05;position:relative;z-index:1}
+.logo .ed{font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(225,230,238,.62);margin-top:5px;white-space:nowrap}.logo .ed:empty{display:none}
+.logo canvas.wx{position:absolute;left:-6px;top:-8px;width:calc(100% + 12px);height:calc(100% + 4px);pointer-events:none;z-index:0}
+.topbar .logo canvas.wx{top:-10px;height:calc(100% + 20px)}.topbar .logo .ed{font-size:9px;margin-top:3px}
 .nav-i{display:flex;align-items:center;gap:16px;padding:12px;border-radius:10px;font-size:15.5px;width:100%;text-align:left}
 .nav-i:hover{background:var(--hover)}
 .nav-i[aria-current=page]{font-weight:700}
@@ -63,7 +68,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .side .grow{flex:1}
 .upd{font-size:12.5px;color:var(--soft);padding:8px 12px;display:flex;align-items:center;gap:8px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
-@media(max-width:1260px) and (min-width:768px){.app{grid-template-columns:76px minmax(0,1fr)}.side .lbl,.logo b,.upd span{display:none}.logo{padding:6px 8px 26px}.nav-i{justify-content:center}}
+@media(max-width:1260px) and (min-width:768px){.app{grid-template-columns:76px minmax(0,1fr)}.side .lbl,.logo .lt,.upd span{display:none}.logo{padding:6px 8px 26px}.nav-i{justify-content:center}}
 .topbar,.tabbar{display:none}
 @media(max-width:767px){
  .app{grid-template-columns:1fr}.side{display:none}
@@ -738,7 +743,7 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 <body>
 <div class="app">
   <nav class="side" aria-label="Main">
-    <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg?v=5" alt=""><b>Chinar<span>Net</span></b></a>
+    <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg?v=5" alt=""><span class="lt"><b>Chinar<span>Net</span></b><small class="ed"></small></span></a>
     <div id="sidenav" style="display:grid;gap:2px"></div>
     <div class="grow"></div>
     <div class="upd"><i class="dot" aria-hidden="true"></i><span id="upd1">Loading</span></div>
@@ -747,7 +752,7 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 
   <main>
     <header class="topbar">
-      <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg?v=5" alt=""><b>Chinar<span>Net</span></b></a>
+      <a class="logo" href="#/home" aria-label="ChinarNet home"><img src="icons/logo.svg?v=5" alt=""><span class="lt"><b>Chinar<span>Net</span></b><small class="ed"></small></span></a>
       <button type="button" data-go="reports" aria-label="Official reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></button>
       <button type="button" data-go="saved" aria-label="Saved posts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
       <button type="button" data-refresh aria-label="Refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
@@ -2063,8 +2068,58 @@ function setSeason(s){
   document.querySelectorAll('img[src^="icons/logo"]').forEach(i=>{if(i.getAttribute('src')!==logoSrc())i.src=logoSrc()});
 }
 setSeason(season);
+
+/* ---------- the title: "Winter Edition" under the name, and the weather falling around it ----------
+   Snow or rain is drawn from Baramulla's live reading (Srinagar if Baramulla is missing):
+   light, moderate or heavy snow (codes 71-77, 85-86), drizzle, rain or heavy rain (51-67, 80-82, 95-99). Dry: nothing. */
+function setEdition(){document.querySelectorAll('.logo .ed').forEach(e=>e.textContent=season[0].toUpperCase()+season.slice(1)+' Edition')}
+setEdition();
+const WX_CODES={71:['snow',1],77:['snow',1],85:['snow',1],73:['snow',2],75:['snow',3],86:['snow',3],
+  51:['rain',1],53:['rain',1],55:['rain',1],56:['rain',1],57:['rain',1],61:['rain',2],80:['rain',2],63:['rain',2],81:['rain',2],66:['rain',2],65:['rain',3],82:['rain',3],67:['rain',3],95:['rain',3],96:['rain',3],99:['rain',3]};
+const titleWx={kind:'',lvl:0,raf:0,last:0,still:matchMedia('(prefers-reduced-motion: reduce)').matches};
+function setTitleWx(d){
+  const W=(d&&d.weather)||[],w=W.find(x=>x.place==='Baramulla')||W.find(x=>x.place==='Srinagar');
+  const k=(w&&WX_CODES[+w.code])||['',0];
+  if(k[0]===titleWx.kind&&k[1]===titleWx.lvl)return;
+  titleWx.kind=k[0];titleWx.lvl=k[1];
+  const say=k[0]?`${['','Light','Moderate','Heavy'][k[1]]} ${k[0]==='snow'?'snow':k[1]===1?'drizzle':'rain'} in ${w.place} now`:'';
+  document.querySelectorAll('.logo').forEach(l=>{
+    let c=l.querySelector('canvas.wx');
+    if(!c){c=document.createElement('canvas');c.className='wx';c.setAttribute('aria-hidden','true');l.prepend(c)}
+    c._p=[];c.style.display=k[0]?'':'none';
+    l.setAttribute('aria-label','ChinarNet home'+(say?' · '+say:''));
+  });
+  if(k[0]&&!titleWx.raf)titleWx.raf=requestAnimationFrame(wxFrame);
+}
+function wxFrame(t){
+  titleWx.raf=0;if(!titleWx.kind)return;
+  const dt=Math.min(.05,titleWx.last?(t-titleWx.last)/1000:.016);titleWx.last=t;
+  const snow=titleWx.kind==='snow',L=titleWx.lvl,dpr=Math.min(2,devicePixelRatio||1);
+  document.querySelectorAll('.logo canvas.wx').forEach(c=>{
+    const r=c.getBoundingClientRect();if(!r.width||!r.height)return;
+    const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+    const g=c.getContext('2d'),w=r.width,h=r.height;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    const n=Math.round(w*h/(snow?[0,720,420,250]:[0,650,360,220])[L]),P=c._p||(c._p=[]);
+    while(P.length<n)P.push({x:Math.random()*w,y:Math.random()*h,s:Math.random(),ph:Math.random()*6.3});
+    P.length=n;
+    for(const p of P){
+      if(snow){
+        p.y+=(10+p.s*14+L*4)*dt;p.x+=Math.sin(p.ph+t/1100)*(6+L*3)*dt;
+        if(p.y>h+3){p.y=-3;p.x=Math.random()*w}if(p.x<-3)p.x=w+2;if(p.x>w+3)p.x=-2;
+        g.globalAlpha=.35+p.s*.5;g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,.9+p.s*(1+L*.4),0,6.3);g.fill();
+      }else{
+        const v=150+p.s*90+L*40;p.y+=v*dt;p.x-=v*.18*dt;
+        if(p.y>h+8){p.y=-8;p.x=Math.random()*(w+20)}
+        g.globalAlpha=.22+p.s*.3;g.strokeStyle='#a9c9ff';g.lineWidth=.8+L*.2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+2+L,p.y-(6+L*3));g.stroke();
+      }
+    }
+    g.globalAlpha=1;
+  });
+  if(!titleWx.still)titleWx.raf=requestAnimationFrame(wxFrame);   // reduced motion: one still frame
+}
 function render(d){
-  setSeason(d.season&&d.season.name);
+  setSeason(d.season&&d.season.name);setEdition();
+  try{setTitleWx(d)}catch(e){console.error('title weather',e)}
   d.stories.forEach(s=>s.cat=normCat(s.cat));data=d;attachVideos(d);
   $('upd1').textContent='Updated '+agoLong(d.updated);
   buildStories();renderBrief();renderFeed(true);renderRight();alertDot();route();
