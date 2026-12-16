@@ -2,6 +2,22 @@
 
 Posting is ON.
 
+## 2026-12-16 12:58 · weather reel · published · [open](https://www.instagram.com/reel/DhAESZDBfJ7/)
+
+![](202612161255-weather_reel.jpg)
+
+```
+❄️ Snow falling now in Pulwama, Shopian, Anantnag and more
+
+At 12:30, snow was heavy in Gulmarg and Sonamarg, moderate in Pulwama, Shopian, Anantnag, Gurez and Kargil and light in Srinagar, Budgam and Baramulla. Coldest tonight: Kargil −16°C, Leh −15.9°C, Gurez −11.3°C. Srinagar −5.7°C to 2.1°C, Jammu 8.2°C to 14.5°C. Snow expected: Bandipora 12.3 cm, Sonamarg 11.6 cm, Shopian 9.3 cm, Anantnag 8.3 cm. Mughal Road: latest report says closed or disrupted.
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (15 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-16 12:05 · imd reel · published · [open](https://www.instagram.com/reel/Dg_-UZMsh3J/)
 
 ![](202612161204-imd_reel.jpg)
@@ -459,26 +475,6 @@ Save this for revision 📌 Swipe for details.
 2: Fulvio Spada from Torino,, CC BY-SA 2.0
 3: Pradeepkjoshi, CC BY-SA 4.0
 4: Rajani Gairshail, CC BY-SA 4.0
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-14 18:03 · ca carousel · deleted · [open](https://www.instagram.com/p/Dg7dtNpHOv6/)
-
-![](202612141803-ca_carousel.jpg)
-
-```
-J&K current affairs · 14 December 📚
-
-1. Special DG of BSF inspects busted cross-border tunnel in Samba
-2. IndiGo disruptions ease, 7 flights delayed at Srinagar airport
-3. Cold, Dry Weather to Continue Across Kashmir Till Dec 15; Light Rain, Snow Likely at Many Places on Dec 16”: MeT
-4. 1.16 Lakh Candidates Appear in Jammu Kashmir Police Constable Examination
-5. Ladakh initiates new bypass network linking Srinagar-Leh highway corridor to decongest Kargil town
-
-Save this for revision 📌 Swipe for details.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

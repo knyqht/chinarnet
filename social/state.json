@@ -81,10 +81,10 @@
     "id": "0mt8qRVcUio",
     "url": "https://youtube.com/shorts/0mt8qRVcUio",
     "privacy": "public",
-    "views": 114,
+    "views": 115,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-16T01:07:18.595Z"
+    "metricsAt": "2026-12-16T07:26:10.904Z"
    },
    "deletedSeen": "2026-12-14T17:32:51.241Z"
   },
@@ -124,10 +124,10 @@
     "id": "yoicP21hVHU",
     "url": "https://youtube.com/shorts/yoicP21hVHU",
     "privacy": "public",
-    "views": 95,
+    "views": 96,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-16T01:07:18.595Z"
+    "metricsAt": "2026-12-16T07:26:10.904Z"
    }
   },
   {
@@ -512,6 +512,24 @@
     "url": "https://youtube.com/shorts/zSnsh4i31es",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612161255-weather_reel",
+   "type": "weather_reel",
+   "time": "2026-12-16T07:28:06.395Z",
+   "title": "Snow falling now in Pulwama, Shopian, Anantnag and more",
+   "caption": "❄️ Snow falling now in Pulwama, Shopian, Anantnag and more\n\nAt 12:30, snow was heavy in Gulmarg and Sonamarg, moderate in Pulwama, Shopian, Anantnag, Gurez and Kargil and light in Srinagar, Budgam and Baramulla. Coldest tonight: Kargil −16°C, Leh −15.9°C, Gurez −11.3°C. Srinagar −5.7°C to 2.1°C, Jammu 8.2°C to 14.5°C. Snow expected: Bandipora 12.3 cm, Sonamarg 11.6 cm, Shopian 9.3 cm, Anantnag 8.3 cm. Mughal Road: latest report says closed or disrupted.\n\nLive readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (15 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": true,
+   "followersAtPost": 3,
+   "mediaId": "18113385938262447",
+   "permalink": "https://www.instagram.com/reel/DhAESZDBfJ7/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "12d6RUb0EBs",
+    "url": "https://youtube.com/shorts/12d6RUb0EBs",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -541,7 +559,8 @@
    "briefreel-2026-12-15",
    "imd-2026-12-15",
    "2026-12-16",
-   "imd-2026-12-16"
+   "imd-2026-12-16",
+   "2026-12-16:now"
   ]
  },
  "token": {
