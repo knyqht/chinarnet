@@ -111,7 +111,9 @@ export function highlightIndex(title) {
   return best;
 }
 // Summaries without datelines such as "Srinagar, Dec 13:"
-export const lede = s => { const l = (s.sources || []).map(x => x.lede).find(Boolean); return clean(String(l || '').replace(/\b[A-Z][a-z]+(\s[A-Z][a-z]+)?,\s(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s\d{1,2}\s?[:–—-]\s*/g, '. ').replace(/^\.\s*/, '').replace(/([.!?])\.\s/g, '$1 ')) };
+// a summary naming a different weekday from the story's own day (an outlet's slip, like "on Tuesday" for Wednesday's news) is used only if no other source has one
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const lede = s => { const all = (s.sources || []).map(x => x.lede).filter(Boolean), day = s.first ? WEEKDAYS[new Date(Date.parse(s.first) + 5.5 * 3600e3).getUTCDay()] : ''; const l = all.find(t => !day || !WEEKDAYS.some(w => w !== day && new RegExp('\\b' + w + '\\b').test(t))) || all[0]; return clean(String(l || '').replace(/\b[A-Z][a-z]+(\s[A-Z][a-z]+)?,\s(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s\d{1,2}\s?[:–—-]\s*/g, '. ').replace(/^\.\s*/, '').replace(/([.!?])\.\s/g, '$1 ')) };
 function sourcesLine(s) {
   const names = [...new Set((s.sources || []).map(x => x.name).filter(Boolean))];
   if (!names.length) return '';
@@ -269,7 +271,7 @@ export function typeLimit(type, base, stats) {
 
 /* ---------- the plan for one run (called after every data update) ---------- */
 export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel'];
-export function plan({ data, ca, state, config, now, force }) {
+export function plan({ data, ca, state, config, now, force, storyMatch }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
   const today = istDate(now), h = istHour(now), dow = istDow(now);
@@ -293,7 +295,8 @@ export function plan({ data, ca, state, config, now, force }) {
     weather_reel: () => { const k = wb && wb.now ? today + ':now' : today; return wb && !state.used.weather.includes(k) && { type: 'weather_reel', weather: wb, key: k } },
     imd_reel: () => !state.used.weather.includes('imd-' + today) && { type: 'imd_reel', key: 'imd-' + today },
     agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
-    news_reel: () => { const s = storyCandidates(data, state, now, { minScore: P.minStoryScore ?? 85 })[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
+    // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
+    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: P.minStoryScore ?? 85 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
     idea_card: () => { const i = ideaCandidates(data, state, now)[0]; return i && { type: 'idea_card', idea: i, key: i.link, context: ideaContext(i, data) } },
     ca_carousel: () => dg.length >= 3 && { type: 'ca_carousel', stories: dg },

@@ -410,7 +410,7 @@ async function main() {
       const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
-    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force });
+    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, storyMatch: requested && force === 'news_reel' ? req.story : '' });
     if (requested) items.forEach(i => { i.requested = true });
     if (note) log(note);
     // Instagram and YouTube are separate: a platform that failed gets ONE more try on a later run the same day,
