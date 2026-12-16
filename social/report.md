@@ -16,7 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-16 | 16:34 | exam alert |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhAdCmAoECD/) |
+| 2026-12-16 | 17:04 | exam alert |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhAge-cD_nm/) |
 | 2026-12-16 | 13:39 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAJB-INOFr/) |
 | 2026-12-16 | 12:58 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAESZDBfJ7/) |
 | 2026-12-16 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg_-UZMsh3J/) |
@@ -40,7 +40,7 @@ Not enough posts yet.
 | 2026-12-15 | brief reel | public | 114 | 3 | 0 | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/D6W6mxpo-ow) |
 | 2026-12-15 | news reel | public | 96 | 1 | 0 | [open](https://youtube.com/shorts/yoicP21hVHU) |
-| 2026-12-15 | weather reel | public | 176 | 2 | 1 | [open](https://youtube.com/shorts/dXPHTQyp3Gs) |
+| 2026-12-15 | weather reel | public | 178 | 2 | 1 | [open](https://youtube.com/shorts/dXPHTQyp3Gs) |
 | 2026-12-14 | news reel | public | 115 | 2 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
 
 ## Held back by the checks (not posted)
