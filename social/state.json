@@ -704,6 +704,18 @@
    "story": {
     "id": "18096035774215847"
    }
+  },
+  {
+   "id": "202612162103-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-16T15:40:25.381Z",
+   "title": "Army vehicle falls into gorge in Ramban, six soldiers injured",
+   "caption": "Today in J&K 👇\n\nArmy vehicle falls into gorge in Ramban, six soldiers injured\n\nRAMBAN/JAMMU: At least six Army personnel were injured after their vehicle skidded off the road and plunged into a 70-foot-deep gorge in Jammu and Kashmir’s Ramban district on Wednesday, officials said.\n\nSource: State Times, Greater Kashmir and 1 more. Checked against 3 reports.\n\n🎥 Video: blackmarketmusic on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "held",
+   "requested": false,
+   "held": [
+    "the summary repeats the headline"
+   ]
   }
  ],
  "used": {
@@ -714,7 +726,8 @@
    "https://www.greaterkashmir.com/videos/freezing-cold-tightens-grip-over-jk-srinagar-records-seasons-coldest-night-at-45c-12910001",
    "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUEpObzFhZWNkNjV5T0RXbkY4d2VuNi1CWFVKMDM0ekdTd2tUb0RZVG41UWIyVVhwX0VLeG5zVmJCdkQ4dHdMSWFfSGtPSTZHMng4WFFIRC1IeTc3SVNLMC1ERDdaZnEtd2xNSTI3OThWanl2anJyVXBaVGZjSUZJSjg0cFJPckM1ZlE2dW9mUlNnbDZJ?oc=5",
    "https://kashmirlife.net/lg-manoj-sinha-nominates-five-members-to-jammu-kashmir-legislative-assembly-465423/",
-   "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZEFvSk40bGpBOXV5NmFlUDc2QlBLaXVxRTFXQ0xDaFBrekN0U1R1VjRpaWJ5ZzkwRndyQ2gzN3RlSFRnajlhRWdBaHNSS0owSzZlSk1rWWFydV80cXBmTjY1ZERScUpDMlU2bVFPYWt5TDNYNzc5V0xnN0VUdS1tWXAwT0lTR2FCcklVdXBDTzBxc3lQNnN1ZVk4SUJ2STJ0RGh0NkNINkFoSVdGOXpOTU5GVkxmSTRX?oc=5"
+   "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZEFvSk40bGpBOXV5NmFlUDc2QlBLaXVxRTFXQ0xDaFBrekN0U1R1VjRpaWJ5ZzkwRndyQ2gzN3RlSFRnajlhRWdBaHNSS0owSzZlSk1rWWFydV80cXBmTjY1ZERScUpDMlU2bVFPYWt5TDNYNzc5V0xnN0VUdS1tWXAwT0lTR2FCcklVdXBDTzBxc3lQNnN1ZVk4SUJ2STJ0RGh0NkNINkFoSVdGOXpOTU5GVkxmSTRX?oc=5",
+   "https://statetimes.in/army-vehicle-falls-into-gorge-in-ramban-six-soldiers-injured/"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -765,10 +778,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-16T00:33:20.559Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
   {
    "time": "2026-12-16T01:03:42.481Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
@@ -844,6 +853,10 @@
   {
    "time": "2026-12-16T05:17:02.022Z",
    "msg": "weather_reel held back, not posted: glass card figure does not fit: \"Snow · Bandipora 12.3 cm\""
+  },
+  {
+   "time": "2026-12-16T15:40:25.388Z",
+   "msg": "news_reel held back, not posted: the summary repeats the headline"
   }
  ],
  "live": true,

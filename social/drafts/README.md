@@ -2,6 +2,30 @@
 
 Posting is ON.
 
+## 2026-12-16 21:10 · news reel · held
+
+![](202612162103-news_reel.jpg)
+
+**Held back, not posted:**
+
+- the summary repeats the headline
+
+```
+Today in J&K 👇
+
+Army vehicle falls into gorge in Ramban, six soldiers injured
+
+RAMBAN/JAMMU: At least six Army personnel were injured after their vehicle skidded off the road and plunged into a 70-foot-deep gorge in Jammu and Kashmir’s Ramban district on Wednesday, officials said.
+
+Source: State Times, Greater Kashmir and 1 more. Checked against 3 reports.
+
+🎥 Video: blackmarketmusic on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-16 19:26 · ca carousel · published · [open](https://www.instagram.com/p/DhAwyamFkc8/)
 
 ![](202612161925-ca_carousel.jpg)
@@ -403,24 +427,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 Zero applicants for Rs 1.2 lakh job in Kashmir': Entrepreneur questions unemployment narrative...
 
 Source: Moneycontrol.com.
-
-Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 14:32 · idea card · deleted · [open](https://www.instagram.com/p/Dg9qR_inO2J/)
-
-![](202612151431-idea_card.jpg)
-
-```
-🌍 Education trend from around the world
-
-Voice AI in education needs to move beyond chatbots, focus on authentication and infrastructure: Report
-
-Source: Livemint.
 
 Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇
 
