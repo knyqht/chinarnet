@@ -85,7 +85,19 @@ export const cleanTitle = t => {
   if ((s.match(/["“”]/g) || []).length % 2) s = s.replace(/["“”]/, '');
   return s.replace(/\s+([:;,])/g, '$1').trim();
 };
-export function words(s, n) { const w = clean(s).split(' '); return w.length <= n ? clean(s) : w.slice(0, n).join(' ').replace(/[,;:.\-–]+$/, '') + '…' }
+// Shortens text to about n words, ending at a full sentence when one ends far enough in;
+// only a first sentence that is itself too long is cut mid-way, with "…".
+const ABBR = /\b(?:Dr|No|Nos|Mr|Mrs|Ms|Rs|St|Lt|Col|Gen|Prof|Sh|Smt|Er|vs|Hon|Govt|Dept|Jr|Sr|[A-Z])$/;
+const lastEnd = t => { let end = -1; for (const m of t.matchAll(/[.!?]["”’]?(?=\s|$)/g)) if (!ABBR.test(t.slice(0, m.index))) end = m.index + m[0].length; return end };
+export function words(s, n) {
+  let t = clean(s).replace(/([a-z]{2})\.([A-Z][a-z])/g, '$1. $2');   // "Celsius.As per" -> "Celsius. As per"
+  // a feed's own cut-off preview ("… recording an overall pass…"): keep its complete sentences when there are any
+  if (/(…|\.\.\.)$/.test(t)) { const e = lastEnd(t.replace(/(…|\.\.\.)$/, '')); if (e > 0 && t.slice(0, e).split(' ').length >= 8) t = t.slice(0, e) }
+  const w = t.split(' '); if (w.length <= n) return t;
+  const head = w.slice(0, n).join(' '), end = lastEnd(head);
+  if (end > 0 && head.slice(0, end).split(' ').length >= n * 0.4) return head.slice(0, end);
+  return head.replace(/[,;:.\-–]+$/, '') + '…';
+}
 const wordSet = t => new Set(clean(t).toLowerCase().match(/[a-z0-9]{4,}/g) || []);
 function overlap(a, b) { const A = wordSet(a), B = wordSet(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.min(A.size, B.size) }
 export function findPlace(text, fallback = true) {
@@ -439,7 +451,7 @@ export function caption(item, config) {
   if (item.type === 'news_reel') {
     const s = item.story, n = (s.sources || []).length, l = summary(s);
     const hook = s.sensitive ? pickOne(['⚠️ Developing in J&K', 'Breaking from J&K']) : pickOne(['Today in J&K 👇', 'J&K news you should know 👇', 'Note this one for your exam prep 📝']);
-    c = `${hook}\n\n${cleanTitle(s.title)}\n\n${l ? words(l, 45) + '\n\n' : ''}Source: ${sourcesLine(s)}.${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
+    c = `${hook}\n\n${cleanTitle(s.title)}\n\n${l ? words(l, 90) + '\n\n' : ''}Source: ${sourcesLine(s)}.${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
   } else if (item.type === 'imd_reel') {
     const m = item.imd || {}, deg = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '°C';
     const lows = (m.stations || []).slice(0, 8).map(s => `${s.name} ${deg(s.min)}${s.minD != null ? ` (${s.minD > 0 ? '+' : s.minD < 0 ? '−' : '±'}${Math.abs(s.minD).toFixed(1)} vs normal)` : ''}`).join('\n');
@@ -455,7 +467,7 @@ export function caption(item, config) {
   } else if (item.type === 'roads_card') {
     c = `🚗 J&K highway status · ${niceDate(item.date)}\n\n${item.roads.map(r => `• ${r.left}: ${r.status.toLowerCase()} (${r.note})`).join('\n')}\n\nThis is from the latest news reports, not live traffic. Always check with the J&K Traffic Police before you travel.\n\n${bio}`;
   } else if (item.type === 'startup_card') {
-    c = `🚀 Startups & jobs in J&K · ${niceDate(item.date)}\n\n${item.stories.map(s => `• ${cleanTitle(s.title)}${words(summary(s), 30) && summary(s) !== s.title ? '\n  ' + words(summary(s), 30) : ''}\n  (${(s.sources || []).map(x => x.name).slice(0, 2).join(', ') || 'official release'})`).join('\n\n')}\n\nThinking of starting something of your own?\n\n${bio}`;
+    c = `🚀 Startups & jobs in J&K · ${niceDate(item.date)}\n\n${item.stories.map(s => `• ${cleanTitle(s.title)}${words(summary(s), 60) && summary(s) !== s.title ? '\n  ' + words(summary(s), 60) : ''}\n  (${(s.sources || []).map(x => x.name).slice(0, 2).join(', ') || 'official release'})`).join('\n\n')}\n\nThinking of starting something of your own?\n\n${bio}`;
   } else if (item.type === 'tomorrow_card') {
     const f = item.fc;
     c = `🌙 Tomorrow's weather in J&K · ${niceDate(f.date)}\n\n${f.rows.map(r => `${r.left}: ${r.right}, ${r.mid.toLowerCase()}`).join('\n')}\n\nLowest / highest temperature. Forecast: Open-Meteo.\n\n${bio}`;
