@@ -1,6 +1,6 @@
 # Latest Instagram posts and drafts
 
-Posting is OFF: nothing is posted. The full images and videos are in the "instagram-drafts" download on each run of the "Instagram posts" workflow (Actions tab).
+Posting is ON.
 
 ## 2026-12-16 09:49 · exam alert · draft
 
