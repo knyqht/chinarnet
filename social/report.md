@@ -2,7 +2,7 @@
 
 Updated 2026-12-16. Made automatically by scripts/social.mjs.
 
-**Posting:** ON
+**Posting:** OFF (drafts only)
 **Followers:** 3 (+1 in 7 days)
 **Instagram key valid until:** never
 
@@ -44,6 +44,7 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-16 09:49 · exam alert
 - 2026-12-14 16:03 · idea card: GEM Women's Report Reveals Entrepreneurs' Untapped Potential
 - 2026-12-14 14:03 · exam alert
 
