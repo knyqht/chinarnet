@@ -66,6 +66,36 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
 
+## 2026-12-15 17:30 · agromet reel · failed
+
+```
+🌾 Farm advisory for J&K · 16–20 Dec
+
+What this week's weather means for your fields, orchards and animals, from the latest agromet bulletin of IMD and SKUAST.
+
+🌦️ Weather: light rain or snow is likely on 17 and 20 Dec in Kashmir and the hills (Kupwara also on the 19th). Jammu, Samba and Kathua stay dry. Nights fall below freezing in Srinagar, Anantnag and Kupwara (down to −3°C). No weather warnings.
+
+🍎 Kashmir orchards: prune dry, diseased, broken and crossing branches; paste every cut wider than 1–2 cm (Bordeaux paint or Chaubattia paste); don't prune in freezing cold; clear away pruned wood and mummified fruit.
+
+🌱 Field crops: mulch sarson and peas against frost, keep drainage channels clear, no irrigation at night, and stay out of fields in early-morning frost.
+
+🌾 Jammu plains: top-dress urea on wheat at the CRI stage, harvest toria when 75–80% of pods turn brown, earth up potatoes.
+
+⛰️ Hills: postpone hoeing on rain days; 1.5 kg extra concentrate for cows after the 7th month of pregnancy.
+
+🏔️ Ladakh: harvest greenhouse greens between 11 am and 2 pm; no watering 24–48 hours before harvest.
+
+🐄 Animals: lukewarm water; no whole apples, radish or turnips. Lumpy skin disease (fever up to 41°C, skin nodules): isolate the animal and disinfect the shed.
+
+🐟 Fish ponds: cut feed by 30–40%, keep dissolved oxygen above 6 mg/L and pH between 6.5 and 8.5.
+
+Source: India Meteorological Department (Meteorological Centre Srinagar) with SKUAST-Kashmir and SKUAST-Jammu, Agromet Advisory Bulletin No. 100, 15 December. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-15 17:08 · news reel · published · [open](https://www.instagram.com/reel/Dg98Jv2TyAX/)
 
 ![](202612151703-news_reel.jpg)
@@ -437,24 +467,6 @@ A biting cold wave tightened its grip across Kashmir and Ladakh, with temperatur
 Source: Rising Kashmir, The Tribune and 2 more. Checked against 4 reports.
 
 📷 Photo: Original: Ganesh Mohan T Derivative work…, CC BY 4.0, via Wikimedia Commons
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-14 16:03 · idea card · draft
-
-![](202612141602-idea_card.jpg)
-
-```
-🌍 Startup idea from around the world
-
-GEM Women's Report Reveals Entrepreneurs' Untapped Potential
-
-Source: Babson College.
-
-Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
