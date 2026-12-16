@@ -135,8 +135,11 @@ function statCard(x,y,w,h,col,icon,label,value,a=1){
   g.save();g.globalAlpha*=a;
   g.fillStyle=col;g.beginPath();g.arc(x+44,y+46,17,0,7);g.fill();
   g.fillStyle='#0b0c0e';g.font='700 20px Poppins';g.textAlign='center';g.textBaseline='middle';g.fillText(icon,x+44,y+47);
-  g.textAlign='left';g.textBaseline='alphabetic';g.font='400 27px Poppins';g.fillStyle='#d9dde2';g.fillText(label,x+28,y+h-30);
-  const room=Math.min(w*.5,w-58-g.measureText(label).width-24);   // the figure never runs into the label
+  g.textAlign='left';g.textBaseline='alphabetic';
+  // a long label (e.g. "Snow · Bandipora") is set smaller so the figure still fits beside it
+  let lf=27;const roomAt=()=>{g.font=`400 ${lf}px Poppins`;return Math.min(w*.5,w-58-g.measureText(label).width-24)};
+  g.font='200 40px Outfit';const least=g.measureText(value).width;while(roomAt()<least&&lf>19)lf-=2;
+  const room=roomAt();g.fillStyle='#d9dde2';g.fillText(label,x+28,y+h-30);   // the figure never runs into the label
   let fs=84;g.font=`200 ${fs}px Outfit`;while(g.measureText(value).width>room&&fs>40){fs-=4;g.font=`200 ${fs}px Outfit`}
   if(g.measureText(value).width>room)R.issue(`glass card figure does not fit: "${label} ${value}"`);
   g.fillStyle='#fff';g.textAlign='right';g.fillText(value,x+w-30,y+h-26);g.textAlign='left';g.restore();
