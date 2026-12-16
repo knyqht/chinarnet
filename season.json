@@ -1,4 +1,4 @@
 {
   "note": "The season sets ChinarNet's colours (website, reels and posts). Normally the weather in Srinagar decides it (see build.ps1, step 9f). To set one by hand, put autumn, winter, spring or summer in force; leave it empty to let the weather decide again.",
-  "force": ""
+  "force": "winter"
 }
