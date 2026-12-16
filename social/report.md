@@ -33,10 +33,10 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-16 | idea reel | public | 2 | 1 | 0 | [open](https://youtube.com/shorts/PmfqLERxP8M) |
+| 2026-12-16 | idea reel | public | 5 | 1 | 0 | [open](https://youtube.com/shorts/PmfqLERxP8M) |
 | 2026-12-16 | news reel | public | 140 | 2 | 0 | [open](https://youtube.com/shorts/ghAlHJmVc8c) |
 | 2026-12-16 | weather reel | public | 17 | 1 | 0 | [open](https://youtube.com/shorts/12d6RUb0EBs) |
-| 2026-12-16 | imd reel | public | 91 | 1 | 0 | [open](https://youtube.com/shorts/zSnsh4i31es) |
+| 2026-12-16 | imd reel | public | 86 | 1 | 0 | [open](https://youtube.com/shorts/zSnsh4i31es) |
 | 2026-12-15 | agromet reel | public | 4 | 3 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
 | 2026-12-15 | brief reel | public | 114 | 3 | 0 | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
