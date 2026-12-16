@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-16 13:39 · news reel · published · [open](https://www.instagram.com/reel/DhAJB-INOFr/)
+
+![](202612161333-news_reel.jpg)
+
+```
+Today in J&K 👇
+
+Srinagar areas receive season’s first snowfall, Dachigam-Harwan receive light snow
+
+Winter finally made its presence felt in the summer capital as several areas on the outskirts of Srinagar witnessed the season’s first snowfall today. Reports said that light snowfall was reported around 9:30 AM from Dachigam, Harwan and Shalimar, marking the first snowfall of the…
+
+Source: Kashmir Vision, Free Press Kashmir and 2 more. Checked against 4 reports.
+
+🎥 Video: ChinarNet
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-16 12:58 · weather reel · published · [open](https://www.instagram.com/reel/DhAESZDBfJ7/)
 
 ![](202612161255-weather_reel.jpg)
@@ -450,31 +470,6 @@ Today in J&K 👇
 PM Modi gifts award-winning Indian cheeses, Kashmiri walnut panel to Swiss President
 
 Source: DD News. Official.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-14 18:48 · ca carousel · published · [open](https://www.instagram.com/p/Dg7i3kQDfos/)
-
-![](202612141847-ca_carousel.jpg)
-
-```
-J&K current affairs · 14 December 📚
-
-1. IndiGo disruptions ease, 7 flights delayed at Srinagar airport
-2. J&K: Apni Partys Altaf Bukhari Says He Will Contest Srinagar LS Bypoll
-3. Ladakh initiates new bypass network linking Srinagar-Leh highway corridor to decongest Kargil town
-4. Jammu and Kashmir DGP reviews security and contingency plans for Udhampur-Srinagar-Baramulla Rail Link
-5. Special DG of BSF inspects busted cross-border tunnel in Samba
-
-Save this for revision 📌 Swipe for details.
-
-📷 Photos via Wikimedia Commons (slide: author, licence)
-2: Fulvio Spada from Torino,, CC BY-SA 2.0
-3: Pradeepkjoshi, CC BY-SA 4.0
-4: Rajani Gairshail, CC BY-SA 4.0
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

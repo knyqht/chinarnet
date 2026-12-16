@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | 13:39 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAJB-INOFr/) |
 | 2026-12-16 | 12:58 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAESZDBfJ7/) |
 | 2026-12-16 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg_-UZMsh3J/) |
 | 2026-12-15 | 19:38 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg-NYhFjbHt/) |
@@ -32,6 +33,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-16 | news reel | public |  |  |  | [open](https://youtube.com/shorts/ghAlHJmVc8c) |
 | 2026-12-16 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/12d6RUb0EBs) |
 | 2026-12-16 | imd reel | public |  |  |  | [open](https://youtube.com/shorts/zSnsh4i31es) |
 | 2026-12-15 | agromet reel | public | 3 | 2 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
