@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-16 15:04 · idea card · published · [open](https://www.instagram.com/p/DhASxeUnV1c/)
+
+![](202612161503-idea_card.jpg)
+
+```
+🌍 Startup idea from around the world
+
+Inside TBX’s Push To Turn Banking Connections Into More Business
+
+📰 What's the story: An NBFC customer of corporate banking infrastructure startup TBX previously employed around 40-48 people to compile cash reports across…
+
+💡 Why it matters: Small, low-cost business models like this can be tried in J&K's towns and villages.
+
+Source: Inc42.
+
+Could this work in J&K?
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-16 13:39 · news reel · published · [open](https://www.instagram.com/reel/DhAJB-INOFr/)
 
 ![](202612161333-news_reel.jpg)
@@ -198,7 +220,7 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
 
-## 2026-12-15 15:34 · idea card · published · [open](https://www.instagram.com/p/Dg9xXRzDth-/)
+## 2026-12-15 15:34 · idea card · deleted · [open](https://www.instagram.com/p/Dg9xXRzDth-/)
 
 ![](202612151533-idea_card.jpg)
 
@@ -454,22 +476,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 Coldest tonight: Gurez −23.2°C, Kargil −23.1°C, Sonamarg −21.2°C. Srinagar −8.8°C to 4.9°C, Jammu 4.4°C to 15.5°C. Snow expected: Sonamarg 9.7 cm, Kupwara 6.7 cm, Shopian 6.6 cm, Gulmarg 5.9 cm.
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (14 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-14 21:27 · news reel · deleted · [open](https://www.instagram.com/reel/Dg71BChtypU/)
-
-![](202612142126-news_reel.jpg)
-
-```
-Today in J&K 👇
-
-PM Modi gifts award-winning Indian cheeses, Kashmiri walnut panel to Swiss President
-
-Source: DD News. Official.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
