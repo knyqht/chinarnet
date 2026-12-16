@@ -85,7 +85,7 @@
     "views": 115,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-16T07:26:10.904Z"
+    "metricsAt": "2026-12-16T13:34:03.350Z"
    },
    "deletedSeen": "2026-12-14T17:32:51.241Z"
   },
@@ -128,7 +128,7 @@
     "views": 96,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-16T07:26:10.904Z"
+    "metricsAt": "2026-12-16T13:34:03.350Z"
    }
   },
   {
@@ -667,6 +667,22 @@
     "url": "https://youtube.com/shorts/PmfqLERxP8M",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612161903-exam_alert",
+   "type": "exam_alert",
+   "time": "2026-12-16T13:34:46.278Z",
+   "title": "",
+   "caption": "📢 JKSSB · New jobs\n\nVeterinary Pharmacist, Item No. 145 (District Cadre, Baramulla), Item No. 146 (District Cadre, Budgam), and Item No. 151 (Division… (Advertisement No. 4 of 2022)\n\nDated 16 December. Read the full notice for posts, eligibility, fee and how to apply on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 4,
+   "mediaId": "18194258182413868",
+   "permalink": "https://www.instagram.com/p/DhAuP8EDTqY/",
+   "mediaType": "IMAGE",
+   "story": {
+    "id": "18151730707600588"
+   }
   }
  ],
  "used": {
@@ -685,7 +701,8 @@
    "https://jkssb.nic.in/Pdf/Final_ASO_CrimeScene_16122026.pdf",
    "https://jkssb.nic.in/Pdf/DV_Health_07OF2025_16122026.pdf",
    "https://jkssb.nic.in/Pdf/Supplementary_Junior_Assistant_16122026.pdf",
-   "https://jkssb.nic.in/Pdf/Final_ASO_Chem_Toxicology_16122026.pdf"
+   "https://jkssb.nic.in/Pdf/Final_ASO_Chem_Toxicology_16122026.pdf",
+   "https://jkssb.nic.in/Pdf/Waiting Veterinary_16122026.pdf"
   ],
   "ideas": [
    "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yWGN6bWdCUTROU3lmcTVwU3RsbHY0UktXOVBvSXpYZUEwZTBpRFkyZHIySmY3QVE0TjhTN2k3T1djT0Z2WHBHOTJyVTNESnhsLWk5Nzk4NDhhbWVYWEh5VlVYcWZZYXczUzY0?oc=5",
