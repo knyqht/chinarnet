@@ -178,7 +178,7 @@
     "views": 113,
     "likes": 3,
     "comments": 0,
-    "metricsAt": "2026-12-15T20:33:40.673Z"
+    "metricsAt": "2026-12-16T02:33:48.321Z"
    }
   },
   {
@@ -428,6 +428,15 @@
    "caption": "🚨 JKSSB · Admit card\n\nIssuance of Admit Cards to the candidates for Written Examination for the post of Constable (Armed/IRP/SDRF), Home Department scheduled to be held on 20.12.2026\n\nDated 15 December. Official notice on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
    "status": "failed",
    "requested": false
+  },
+  {
+   "id": "202612160803-exam_alert",
+   "type": "exam_alert",
+   "time": "2026-12-16T02:34:12.455Z",
+   "title": "",
+   "caption": "🚨 JKSSB · Admit card\n\nIssuance of Admit Cards to the candidates for Written Examination for the post of Constable (Armed/IRP/SDRF), Home Department scheduled to be held on 20.12.2026\n\nDated 15 December. Official notice on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "failed",
+   "requested": false
   }
  ],
  "used": {
@@ -472,14 +481,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-15T20:33:40.484Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
-  {
-   "time": "2026-12-15T20:47:51.060Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
   {
    "time": "2026-12-15T21:03:22.939Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
@@ -550,6 +551,14 @@
   },
   {
    "time": "2026-12-16T02:23:59.279Z",
+   "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-16T02:33:47.852Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-16T02:34:12.650Z",
    "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
   }
  ],
