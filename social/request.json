@@ -1,7 +1,5 @@
 {
- "note": "Posts the owner asked for on this date (India time). The robot makes one per run, each once, then this file can stay as it is. \"retry\": false with \"since\": a post that fails after that time is not tried again.",
- "date": "2026-12-15",
- "types": ["agromet_reel"],
- "retry": false,
- "since": "2026-12-15T13:50:00Z"
+ "note": "Posts the owner asked for on this date (India time). The robot makes one per run, each once, then this file can stay as it is.",
+ "date": "2026-12-16",
+ "types": ["weather_reel"]
 }

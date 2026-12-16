@@ -209,19 +209,32 @@ export function weatherBrief(data) {
   const snow = W.map(w => ({ w, cm: (w.days[0].snow || 0) + ((w.days[1] && w.days[1].snow) || 0) })).filter(x => x.cm >= 0.5).sort((a, b) => b.cm - a.cm);
   const cold = W.slice().sort((a, b) => a.days[0].min - b.days[0].min);
   const sx = W.find(w => w.place === 'Srinagar') || W[0], jm = W.find(w => w.place === 'Jammu');
+  // snow falling right now, from the live readings (weather codes 71-77 and 85-86); the plains of the valley lead the title
+  const KIND = { 71: 'light', 73: 'moderate', 75: 'heavy', 77: 'light', 85: 'light', 86: 'heavy' }, RANK = { heavy: 3, moderate: 2, light: 1 };
+  const snowNow = W.filter(w => KIND[w.code]).map(w => ({ w, k: KIND[w.code] })).sort((a, b) => RANK[b.k] - RANK[a.k]);
+  const plains = snowNow.filter(x => x.w.group === 'Kashmir');
   let title, intro;
-  if (snow.length) { title = `Snow likely in ${listNames(snow.slice(0, 3).map(x => x.w.place))} in the next 48 hours`; intro = 'SNOW' }
+  if (snowNow.length) {
+    const lead = (plains.length ? plains : snowNow).map(x => x.w.place);
+    title = `Snow falling now in ${lead.length > 3 ? lead.slice(0, 3).join(', ') + ' and more' : listNames(lead)}`; intro = 'SNOW';
+  }
+  else if (snow.length) { title = `Snow likely in ${listNames(snow.slice(0, 3).map(x => x.w.place))} in the next 48 hours`; intro = 'SNOW' }
   else if (cold[0].days[0].min <= -5) { title = `${cold[0].place} freezes at ${fmtT(cold[0].days[0].min)} as cold grips J&K`; intro = 'COLD' }
   else { title = `Dry weather across J&K; Srinagar ${fmtT(sx.days[0].max)} by day`; intro = 'WEATHER' }
   const parts = [`Coldest tonight: ${cold.slice(0, 3).map(w => `${w.place} ${fmtT(w.days[0].min)}`).join(', ')}.`,
     `Srinagar ${fmtT(sx.days[0].min)} to ${fmtT(sx.days[0].max)}${jm ? `, Jammu ${fmtT(jm.days[0].min)} to ${fmtT(jm.days[0].max)}` : ''}.`];
+  if (snowNow.length) {
+    const at = data.updated ? `At ${new Date(Date.parse(data.updated) + 5.5 * 3600e3).toISOString().slice(11, 16)}, snow` : 'Snow';
+    const by = ['heavy', 'moderate', 'light'].map(k => [k, snowNow.filter(x => x.k === k).map(x => x.w.place)]).filter(([, a]) => a.length);
+    parts.unshift(`${at} was ${listNames(by.map(([k, a]) => `${k} in ${listNames(a)}`))}.`);
+  }
   if (snow.length) parts.push(`Snow expected: ${snow.slice(0, 4).map(x => `${x.w.place} ${Math.round(x.cm * 10) / 10} cm`).join(', ')}.`);
   const road = (data.alerts || []).find(a => /road|highway|zojila|mughal/i.test(a.text));
   if (road) parts.push(words(road.text.replace(/Check with traffic police before travel\.?/i, ''), 14));
   const pins = W.filter(w => ['Srinagar', 'Gulmarg', 'Sonamarg', 'Pahalgam', 'Gurez', 'Kupwara', 'Qazigund', 'Banihal', 'Jammu', 'Kargil', 'Leh', 'Kishtwar', 'Bandipora', 'Anantnag', 'Baramulla'].includes(w.place))
     .map(w => ({ name: w.place, lon: w.lon, lat: w.lat, min: w.days[0].min, max: w.days[0].max, snow: Math.round(((w.days[0].snow || 0) + ((w.days[1] && w.days[1].snow) || 0)) * 10) / 10 }))
     .sort((a, b) => (b.name === 'Srinagar') - (a.name === 'Srinagar') || ((b.snow >= .5 ? b.snow : 0) - (a.snow >= .5 ? a.snow : 0)) || (a.min - b.min));
-  return { title, intro, body: parts.join(' '), pins, snowDate: (data.layers || {}).snow || null, key: istDate(Date.now()) + ':' + hashStr(title) };
+  return { title, intro, now: snowNow.length > 0, body: parts.join(' '), pins, snowDate: (data.layers || {}).snow || null, key: istDate(Date.now()) + ':' + hashStr(title) };
 }
 function listNames(a) { return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] }
 
@@ -276,7 +289,8 @@ export function plan({ data, ca, state, config, now, force }) {
   const wb = weatherBrief(data), dg = digestStories(data, now), wk = weekItems(ca, now);
   // what each kind of post would be right now (null when there is nothing good enough)
   const build = {
-    weather_reel: () => wb && !state.used.weather.includes(today) && { type: 'weather_reel', weather: wb, key: today },
+    // snow falling now makes a reel of its own, apart from the morning forecast reel
+    weather_reel: () => { const k = wb && wb.now ? today + ':now' : today; return wb && !state.used.weather.includes(k) && { type: 'weather_reel', weather: wb, key: k } },
     imd_reel: () => !state.used.weather.includes('imd-' + today) && { type: 'imd_reel', key: 'imd-' + today },
     agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
     news_reel: () => { const s = storyCandidates(data, state, now, { minScore: P.minStoryScore ?? 85 })[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
@@ -376,8 +390,8 @@ export function spec(item) {
     const w = item.weather;
     return {
       kind: 'reel', place: PLACES[0], scale: 2.1, weather: w, snowImage: item.snowImage || null, intro: w.intro, tag: `J&K WEATHER · ${shortDay(item.date).toUpperCase()}`,
-      title: w.title, hi: highlightIndex(w.title), label: 'WHAT TO EXPECT: ', body: words(w.body, 42),
-      foot: `FORECAST: OPEN-METEO${w.snowDate ? ' · SNOW COVER: NASA ' + shortDay(w.snowDate).toUpperCase() : ''}`, outro: 'ChinarNet', sound: 'weather'
+      title: w.title, hi: highlightIndex(w.title), label: w.now ? 'RIGHT NOW: ' : 'WHAT TO EXPECT: ', body: words(w.body, 42),
+      foot: `${w.now ? 'LIVE READINGS & FORECAST' : 'FORECAST'}: OPEN-METEO${w.snowDate ? ' · SNOW COVER: NASA ' + shortDay(w.snowDate).toUpperCase() : ''}`, outro: 'ChinarNet', sound: 'weather'
     };
   }
   if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
@@ -447,7 +461,7 @@ export function caption(item, config) {
     c = `🌾 Farm advisory for J&K · ${day(A.from)}–${shortDay(A.to)}\n\nWhat this week's weather means for your fields, orchards and animals, from the latest agromet bulletin of IMD and SKUAST.\n\n${(A.caption || []).join('\n\n')}\n\nSource: ${A.source}, Agromet Advisory Bulletin No. ${A.no}, ${niceDate(A.issued)}. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.\n\n${bio}`;
   } else if (item.type === 'weather_reel') {
     const w = item.weather;
-    c =`${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : '🌤️'} ${w.title}\n\n${w.body}\n\nForecast: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
+    c =`${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : '🌤️'} ${w.title}\n\n${w.body}\n\n${w.now ? 'Live readings and forecast' : 'Forecast'}: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
   } else if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
     const weekly = item.type === 'weekly_roundup';
     const list = weekly ? item.week.map(x => cleanTitle(x.t)) : item.stories.map(s => cleanTitle(s.title));
