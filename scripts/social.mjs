@@ -24,7 +24,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const cfg = readJSON('social/config.json', {});
 const state = readJSON('social/state.json', {});
 state.posts ??= []; state.used ??= {}; for (const k of ['stories', 'exams', 'ideas', 'weather']) state.used[k] ??= [];
-state.token ??= {}; state.followers ??= []; state.errors ??= [];
+state.token ??= {}; state.followers ??= []; state.errors ??= []; state.retry ??= [];
 let TOKEN = process.env.IG_ACCESS_TOKEN || '';
 const LIVE = cfg.enabled === true && !!TOKEN;
 // Two kinds of key work: an Instagram-login key (starts "IG", lasts 60 days, renewed here) goes to graph.instagram.com;
@@ -405,16 +405,27 @@ async function main() {
     const req = readJSON('social/request.json', {});
     if (!force && req.date === L.istDate(now) && Array.isArray(req.types) && L.istHour(now) < 22) {
       // a type listed twice is made twice: count what was already made for the request today
-      // "retry": false in the file: a requested post that failed is not tried again (one try only)
-      const made = {}; state.posts.filter(p => L.istDate(p.time) === req.date && ((p.requested && p.status !== 'failed') || (req.retry === false && p.status === 'failed' && Date.parse(p.time) >= Date.parse(req.since || 0)))).forEach(p => { made[p.type] = (made[p.type] || 0) + 1 });   // a failed one is tried again
+      // (made once, failed or not: a platform that failed gets its own single retry, below)
+      const made = {}; state.posts.filter(p => L.istDate(p.time) === req.date && p.requested).forEach(p => { made[p.type] = (made[p.type] || 0) + 1 });
       const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
     const { items, note } = L.plan({ data, ca, state, config: cfg, now, force });
     if (requested) items.forEach(i => { i.requested = true });
     if (note) log(note);
+    // Instagram and YouTube are separate: a platform that failed gets ONE more try on a later run the same day,
+    // for that platform only; it never holds up new posts or the other platform. Expired retries are dropped.
+    const h = L.istHour(now);
+    state.retry = state.retry.filter(r => L.istDate(Date.parse(r.at)) === L.istDate(now) && h >= 7 && h < 23
+      && (r.platform === 'instagram' ? LIVE : YT_ON) && state.posts.some(p => p.id === r.id));
+    const due = state.retry.find(r => now >= Date.parse(r.after));
+    if (due) {
+      state.retry = state.retry.filter(r => r !== due);
+      items.unshift(Object.assign(JSON.parse(JSON.stringify(due.item)), { retryOf: due.id, only: due.platform }));
+      log(`Second try on ${due.platform}:`, due.item.type);
+    }
     const stamp = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 16).replace(/[-:T]/g, '');
-    items.forEach(it => { it.id = `${stamp}-${it.type}` });
+    items.forEach(it => { it.id = `${stamp}-${it.type}${it.retryOf ? '-retry' : ''}` });
     fs.writeFileSync(PLAN, JSON.stringify(items));
     if (items.length) log('Planned:', items.map(i => i.type).join(', '));
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `make=${items.length ? 1 : 0}\n`);
@@ -422,12 +433,17 @@ async function main() {
   }
   const items = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
   for (const it of items) {
+    const orig = JSON.stringify(it);   // the plan as it was, kept for a retry
+    // a retry redoes one platform for a post already made (its record is updated, not added again)
+    const retryRec = it.retryOf ? state.posts.find(p => p.id === it.retryOf) : null;
+    if (it.retryOf && !retryRec) continue;
+    const doIG = !it.only || it.only === 'instagram', doYT = !it.only || it.only === 'youtube';
     if (it.type === 'imd_reel') {
       it.imd = await imdData();
       // not out yet (IMD is late) or not readable: try again on a later run, and give up after 3:30 pm
       if (it.imd.problem && !/read wrongly/.test(it.imd.problem)) {
         log('IMD reel skipped:', it.imd.problem);
-        if (L.istHour(now) >= 14) { L.markUsed(state, it); problem('IMD reel skipped today: ' + it.imd.problem) }
+        if (!it.retryOf && L.istHour(now) >= 14) { L.markUsed(state, it); problem('IMD reel skipped today: ' + it.imd.problem) }
         continue;
       }
       it.title = it.imd.title || 'IMD weather data';
@@ -445,37 +461,61 @@ async function main() {
     await addPictures(it);
     it.caption = L.caption(it, cfg);
     await render(it);
-    const rec = { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft', requested: !!it.requested };
+    const rec = retryRec || { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft', requested: !!it.requested };
     // preview and caption kept in the repository (social/drafts); full files in the run's download
     const dd = path.join(ROOT, 'social/drafts'); fs.mkdirSync(dd, { recursive: true });
-    fs.writeFileSync(path.join(dd, it.id + '.jpg'), it.thumb);
+    if (!retryRec) fs.writeFileSync(path.join(dd, it.id + '.jpg'), it.thumb);
     // checks before posting: anything wrong holds the post (kept as a draft with the reasons), nothing goes out
-    const issues = [...new Set([...(it.problems || []), ...L.check(it, it.caption, state, now)])];
+    // (a retry is checked without its own earlier record, which would look like a repeat of itself)
+    const others = retryRec ? { ...state, posts: state.posts.filter(p => p !== retryRec) } : state;
+    const issues = [...new Set([...(it.problems || []), ...L.check(it, it.caption, others, now)])];
+    const retryLater = platform => state.retry.push({ platform, id: rec.id, item: JSON.parse(orig), at: new Date().toISOString(), after: new Date(Date.now() + 25 * 60e3).toISOString() });
+    const lines = [];   // one line per platform for the phone
+    let ok = 0, bad = 0;
     if (issues.length) {
+      if (retryRec) { problem(`${it.type} second try on ${it.only} stopped by the checks: ${issues.join('; ')}`); continue }
       rec.status = 'held'; rec.held = issues;
       problem(`${it.type} held back, not posted: ${issues.join('; ')}`);
-    } else if (LIVE) {
-      try {
-        const acc = await igAccount(); rec.followersAtPost = acc.followers || 0;
-        const res = it.type.endsWith('_reel') ? await postReel(acc, it.files[0], it.caption) : await postImages(acc, await hostImages(it), it.caption);
-        Object.assign(rec, res, { status: 'published' }); log('posted', it.type, res.permalink);
-      } catch (e) { rec.status = 'failed'; problem(`${it.type}: ${e.message}`) }
+    } else {
+      // Instagram, on its own: a failure here changes nothing for YouTube
+      if (doIG && LIVE) {
+        try {
+          const acc = await igAccount(); rec.followersAtPost = acc.followers || 0;
+          const res = it.type.endsWith('_reel') ? await postReel(acc, it.files[0], it.caption) : await postImages(acc, await hostImages(it), it.caption);
+          Object.assign(rec, res, { status: 'published' }); delete rec.igError; ok++;
+          log('posted', it.type, res.permalink); lines.push('Instagram: posted');
+        } catch (e) {
+          rec.status = 'failed'; rec.igError = e.message.slice(0, 200); rec.igTries = (rec.igTries || 0) + 1; bad++;
+          problem(`instagram ${it.type}: ${e.message}`);
+          if (rec.igTries < 2) retryLater('instagram');
+          lines.push(`Instagram: failed (${rec.igError}). ${rec.igTries < 2 ? 'One more try on a later run.' : 'Given up for this post.'}`);
+        }
+      } else if (doIG && !retryRec) lines.push('Instagram: paused, kept as a draft');
+      // YouTube, on its own: a failure here changes nothing for Instagram
+      if (doYT && YT_ON && it.type.endsWith('_reel')) {
+        if (state.posts.some(p => p !== rec && p.type === it.type && p.title === rec.title && p.youtube && p.youtube.id)) { log('YouTube: this reel is already on YouTube, skipped'); lines.push('YouTube: already uploaded, skipped') }
+        else if (ytUploadsToday() >= (YTC.maxPerDay || 5)) { log('YouTube: daily limit reached, skipped'); lines.push('YouTube: daily limit reached, skipped') }
+        else try {
+          rec.youtube = await postShort(it, it.files[0]); ok++;
+          log('YouTube', rec.youtube.privacy, rec.youtube.url); lines.push(`YouTube Short (${rec.youtube.privacy}): ${rec.youtube.url}`);
+        } catch (e) {
+          const tries = ((rec.youtube && rec.youtube.tries) || 0) + 1; bad++;
+          rec.youtube = { status: 'failed', error: e.message.slice(0, 200), tries };
+          problem(`youtube ${it.type}: ${e.message}`);
+          if (tries < 2) retryLater('youtube');
+          lines.push(`YouTube: failed (${rec.youtube.error}). ${tries < 2 ? 'One more try on a later run.' : 'Given up for this post.'}`);
+        }
+      }
     }
-    // the same reel as a YouTube Short (a YouTube failure never stops the Instagram post)
-    if (YT_ON && it.type.endsWith('_reel') && rec.status !== 'held') {
-      if (state.posts.some(p => p.type === it.type && p.title === rec.title && p.youtube && p.youtube.id)) log('YouTube: this reel is already on YouTube, skipped');
-      else if (ytUploadsToday() >= (YTC.maxPerDay || 5)) log('YouTube: daily limit reached, skipped');
-      else try { rec.youtube = await postShort(it, it.files[0]); log('YouTube', rec.youtube.privacy, rec.youtube.url) } catch (e) { problem(`youtube ${it.type}: ${e.message}`) }
-    }
-    if (rec.status !== 'failed') L.markUsed(state, it);
-    state.posts.push(rec);
+    // a new post is always marked as made, so a failure never holds up the next one
+    if (!retryRec) { L.markUsed(state, it); state.posts.push(rec) }
     // tell the phone what happened
     const what = L.cleanTitle(rec.title || String(it.caption || '').split('\n')[0]);
-    const yt = rec.youtube && rec.youtube.url ? `\nYouTube Short (${rec.youtube.privacy}): ${rec.youtube.url}` : '';
-    if (rec.status === 'published') await notify(`Posted: ${KIND(it.type)}`, `${what}${yt}`, { tags: ['white_check_mark'], click: rec.permalink || '' });
-    else if (rec.status === 'held') await notify(`Held back: ${KIND(it.type)}`, `${what}\n\nNot posted because:\n- ${rec.held.join('\n- ')}`, { tags: ['warning'], priority: 4, click: `https://github.com/${REPO}/blob/main/social/report.md` });
-    else if (rec.status === 'failed') await notify(`Posting failed: ${KIND(it.type)}`, `${what}\n\n${(state.errors[state.errors.length - 1] || {}).msg || ''}`, { tags: ['x'], priority: 4, click: `https://github.com/${REPO}/actions` });
-    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${it.type} (${rec.status})\n\n\`\`\`\n${it.caption}\n\`\`\`\n\n`);
+    const again = retryRec ? ' (second try)' : '';
+    const click = (rec.status === 'published' && rec.permalink) || (rec.youtube && rec.youtube.url) || `https://github.com/${REPO}/actions`;
+    if (rec.status === 'held') await notify(`Held back: ${KIND(it.type)}`, `${what}\n\nNot posted because:\n- ${rec.held.join('\n- ')}`, { tags: ['warning'], priority: 4, click: `https://github.com/${REPO}/blob/main/social/report.md` });
+    else if (ok || bad) await notify(`${bad ? (ok ? 'Partly posted' : 'Posting failed') : 'Posted'}${again}: ${KIND(it.type)}`, `${what}\n\n${lines.join('\n')}`, { tags: [bad ? (ok ? 'warning' : 'x') : 'white_check_mark'], priority: bad ? 4 : 3, click });
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${it.type}${again} (${rec.status})\n\n${lines.join('  \n')}\n\n\`\`\`\n${it.caption}\n\`\`\`\n\n`);
   }
   save();
 }
@@ -489,7 +529,7 @@ function save() {
 }
 function writeDrafts() {
   const dd = path.join(ROOT, 'social/drafts'); fs.mkdirSync(dd, { recursive: true });
-  const recent = state.posts.filter(p => p.status !== 'failed').slice(-20).reverse();
+  const recent = state.posts.filter(p => p.status !== 'failed' || (p.youtube && p.youtube.id)).slice(-20).reverse();
   const keep = new Set(recent.map(p => p.id + '.jpg'));
   for (const f of fs.readdirSync(dd)) if (f.endsWith('.jpg') && !keep.has(f)) fs.rmSync(path.join(dd, f));
   const md = ['# Latest Instagram posts and drafts', '', LIVE ? 'Posting is ON.' : 'Posting is OFF: nothing is posted. The full images and videos are in the "instagram-drafts" download on each run of the "Instagram posts" workflow (Actions tab).', ''];

@@ -260,7 +260,7 @@ export function plan({ data, ca, state, config, now, force }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
   const today = istDate(now), h = istHour(now), dow = istDow(now);
-  const posts = (state.posts || []).filter(p => p.status === 'published' || p.status === 'draft' || p.status === 'held');   // a held post still uses its turn, so it is not remade every run
+  const posts = (state.posts || []).filter(p => p.status === 'published' || p.status === 'draft' || p.status === 'held' || (p.youtube && p.youtube.id));   // a held post still uses its turn, so it is not remade every run
   const todays = posts.filter(p => istDate(p.time) === today);
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
