@@ -556,7 +556,11 @@
    "youtube": {
     "id": "ghAlHJmVc8c",
     "url": "https://youtube.com/shorts/ghAlHJmVc8c",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 60,
+    "likes": 2,
+    "comments": 0,
+    "metricsAt": "2026-12-16T10:33:47.040Z"
    }
   },
   {
@@ -579,11 +583,25 @@
    "time": "2026-12-16T09:52:20.809Z",
    "title": "A bigger American opportunity? What the India-US trade deal means for Indian businesses",
    "caption": "🌍 Startup idea from around the world\n\nA bigger American opportunity? What the India-US trade deal means for Indian businesses\n\n📰 What's the story: From spacetech and energy software to semiconductors and manufacturing, Indian industry leaders see potential in the Indo-US pact, but gains for startups and smaller businesses will depend on final terms and implementation.\n\n💡 Why it matters: Small, low-cost business models like this can be tried in J&K's towns and villages.\n\nSource: YourStory.\n\nDo you agree?\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "published",
+   "status": "deleted",
    "requested": false,
    "followersAtPost": 4,
    "mediaId": "18137415613835726",
    "permalink": "https://www.instagram.com/p/DhAUy0FDvGR/",
+   "mediaType": "IMAGE",
+   "deletedSeen": "2026-12-16T10:33:19.923Z"
+  },
+  {
+   "id": "202612161603-exam_alert",
+   "type": "exam_alert",
+   "time": "2026-12-16T10:34:17.333Z",
+   "title": "",
+   "caption": "🚨 JKSSB · Result\n\nFinal Selection List for the post of Assistant Scientific Officer (Crime Scene) UT Cadre, Item No. 21\n\nDated 16 December. Official notice on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 4,
+   "mediaId": "18120155945171619",
+   "permalink": "https://www.instagram.com/p/DhAZmB8DQIv/",
    "mediaType": "IMAGE"
   }
  ],
@@ -599,7 +617,8 @@
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
-   "https://jkssb.nic.in/Pdf/ADMIT_CARD_NOTICE_15122026.pdf"
+   "https://jkssb.nic.in/Pdf/ADMIT_CARD_NOTICE_15122026.pdf",
+   "https://jkssb.nic.in/Pdf/Final_ASO_CrimeScene_16122026.pdf"
   ],
   "ideas": [
    "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yWGN6bWdCUTROU3lmcTVwU3RsbHY0UktXOVBvSXpYZUEwZTBpRFkyZHIySmY3QVE0TjhTN2k3T1djT0Z2WHBHOTJyVTNESnhsLWk5Nzk4NDhhbWVYWEh5VlVYcWZZYXczUzY0?oc=5",
