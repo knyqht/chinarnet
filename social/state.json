@@ -106,7 +106,7 @@
     "views": 176,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-15T23:03:20.683Z"
+    "metricsAt": "2026-12-16T05:15:29.385Z"
    }
   },
   {
@@ -482,6 +482,18 @@
    "caption": "🚨 JKSSB · Admit card\n\nIssuance of Admit Cards to the candidates for Written Examination for the post of Constable (Armed/IRP/SDRF), Home Department scheduled to be held on 20.12.2026\n\nDated 15 December. Official notice on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
    "status": "draft",
    "requested": false
+  },
+  {
+   "id": "202612161045-weather_reel",
+   "type": "weather_reel",
+   "time": "2026-12-16T05:17:02.020Z",
+   "title": "Snow likely in Bandipora, Sonamarg and Shopian in the next 48 hours",
+   "caption": "❄️ Snow likely in Bandipora, Sonamarg and Shopian in the next 48 hours\n\nColdest tonight: Kargil −16°C, Leh −15.9°C, Gurez −11.3°C. Srinagar −5.7°C to 2.1°C, Jammu 8.2°C to 14.5°C. Snow expected: Bandipora 12.3 cm, Sonamarg 11.6 cm, Shopian 9.3 cm, Anantnag 8.3 cm. Mughal Road: latest report says closed or disrupted.\n\nForecast: Open-Meteo. Snow cover from NASA satellite imagery (15 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "held",
+   "requested": false,
+   "held": [
+    "glass card figure does not fit: \"Snow · Bandipora 12.3 cm\""
+   ]
   }
  ],
  "used": {
@@ -509,7 +521,8 @@
    "briefreel-2026-12-15",
    "brief-2026-12-15",
    "briefreel-2026-12-15",
-   "imd-2026-12-15"
+   "imd-2026-12-15",
+   "2026-12-16"
   ]
  },
  "token": {
@@ -531,10 +544,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-16T00:03:40.489Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
   {
    "time": "2026-12-16T00:33:20.559Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
@@ -610,6 +619,10 @@
   {
    "time": "2026-12-16T04:05:01.587Z",
    "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-16T05:17:02.022Z",
+   "msg": "weather_reel held back, not posted: glass card figure does not fit: \"Snow · Bandipora 12.3 cm\""
   }
  ],
  "live": true,
