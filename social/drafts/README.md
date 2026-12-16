@@ -2,7 +2,23 @@
 
 Posting is ON.
 
-## 2026-12-16 17:04 · exam alert · published · [open](https://www.instagram.com/p/DhAge-cD_nm/)
+## 2026-12-16 18:04 · exam alert · published · [open](https://www.instagram.com/p/DhAnXjMGrLZ/)
+
+![](202612161803-exam_alert.jpg)
+
+```
+🚨 JKSSB · Result
+
+Final Selection List for the post of Assistant Scientific Officer (Chemistry & Toxicology) UT Cadre, Item No. 19
+
+Dated 16 December. Official notice on jkssb.nic.in.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-16 17:04 · exam alert · deleted · [open](https://www.instagram.com/p/DhAge-cD_nm/)
 
 ![](202612161703-exam_alert.jpg)
 
@@ -397,42 +413,6 @@ In the news:
 1. Freezing cold tightens grip over J&K, Srinagar records season's coldest night at -4.5°C
 2. Gulmarg freezes at minus 9°C, remains coldest in JK
 3. Centre tightens rules for J&K’s Rs 28,400 cr industrial scheme
-
-Exams & jobs:
-• JKSSB Answer key: Provisional Answer Key for the OMR Based Written Examination for the post of Constable (Executive), Home…
-
-Sources: Open-Meteo forecast, IMD Meteorological Centre Srinagar, official notices and news reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 11:33 · morning brief · deleted · [open](https://www.instagram.com/p/Dg9V45qjcjp/)
-
-![](202612151133-morning_brief.jpg)
-
-```
-☀️ Morning brief · J&K · 15 December
-
-Today's weather (lowest / highest):
-Srinagar: −9° / 5°, partly cloudy
-Jammu: 4° / 16°, cloudy
-Gulmarg: −12° / 0°, partly cloudy
-Pahalgam: −13° / 3°, cloudy
-Anantnag: −3° / 9°, cloudy
-Baramulla: −3° / 8°, partly cloudy
-
-IMD forecast, explained:
-15 Dec: Kashmir dry, Jammu dry
-16 Dec: Kashmir rain/snow at many places, Jammu rain/snow at many places
-17 Dec: Kashmir dry, Jammu dry
-18 Dec: Kashmir rain/snow at a few places, Jammu dry
-
-In the news:
-1. JKBOSE Declares Class 10 Annual Regular 2026 Results for Kashmir, Jammu Winter Zone
-2. Kashmir Freezes as Srinagar Records Season’s Coldest Night at -4.5°C
-3. J&K Govt seeks Rs 11,760 crore additional Central assistance for 2027-28
 
 Exams & jobs:
 • JKSSB Answer key: Provisional Answer Key for the OMR Based Written Examination for the post of Constable (Executive), Home…
