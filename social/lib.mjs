@@ -163,7 +163,10 @@ export function examCandidates(data, state, now) {
   const jkssb = (data.jobs || []).flatMap(j => (j.updates || []).filter(u => u.kind === 'new').map(u => ({ org: j.org || 'JKSSB', kind: 'new', label: 'New jobs',
     title: `${clean(j.posts)}${j.advert ? ` (Advertisement No. ${j.advert})` : ''}`, date: u.date, url: u.url })));
   const inst = (data.instJobs || []).map(x => ({ org: x.short, kind: 'new', label: x.walkin ? 'Walk-in interview' : 'New recruitment', title: x.title, date: x.date, url: x.url, last: x.last || '', site: x.site, full: x.org }));
-  return [...jkssb, ...exams, ...inst].filter(e => fresh(e.date) && !used.has(e.url)).sort((a, b) => b.date.localeCompare(a.date));
+  // an old advertisement (e.g. "No. 4 of 2022") with a new notice is not a new opening: only this year's adverts, or last year's in January
+  const yr = +today.slice(0, 4), minYear = today.slice(5, 7) === '01' ? yr - 1 : yr;
+  const oldAdvert = e => { const m = String(e.title).match(/(?:advertisement|advt\.?|advert|notification)\s*(?:notice\s*)?no\.?\s*[\w-]+\s*(?:of|\/)\s*(20\d\d)/i); return !!m && +m[1] < minYear };
+  return [...jkssb, ...exams, ...inst].filter(e => fresh(e.date) && !used.has(e.url) && !(e.kind === 'new' && oldAdvert(e))).sort((a, b) => b.date.localeCompare(a.date));
 }
 /** The next startup idea to post: one never posted, else the one posted longest ago. */
 export function nextIdea(ideas, state) {
@@ -661,7 +664,7 @@ export function report(state, now) {
   L.push('', '## Recent posts', '');
   if (P.length) {
     L.push('| Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |', '|---|---|---|---|---|---|---|---|---|---|---|');
-    P.forEach(p => { const m = p.metrics || {}; L.push(`| ${istDate(p.time)} | ${new Date(Date.parse(p.time) + IST).toISOString().slice(11, 16)} | ${p.type.replace('_', ' ')} | ${m.reach ?? ''} | ${m.views ?? ''} | ${m.likes ?? ''} | ${m.saved ?? ''} | ${m.shares ?? ''} | ${m.comments ?? ''} | ${scorePost(p) ?? ''} | ${p.permalink ? `[open](${p.permalink})` : ''} |`) });
+    P.forEach(p => { const m = p.metrics || {}; L.push(`| ${istDate(p.time)} | ${new Date(Date.parse(p.time) + IST).toISOString().slice(11, 16)} | ${p.type.replace('_', ' ')} | ${m.reach ?? ''} | ${m.views ?? ''} | ${m.likes ?? ''} | ${m.saved ?? ''} | ${m.shares ?? ''} | ${m.comments ?? ''} | ${scorePost(p) ?? ''} | ${p.permalink ? `[open](${p.permalink})` : p.mediaType === 'STORY' ? `story (${(p.story && p.story.ids || []).length} frames)` : ''} |`) });
   } else L.push('No posts yet.');
   const Y = (state.posts || []).filter(p => p.youtube && p.youtube.id).slice(-20).reverse();
   if (Y.length) { L.push('', '## YouTube Shorts', '', '| Date | Type | Status | Views | Likes | Comments | Link |', '|---|---|---|---|---|---|---|'); Y.forEach(p => { const y = p.youtube; L.push(`| ${istDate(p.time)} | ${p.type.replace('_', ' ')} | ${y.privacy || ''} | ${y.views ?? ''} | ${y.likes ?? ''} | ${y.comments ?? ''} | [open](${y.url}) |`) }) }
@@ -843,4 +846,76 @@ export function briefReel(b, m) {
     foot: `SOURCES: OPEN-METEO${m && m.days ? ' · IMD SRINAGAR' : ''} · OFFICIAL NOTICES`, outro: 'ChinarNet', sound: 'news',
     brief: { rows, imd: fcast.length ? { days: fcast.map(x => x.d).slice(0, 7), kashmir: fcast.map(x => x.k).slice(0, 7), jammu: fcast.map(x => x.j).slice(0, 7), warnings: m.warnings || [] } : null, top: b.top.slice(0, b.jobs.length ? 2 : 3), jobs: b.jobs.slice(0, 2) }
   };
+}
+
+/* ---------- the photographer's own photos and videos ----------
+   They upload to a separate repository (social/config.json "media.repo"), into a folder that says what the picture shows,
+   with any words in the file name: snow/gulmarg-skiing.mp4 → tags snow, gulmarg, skiing. The robot reads each new file once
+   (scripts/social.mjs scanMedia) for its size, length, date taken and GPS position, and keeps the result in social/media.json.
+   pickMedia() then finds the best unused file for a post: same place or topic, recent enough. */
+const MEDIA_SKIP = new Set('img vid dsc pxl mov mp4 jpg jpeg png heic webm m4v video videos photo photos pic pics image images final edit edited copy new misc other general upload uploads chinarnet'.split(' '));
+export const mediaTags = p => [...new Set(String(p).toLowerCase().replace(/\.[a-z0-9]+$/, '').split(/[^a-z]+/).filter(w => w.length > 2 && !MEDIA_SKIP.has(w)))];
+/** The district town within 25 km of a GPS position, or null. */
+export function nearestPlace(lat, lon) {
+  if (lat == null || lon == null || !isFinite(lat) || !isFinite(lon)) return null;
+  let best = null, bd = Infinity;
+  for (const p of PLACES) { const d = Math.hypot(p.lat - lat, (p.lon - lon) * Math.cos(lat * Math.PI / 180)) * 111; if (d < bd) { bd = d; best = p } }
+  return bd <= 25 ? best.name : null;
+}
+/** Where a file was taken: a place named in its folder or file name first, else its GPS position. */
+export function mediaPlace(tags, lat, lon) { const t = PLACES.find(p => tags.includes(p.name.toLowerCase())); return t ? t.name : nearestPlace(lat, lon) }
+/** Date taken (YYYY-MM-DD, India time) from a JPEG's EXIF, GPS position and orientation. Returns {} when there is none. */
+export function exif(buf) {
+  const out = {}, u = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  try {
+    if (u[0] !== 0xFF || u[1] !== 0xD8) return out;
+    for (let i = 2; i < u.length - 10;) {
+      if (u[i] !== 0xFF) break;
+      const mk = u[i + 1], len = (u[i + 2] << 8) | u[i + 3];
+      if (mk === 0xE1 && u[i + 4] === 0x45 && u[i + 5] === 0x78 && u[i + 6] === 0x69 && u[i + 7] === 0x66) { tiff(u, i + 10, out); break }
+      if (mk === 0xDA) break;
+      i += 2 + len;
+    }
+  } catch { }
+  return out;
+}
+function tiff(u, t, out) {
+  const le = u[t] === 0x49;
+  const r16 = o => le ? u[t + o] | (u[t + o + 1] << 8) : (u[t + o] << 8) | u[t + o + 1];
+  const r32 = o => (le ? (u[t + o] | (u[t + o + 1] << 8) | (u[t + o + 2] << 16) | (u[t + o + 3] << 24)) : ((u[t + o] << 24) | (u[t + o + 1] << 16) | (u[t + o + 2] << 8) | u[t + o + 3])) >>> 0;
+  const ascii = (cnt, e) => { const o = cnt > 4 ? r32(e + 8) : e + 8; let s = ''; for (let k = 0; k < cnt - 1; k++) s += String.fromCharCode(u[t + o + k]); return s };
+  const rat = o => { const d = r32(o + 4); return d ? r32(o) / d : 0 };
+  const dms = e => { const o = r32(e + 8); return rat(o) + rat(o + 8) / 60 + rat(o + 16) / 3600 };
+  const walk = (o, fn) => { const n = r16(o); for (let k = 0; k < n && k < 400; k++) { const e = o + 2 + k * 12; fn(r16(e), r32(e + 4), e) } };
+  let exifAt = 0, gpsAt = 0, dt = '';
+  walk(r32(4), (tag, cnt, e) => { if (tag === 0x8769) exifAt = r32(e + 8); if (tag === 0x8825) gpsAt = r32(e + 8); if (tag === 0x0112) out.orientation = r16(e + 8); if (tag === 0x0132) dt = ascii(cnt, e) });
+  if (exifAt) walk(exifAt, (tag, cnt, e) => { if (tag === 0x9003) dt = ascii(cnt, e) || dt });
+  if (/^\d{4}:\d\d:\d\d/.test(dt)) out.date = dt.slice(0, 10).replace(/:/g, '-');   // phones save local (India) time
+  if (gpsAt) {
+    let la = null, lo = null, ns = 'N', ew = 'E';
+    walk(gpsAt, (tag, cnt, e) => { if (tag === 1) ns = String.fromCharCode(u[t + e + 8]); if (tag === 2) la = dms(e); if (tag === 3) ew = String.fromCharCode(u[t + e + 8]); if (tag === 4) lo = dms(e) });
+    if (la && lo) { out.lat = +(ns === 'S' ? -la : la).toFixed(5); out.lon = +(ew === 'W' ? -lo : lo).toFixed(5) }
+  }
+}
+/** The best photographer's file for a post, or null.
+    kind 'video' | 'photo'; text: the story; place: the story's town; days: how old the file may be; used: paths already used. */
+export function pickMedia(items, { kind, text = '', place = null, days = 30, used = [], now = Date.now() } = {}) {
+  const words = new Set(String(text).toLowerCase().split(/[^a-z]+/).filter(w => w.length > 2 && !STOP.has(w)).flatMap(w => [w, w.replace(/s$/, '')]));
+  const topic = findTopic(text), today = istDate(now), taken = new Set(used);
+  let best = null, bs = 0;
+  for (const m of items || []) {
+    if (!m || m.bad || m.kind !== kind || taken.has(m.path)) continue;
+    if (kind === 'video' && (m.dur || 0) < 5) continue;
+    const age = m.date ? (Date.parse(today) - Date.parse(m.date)) / 864e5 : 999;
+    if (age > days || age < -1) continue;
+    if (place && m.place && m.place !== place) continue;   // never another town's footage for a story about one town
+    let s = 0;
+    for (const t of m.tags || []) if (words.has(t) && !PLACES.some(p => p.name.toLowerCase() === t)) s += 2;
+    if (topic && (m.tags || []).some(t => topic.re.test(t))) s += 3;
+    if (place && m.place === place) s += 4;
+    if (s < 4) continue;   // the same place, or the topic plus another matching word
+    s += (age <= 1 ? 3 : age <= 7 ? 1 : 0) + (m.portrait ? 1 : 0);
+    if (s > bs) { bs = s; best = m }
+  }
+  return best;
 }

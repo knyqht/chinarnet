@@ -6,6 +6,8 @@
  "apiVersion": "v24.0",
  "audio": "sfx",
  "photos": true,
+ "media": { "repo": "knyqht/chinarnet-media", "branch": "main", "credit": "Video: ChinarNet", "photoCredit": "Photo: ChinarNet", "note": "The photographer uploads photos and videos to this repository, into folders that say what they show (snow, traffic, lake …). The robot matches them to news reels and current-affairs posts (scripts/social.mjs, social/media.json)." },
+ "storyOnly": ["exam_alert", "jobs_card", "idea_card", "startup_card"],
  "youtube": {
   "enabled": true,
   "privacy": "public",

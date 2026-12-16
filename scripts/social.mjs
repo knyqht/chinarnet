@@ -149,10 +149,15 @@ async function postStory(acc, it, urls) {
       catch (e) { if (i >= 2) throw e; log('Story upload refused, trying again: ' + e.message) }
     }
   }
-  const c = (await ig('POST', `/${acc.id}/media`, { media_type: 'STORIES', image_url: urls[0] })).id;
+  return storyImage(acc, urls[0]);
+}
+async function storyImage(acc, url) {
+  const c = (await ig('POST', `/${acc.id}/media`, { media_type: 'STORIES', image_url: url })).id;
   await waitReady(c, 180e3);
   return publish(acc, c);
 }
+// exam alerts, jobs and startup cards go to the story only (each slide its own frame), not to the feed; social/config.json "storyOnly" changes the list
+const storyOnly = it => !it.type.endsWith('_reel') && (cfg.storyOnly || ['exam_alert', 'jobs_card', 'idea_card', 'startup_card']).includes(it.type);
 async function uploadVideo(acc, file, params) {
   const c = await ig('POST', `/${acc.id}/media`, params);
   const buf = fs.readFileSync(file);
@@ -263,7 +268,77 @@ async function imdData(stateOnly = false) {
     return brief;
   } catch (e) { return { problem: e.message } }
 }
+/* ---------- the photographer's uploads (social/config.json "media": {"repo": "owner/name"}) ----------
+   The file list comes from a blob-less clone (no API limits); each new file is downloaded once and read with ffprobe
+   (size, length, upright or sideways, date, GPS) and, for JPEGs, its EXIF. The results stay in social/media.json. */
+const MC = cfg.media || {};
+let MEDIA = null;
+async function media() {
+  if (MEDIA) return MEDIA;
+  MEDIA = [];
+  if (!MC.repo) return MEDIA;
+  const cat = readJSON('social/media.json', { items: [] });
+  try {
+    const dir = path.join(ROOT, 'out/social/media-repo'); fs.rmSync(dir, { recursive: true, force: true });
+    execFileSync('git', ['clone', '-q', '--depth', '1', '--filter=blob:none', '--no-checkout', '--branch', MC.branch || 'main', `https://github.com/${MC.repo}.git`, dir], { stdio: 'pipe' });
+    const files = execFileSync('git', ['-C', dir, 'ls-tree', '-r', '-l', 'HEAD'], { encoding: 'utf8' }).split('\n')
+      .map(l => l.match(/^\d+ blob ([0-9a-f]+)\s+(\d+)\t(.+)$/)).filter(Boolean).map(m => ({ sha: m[1], size: +m[2], path: m[3] }))
+      .filter(f => /\.(jpe?g|png|mp4|mov|m4v|webm)$/i.test(f.path));
+    const known = new Map((cat.items || []).map(i => [i.path + '@' + i.sha, i]));
+    let fresh = 0;
+    for (const f of files) {
+      const k = known.get(f.path + '@' + f.sha);
+      if (k) { MEDIA.push(k); continue }
+      if (fresh >= 12) continue;   // a big upload is read over a few runs
+      fresh++;
+      try { MEDIA.push(await analyse(f)); log('media: read', f.path) }
+      catch (e) { log('media: could not read', f.path, e.message); MEDIA.push({ path: f.path, sha: f.sha, bad: e.message.slice(0, 120) }) }
+    }
+    writeJSON('social/media.json', { note: 'The photographer\'s photos and videos as the robot read them (scripts/social.mjs). Made automatically: do not edit.', repo: MC.repo, scanned: new Date().toISOString(), items: MEDIA });
+  } catch (e) { log('media repository not read:', String(e.message).split('\n')[0]); MEDIA = (cat.items || []).slice() }
+  return MEDIA;
+}
+const rawUrl = p => `https://raw.githubusercontent.com/${MC.repo}/${MC.branch || 'main'}/${p.split('/').map(encodeURIComponent).join('/')}`;
+async function analyse(f) {
+  if (f.size > 100e6) throw new Error('over 100 MB');
+  const r = await fetch(rawUrl(f.path)); if (!r.ok) throw new Error('download ' + r.status);
+  const buf = Buffer.from(await r.arrayBuffer());
+  const dir = path.join(ROOT, 'out/social/media-scan'); fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, f.sha + path.extname(f.path).toLowerCase()); fs.writeFileSync(file, buf);
+  let pr; try { pr = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', file], { encoding: 'utf8' })) } finally { fs.rmSync(file, { force: true }) }
+  const video = /\.(mp4|mov|m4v|webm)$/i.test(f.path), v = (pr.streams || []).find(s => s.codec_type === 'video') || {};
+  let w = v.width || 0, h = v.height || 0;
+  const rot = Math.abs(+((v.tags && v.tags.rotate) || ((v.side_data_list || []).find(d => d.rotation != null) || {}).rotation || 0));
+  if (rot === 90 || rot === 270) [w, h] = [h, w];
+  const tg = { ...((pr.format && pr.format.tags) || {}), ...(v.tags || {}) };
+  let date = '', lat = null, lon = null;
+  const ct = tg['com.apple.quicktime.creationdate'] || tg.creation_time;
+  if (ct && !isNaN(Date.parse(ct))) date = L.istDate(Date.parse(ct));
+  const loc = String(tg['com.apple.quicktime.location.ISO6709'] || tg.location || '').match(/([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)/);
+  if (loc) { lat = +loc[1]; lon = +loc[2] }
+  if (!video) { const ex = L.exif(buf); if (ex.date) date = ex.date; if (ex.lat != null) { lat = ex.lat; lon = ex.lon } if (ex.orientation >= 5) [w, h] = [h, w] }
+  if (!w || !h) throw new Error('not a readable picture');
+  if (Math.min(w, h) < 600) throw new Error(`too small (${w}×${h})`);
+  const tags = L.mediaTags(f.path);
+  return { path: f.path, sha: f.sha, kind: video ? 'video' : 'photo', w, h, portrait: h > w, dur: video ? Math.round(+(pr.format && pr.format.duration) || 0) : 0,
+    date: date || L.istDate(now), dateFrom: date ? 'file' : 'upload', lat, lon, place: L.mediaPlace(tags, lat, lon), tags, url: rawUrl(f.path) };
+}
+// files already used: a video never twice, a photo not again within 30 days
+const usedMedia = kind => (state.used.media || []).filter(u => kind === 'video' || now - Date.parse(u.d) < 30 * 864e5).map(u => u.p);
 async function addPictures(it) {
+  it.mediaUsed = [];
+  // the photographer's video for a news reel: same place or topic, taken in the last 14 days
+  if (!(it.clip && it.clip.file) && it.type === 'news_reel' && MC.repo) {
+    const text = L.cleanTitle(it.story.title) + ' ' + L.lede(it.story), place = L.findPlace(text, false);
+    const m = L.pickMedia(await media(), { kind: 'video', text, place: place && place.name, days: 14, used: usedMedia('video'), now });
+    if (m) {
+      try {
+        const when = m.date === L.istDate(now) ? 'TODAY' : L.niceDate(m.date).toUpperCase();
+        it.video = { credit: MC.credit || 'Video: ChinarNet', short: MC.credit || 'Video: ChinarNet', tag: `OUR CAMERA · ${when}`, src: await videoClip(m.url, it.id) };
+        it.mediaUsed.push(m.path); log('photographer video:', m.path); return;
+      } catch (e) { log('photographer video not used:', e.message); delete it.video }
+    }
+  }
   // the owner's own footage (social/request.json "clip"): it is the reel's moving background, credited to ChinarNet
   if (it.clip && it.clip.file && it.type === 'news_reel') {
     it.video = { credit: it.clip.credit || 'Video: ChinarNet', short: it.clip.credit || 'Video: ChinarNet', tag: it.clip.tag ?? 'OUR CAMERA', src: await videoClip(it.clip.file, it.id) };
@@ -286,6 +361,12 @@ async function addPictures(it) {
     const used = new Set(); it.photos = [];
     for (const [i, t] of titles.entries()) {
       const place = L.findPlace(L.cleanTitle(t), false), topic = L.findTopic(L.cleanTitle(t)); it.photos[i] = null;
+      // the photographer's own photo of that place or topic first (taken in the last 120 days)
+      if (MC.repo) {
+        const m = L.pickMedia(await media(), { kind: 'photo', text: L.cleanTitle(t), place: place && place.name, days: 120, used: [...usedMedia('photo'), ...it.mediaUsed], now });
+        if (m) try { it.photos[i] = { url: m.url, page: '', tag: (topic && topic.tag) || (m.place || '').toUpperCase(), credit: MC.photoCredit || 'Photo: ChinarNet', short: '© ChinarNet', title: m.path, src: await dataUrl(m.url) }; it.mediaUsed.push(m.path); used.add(m.url); log('photographer photo', i + 1, m.path); continue }
+          catch (e) { log('photographer photo not used:', e.message) }
+      }
       // a photo of the story's topic first (the tunnel, the airport), then of its place
       const tries = [...(topic && topic.commons ? [[topic.commons, topic]] : []), ...(place ? [[place.name, null]] : [])];
       for (const [term, tp] of tries) {
@@ -341,7 +422,7 @@ async function render(it) {
     await page.goto(`http://127.0.0.1:${srv.address().port}/social/render.html?season=${season}`, { waitUntil: 'networkidle0', timeout: 60e3 });
     await page.evaluate(() => window.R.ready);
     const dir = path.join(ROOT, 'out/social', it.id); fs.mkdirSync(dir, { recursive: true });
-    const sp = Object.assign(L.spec(it), { photo: it.photo || null, sat: it.sat || null });
+    const sp = Object.assign(L.spec(it), { photo: it.photo || null, sat: it.sat || null, forStory: storyOnly(it) });
     if (sp.kind === 'reel') {
       const info = await page.evaluate(s => window.R.reel(s), sp);
       it.files = [path.join(dir, 'reel.mp4')]; it.cover = path.join(dir, 'cover.jpg');
@@ -351,6 +432,9 @@ async function render(it) {
     } else {
       const urls = await page.evaluate(s => window.R.cards(s), sp);
       it.files = urls.map((u, i) => { const f = path.join(dir, `${i + 1}.jpg`); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); return f });
+      // story frames at 1080 x 1920: every slide for a story-only post, the first slide for a feed post
+      const st = await page.evaluate(u => window.R.story(u), storyOnly(it) ? urls.slice(0, 8) : urls.slice(0, 1));
+      it.storyFiles = st.map((u, i) => { const f = path.join(dir, `s${i + 1}.jpg`); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); return f });
     }
     // small preview for the drafts page in the repository
     const first = it.cover || it.files[0];
@@ -389,13 +473,14 @@ function git(...a) { return execFileSync('git', a, { cwd: ROOT, encoding: 'utf8'
 async function hostImages(it) {
   const rel = `social/media/${it.id}`;
   fs.mkdirSync(path.join(ROOT, rel), { recursive: true });
-  const names = it.files.map((f, i) => { const n = `${i + 1}.jpg`; fs.copyFileSync(f, path.join(ROOT, rel, n)); return n });
+  const names = [...it.files, ...(it.storyFiles || [])].map(f => { const n = path.basename(f); fs.copyFileSync(f, path.join(ROOT, rel, n)); return n });
   git('add', rel); git('commit', '-q', '-m', `Instagram images for ${it.id}`);
   for (let i = 0; ; i++) { try { git('pull', '-q', '--rebase', '--autostash', 'origin', 'main'); git('push', '-q', 'origin', 'HEAD:main'); break } catch (e) { if (i >= 3) throw e; await sleep(4000) } }
   const sha = git('rev-parse', 'HEAD');
   const urls = names.map(n => `https://raw.githubusercontent.com/${REPO}/${sha}/${rel}/${n}`);
   for (const u of urls) { for (let i = 0; i < 20; i++) { const r = await fetch(u, { method: 'HEAD' }); if (r.ok) break; await sleep(3000) } }
-  return urls;
+  // the post's own images first, then its story frames (s1.jpg …)
+  const all = urls; return { urls: all.filter(u => !/\/s\d+\.jpg$/.test(u)), storyUrls: all.filter(u => /\/s\d+\.jpg$/.test(u)) };
 }
 function pruneMedia() {
   const dir = path.join(ROOT, 'social/media'); if (!fs.existsSync(dir)) return;
@@ -504,13 +589,24 @@ async function main() {
       if (doIG && LIVE) {
         try {
           const acc = await igAccount(); rec.followersAtPost = acc.followers || 0;
-          const urls = it.type.endsWith('_reel') ? null : await hostImages(it);
-          const res = urls ? await postImages(acc, urls, it.caption) : await postReel(acc, it.files[0], it.caption);
-          Object.assign(rec, res, { status: 'published' }); delete rec.igError; ok++;
-          log('posted', it.type, res.permalink); lines.push('Instagram: posted');
-          // and to the story: a failure here is only noted, the post itself stands
-          if (cfg.stories !== false) try { const s = await postStory(acc, it, urls); rec.story = { id: s.mediaId }; lines.push('Instagram story: shared') }
-            catch (e) { rec.story = { error: e.message.slice(0, 160) }; log('story not shared:', e.message); lines.push('Instagram story: not shared') }
+          const hosted = it.type.endsWith('_reel') ? null : await hostImages(it);
+          if (hosted && storyOnly(it)) {
+            // story only: every frame in order; the post counts as made if at least the first frame went up
+            const ids = [];
+            for (const [i, u] of hosted.storyUrls.entries()) {
+              try { ids.push((await storyImage(acc, u)).mediaId) }
+              catch (e) { log(`story frame ${i + 1} failed:`, e.message); if (!ids.length) throw e; rec.storyError = e.message.slice(0, 160); break }
+            }
+            Object.assign(rec, { status: 'published', mediaType: 'STORY', story: { ids } }); delete rec.igError; ok++;
+            log('story posted', it.type, ids.length, 'frame(s)'); lines.push(`Instagram story: ${ids.length} of ${hosted.storyUrls.length} frame(s) posted`);
+          } else {
+            const res = hosted ? await postImages(acc, hosted.urls, it.caption) : await postReel(acc, it.files[0], it.caption);
+            Object.assign(rec, res, { status: 'published' }); delete rec.igError; ok++;
+            log('posted', it.type, res.permalink); lines.push('Instagram: posted');
+            // and to the story: a failure here is only noted, the post itself stands
+            if (cfg.stories !== false) try { const s = await postStory(acc, it, hosted && hosted.storyUrls); rec.story = { id: s.mediaId }; lines.push('Instagram story: shared') }
+              catch (e) { rec.story = { error: e.message.slice(0, 160) }; log('story not shared:', e.message); lines.push('Instagram story: not shared') }
+          }
         } catch (e) {
           rec.status = 'failed'; rec.igError = e.message.slice(0, 200); rec.igTries = (rec.igTries || 0) + 1; bad++;
           problem(`instagram ${it.type}: ${e.message}`);
@@ -536,6 +632,7 @@ async function main() {
     }
     // a new post is always marked as made, so a failure never holds up the next one
     if (!retryRec) { L.markUsed(state, it); state.posts.push(rec) }
+    if (rec.status === 'published' && (it.mediaUsed || []).length) { rec.media = it.mediaUsed; state.used.media = [...(state.used.media || []), ...it.mediaUsed.map(p => ({ p, d: new Date().toISOString() }))].slice(-500) }
     // tell the phone what happened
     const what = L.cleanTitle(rec.title || String(it.caption || '').split('\n')[0]);
     const again = retryRec ? ' (second try)' : '';
