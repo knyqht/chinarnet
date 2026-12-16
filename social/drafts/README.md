@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-16 10:47 · weather reel · held
+
+![](202612161045-weather_reel.jpg)
+
+**Held back, not posted:**
+
+- glass card figure does not fit: "Snow · Bandipora 12.3 cm"
+
+```
+❄️ Snow likely in Bandipora, Sonamarg and Shopian in the next 48 hours
+
+Coldest tonight: Kargil −16°C, Leh −15.9°C, Gurez −11.3°C. Srinagar −5.7°C to 2.1°C, Jammu 8.2°C to 14.5°C. Snow expected: Bandipora 12.3 cm, Sonamarg 11.6 cm, Shopian 9.3 cm, Anantnag 8.3 cm. Mughal Road: latest report says closed or disrupted.
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (15 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-16 09:49 · exam alert · draft
 
 ![](202612160948-exam_alert.jpg)
@@ -447,26 +467,6 @@ Today in J&K 👇
 Ladakh initiates new bypass network linking Srinagar-Leh highway corridor to decongest Kargil town
 
 Source: News On AIR. Official.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-14 16:16 · news reel · deleted · [open](https://www.instagram.com/reel/Dg7RWe2sTH7/)
-
-![](202612141615-news_reel.jpg)
-
-```
-J&K news you should know 👇
-
-Kashmir Freezes as Sonamarg Shivers at -11.7°C, Gulmarg at -9°C
-
-A biting cold wave tightened its grip across Kashmir and Ladakh, with temperatures plunging several degrees below freezing, turning nights and early mornings increasingly harsh across the Himalayan region.
-
-Source: Rising Kashmir, The Tribune and 2 more. Checked against 4 reports.
-
-📷 Photo: Original: Ganesh Mohan T Derivative work…, CC BY 4.0, via Wikimedia Commons
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
