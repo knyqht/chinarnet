@@ -84,7 +84,7 @@
     "views": 114,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-15T19:04:46.828Z"
+    "metricsAt": "2026-12-16T01:07:18.595Z"
    },
    "deletedSeen": "2026-12-14T17:32:51.241Z"
   },
@@ -124,10 +124,10 @@
     "id": "yoicP21hVHU",
     "url": "https://youtube.com/shorts/yoicP21hVHU",
     "privacy": "public",
-    "views": 93,
+    "views": 95,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-15T19:04:46.828Z"
+    "metricsAt": "2026-12-16T01:07:18.595Z"
    }
   },
   {
@@ -446,10 +446,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-15T17:59:49.913Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
-  {
    "time": "2026-12-15T18:04:06.176Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
   },
@@ -523,6 +519,10 @@
   },
   {
    "time": "2026-12-16T01:03:42.481Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-16T01:07:18.402Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
   }
  ],
