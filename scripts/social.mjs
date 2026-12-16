@@ -388,7 +388,7 @@ async function main() {
   fs.mkdirSync(path.join(ROOT, 'out/social'), { recursive: true });
   if (!arg.make) {
     log(`Posting is ${LIVE ? 'ON' : 'OFF (drafts only)'}${TOKEN ? '' : ', no Instagram key set'}.`);
-    if (TOKEN) { try { await refreshToken(); const acc = await igAccount(); log('Account @' + acc.username, acc.followers, 'followers'); await collect(acc) } catch (e) { problem(e.message) } }
+    if (LIVE) { try { await refreshToken(); const acc = await igAccount(); log('Account @' + acc.username, acc.followers, 'followers'); await collect(acc) } catch (e) { problem(e.message) } }
     log(`YouTube Shorts are ${YT_ON ? 'ON (' + (YTC.privacy || 'private') + ')' : 'OFF'}.`);
     if (YT_ON) { try { await ytCollect() } catch (e) { problem(e.message) } }
     const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {});
