@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | 18:19 | idea reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhApEQchKEp/) |
 | 2026-12-16 | 18:04 | exam alert |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhAnXjMGrLZ/) |
 | 2026-12-16 | 13:39 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAJB-INOFr/) |
 | 2026-12-16 | 12:58 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAESZDBfJ7/) |
@@ -32,6 +33,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-16 | idea reel | public |  |  |  | [open](https://youtube.com/shorts/PmfqLERxP8M) |
 | 2026-12-16 | news reel | public | 60 | 2 | 0 | [open](https://youtube.com/shorts/ghAlHJmVc8c) |
 | 2026-12-16 | weather reel | public | 2 | 1 | 0 | [open](https://youtube.com/shorts/12d6RUb0EBs) |
 | 2026-12-16 | imd reel | public | 68 | 1 | 0 | [open](https://youtube.com/shorts/zSnsh4i31es) |

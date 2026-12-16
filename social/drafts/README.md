@@ -2,6 +2,53 @@
 
 Posting is ON.
 
+## 2026-12-16 18:19 · idea reel · published · [open](https://www.instagram.com/reel/DhApEQchKEp/)
+
+![](202612161817-idea_reel.jpg)
+
+```
+💡 Startup idea for Kashmir: Oyster mushroom unit
+
+Grow oyster mushrooms indoors on paddy straw and sell them fresh and dried to sabzi sellers, hotels and online buyers.
+
+🧭 What it is
+Oyster mushrooms grow in bags of pasteurised straw inside a clean, shaded room. A crop is ready about a month after spawning, and one room can be filled again and again through the year. Dried mushrooms keep for months, which helps in winter when roads close.
+
+🛒 Who buys
+• Vegetable sellers and supermarkets
+• Hotels, restaurants and wazwan cooks
+• Online buyers of dried mushrooms
+
+🪜 How to start
+1. Take a short mushroom-growing training at SKUAST-Kashmir or your Krishi Vigyan Kendra
+2. Set up one room with racks, shade and good air flow
+3. Buy spawn from a certified lab and start with a few dozen bags
+4. Sell fresh locally and dry the rest under your own label
+
+🧰 What you need
+• A clean room you can keep shaded and ventilated
+• Paddy straw, spawn, polythene bags
+• A small drier for the surplus
+Rough starting budget: under about ₹2 lakh.
+
+💰 How it earns
+Fresh sales every week once the first crop is in, plus dried packs that sell all year.
+
+🤝 Help available
+• J&K's Holistic Agriculture Development Programme (HADP) supports mushroom units
+• Training at SKUAST-Kashmir and Krishi Vigyan Kendras
+
+⚠️ Watch out
+• Contamination ruins bags: keep the room clean
+• Fresh mushrooms spoil in days, so line up buyers first
+
+Budgets are rough starting ranges. Scheme terms change: confirm the latest with the office named before you apply.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-16 18:04 · exam alert · published · [open](https://www.instagram.com/p/DhAnXjMGrLZ/)
 
 ![](202612161803-exam_alert.jpg)
@@ -382,42 +429,6 @@ Kukernag −2.9°C (−1.4 vs normal)
 Next 24 hours: Mainly dry weather over J&K. Then: Fairly widespread light rain/snow on 16th December, 2026. Warnings: Jammu: dense fog over the plains.
 
 Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 15 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 12:04 · brief reel · deleted · [open](https://www.instagram.com/reel/Dg9ZWmyq-Rk/)
-
-![](202612151202-brief_reel.jpg)
-
-```
-☀️ Morning brief · J&K · 15 December
-
-Today's weather (lowest / highest):
-Srinagar: −9° / 5°, partly cloudy
-Jammu: 4° / 16°, cloudy
-Gulmarg: −12° / 0°, partly cloudy
-Pahalgam: −13° / 3°, cloudy
-Anantnag: −3° / 9°, cloudy
-Baramulla: −3° / 8°, partly cloudy
-
-IMD forecast, explained:
-15 Dec: Kashmir dry, Jammu dry
-16 Dec: Kashmir rain/snow at many places, Jammu rain/snow at many places
-17 Dec: Kashmir dry, Jammu dry
-18 Dec: Kashmir rain/snow at a few places, Jammu dry
-
-In the news:
-1. Freezing cold tightens grip over J&K, Srinagar records season's coldest night at -4.5°C
-2. Gulmarg freezes at minus 9°C, remains coldest in JK
-3. Centre tightens rules for J&K’s Rs 28,400 cr industrial scheme
-
-Exams & jobs:
-• JKSSB Answer key: Provisional Answer Key for the OMR Based Written Examination for the post of Constable (Executive), Home…
-
-Sources: Open-Meteo forecast, IMD Meteorological Centre Srinagar, official notices and news reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
