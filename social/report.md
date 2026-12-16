@@ -49,8 +49,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-16T01:34: exam_alert: Instagram GET /17841477519775291: API access blocked.
+- 2026-12-16T01:33: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-16T01:07: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-16T01:03: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-16T00:33: Instagram GET /17841477519775291: API access blocked.
-- 2026-12-16T00:03: Instagram GET /17841477519775291: API access blocked.
-- 2026-12-15T23:51: Instagram GET /17841477519775291: API access blocked.
