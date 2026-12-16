@@ -1,5 +1,6 @@
 {
- "note": "Posts the owner asked for on this date (India time). The robot makes one per run, each once, then this file can stay as it is.",
+ "note": "Posts the owner asked for on this date (India time). The robot makes one per run, each once, then this file can stay as it is. \"story\": words from the headline of the news story a requested news_reel should be about.",
  "date": "2026-12-16",
- "types": ["weather_reel"]
+ "types": ["weather_reel", "news_reel"],
+ "story": "first snowfall"
 }
