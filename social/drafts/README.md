@@ -2,7 +2,29 @@
 
 Posting is ON.
 
-## 2026-12-16 15:04 · idea card · published · [open](https://www.instagram.com/p/DhASxeUnV1c/)
+## 2026-12-16 15:22 · idea card · published · [open](https://www.instagram.com/p/DhAUy0FDvGR/)
+
+![](202612161521-idea_card.jpg)
+
+```
+🌍 Startup idea from around the world
+
+A bigger American opportunity? What the India-US trade deal means for Indian businesses
+
+📰 What's the story: From spacetech and energy software to semiconductors and manufacturing, Indian industry leaders see potential in the Indo-US pact, but gains for startups and smaller businesses will depend on final terms and implementation.
+
+💡 Why it matters: Small, low-cost business models like this can be tried in J&K's towns and villages.
+
+Source: YourStory.
+
+Do you agree?
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-16 15:04 · idea card · deleted · [open](https://www.instagram.com/p/DhASxeUnV1c/)
 
 ![](202612161503-idea_card.jpg)
 
@@ -460,22 +482,6 @@ Intense cold tightened its grip across Kashmir as Srinagar recorded the coldest 
 Source: Greater Kashmir, Rising Kashmir and 1 more. Checked against 3 reports.
 
 🎥 Video: adege on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 07:34 · weather reel · published · [open](https://www.instagram.com/reel/Dg86f1nOUPQ/)
-
-![](202612150733-weather_reel.jpg)
-
-```
-❄️ Snow likely in Sonamarg, Kupwara and Shopian in the next 48 hours
-
-Coldest tonight: Gurez −23.2°C, Kargil −23.1°C, Sonamarg −21.2°C. Srinagar −8.8°C to 4.9°C, Jammu 4.4°C to 15.5°C. Snow expected: Sonamarg 9.7 cm, Kupwara 6.7 cm, Shopian 6.6 cm, Gulmarg 5.9 cm.
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (14 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
