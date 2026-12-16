@@ -232,6 +232,22 @@ function videoLayer(t,bottom){
   const v=RS.vid,z=1.02+.04*eio(clamp((t-1.2)/14.5)),sc=Math.max(RW/v.videoWidth,bottom/v.videoHeight)*z,w=v.videoWidth*sc,h=v.videoHeight*sc;
   g.save();g.beginPath();g.rect(0,0,RW,bottom);g.clip();g.drawImage(v,(RW-w)/2,(bottom-h)/2,w,h);g.restore();
 }
+/* story frames, 1080 x 1920: each 1080 x 1350 card sits whole in the middle (Instagram's own bars cover the top
+   ~250 px and the reply box the bottom ~250 px, so nothing of the card is hidden) on a blurred, darkened copy of itself.
+   A line under the card says "tap for the next" or, on the last frame, where to follow. */
+R.story=async(srcs,{label=''}={})=>{const out=[];
+  for(let k=0;k<srcs.length;k++){const i=await img(srcs[k]),c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+    const s=1920/i.height;x.filter='blur(42px) brightness(.42) saturate(1.2)';x.drawImage(i,540-i.width*s/2-60,-60,i.width*s+120,2040);x.filter='none';
+    const W=1016,H=Math.round(W*i.height/i.width),X=32,Y=Math.round(960-H/2-20);
+    x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=60;x.shadowOffsetY=16;x.beginPath();x.roundRect(X,Y,W,H,30);x.fillStyle='#000';x.fill();x.restore();
+    x.save();x.beginPath();x.roundRect(X,Y,W,H,30);x.clip();x.drawImage(i,X,Y,W,H);x.restore();
+    x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;x.beginPath();x.roundRect(X,Y,W,H,30);x.stroke();
+    x.textAlign='center';x.font='600 26px Poppins';x.fillStyle='rgba(235,238,244,.88)';
+    const last=k===srcs.length-1,t=(last?'FOLLOW @CHINARNET FOR MORE':'TAP FOR THE NEXT  ›').split('').join(String.fromCharCode(8202));
+    x.fillText(t,540,Y+H+64);
+    if(srcs.length>1){const n=srcs.length,w=26,gap=10,x0=540-(n*w+(n-1)*gap)/2;for(let j=0;j<n;j++){x.fillStyle=j===k?'#fff':'rgba(255,255,255,.3)';x.beginPath();x.roundRect(x0+j*(w+gap),Y+H+92,w,6,3);x.fill()}}
+    out.push(c.toDataURL('image/jpeg',.92))}
+  return out};
 R.small=async(src,w)=>{const i=await img(src),c=document.createElement('canvas');c.width=w;c.height=Math.round(i.height*w/i.width);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)};
 // NASA satellite picture (true colour) and the snow-cover mask, placed on the same map grid
 async function satLayer(s){
@@ -977,7 +993,7 @@ function drawCard(s,i,n,spec){
     if(s.pitch){   // a startup idea: its one-line pitch on frosted glass, then "swipe"
       const P=fits(layout([{t:s.pitch,font:'400 34px Poppins',color:'#e6e9ee'}],880)).slice(0,5),ph=P.length*48+60,py=Math.min(CH-170-ph,hy-10);
       glass(56,py,968,ph,30,1);P.forEach((l,j)=>drawWords(l,92,py+64+j*48));
-      g.font='700 26px Poppins';g.fillStyle=GOLD;spaced('SWIPE: HOW IT WORKS AND HOW TO START',80,py+ph+64,3,'left')}
+      g.font='700 26px Poppins';g.fillStyle=GOLD;spaced((spec.forStory?'TAP':'SWIPE')+': HOW IT WORKS AND HOW TO START',80,py+ph+64,3,'left')}
     else if(s.ask){const ay=Math.min(CH-150,hy+20);glass(56,ay-76,968,112,30,1);   // the older question card
       g.font='800 52px "Space Grotesk"';g.fillStyle=GOLD;g.fillText(s.ask,92,ay)}
     footNote();  }else if(s.k==='exam'){
