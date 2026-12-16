@@ -609,5 +609,6 @@
   }
  ],
  "live": false,
- "season": "autumn"
+ "season": "autumn",
+ "retry": []
 }
