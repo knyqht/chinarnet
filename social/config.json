@@ -1,6 +1,6 @@
 {
- "enabled": true,
- "note": "Posting is ON (owner said start on 2026-12-14). Set enabled to false to pause; drafts continue either way.",
+ "enabled": false,
+ "note": "Instagram posting PAUSED on 2026-12-16 (Meta blocked API access). Set enabled to true to resume; drafts and YouTube Shorts continue either way.",
  "handle": "chinarnet",
  "igUserId": "17841477519775291",
  "apiVersion": "v24.0",
