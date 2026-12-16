@@ -142,7 +142,13 @@ async function postReel(acc, file, caption) {
 }
 // the same post shared to the account's story too: the reel's video, or a card post's first picture
 async function postStory(acc, it, urls) {
-  if (it.type.endsWith('_reel')) return uploadVideo(acc, it.files[0], { media_type: 'STORIES', upload_type: 'resumable' });
+  if (it.type.endsWith('_reel')) {   // Instagram sometimes refuses a second video upload straight after the reel: wait, then try up to 3 times
+    for (let i = 0; ; i++) {
+      await sleep(i ? 45000 : 20000);
+      try { return await uploadVideo(acc, it.files[0], { media_type: 'STORIES', upload_type: 'resumable' }) }
+      catch (e) { if (i >= 2) throw e; log('Story upload refused, trying again: ' + e.message) }
+    }
+  }
   const c = (await ig('POST', `/${acc.id}/media`, { media_type: 'STORIES', image_url: urls[0] })).id;
   await waitReady(c, 180e3);
   return publish(acc, c);
@@ -153,7 +159,7 @@ async function uploadVideo(acc, file, params) {
   const uri = c.uri || `https://rupload.facebook.com/ig-api-upload/${cfg.apiVersion || 'v24.0'}/${c.id}`;
   const up = await fetch(uri, { method: 'POST', headers: { Authorization: 'OAuth ' + TOKEN, offset: '0', file_size: String(buf.length) }, body: buf });
   const uj = await up.json().catch(() => ({}));
-  if (!up.ok || uj.success === false) throw new Error('Reel upload failed: ' + ((uj.debug_info && uj.debug_info.message) || up.status));
+  if (!up.ok || uj.success === false) throw new Error(`Video upload failed (${params.media_type}, HTTP ${up.status}): ` + ((uj.debug_info && [uj.debug_info.type, uj.debug_info.message].filter(Boolean).join(' · ')) || JSON.stringify(uj).slice(0, 200)));
   await waitReady(c.id, 600e3);
   return publish(acc, c.id);
 }
