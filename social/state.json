@@ -60,11 +60,12 @@
    "time": "2026-12-14T13:18:35.372Z",
    "title": "",
    "caption": "J&K current affairs · 14 December 📚\n\n1. IndiGo disruptions ease, 7 flights delayed at Srinagar airport\n2. J&K: Apni Partys Altaf Bukhari Says He Will Contest Srinagar LS Bypoll\n3. Ladakh initiates new bypass network linking Srinagar-Leh highway corridor to decongest Kargil town\n4. Jammu and Kashmir DGP reviews security and contingency plans for Udhampur-Srinagar-Baramulla Rail Link\n5. Special DG of BSF inspects busted cross-border tunnel in Samba\n\nSave this for revision 📌 Swipe for details.\n\n📷 Photos via Wikimedia Commons (slide: author, licence)\n2: Fulvio Spada from Torino,, CC BY-SA 2.0\n3: Pradeepkjoshi, CC BY-SA 4.0\n4: Rajani Gairshail, CC BY-SA 4.0\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "published",
+   "status": "deleted",
    "followersAtPost": 1,
    "mediaId": "18116244758223480",
    "permalink": "https://www.instagram.com/p/Dg7i3kQDfos/",
-   "mediaType": "CAROUSEL_ALBUM"
+   "mediaType": "CAROUSEL_ALBUM",
+   "deletedSeen": "2026-12-16T09:33:27.483Z"
   },
   {
    "id": "202612142126-news_reel",
@@ -261,12 +262,13 @@
    "time": "2026-12-15T10:04:16.297Z",
    "title": "'Zero applicants for Rs 1.2 lakh job in Kashmir': Entrepreneur questions unemployment narrative...",
    "caption": "🏔️ From J&K's market\n\nZero applicants for Rs 1.2 lakh job in Kashmir': Entrepreneur questions unemployment narrative...\n\nSource: Moneycontrol.com.\n\nCould this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "published",
+   "status": "deleted",
    "requested": false,
    "followersAtPost": 3,
    "mediaId": "18122222543624511",
    "permalink": "https://www.instagram.com/p/Dg9xXRzDth-/",
-   "mediaType": "IMAGE"
+   "mediaType": "IMAGE",
+   "deletedSeen": "2026-12-16T09:33:27.483Z"
   },
   {
    "id": "202612151703-news_reel",
@@ -532,7 +534,11 @@
    "youtube": {
     "id": "12d6RUb0EBs",
     "url": "https://youtube.com/shorts/12d6RUb0EBs",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 2,
+    "likes": 1,
+    "comments": 0,
+    "metricsAt": "2026-12-16T09:33:47.625Z"
    }
   },
   {
@@ -552,6 +558,19 @@
     "url": "https://youtube.com/shorts/ghAlHJmVc8c",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612161503-idea_card",
+   "type": "idea_card",
+   "time": "2026-12-16T09:34:40.644Z",
+   "title": "Inside TBX’s Push To Turn Banking Connections Into More Business",
+   "caption": "🌍 Startup idea from around the world\n\nInside TBX’s Push To Turn Banking Connections Into More Business\n\n📰 What's the story: An NBFC customer of corporate banking infrastructure startup TBX previously employed around 40-48 people to compile cash reports across…\n\n💡 Why it matters: Small, low-cost business models like this can be tried in J&K's towns and villages.\n\nSource: Inc42.\n\nCould this work in J&K?\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 4,
+   "mediaId": "18124464463778394",
+   "permalink": "https://www.instagram.com/p/DhASxeUnV1c/",
+   "mediaType": "IMAGE"
   }
  ],
  "used": {
@@ -572,7 +591,8 @@
    "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yWGN6bWdCUTROU3lmcTVwU3RsbHY0UktXOVBvSXpYZUEwZTBpRFkyZHIySmY3QVE0TjhTN2k3T1djT0Z2WHBHOTJyVTNESnhsLWk5Nzk4NDhhbWVYWEh5VlVYcWZZYXczUzY0?oc=5",
    "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdTg3MmNBSHN6QlUtaXhwbFY2ekxIYlFJMk1ZV3ZiMUUzcTc1bEFmOFFwYUNrZmFTWnVQNDJsQzBtX0dGWmNkcVlEVlhvMXlNOFo5OENRREo0XzJHekxFNHRRUHViZEU4TW1oMm05enNackVVQ2hwd0owTnRpYmZrb0RqdjVrczU0YjI5M0ZCclMwbEIzM2VZY3Q1cmE?oc=5",
    "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOTGZtRHJOY1UzSmJmLV9iNFR3T2l5Zm9SelM3VmpXNDl2OUNCYXc1RHhVLWNZYmNmU1FwVFNlYUpkWHBwbko5UzRONXJyQVRUSHJpeDBoWDU0RDdYUnZuRVhIUno0UzJaS3NKeElFSXdvc3AtVnhobTJOcHIzVnY0VUxMNHNuZzJ1d2hHZE5HUWZiR1EyUE1FbDdOVEtCOUpLRkRmSjJuTmJzNFY2SHdpbExaMDk4LWxVSnlnaks1MG8wX3ktWGZQUGI0MUNvZXhJTlM0THF3Si1mN1RMNGx6Rk9mNXlSZUsyNm1DZnRR0gHzAUFVX3lxTE5vZV9nal9fLXdvdkQ3RV9lSnBJVktJX3IzU2JkOVJIUXhmSVd1VzdXZzN4aDdjQmR3RF9mYVhNY3htdDR1T0hBLTlqZlhJUDVXck1MS0VhQ3AxODNWWGFCV2FIT2lCd29GVUNqaE8yQ2JlX2hkdGJMT19ybC1Zdjk2dEFObnROX0JoaG5TUGItZnRtVlpfaXF3aWNVWkZiRTY0U1pZaEZIeHRMa3Nsb1FSbFFtUG41X3JkUWVjdlBxZndvZzVYU1pjUFBwYVh0RE0wNko4anNzSWlfOGRpLU5MYTRWY2xPXzZ0ajJMQkVFaTBWOA?oc=5",
-   "https://news.google.com/rss/articles/CBMiigJBVV95cUxOT0dXVE9pSlh3aWI0UUp2OFNUajd2Q2hYYmc5ZmhWSlN3YVhoVFRxeE5TRkR2dEY5RVZjSjRDRjdtcXQ4SV9qak1URGZ2cVdrYmNnSnRiUThJaE1JWkJ6dnNfU3NvWDlLMVlka3RFTUREYk9uYkhnZFd5cmVUSVdCNTVSdTJsZU01RUNXUW9yMkFHTU1aVG1SdDQtZUlmdEZ4dFJ3VHFFTmZyTzdwb0Ytc0xBd3AweHZULU5NeXNjX3hGOWNncmJTRGdHSXY5SExxTjRJMTZXNVNBNUNLZzMzVW5oZXZ4V2otZjNPTnFnQ2dfb1A2RG94aTNBa1UxUEVDTHZmbVlkSDRNd9IBjwJBVV95cUxOQnJpbWVWbGtkTS1pTWZPMGZubTUwbFh0YzE4Uk9iR0lrUURvM21BcUctMHNwamZ5eHZsTzh4OURhT2VoNWdRUFBrb2d5aXlqdkxGQlNLajBTSkZlQXd5ZUVyTDhuOUR2ZnIzTnBUbVFHZEZ5ZUQxVWRVcE9QSEdpclUzZi05VXRtVkh5Q3czYjNzMXRJQnNKcGtWeWlkTDRPelBXRWM0RDhjcktUczA1ZEVSN2NQaGhiYkNGVVFUQlhybm16MDNqTHN0ZWVsa0c5dHFhSHYtYVY1M2xTNzZKQ3VqY3JHX0FVQ0hmRUg5eXEtQVBVaVBpSmVTdmJCcnBjSndxd1Y3NzhOb21HN2lN?oc=5"
+   "https://news.google.com/rss/articles/CBMiigJBVV95cUxOT0dXVE9pSlh3aWI0UUp2OFNUajd2Q2hYYmc5ZmhWSlN3YVhoVFRxeE5TRkR2dEY5RVZjSjRDRjdtcXQ4SV9qak1URGZ2cVdrYmNnSnRiUThJaE1JWkJ6dnNfU3NvWDlLMVlka3RFTUREYk9uYkhnZFd5cmVUSVdCNTVSdTJsZU01RUNXUW9yMkFHTU1aVG1SdDQtZUlmdEZ4dFJ3VHFFTmZyTzdwb0Ytc0xBd3AweHZULU5NeXNjX3hGOWNncmJTRGdHSXY5SExxTjRJMTZXNVNBNUNLZzMzVW5oZXZ4V2otZjNPTnFnQ2dfb1A2RG94aTNBa1UxUEVDTHZmbVlkSDRNd9IBjwJBVV95cUxOQnJpbWVWbGtkTS1pTWZPMGZubTUwbFh0YzE4Uk9iR0lrUURvM21BcUctMHNwamZ5eHZsTzh4OURhT2VoNWdRUFBrb2d5aXlqdkxGQlNLajBTSkZlQXd5ZUVyTDhuOUR2ZnIzTnBUbVFHZEZ5ZUQxVWRVcE9QSEdpclUzZi05VXRtVkh5Q3czYjNzMXRJQnNKcGtWeWlkTDRPelBXRWM0RDhjcktUczA1ZEVSN2NQaGhiYkNGVVFUQlhybm16MDNqTHN0ZWVsa0c5dHFhSHYtYVY1M2xTNzZKQ3VqY3JHX0FVQ0hmRUg5eXEtQVBVaVBpSmVTdmJCcnBjSndxd1Y3NzhOb21HN2lN?oc=5",
+   "https://inc42.com/buzz/inside-tbxs-push-to-turn-banking-connections-into-more-business/"
   ],
   "weather": [
    "2026-12-15",
@@ -601,7 +621,7 @@
   },
   {
    "d": "2026-12-16",
-   "n": 3
+   "n": 4
   }
  ],
  "errors": [

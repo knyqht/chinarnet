@@ -3,7 +3,7 @@
 Updated 2026-12-16. Made automatically by scripts/social.mjs.
 
 **Posting:** ON
-**Followers:** 3 (+1 in 7 days)
+**Followers:** 4 (+2 in 7 days)
 **Instagram key valid until:** never
 
 ## What works best
@@ -16,17 +16,16 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | 15:04 | idea card |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhASxeUnV1c/) |
 | 2026-12-16 | 13:39 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAJB-INOFr/) |
 | 2026-12-16 | 12:58 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAESZDBfJ7/) |
 | 2026-12-16 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg_-UZMsh3J/) |
 | 2026-12-15 | 19:38 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg-NYhFjbHt/) |
 | 2026-12-15 | 17:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg98Jv2TyAX/) |
-| 2026-12-15 | 15:34 | idea card |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg9xXRzDth-/) |
 | 2026-12-15 | 12:34 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9c1y6JyxE/) |
 | 2026-12-15 | 11:13 | brief reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9TiMmK7HB/) |
 | 2026-12-15 | 10:07 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9L_rFB9eD/) |
 | 2026-12-15 | 07:34 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg86f1nOUPQ/) |
-| 2026-12-14 | 18:48 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg7i3kQDfos/) |
 | 2026-12-14 | 16:38 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg7T94FpA8d/) |
 
 ## YouTube Shorts
@@ -34,7 +33,7 @@ Not enough posts yet.
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
 | 2026-12-16 | news reel | public |  |  |  | [open](https://youtube.com/shorts/ghAlHJmVc8c) |
-| 2026-12-16 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/12d6RUb0EBs) |
+| 2026-12-16 | weather reel | public | 2 | 1 | 0 | [open](https://youtube.com/shorts/12d6RUb0EBs) |
 | 2026-12-16 | imd reel | public | 68 | 1 | 0 | [open](https://youtube.com/shorts/zSnsh4i31es) |
 | 2026-12-15 | agromet reel | public | 4 | 3 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
