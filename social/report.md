@@ -16,7 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-16 | 17:04 | exam alert |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhAge-cD_nm/) |
+| 2026-12-16 | 18:04 | exam alert |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhAnXjMGrLZ/) |
 | 2026-12-16 | 13:39 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAJB-INOFr/) |
 | 2026-12-16 | 12:58 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAESZDBfJ7/) |
 | 2026-12-16 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg_-UZMsh3J/) |
