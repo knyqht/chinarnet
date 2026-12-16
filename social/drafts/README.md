@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-16 12:05 · imd reel · published · [open](https://www.instagram.com/reel/Dg_-UZMsh3J/)
+
+![](202612161204-imd_reel.jpg)
+
+```
+📊 J&K weather in numbers · 16 December
+
+Gulmarg coldest at −8.5°C, Srinagar −2.7°C; rain or snow likely on 18 Dec
+
+Last night's lowest temperatures:
+Gulmarg −8.5°C (−3.5 vs normal)
+Srinagar −2.7°C (−1.5 vs normal)
+Kupwara −2.6°C (−0.6 vs normal)
+Pahalgam −2.1°C (+2.0 vs normal)
+Konibal −2.0°C
+Qazigund −1.2°C (+0.2 vs normal)
+Kukernag −1.0°C (+0.5 vs normal)
+Bhaderwah −0.3°C (−1.0 vs normal)
+
+Next 24 hours: Fairly widespread to widespread light to moderate rain/snow over J&K. Then: Mainly dry weather. Warnings: Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: thunderstorms.
+
+Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 16 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-16 10:47 · weather reel · held
 
 ![](202612161045-weather_reel.jpg)
@@ -451,22 +479,6 @@ J&K current affairs · 14 December 📚
 5. Ladakh initiates new bypass network linking Srinagar-Leh highway corridor to decongest Kargil town
 
 Save this for revision 📌 Swipe for details.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-14 16:38 · news reel · published · [open](https://www.instagram.com/reel/Dg7T94FpA8d/)
-
-![](202612141637-news_reel.jpg)
-
-```
-Today in J&K 👇
-
-Ladakh initiates new bypass network linking Srinagar-Leh highway corridor to decongest Kargil town
-
-Source: News On AIR. Official.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
