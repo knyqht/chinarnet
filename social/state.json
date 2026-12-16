@@ -674,7 +674,7 @@
    "time": "2026-12-16T13:34:46.278Z",
    "title": "",
    "caption": "📢 JKSSB · New jobs\n\nVeterinary Pharmacist, Item No. 145 (District Cadre, Baramulla), Item No. 146 (District Cadre, Budgam), and Item No. 151 (Division… (Advertisement No. 4 of 2022)\n\nDated 16 December. Read the full notice for posts, eligibility, fee and how to apply on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "published",
+   "status": "deleted",
    "requested": false,
    "followersAtPost": 4,
    "mediaId": "18194258182413868",
@@ -682,6 +682,23 @@
    "mediaType": "IMAGE",
    "story": {
     "id": "18151730707600588"
+   },
+   "deletedSeen": "2026-12-16T13:55:12.429Z"
+  },
+  {
+   "id": "202612161925-ca_carousel",
+   "type": "ca_carousel",
+   "time": "2026-12-16T13:56:19.765Z",
+   "title": "",
+   "caption": "J&K current affairs · 16 December 📚\n\n1. J&K Lieutenant Governor Manoj Sinha nominates five members to Legislative Assembly\n2. JKBOSE declares Class 10 results; pass percentage stands at 86.40%\n3. Fresh Snowfall Closes Srinagar-Leh Highway, Mughal Road\n4. Third Vande Bharat Train on Jammu-Srinagar Route to Be Flagged Off Tomorrow\n5. Kashmir woman allegedly raped on pretext of job interview in Delhi; accused arrested\n\nSave this for revision 📌 Swipe for details.\n\n📷 Photos via Wikimedia Commons (slide: author, licence)\n4: Garvbhargav, CC BY-SA 4.0\n5: This Photo was taken, CC BY-SA 4.0\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 4,
+   "mediaId": "17942382252413323",
+   "permalink": "https://www.instagram.com/p/DhAwyamFkc8/",
+   "mediaType": "CAROUSEL_ALBUM",
+   "story": {
+    "id": "18096035774215847"
    }
   }
  ],

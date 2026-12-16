@@ -2,7 +2,31 @@
 
 Posting is ON.
 
-## 2026-12-16 19:04 · exam alert · published · [open](https://www.instagram.com/p/DhAuP8EDTqY/)
+## 2026-12-16 19:26 · ca carousel · published · [open](https://www.instagram.com/p/DhAwyamFkc8/)
+
+![](202612161925-ca_carousel.jpg)
+
+```
+J&K current affairs · 16 December 📚
+
+1. J&K Lieutenant Governor Manoj Sinha nominates five members to Legislative Assembly
+2. JKBOSE declares Class 10 results; pass percentage stands at 86.40%
+3. Fresh Snowfall Closes Srinagar-Leh Highway, Mughal Road
+4. Third Vande Bharat Train on Jammu-Srinagar Route to Be Flagged Off Tomorrow
+5. Kashmir woman allegedly raped on pretext of job interview in Delhi; accused arrested
+
+Save this for revision 📌 Swipe for details.
+
+📷 Photos via Wikimedia Commons (slide: author, licence)
+4: Garvbhargav, CC BY-SA 4.0
+5: This Photo was taken, CC BY-SA 4.0
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-16 19:04 · exam alert · deleted · [open](https://www.instagram.com/p/DhAuP8EDTqY/)
 
 ![](202612161903-exam_alert.jpg)
 
@@ -397,24 +421,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 Voice AI in education needs to move beyond chatbots, focus on authentication and infrastructure: Report
 
 Source: Livemint.
-
-Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 14:04 · idea card · deleted · [open](https://www.instagram.com/p/Dg9nCluj2f7/)
-
-![](202612151402-idea_card.jpg)
-
-```
-🌍 Jobs trend from around the world
-
-64% of Nigerian graduates remain unemployed as skills gap widens
-
-Source: The Guardian Nigeria News.
 
 Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇
 
