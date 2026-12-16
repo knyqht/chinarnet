@@ -410,6 +410,15 @@
    "caption": "🚨 JKSSB · Admit card\n\nIssuance of Admit Cards to the candidates for Written Examination for the post of Constable (Armed/IRP/SDRF), Home Department scheduled to be held on 20.12.2026\n\nDated 15 December. Official notice on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
    "status": "failed",
    "requested": false
+  },
+  {
+   "id": "202612160733-exam_alert",
+   "type": "exam_alert",
+   "time": "2026-12-16T02:04:07.898Z",
+   "title": "",
+   "caption": "🚨 JKSSB · Admit card\n\nIssuance of Admit Cards to the candidates for Written Examination for the post of Constable (Armed/IRP/SDRF), Home Department scheduled to be held on 20.12.2026\n\nDated 15 December. Official notice on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "failed",
+   "requested": false
   }
  ],
  "used": {
@@ -454,14 +463,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-15T19:04:46.598Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
-  {
-   "time": "2026-12-15T19:24:56.859Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
   {
    "time": "2026-12-15T19:34:01.252Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
@@ -532,6 +533,14 @@
   },
   {
    "time": "2026-12-16T01:34:20.678Z",
+   "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-16T02:03:51.555Z",
+   "msg": "Instagram GET /17841477519775291: API access blocked."
+  },
+  {
+   "time": "2026-12-16T02:04:08.122Z",
    "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
   }
  ],
