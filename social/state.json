@@ -473,6 +473,15 @@
    "caption": "🚨 JKSSB · Admit card\n\nIssuance of Admit Cards to the candidates for Written Examination for the post of Constable (Armed/IRP/SDRF), Home Department scheduled to be held on 20.12.2026\n\nDated 15 December. Official notice on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
    "status": "failed",
    "requested": false
+  },
+  {
+   "id": "202612160948-exam_alert",
+   "type": "exam_alert",
+   "time": "2026-12-16T04:19:28.796Z",
+   "title": "",
+   "caption": "🚨 JKSSB · Admit card\n\nIssuance of Admit Cards to the candidates for Written Examination for the post of Constable (Armed/IRP/SDRF), Home Department scheduled to be held on 20.12.2026\n\nDated 15 December. Official notice on jkssb.nic.in.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false
   }
  ],
  "used": {
@@ -485,7 +494,8 @@
    "https://kashmirlife.net/lg-manoj-sinha-nominates-five-members-to-jammu-kashmir-legislative-assembly-465423/"
   ],
   "exams": [
-   "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf"
+   "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
+   "https://jkssb.nic.in/Pdf/ADMIT_CARD_NOTICE_15122026.pdf"
   ],
   "ideas": [
    "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yWGN6bWdCUTROU3lmcTVwU3RsbHY0UktXOVBvSXpYZUEwZTBpRFkyZHIySmY3QVE0TjhTN2k3T1djT0Z2WHBHOTJyVTNESnhsLWk5Nzk4NDhhbWVYWEh5VlVYcWZZYXczUzY0?oc=5",
@@ -598,6 +608,6 @@
    "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
   }
  ],
- "live": true,
+ "live": false,
  "season": "autumn"
 }
