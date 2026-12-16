@@ -153,12 +153,26 @@ export function digestStories(data, now) {
   }
   return out;
 }
+// Alerts only for what aspirants act on: a new advertisement (JKSSB, JKPSC, universities, medical colleges and hospitals),
+// exam dates and admit cards. Results, answer keys, deficiency lists and similar notices are not posted.
+export const ALERT_KINDS = ['new', 'exam', 'admit'];
 export function examCandidates(data, state, now) {
   const used = new Set(state.used.exams || []);
-  const today = istDate(now), yday = istDate(now - 864e5);
-  return (data.exams || []).filter(e => ['admit', 'result', 'key', 'new', 'exam', 'interview'].includes(e.kind) &&
-    (e.date === today || e.date === yday) && !used.has(e.url)).sort((a, b) => b.date.localeCompare(a.date));
+  const today = istDate(now), yday = istDate(now - 864e5), fresh = d => d === today || d === yday;
+  const exams = (data.exams || []).filter(e => ALERT_KINDS.includes(e.kind));
+  const jkssb = (data.jobs || []).flatMap(j => (j.updates || []).filter(u => u.kind === 'new').map(u => ({ org: j.org || 'JKSSB', kind: 'new', label: 'New jobs',
+    title: `${clean(j.posts)}${j.advert ? ` (Advertisement No. ${j.advert})` : ''}`, date: u.date, url: u.url })));
+  const inst = (data.instJobs || []).map(x => ({ org: x.short, kind: 'new', label: x.walkin ? 'Walk-in interview' : 'New recruitment', title: x.title, date: x.date, url: x.url, last: x.last || '', site: x.site, full: x.org }));
+  return [...jkssb, ...exams, ...inst].filter(e => fresh(e.date) && !used.has(e.url)).sort((a, b) => b.date.localeCompare(a.date));
 }
+/** The next startup idea to post: one never posted, else the one posted longest ago. */
+export function nextIdea(ideas, state) {
+  const used = (state.used && state.used.ideas) || [];
+  const fresh = ideas.filter(i => !used.includes(i.id));
+  if (fresh.length) return fresh[0];
+  return [...ideas].sort((a, b) => used.lastIndexOf(a.id) - used.lastIndexOf(b.id))[0] || null;
+}
+export const BUDGET = { small: 'Small: under about ₹2 lakh', medium: 'Medium: about ₹2–10 lakh', large: 'Larger: ₹10 lakh and up' };
 export function weekItems(ca, now) {
   const from = istDate(now - 7 * 864e5), out = [];
   for (const x of ((ca && ca.items) || []).filter(x => x.d >= from).sort((a, b) => b.s - a.s)) {
@@ -282,8 +296,8 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel'];
-export function plan({ data, ca, state, config, now, force, storyMatch }) {
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel'];
+export function plan({ data, ca, state, config, now, force, storyMatch, ideas = [] }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
   const today = istDate(now), h = istHour(now), dow = istDow(now);
@@ -292,7 +306,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch }) {
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ exam_alert: 3, news_reel: 6, weather_reel: 1, imd_reel: 1, ca_carousel: 1, idea_card: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1 }, P.perType || {});
+  const limits = Object.assign({ exam_alert: 3, news_reel: 6, weather_reel: 1, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -310,7 +324,9 @@ export function plan({ data, ca, state, config, now, force, storyMatch }) {
     // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
     news_reel: () => { const C = storyCandidates(data, state, now, { minScore: P.minStoryScore ?? 85 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
-    idea_card: () => { const i = ideaCandidates(data, state, now)[0]; return i && { type: 'idea_card', idea: i, key: i.link, context: ideaContext(i, data) } },
+    // startup ideas from social/ideas.json: each once before any repeats; a card post most days, an animated reel on Wednesdays and Sundays
+    idea_card: () => { const i = nextIdea(ideas, state); return i && { type: 'idea_card', startup: i, key: i.id, title: i.name } },
+    idea_reel: () => { const i = nextIdea(ideas, state); return i && { type: 'idea_reel', startup: i, key: i.id, title: i.name } },
     ca_carousel: () => dg.length >= 3 && { type: 'ca_carousel', stories: dg },
     weekly_roundup: () => dow === 0 && wk.length >= 5 && { type: 'weekly_roundup', week: wk },
     morning_brief: () => { const b = morningBrief(data, now); return b && { type: 'morning_brief', brief: b, key: 'brief-' + today } },
@@ -325,7 +341,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch }) {
   // and whose gap since the last post has passed. Each entry: type, window [from, to) in India hours, minimum gap in minutes.
   // (The other post types, such as the morning brief, are made only on request: social/request.json.)
   const WINDOWS = [['exam_alert', 0, 24, 30], ['weather_reel', 7, 11, 45], ['imd_reel', 12, 16, 45], ['ca_carousel', 18, 22, 60],
-    ['weekly_roundup', 19, 22.5, 60], ['idea_card', 12, 17, 75], ['news_reel', 0, 24, P.minGapMinutes ?? 75]];
+    ['weekly_roundup', 19, 22.5, 60], [dow === 3 || dow === 0 ? 'idea_reel' : 'idea_card', 12, 17, 75], ['news_reel', 0, 24, P.minGapMinutes ?? 75]];
   const want = WINDOWS.filter(([t, from, to]) => h >= from && h < to && can(t) && (t !== 'weekly_roundup' || dow === 0))
     .map(([t, , , gap]) => { const it = build[t](); return it && Object.assign(it, { gap }) }).filter(Boolean);
   const pick = want.find(w => gapMin >= w.gap);
@@ -336,7 +352,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch }) {
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
@@ -424,14 +440,26 @@ export function spec(item) {
     slides.push({ k: 'cta', title: 'Revise J&K current affairs in 5 minutes a day', sub: 'Follow for daily current affairs, weather and exam updates. Website and app launching soon.' });
     return { kind: 'cards', place: PLACES[0], slides };
   }
+  // a startup idea explained over five cards: the idea, what it is and who buys, how to start, what you need, help and watch-outs
   if (item.type === 'idea_card') {
-    const g = item.idea, t = cleanTitle(g.title);
-    return { kind: 'cards', place: PLACES[0], slides: [{ k: 'idea', tag: g.topic === 'kmarket' ? "KASHMIR'S MARKET" : 'GLOBAL LENS · ' + ideaKind(t, g.topic), title: t, hi: highlightIndex(t), src: g.source || '',
-      ask: isDebate(g.title) ? 'WHAT DO YOU THINK?' : g.topic === 'kmarket' ? 'WOULD YOU START THIS?' : 'COULD THIS WORK IN J&K?' }] };
+    const i = item.startup, t = i.name;
+    return { kind: 'cards', place: PLACES[0], slides: [
+      { k: 'idea', tag: 'STARTUP IDEA FOR KASHMIR', title: t, hi: highlightIndex(t), pitch: i.pitch },
+      { k: 'itext', tag: 'WHAT IT IS', title: t, body: i.what, sub: 'WHO BUYS', items: i.who },
+      { k: 'itext', tag: 'HOW TO START', title: 'Step by step', items: i.steps, numbered: true },
+      { k: 'itext', tag: 'WHAT YOU NEED', title: 'Rough starting budget: ' + (BUDGET[i.budget] || 'varies').replace(/^\w+: /, ''), body: 'How it earns: ' + i.earn, sub: 'YOU WILL NEED', items: i.need },
+      { k: 'itext', tag: 'HELP AVAILABLE', title: 'Where help comes from', items: [...i.help, ...i.watch], warnFrom: i.help.length, sub: null,
+        foot: 'CONFIRM CURRENT TERMS WITH THE OFFICE NAMED' }] };
+  }
+  // the same idea as an animated reel (social/render.html draws it from spec.idea)
+  if (item.type === 'idea_reel') {
+    const i = item.startup;
+    return { kind: 'reel', place: PLACES[0], intro: 'STARTUP IDEA', title: i.name, hi: highlightIndex(i.name), idea: { ...i, budgetText: BUDGET[i.budget] || '' }, sound: 'news' };
   }
   if (item.type === 'exam_alert') {
     const e = item.exam;
-    return { kind: 'cards', place: PLACES[0], slides: [{ k: 'exam', tag: 'EXAM ALERT', org: e.org, label: (e.label || e.kind).toUpperCase(), title: words(e.title, 40), date: shortDay(e.date), src: ORGS[e.org] || '' }] };
+    const tag = e.kind === 'new' ? (e.full ? 'JOBS ALERT' : 'NEW ADVERTISEMENT') : 'EXAM ALERT';
+    return { kind: 'cards', place: PLACES[0], slides: [{ k: 'exam', tag, org: e.org, label: (e.label || e.kind).toUpperCase(), title: words(e.title, 40), date: shortDay(e.date), src: e.site || ORGS[e.org] || '' }] };
   }
 }
 
@@ -463,11 +491,11 @@ export function caption(item, config) {
       .map(x => `${shortDay(x.d)}: Kashmir ${IMD_WORDS[x.k].toLowerCase()}, Jammu ${IMD_WORDS[x.j].toLowerCase()}`).join('\n') : '';
     c = `☀️ Morning brief · J&K · ${niceDate(b.date)}\n\nToday's weather (lowest / highest):\n${wx}${imd}${b.top.length ? '\n\nIn the news:\n' + b.top.map((t, i) => `${i + 1}. ${t}`).join('\n') : ''}${b.jobs.length ? '\n\nExams & jobs:\n' + b.jobs.map(j => `• ${j.org} ${j.label}: ${j.text}`).join('\n') : ''}\n\nSources: Open-Meteo forecast${m ? ', IMD Meteorological Centre Srinagar' : ''}, official notices and news reports.\n\n${bio}`;
   } else if (item.type === 'jobs_card') {
-    c = `📝 Exams & jobs · ${niceDate(item.date)}\n\n${item.jobs.slice(0, 5).map(j => `• ${j.org} ${j.label} (${shortDay(j.date)}): ${j.text}`).join('\n')}\n\nFull notices on the official websites, jkssb.nic.in and jkpsc.nic.in.\n\nSave this and share it with someone preparing 📌\n\n${bio}`;
+    c = `📝 Exams & jobs · ${niceDate(item.date)}\n\n${item.jobs.slice(0, 5).map(j => `• ${j.org} ${j.label} (${shortDay(j.date)}): ${j.text}`).join('\n')}\n\nFull notices on each organisation's official website.\n\nSave this and share it with someone preparing 📌\n\n${bio}`;
   } else if (item.type === 'roads_card') {
     c = `🚗 J&K highway status · ${niceDate(item.date)}\n\n${item.roads.map(r => `• ${r.left}: ${r.status.toLowerCase()} (${r.note})`).join('\n')}\n\nThis is from the latest news reports, not live traffic. Always check with the J&K Traffic Police before you travel.\n\n${bio}`;
   } else if (item.type === 'startup_card') {
-    c = `🚀 Startups & jobs in J&K · ${niceDate(item.date)}\n\n${item.stories.map(s => `• ${cleanTitle(s.title)}${words(summary(s), 60) && summary(s) !== s.title ? '\n  ' + words(summary(s), 60) : ''}\n  (${(s.sources || []).map(x => x.name).slice(0, 2).join(', ') || 'official release'})`).join('\n\n')}\n\nThinking of starting something of your own?\n\n${bio}`;
+    c = `🚀 Startups & jobs in J&K · ${niceDate(item.date)}\n\n${item.stories.map(s => `• ${cleanTitle(s.title)}${words(summary(s), 60) && summary(s) !== s.title ? '\n  ' + words(summary(s), 60) : ''}\n  (${(s.sources || []).map(x => x.name).slice(0, 2).join(', ') || 'official release'})`).join('\n\n')}\n\n${bio}`;
   } else if (item.type === 'tomorrow_card') {
     const f = item.fc;
     c = `🌙 Tomorrow's weather in J&K · ${niceDate(f.date)}\n\n${f.rows.map(r => `${r.left}: ${r.right}, ${r.mid.toLowerCase()}`).join('\n')}\n\nLowest / highest temperature. Forecast: Open-Meteo.\n\n${bio}`;
@@ -481,22 +509,23 @@ export function caption(item, config) {
     const weekly = item.type === 'weekly_roundup';
     const list = weekly ? item.week.map(x => cleanTitle(x.t)) : item.stories.map(s => cleanTitle(s.title));
     c = `${weekly ? 'This week in J&K' : 'J&K current affairs · ' + niceDate(item.date)} 📚\n\n${list.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\nSave this for revision 📌 Swipe for details.${photoCredits(item)}\n\n${bio}`;
-  } else if (item.type === 'idea_card') {
-    const g = item.idea;
-    const kind = ideaKind(g.title, g.topic).toLowerCase().replace(/^./, x => x.toUpperCase()).replace(/\bai\b/i, 'AI');
-    const cx = item.context || { summary: '', related: [] }, debate = isDebate(g.title);
-    const story = cx.summary ? `📰 What's the story: ${cx.summary}` : '';
-    const others = cx.related.length ? `${cx.summary ? 'How others reported it' : "📰 What's being reported"}:\n${cx.related.map(r => `• ${r.title} (${r.source})`).join('\n')}` : '';
-    const why = `💡 Why it matters: ${(debate && WHY_DEBATE[g.topic]) || WHY[g.topic] || WHY.startup}`;
-    const ask = debate ? 'Do you agree?'
-      : g.topic === 'kmarket' ? 'Would you start something like this?'
-      : 'Could this work in J&K?';
-    const srcs = [g.source, ...cx.related.map(r => r.source)].filter(Boolean);
-    c = [`${g.topic === 'kmarket' ? "🏔️ From J&K's market" : '🌍 ' + kind + ' from around the world'}`, cleanTitle(g.title), story, others, why,
-      `Source${srcs.length > 1 ? 's' : ''}: ${srcs.join(', ') || 'see Global lens'}.`, ask, bio].filter(Boolean).join('\n\n');
+  } else if (item.type === 'idea_card' || item.type === 'idea_reel') {
+    // a startup idea, explained in full: no questions to the reader
+    const i = item.startup;
+    c = [`💡 Startup idea for Kashmir: ${i.name}`, i.pitch,
+      `🧭 What it is\n${i.what}`,
+      `🛒 Who buys\n${i.who.map(w => '• ' + w).join('\n')}`,
+      `🪜 How to start\n${i.steps.map((s, n) => `${n + 1}. ${s}`).join('\n')}`,
+      `🧰 What you need\n${i.need.map(w => '• ' + w).join('\n')}\nRough starting budget: ${(BUDGET[i.budget] || 'varies').replace(/^\w+: /, '')}.`,
+      `💰 How it earns\n${i.earn}`,
+      `🤝 Help available\n${i.help.map(w => '• ' + w).join('\n')}`,
+      `⚠️ Watch out\n${i.watch.map(w => '• ' + w).join('\n')}`,
+      'Budgets are rough starting ranges. Scheme terms change: confirm the latest with the office named before you apply.', bio].join('\n\n');
   } else if (item.type === 'exam_alert') {
-    const e = item.exam;
-    c = `🚨 ${e.org} · ${e.label || e.kind}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}. Official notice on ${ORGS[e.org] || 'the official website'}.\n\n${bio}`;
+    const e = item.exam, site = e.site || ORGS[e.org] || 'the official website';
+    c = e.kind === 'new'
+      ? `📢 ${e.full || e.org} · ${e.label}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}.${e.last ? ` Last date: ${niceDate(e.last)}.` : ''} Read the full notice for posts, eligibility, fee and how to apply on ${site}.\n\n${bio}`
+      : `🚨 ${e.org} · ${e.label || e.kind}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}. Official notice on ${site}.\n\n${bio}`;
   }
   return (c + '\n\n' + tags).slice(0, 2150);
 }
@@ -509,7 +538,8 @@ export function check(item, caption, state = {}, now = Date.now()) {
   for (const s of sp.slides || []) for (const k of ['title', 'body', 'sub', 'meta']) if (s[k]) texts.push(String(s[k]));
   for (const s of sp.slides || []) for (const r of s.rows || []) for (const k of ['left', 'mid', 'note', 'right']) if (r[k]) texts.push(String(r[k]));
   for (const s of sp.slides || []) if (s.k === 'list' && !(s.rows || []).length) out.push(`slide "${s.title}" has nothing in it`);
-  if (item.type === 'idea_card' && !/What's (the story|being reported)/.test(caption)) out.push('idea post does not explain its story');
+  if ((item.type === 'idea_card' || item.type === 'idea_reel') && !(item.startup && /How to start/.test(caption))) out.push('startup idea post does not explain the idea');
+  if ((item.type === 'idea_card' || item.type === 'idea_reel') && /\?\s*$|\?\n|would (you|it|this) work|could this work/i.test(caption.replace(/#\S+/g, ''))) out.push('startup idea post asks the reader a question');
   const all = texts.concat(caption);
   // our own links, and "link in bio", are never posted
   if (/knyqht|github|link in bio|https?:\/\/|www\./i.test(caption)) out.push('caption has a link or "link in bio"');
@@ -763,12 +793,13 @@ export function morningBrief(data, now, imdState = null) {
 // exam and job updates from the last few days not yet posted (newest first)
 export function jobsUpdates(data, state, now, hours = 72) {
   const used = new Set((state.used && state.used.exams) || []), cut = istDate(now - hours * 3600e3);
-  const ex = (data.exams || []).filter(e => e.date >= cut && !used.has(e.url) && ['admit', 'result', 'key', 'new', 'exam', 'interview', 'notice'].includes(e.kind))
+  const ex = (data.exams || []).filter(e => e.date >= cut && !used.has(e.url) && ALERT_KINDS.includes(e.kind))
     .map(e => ({ org: e.org, label: e.label || e.kind, text: words(clean(e.title), 16), date: e.date, url: e.url }));
   const jb = (data.jobs || []).flatMap(j => (j.updates || []).map(u => ({ org: j.org, label: u.label, text: words(`Advert ${j.advert}: ${clean(j.posts)}`, 16), date: u.date, url: u.url })))
     .filter(u => u.date >= cut && !used.has(u.url));
+  const inst = (data.instJobs || []).filter(x => x.date >= cut && !used.has(x.url)).map(x => ({ org: x.short, label: x.walkin ? 'Walk-in' : 'New posts', text: words(clean(x.title), 16), date: x.date, url: x.url }));
   const seen = new Set();
-  return [...ex, ...jb].sort((a, b) => b.date.localeCompare(a.date)).filter(u => !seen.has(u.url) && seen.add(u.url)).slice(0, 6);
+  return [...ex, ...jb, ...inst].sort((a, b) => b.date.localeCompare(a.date)).filter(u => !seen.has(u.url) && seen.add(u.url)).slice(0, 6);
 }
 // road status only where the news headline itself is about that road, and recent; everything else is left out
 const ROAD_WORDS = { nh44: /highway|nh-?44|jammu-srinagar|srinagar-jammu|navyug|jawahar tunnel/i, mughal: /mughal/i, zojila: /zoji-?la|srinagar-leh|leh highway/i, sinthan: /sinthan/i };

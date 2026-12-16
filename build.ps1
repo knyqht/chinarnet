@@ -750,6 +750,55 @@ try {
   }
 } catch { $fetchErrors.Add("JKSSB: $($_.Exception.Message)") }
 
+
+# ---------- 9c2. Jobs at Kashmir's universities and medical colleges: new advertisements and walk-in interviews only ----------
+# Kashmir University (each notice has a date), IUST and GMC Srinagar (the date is in each notice's file name).
+# Results, deficiency lists, answer keys, syllabi, extensions and admissions are left out: only new openings are kept.
+function Test-NewJob([string]$t) {
+  if ($t -match '(?i)^interview|result|deficien|document verification|answer key|syllabus|scheme and|screening|selection|select list|merit|provisional|eligibility|admit card|list of candidates|shortlist|clarification|cancell|re-?schedul|postpone|\bseats?\b|admission|course|corrigendum|extension|written exam|objection|declaration|minutes|tender|quotation|\bCAS\b|circular|interview notice|conduct of interview|rejected|award|counsell?ing|fee|scholarship') { return $false }
+  return ($t -match '(?i)advertis|engagement|walk-?in|recruitment|online application form|applications? (are )?invited|hiring|position of|post of|vacanc')
+}
+$instOut = New-Object System.Collections.Generic.List[object]
+$instSeen = @{}
+function Add-InstJob($org, $short, $site, [string]$title, $date, $url, $last) {
+  $title = ([Net.WebUtility]::HtmlDecode($title) -replace '\s+', ' ').Trim(' ', '.', ',', '-')
+  $title = $title -replace '^(.{20,}?)\s+\1$', '$1'   # a title the site prints twice
+  if ($title -match '(?i)^brief advertisement') { return }   # the short version of an advert already listed in full
+  if (-not $date -or -not (Test-NewJob $title) -or $instSeen.ContainsKey($url)) { return }
+  if (($now.DateTime - $date).TotalDays -gt 45 -or $date -gt $now.DateTime.AddDays(2)) { return }
+  $instSeen[$url] = $true
+  if ($title.Length -gt 170) { $title = $title.Substring(0, 160).TrimEnd() + [char]0x2026 }
+  $instOut.Add([pscustomobject]@{ org = $org; short = $short; site = $site; title = $title; date = $date.ToString('yyyy-MM-dd'); last = $last; url = $url; walkin = [bool]($title -match '(?i)walk-?in') })
+}
+try {
+  $kh = Get-Text 'https://kashmiruniversity.net/Recruitment/'
+  foreach ($m in [regex]::Matches($kh, '<a href="([^"]+)" id="ContentPlaceHolderMain_gvNotification_aNotification_(\d+)"[^>]*>(.*?)</a>', 'Singleline')) {
+    $i = $m.Groups[2].Value
+    $dm = [regex]::Match($kh, "lblDate_$i`"[^>]*>(\d\d)-(\d\d)-(\d{4})<")
+    if (-not $dm.Success) { continue }
+    try { $d = Get-Date -Year ([int]$dm.Groups[3].Value) -Month ([int]$dm.Groups[2].Value) -Day ([int]$dm.Groups[1].Value) } catch { continue }
+    $lm = [regex]::Match($kh, "lblLastDate_$i`"[^>]*>(\d\d)-(\d\d)-(\d{4})<")
+    $last = if ($lm.Success) { '{0}-{1}-{2}' -f $lm.Groups[3].Value, $lm.Groups[2].Value, $lm.Groups[1].Value } else { '' }
+    $u = 'https://kashmiruniversity.net/' + ($m.Groups[1].Value -replace '^(\.\./|/)+', '')
+    Add-InstJob 'University of Kashmir' 'Kashmir University' 'kashmiruniversity.net' ($m.Groups[3].Value -replace '<[^>]+>', ' ') $d $u $last
+  }
+} catch { $fetchErrors.Add("Kashmir University jobs: $($_.Exception.Message)") }
+try {
+  $ih = Get-Text 'https://recruitment.iust.ac.in/'
+  foreach ($m in [regex]::Matches($ih, "href='(https://iust\.ac\.in/Notifications/Jobs/(\d\d)(\d\d)(\d\d)\d*\.pdf)'>([^<]+)")) {
+    try { $d = Get-Date -Year (2000 + [int]$m.Groups[2].Value) -Month ([int]$m.Groups[3].Value) -Day ([int]$m.Groups[4].Value) } catch { continue }
+    Add-InstJob 'Islamic University of Science and Technology' 'IUST Awantipora' 'iust.ac.in' ($m.Groups[5].Value -replace '&nbsp;', ' ') $d $m.Groups[1].Value ''
+  }
+} catch { $fetchErrors.Add("IUST jobs: $($_.Exception.Message)") }
+try {
+  $gh = Get-Text 'https://www.gmcs.ac.in/'
+  foreach ($m in [regex]::Matches($gh, '<a target="_blank" href="(/Photos/(\d\d)-(\d\d)-(\d\d)[^"]*\.pdf)">([^<]+)')) {
+    try { $d = Get-Date -Year (2000 + [int]$m.Groups[4].Value) -Month ([int]$m.Groups[2].Value) -Day ([int]$m.Groups[3].Value) } catch { continue }
+    Add-InstJob 'Government Medical College Srinagar' 'GMC Srinagar' 'gmcs.ac.in' $m.Groups[5].Value $d ('https://www.gmcs.ac.in' + ($m.Groups[1].Value -replace ' ', '%20')) ''
+  }
+} catch { $fetchErrors.Add("GMC Srinagar jobs: $($_.Exception.Message)") }
+$instOut = @($instOut | Sort-Object date -Descending | Select-Object -First 20)
+
 # ---------- 9d. Exam tracker: JKSSB and JKPSC notices about exams, keys, results ----------
 function Get-ExamKind([string]$t, [string]$org) {
   if ($t -match '(?i)rejection|deficiency|disposal of|representation|consideration order|appellate|with?held|deployment of|candidature of|departmental exam|court|tender|quotation|empanel|fully qualified') { return $null }
@@ -964,6 +1013,7 @@ $out = [ordered]@{
   videos = $videoOut.ToArray()
   longvideos = $longOut.ToArray()
   jobs = $jobsOut.ToArray()
+  instJobs = @($instOut)
   exams = @($examOut)
   stats = [ordered]@{
     fetched = $fetched; sources = $allSources.Count; stories = $stories.Count
