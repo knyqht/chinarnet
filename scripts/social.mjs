@@ -214,8 +214,10 @@ async function dataUrl(u, type) {
 // A stock clip made ready for the drawing page: 1080×1920, 30 fps, 20 s (looped if shorter), no sound, WebM so any Chrome plays it.
 // Returns the path the page loads it from (served by staticServer).
 async function videoClip(u, id) {
-  const r = await fetch(u); if (!r.ok) throw new Error('video download ' + r.status);
-  const b = Buffer.from(await r.arrayBuffer()); if (b.length < 100000) throw new Error('video too small');
+  let b;
+  if (/^https?:/.test(u)) { const r = await fetch(u); if (!r.ok) throw new Error('video download ' + r.status); b = Buffer.from(await r.arrayBuffer()) }
+  else b = fs.readFileSync(path.join(ROOT, u));   // the owner's own clip, kept in the repository (social/clips)
+  if (b.length < 100000) throw new Error('video too small');
   if (b.length > 200e6) throw new Error('video too large');
   const dir = path.join(ROOT, 'out/social', id); fs.mkdirSync(dir, { recursive: true });
   const src = path.join(dir, 'stock.mp4'), out = path.join(dir, 'stock.webm'); fs.writeFileSync(src, b);
@@ -246,6 +248,11 @@ async function imdData(stateOnly = false) {
   } catch (e) { return { problem: e.message } }
 }
 async function addPictures(it) {
+  // the owner's own footage (social/request.json "clip"): it is the reel's moving background, credited to ChinarNet
+  if (it.clip && it.clip.file && it.type === 'news_reel') {
+    it.video = { credit: it.clip.credit || 'Video: ChinarNet', short: it.clip.credit || 'Video: ChinarNet', tag: it.clip.tag ?? 'OUR CAMERA', src: await videoClip(it.clip.file, it.id) };
+    log('own clip:', it.clip.file); return;
+  }
   if (it.type === 'news_reel' && cfg.photos !== false) {
     const text = L.cleanTitle(it.story.title) + ' ' + L.lede(it.story);
     const topic = L.findTopic(text), place = L.findPlace(text, false);
@@ -411,7 +418,7 @@ async function main() {
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
     const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, storyMatch: requested && force === 'news_reel' ? req.story : '' });
-    if (requested) items.forEach(i => { i.requested = true });
+    if (requested) items.forEach(i => { i.requested = true; if (req.clip && i.type === 'news_reel') i.clip = req.clip });
     if (note) log(note);
     // Instagram and YouTube are separate: a platform that failed gets ONE more try on a later run the same day,
     // for that platform only; it never holds up new posts or the other platform. Expired retries are dropped.

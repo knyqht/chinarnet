@@ -1,6 +1,7 @@
 {
- "note": "Posts the owner asked for on this date (India time). The robot makes one per run, each once, then this file can stay as it is. \"story\": words from the headline of the news story a requested news_reel should be about.",
+ "note": "Posts the owner asked for on this date (India time). The robot makes one per run, each once, then this file can stay as it is. \"story\": words from the headline of the news story a requested news_reel should be about. \"clip\": the owner's own video (in social/clips) used as that reel's background.",
  "date": "2026-12-16",
  "types": ["weather_reel", "news_reel"],
- "story": "first snowfall"
+ "story": "first snowfall",
+ "clip": { "file": "social/clips/first-snow-2026-12-16.mov", "credit": "Video: ChinarNet", "tag": "OUR CAMERA · TODAY" }
 }
