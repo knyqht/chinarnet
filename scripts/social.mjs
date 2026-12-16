@@ -47,7 +47,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Idea card' }[t] || t);
+const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -138,7 +138,17 @@ async function postImages(acc, urls, caption) {
   return publish(acc, container);
 }
 async function postReel(acc, file, caption) {
-  const c = await ig('POST', `/${acc.id}/media`, { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', thumb_offset: '6000' });
+  return uploadVideo(acc, file, { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', thumb_offset: '6000' });
+}
+// the same post shared to the account's story too: the reel's video, or a card post's first picture
+async function postStory(acc, it, urls) {
+  if (it.type.endsWith('_reel')) return uploadVideo(acc, it.files[0], { media_type: 'STORIES', upload_type: 'resumable' });
+  const c = (await ig('POST', `/${acc.id}/media`, { media_type: 'STORIES', image_url: urls[0] })).id;
+  await waitReady(c, 180e3);
+  return publish(acc, c);
+}
+async function uploadVideo(acc, file, params) {
+  const c = await ig('POST', `/${acc.id}/media`, params);
   const buf = fs.readFileSync(file);
   const uri = c.uri || `https://rupload.facebook.com/ig-api-upload/${cfg.apiVersion || 'v24.0'}/${c.id}`;
   const up = await fetch(uri, { method: 'POST', headers: { Authorization: 'OAuth ' + TOKEN, offset: '0', file_size: String(buf.length) }, body: buf });
@@ -331,7 +341,7 @@ async function render(it) {
       it.files = [path.join(dir, 'reel.mp4')]; it.cover = path.join(dir, 'cover.jpg');
       fs.writeFileSync(it.cover, Buffer.from((await page.evaluate(() => window.R.frame(7, .9))).split(',')[1], 'base64'));
       const pins = await page.evaluate(() => typeof RS !== 'undefined' && RS.pins ? RS.pins.length : 0).catch(() => 0);
-      await encode(page, info, it.files[0], { mood: sp.sound || 'news', pins, seed: parseInt(L.hashStr(it.id), 36), outro: info.outro, cues: info.cues });
+      await encode(page, info, it.files[0], { mood: sp.sound || 'news', season, pins, seed: parseInt(L.hashStr(it.id), 36), outro: info.outro, cues: info.cues });
     } else {
       const urls = await page.evaluate(s => window.R.cards(s), sp);
       it.files = urls.map((u, i) => { const f = path.join(dir, `${i + 1}.jpg`); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); return f });
@@ -417,7 +427,7 @@ async function main() {
       const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
-    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, storyMatch: requested && force === 'news_reel' ? req.story : '' });
+    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '' });
     if (requested) items.forEach(i => { i.requested = true; if (req.clip && i.type === 'news_reel') i.clip = req.clip });
     if (note) log(note);
     // Instagram and YouTube are separate: a platform that failed gets ONE more try on a later run the same day,
@@ -488,9 +498,13 @@ async function main() {
       if (doIG && LIVE) {
         try {
           const acc = await igAccount(); rec.followersAtPost = acc.followers || 0;
-          const res = it.type.endsWith('_reel') ? await postReel(acc, it.files[0], it.caption) : await postImages(acc, await hostImages(it), it.caption);
+          const urls = it.type.endsWith('_reel') ? null : await hostImages(it);
+          const res = urls ? await postImages(acc, urls, it.caption) : await postReel(acc, it.files[0], it.caption);
           Object.assign(rec, res, { status: 'published' }); delete rec.igError; ok++;
           log('posted', it.type, res.permalink); lines.push('Instagram: posted');
+          // and to the story: a failure here is only noted, the post itself stands
+          if (cfg.stories !== false) try { const s = await postStory(acc, it, urls); rec.story = { id: s.mediaId }; lines.push('Instagram story: shared') }
+            catch (e) { rec.story = { error: e.message.slice(0, 160) }; log('story not shared:', e.message); lines.push('Instagram story: not shared') }
         } catch (e) {
           rec.status = 'failed'; rec.igError = e.message.slice(0, 200); rec.igTries = (rec.igTries || 0) + 1; bad++;
           problem(`instagram ${it.type}: ${e.message}`);

@@ -1373,7 +1373,7 @@ function renderWeather(){
 
 /* ---------- insights ---------- */
 function renderJobs(){
-  const J=(data&&data.jobs)||[],news=data?topicStories('jobs').slice(0,8):[],off=(data&&data.reports||[]).filter(r=>r.cat==='employment');
+  const J=(data&&data.jobs)||[],IJ=((data&&data.instJobs)||[]).slice(0,8),news=data?topicStories('jobs').slice(0,8):[],off=(data&&data.reports||[]).filter(r=>r.cat==='employment');
   const eb=ins&&ins.briefs.find(x=>x.cls==='employment');
   news.forEach(s=>byLink[s.link]=s);
   $('brief').innerHTML=`<div class="brief" style="--cc:${cc('employment')}">
@@ -1382,7 +1382,11 @@ function renderJobs(){
       <b>${esc(j.posts)}</b>${j.advert?`<small class="soft">Advert No. ${esc(j.advert)} · JKSSB</small>`:''}
       <p>${esc(u.kind==='new'?`JKSSB has advertised ${j.posts}. Apply online at jkssb.nic.in; the notice gives the number of posts, eligibility, fee and last date.`:u.text)}</p>
       ${j.updates.length>1?`<ul class="jtl">${j.updates.slice(1).map(x=>`<li><span>${esc(dt(x.date))}</span>${esc(x.label)}</li>`).join('')}</ul>`:''}
-      <a class="jsrc" href="${esc(safeUrl(u.url))}" target="_blank" rel="noopener">Official notice</a></article>`}).join('')}</div>`:'<p class="soft">No open JKSSB applications found right now. Check jkssb.nic.in directly.</p>'}</div>    ${news.length?`<div class="hl"><p class="h4">Recruitment news</p>${news.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><small>${esc(s.sources[0].name)}${s.sources.length>1?` + ${s.sources.length-1} more`:''} · ${esc(ago(s.latest))}</small></a>`).join('')}</div>`:''}
+      <a class="jsrc" href="${esc(safeUrl(u.url))}" target="_blank" rel="noopener">Official notice</a></article>`}).join('')}</div>`:'<p class="soft">No open JKSSB applications found right now. Check jkssb.nic.in directly.</p>'}</div>
+    ${IJ.length?`<div><p class="h4">Universities &amp; medical colleges</p><div class="jcards">${IJ.map(x=>{const dt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'});return`<article class="jcard k-new">
+      <div class="jtop"><span class="jchip">${x.walkin?'Walk-in':'New posts'}</span><small>${esc(dt(x.date))}</small></div>
+      <b>${esc(x.title)}</b><small class="soft">${esc(x.org)}${x.last?` · Last date ${esc(dt(x.last))}`:''}</small>
+      <a class="jsrc" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">Official notice</a></article>`}).join('')}</div></div>`:''}    ${news.length?`<div class="hl"><p class="h4">Recruitment news</p>${news.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><small>${esc(s.sources[0].name)}${s.sources.length>1?` + ${s.sources.length-1} more`:''} · ${esc(ago(s.latest))}</small></a>`).join('')}</div>`:''}
     ${eb?`<div><p class="h4">The picture in numbers</p><div class="kgrid">${eb.kashmir.map(f=>`<div class="kfig"><b>${esc(f.value)}</b><span>${esc(f.label)}</span><small>${esc(f.note)}</small><a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener">${esc(f.source)}</a></div>`).join('')}</div></div>`:''}
     ${off.length?`<div><p class="h4">Official links</p>${off.map(repRow).join('')}</div>`:''}
     <p class="soft" style="font-size:12.5px">Always confirm dates, eligibility and fees in the official notice before applying. ChinarNet never asks for payment for jobs.</p>
