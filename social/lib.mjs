@@ -365,7 +365,9 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
   const today = istDate(now), h = istHour(now), dow = istDow(now);
-  const posts = (state.posts || []).filter(p => p.status === 'published' || p.status === 'draft' || p.status === 'held' || (p.youtube && p.youtube.id));   // a held post still uses its turn, so it is not remade every run
+  // every post made uses its turn, failed ones too: a failed post gets one retry of its own, never a fresh copy on the next run
+  // (Instagram can report a failure for a post that did go up, so remaking it posted duplicates)
+  const posts = state.posts || [];
   const todays = posts.filter(p => istDate(p.time) === today);
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;

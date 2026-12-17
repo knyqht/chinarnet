@@ -27,6 +27,9 @@ state.posts ??= []; state.used ??= {}; for (const k of ['stories', 'exams', 'ide
 state.token ??= {}; state.followers ??= []; state.errors ??= []; state.retry ??= [];
 let TOKEN = process.env.IG_ACCESS_TOKEN || '';
 const LIVE = cfg.enabled === true && !!TOKEN;
+// after Instagram blocks the account ("We restrict certain activity"), Instagram posting waits 24 hours: more tries only lengthen a block
+const igOn = () => LIVE && !(state.igPauseUntil && Date.now() < Date.parse(state.igPauseUntil));
+const BLOCKED = /restrict certain activity|action (was |is )?blocked|temporarily blocked|try again later/i;
 // Two kinds of key work: an Instagram-login key (starts "IG", lasts 60 days, renewed here) goes to graph.instagram.com;
 // a system-user key from Facebook Login for Business (never expires) goes to graph.facebook.com with the account id in config.igUserId.
 const IG_LOGIN = TOKEN.startsWith('IG');
@@ -120,8 +123,44 @@ async function waitReady(container, maxMs) {
   }
   throw new Error('Instagram took too long to process the media');
 }
-async function publish(acc, container) {
-  const r = await ig('POST', `/${acc.id}/media_publish`, { creation_id: container });
+// Instagram sometimes answers media_publish with an error (such as "We restrict certain activity") but publishes anyway:
+// before calling it a failure, look for the post on the account. Without this, every "failed" try was a duplicate post.
+const capKey = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 150);
+// the account's post with this caption made after `since`, the first one after it if there are several; `skip`: ids already matched
+async function findPublished(acc, caption, since, skip = new Set()) {
+  const j = await ig('GET', `/${acc.id}/media`, { fields: 'id,caption,timestamp,permalink,media_type', limit: '20' });
+  const at = x => Date.parse(String(x.timestamp).replace(/([+-]\d\d)(\d\d)$/, '$1:$2'));
+  const m = (j.data || []).filter(x => !skip.has(x.id) && at(x) >= since - 60e3 && capKey(x.caption) === capKey(caption)).sort((a, b) => at(a) - at(b))[0];
+  return m ? { mediaId: m.id, permalink: m.permalink || '', mediaType: m.media_type || '' } : null;
+}
+// "failed" Instagram posts of the last day and a half that are on the account after all: mark them posted and cancel their retries
+async function reconcileIG() {
+  const open = state.posts.filter(p => p.status === 'failed' && !p.mediaId && p.caption && Date.now() - Date.parse(p.time) < 36 * 3600e3).sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
+  if (!open.length) return;
+  try {
+    const acc = await igAccount(), skip = new Set(state.posts.map(p => p.mediaId).filter(Boolean));
+    for (const p of open) {
+      const up = await findPublished(acc, p.caption, Date.parse(p.time), skip);
+      if (!up) continue;
+      skip.add(up.mediaId);
+      Object.assign(p, up, { status: 'published', igWarning: p.igError }); delete p.igError;
+      state.retry = state.retry.filter(r => !(r.id === p.id && r.platform === 'instagram'));
+      log('On Instagram after all:', p.id, up.permalink);
+    }
+  } catch (e) { log('Instagram check of failed posts:', e.message) }
+}
+async function publish(acc, container, caption) {
+  const t0 = Date.now();
+  let r;
+  try { r = await ig('POST', `/${acc.id}/media_publish`, { creation_id: container }) }
+  catch (e) {
+    if (!caption) throw e;   // stories have no caption and are not listed with the feed
+    await sleep(20000);
+    const up = await findPublished(acc, caption, t0).catch(() => null);
+    if (!up) throw e;
+    log('Instagram reported an error but the post is up:', e.message);
+    return Object.assign(up, { igWarning: e.message.slice(0, 200) });
+  }
   const m = await ig('GET', '/' + r.id, { fields: 'permalink,timestamp,media_type' }).catch(() => ({}));
   return { mediaId: r.id, permalink: m.permalink || '', mediaType: m.media_type || '' };
 }
@@ -135,7 +174,7 @@ async function postImages(acc, urls, caption) {
     container = (await ig('POST', `/${acc.id}/media`, { media_type: 'CAROUSEL', children: kids.join(','), caption })).id;
   }
   await waitReady(container, 180e3);
-  return publish(acc, container);
+  return publish(acc, container, caption);
 }
 async function postReel(acc, file, caption) {
   return uploadVideo(acc, file, { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', thumb_offset: '6000' });
@@ -166,7 +205,7 @@ async function uploadVideo(acc, file, params) {
   const uj = await up.json().catch(() => ({}));
   if (!up.ok || uj.success === false) throw new Error(`Video upload failed (${params.media_type}, HTTP ${up.status}): ` + ((uj.debug_info && [uj.debug_info.type, uj.debug_info.message].filter(Boolean).join(' · ')) || JSON.stringify(uj).slice(0, 200)));
   await waitReady(c.id, 600e3);
-  return publish(acc, c.id);
+  return publish(acc, c.id, params.caption);
 }
 
 /* ---------- keeping the key fresh (it lasts 60 days) ---------- */
@@ -566,7 +605,7 @@ async function main() {
     // for that platform only; it never holds up new posts or the other platform. Expired retries are dropped.
     const h = L.istHour(now);
     state.retry = state.retry.filter(r => L.istDate(Date.parse(r.at)) === L.istDate(now) && h >= 7 && h < 23
-      && (r.platform === 'instagram' ? LIVE : YT_ON) && state.posts.some(p => p.id === r.id));
+      && (r.platform === 'instagram' ? igOn() : YT_ON) && state.posts.some(p => p.id === r.id));
     const due = state.retry.find(r => now >= Date.parse(r.after));
     if (due) {
       state.retry = state.retry.filter(r => r !== due);
@@ -581,11 +620,13 @@ async function main() {
     return save();
   }
   const items = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
+  if (LIVE && items.length) await reconcileIG();
   for (const it of items) {
     const orig = JSON.stringify(it);   // the plan as it was, kept for a retry
     // a retry redoes one platform for a post already made (its record is updated, not added again)
     const retryRec = it.retryOf ? state.posts.find(p => p.id === it.retryOf) : null;
     if (it.retryOf && !retryRec) continue;
+    if (retryRec && it.only === 'instagram' && retryRec.status === 'published') { log('Already on Instagram, no second try:', retryRec.id); continue }
     const doIG = !it.only || it.only === 'instagram', doYT = !it.only || it.only === 'youtube';
     if (it.type === 'imd_reel') {
       it.imd = await imdData();
@@ -627,7 +668,7 @@ async function main() {
       problem(`${it.type} held back, not posted: ${issues.join('; ')}`);
     } else {
       // Instagram, on its own: a failure here changes nothing for YouTube
-      if (doIG && LIVE) {
+      if (doIG && igOn()) {
         try {
           const acc = await igAccount(); rec.followersAtPost = acc.followers || 0;
           const hosted = it.type.endsWith('_reel') ? null : await hostImages(it);
@@ -643,7 +684,8 @@ async function main() {
           } else {
             const res = hosted ? await postImages(acc, hosted.urls, it.caption) : await postReel(acc, it.files[0], it.caption);
             Object.assign(rec, res, { status: 'published' }); delete rec.igError; ok++;
-            log('posted', it.type, res.permalink); lines.push('Instagram: posted');
+            if (res.igWarning && BLOCKED.test(res.igWarning)) { state.igPauseUntil = new Date(Date.now() + 24 * 3600e3).toISOString(); lines.push('Instagram flagged the account: Instagram posting is on hold for 24 hours.') }
+            log('posted', it.type, res.permalink); lines.push(res.igWarning ? 'Instagram: posted (Instagram answered with an error, but the post is up)' : 'Instagram: posted');
             // and to the story: a failure here is only noted, the post itself stands
             if (cfg.stories !== false) try { const s = await postStory(acc, it, hosted && hosted.storyUrls); rec.story = { id: s.mediaId }; lines.push('Instagram story: shared') }
               catch (e) { rec.story = { error: e.message.slice(0, 160) }; log('story not shared:', e.message); lines.push('Instagram story: not shared') }
@@ -651,10 +693,13 @@ async function main() {
         } catch (e) {
           rec.status = 'failed'; rec.igError = e.message.slice(0, 200); rec.igTries = (rec.igTries || 0) + 1; bad++;
           problem(`instagram ${it.type}: ${e.message}`);
-          if (rec.igTries < 2) retryLater('instagram');
-          lines.push(`Instagram: failed (${rec.igError}). ${rec.igTries < 2 ? 'One more try on a later run.' : 'Given up for this post.'}`);
+          const blocked = BLOCKED.test(e.message);
+          if (blocked) { state.igPauseUntil = new Date(Date.now() + 24 * 3600e3).toISOString(); state.retry = state.retry.filter(r => r.platform !== 'instagram') }
+          else if (rec.igTries < 2) retryLater('instagram');
+          lines.push(blocked ? `Instagram: blocked by Instagram (${rec.igError}). Instagram posting is on hold for 24 hours, with no more tries. Check the Instagram app: Settings > Account Status.`
+            : `Instagram: failed (${rec.igError}). ${rec.igTries < 2 ? 'One more try on a later run.' : 'Given up for this post.'}`);
         }
-      } else if (doIG && !retryRec) lines.push('Instagram: paused, kept as a draft');
+      } else if (doIG && !retryRec) lines.push(LIVE ? `Instagram: on hold after Instagram's block until ${new Date(Date.parse(state.igPauseUntil) + 5.5 * 3600e3).toISOString().slice(11, 16)} IST, kept as a draft` : 'Instagram: paused, kept as a draft');
       // YouTube, on its own: a failure here changes nothing for Instagram
       if (doYT && YT_ON && it.type.endsWith('_reel')) {
         if (state.posts.some(p => p !== rec && p.type === it.type && p.title === rec.title && p.youtube && p.youtube.id)) { log('YouTube: this reel is already on YouTube, skipped'); lines.push('YouTube: already uploaded, skipped') }
