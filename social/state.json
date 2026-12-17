@@ -716,6 +716,18 @@
    "held": [
     "the summary repeats the headline"
    ]
+  },
+  {
+   "id": "202612170705-weather_reel",
+   "type": "weather_reel",
+   "time": "2026-12-17T01:37:15.070Z",
+   "title": "Snow falling now in Kupwara, Baramulla and Shopian",
+   "caption": "❄️ Snow falling now in Kupwara, Baramulla and Shopian\n\nAt 07:00, snow was moderate in Kupwara and light in Baramulla, Shopian, Kishtwar, Sonamarg, Gurez and Kargil. Coldest tonight: Sonamarg −20.4°C, Kargil −19.7°C, Leh −18.6°C. Srinagar −9°C to 1.7°C, Jammu 5.9°C to 17°C. Snow expected: Bandipora 6.9 cm, Ganderbal 3.2 cm, Shopian 3.1 cm, Kupwara 2.7 cm. Mughal Road: latest report says closed or disrupted.\n\nLive readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (16 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "held",
+   "requested": false,
+   "held": [
+    "the summary repeats the headline"
+   ]
   }
  ],
  "used": {
@@ -756,7 +768,8 @@
    "imd-2026-12-15",
    "2026-12-16",
    "imd-2026-12-16",
-   "2026-12-16:now"
+   "2026-12-16:now",
+   "2026-12-17:now"
   ]
  },
  "token": {
@@ -782,10 +795,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-16T01:03:42.481Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
   {
    "time": "2026-12-16T01:07:18.402Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
@@ -861,6 +870,10 @@
   {
    "time": "2026-12-16T15:40:25.388Z",
    "msg": "news_reel held back, not posted: the summary repeats the headline"
+  },
+  {
+   "time": "2026-12-17T01:37:15.072Z",
+   "msg": "weather_reel held back, not posted: the summary repeats the headline"
   }
  ],
  "live": true,

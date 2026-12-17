@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-17 07:07 · weather reel · held
+
+![](202612170705-weather_reel.jpg)
+
+**Held back, not posted:**
+
+- the summary repeats the headline
+
+```
+❄️ Snow falling now in Kupwara, Baramulla and Shopian
+
+At 07:00, snow was moderate in Kupwara and light in Baramulla, Shopian, Kishtwar, Sonamarg, Gurez and Kargil. Coldest tonight: Sonamarg −20.4°C, Kargil −19.7°C, Leh −18.6°C. Srinagar −9°C to 1.7°C, Jammu 5.9°C to 17°C. Snow expected: Bandipora 6.9 cm, Ganderbal 3.2 cm, Shopian 3.1 cm, Kupwara 2.7 cm. Mughal Road: latest report says closed or disrupted.
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (16 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-16 21:10 · news reel · held
 
 ![](202612162103-news_reel.jpg)
@@ -411,24 +431,6 @@ JKBOSE declares Class 10 results; pass percentage stands at 86.40%
 Source: News On AIR, Brighter Kashmir and 2 more. Official.
 
 🎥 Video: aso_2003 on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 15:34 · idea card · deleted · [open](https://www.instagram.com/p/Dg9xXRzDth-/)
-
-![](202612151533-idea_card.jpg)
-
-```
-🏔️ From J&K's market
-
-Zero applicants for Rs 1.2 lakh job in Kashmir': Entrepreneur questions unemployment narrative...
-
-Source: Moneycontrol.com.
-
-Could this work in J&K? Which district would it suit, and what would it take? Tell us in the comments 👇
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
