@@ -831,6 +831,18 @@
     "url": "https://youtube.com/shorts/xKoHL_-esUs",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612171734-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-17T12:06:00.505Z",
+   "title": "Srinagar Passport Seva Kendra to Shift to Batmaloo",
+   "caption": "J&K news you should know 👇\n\nSrinagar Passport Seva Kendra to Shift to Batmaloo\n\nThe Passport Seva Kendra (PSK) Srinagar will shift from its existing premises at Hotel Lake Breeze on Boulevard Road to a new location at Ahmad Plaza, Moominabad, Batmaloo, with operations at the new premises commencing from December 28.\n\nSource: Rising Kashmir, Greater Kashmir and 2 more. Checked against 4 reports.\n\n📷 Photo: Dashrathgoyal85, CC BY-SA 4.0, via Wikimedia Commons\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "held",
+   "requested": false,
+   "held": [
+    "the summary repeats the headline"
+   ]
   }
  ],
  "used": {
@@ -844,7 +856,8 @@
    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZEFvSk40bGpBOXV5NmFlUDc2QlBLaXVxRTFXQ0xDaFBrekN0U1R1VjRpaWJ5ZzkwRndyQ2gzN3RlSFRnajlhRWdBaHNSS0owSzZlSk1rWWFydV80cXBmTjY1ZERScUpDMlU2bVFPYWt5TDNYNzc5V0xnN0VUdS1tWXAwT0lTR2FCcklVdXBDTzBxc3lQNnN1ZVk4SUJ2STJ0RGh0NkNINkFoSVdGOXpOTU5GVkxmSTRX?oc=5",
    "https://statetimes.in/army-vehicle-falls-into-gorge-in-ramban-six-soldiers-injured/",
    "https://news.google.com/rss/articles/CBMikwFBVV95cUxNa1ZKMmtUcGxUTTdQd1dJRlJCdGhhbWhBUWdPbWpCUlAtVUdaSkdKeHM1M2RzallQVlp0aDlNOWhSS3lBOFBiWTJXWHhoRVRBQlk3Sk5wT0NOZlRyOE1ZcnVJT3ZyOG4zU1RfQnVlMWlWV1doTm5HUm5SZ3kwUUNFMVh1WElKTDVZaWJiLWhmVHRsRjQ?oc=5",
-   "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMF9MaHRpSWRxU1p0Zm43UkpQcmVYd0NvWG1nbHlIanltOExQdnh1UHVkSllpT3B2X2RzaXdmU3pHM1VWQnpnVVBQVmtHeGxkMmtncnNlck5xdVVYOXp5MFNnUFZiUUZQeWJCakN0b1BEZ05IMUU2eXNtUXRUMDljc3c1TVRIZGxqZVNocFVsTFZ0RDJQdWMxcVlqbndwdi1MMDZ2b3V0QzVsa0pyVGloRWJ3?oc=5"
+   "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMF9MaHRpSWRxU1p0Zm43UkpQcmVYd0NvWG1nbHlIanltOExQdnh1UHVkSllpT3B2X2RzaXdmU3pHM1VWQnpnVVBQVmtHeGxkMmtncnNlck5xdVVYOXp5MFNnUFZiUUZQeWJCakN0b1BEZ05IMUU2eXNtUXRUMDljc3c1TVRIZGxqZVNocFVsTFZ0RDJQdWMxcVlqbndwdi1MMDZ2b3V0QzVsa0pyVGloRWJ3?oc=5",
+   "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/srinagar-passport-seva-kendra-to-shift-to-batmaloo-12918684"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -903,10 +916,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-16T01:33:57.326Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
   {
    "time": "2026-12-16T01:34:20.678Z",
    "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
@@ -982,6 +991,10 @@
   {
    "time": "2026-12-17T09:05:45.163Z",
    "msg": "weather_reel held back, not posted: the summary repeats the headline"
+  },
+  {
+   "time": "2026-12-17T12:06:00.508Z",
+   "msg": "news_reel held back, not posted: the summary repeats the headline"
   }
  ],
  "live": true,
