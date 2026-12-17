@@ -37,7 +37,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-17 | news reel | public |  |  |  | [open](https://youtube.com/shorts/xKoHL_-esUs) |
+| 2026-12-17 | news reel | public | 9 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
 | 2026-12-17 | imd reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/ZxvIxn-t3Bc) |
 | 2026-12-17 | news reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
 | 2026-12-16 | idea reel | public | 27 | 1 | 0 | [open](https://youtube.com/shorts/PmfqLERxP8M) |

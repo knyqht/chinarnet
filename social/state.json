@@ -107,7 +107,7 @@
     "views": 179,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-17T06:34:21.837Z"
+    "metricsAt": "2026-12-17T12:47:41.002Z"
    }
   },
   {
@@ -829,7 +829,11 @@
    "youtube": {
     "id": "xKoHL_-esUs",
     "url": "https://youtube.com/shorts/xKoHL_-esUs",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 9,
+    "likes": 1,
+    "comments": 0,
+    "metricsAt": "2026-12-17T12:47:41.002Z"
    }
   },
   {
