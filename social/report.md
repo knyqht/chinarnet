@@ -26,7 +26,6 @@ Not enough posts yet.
 | 2026-12-16 | 13:39 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAJB-INOFr/) |
 | 2026-12-16 | 12:58 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAESZDBfJ7/) |
 | 2026-12-16 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg_-UZMsh3J/) |
-| 2026-12-15 | 19:38 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/Dg-NYhFjbHt/) |
 | 2026-12-15 | 17:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg98Jv2TyAX/) |
 | 2026-12-15 | 12:34 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9c1y6JyxE/) |
 | 2026-12-15 | 11:13 | brief reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9TiMmK7HB/) |
@@ -71,8 +70,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-17T15:36: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
+- 2026-12-17T15:35: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
 - 2026-12-17T15:07: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
 - 2026-12-17T14:49: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
 - 2026-12-17T12:06: news_reel held back, not posted: the summary repeats the headline
-- 2026-12-17T09:05: weather_reel held back, not posted: the summary repeats the headline
-- 2026-12-17T01:37: weather_reel held back, not posted: the summary repeats the headline
