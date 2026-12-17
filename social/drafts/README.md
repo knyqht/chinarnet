@@ -2,6 +2,53 @@
 
 Posting is ON.
 
+## 2026-12-17 13:28 · idea card · published
+
+![](202612171327-idea_card.jpg)
+
+```
+💡 Startup idea for Kashmir: Beekeeping and a Kashmiri honey brand
+
+Keep bee colonies near orchards and acacia trees, and sell tested, labelled Kashmiri honey under your own brand.
+
+🧭 What it is
+Bee boxes are placed near flowering orchards and trees; in season the bees fill the frames with honey, which is extracted, filtered and bottled. Orchard owners also pay for colonies during bloom, because bees raise apple yields through better pollination.
+
+🛒 Who buys
+• Families and gift buyers who want pure local honey
+• Shops, pharmacies and online stores
+• Apple growers who rent colonies for pollination
+
+🪜 How to start
+1. Train with the Agriculture Department, SKUAST or a KVK
+2. Start with a small number of boxes and learn one full season
+3. Get your honey tested and labelled with FSSAI registration
+4. Sell in jars online and in local shops, and rent colonies at bloom
+
+🧰 What you need
+• Bee boxes, colonies and protective gear
+• An extractor and clean bottling space
+• FSSAI food registration
+Rough starting budget: under about ₹2 lakh.
+
+💰 How it earns
+Honey sales and pollination fees in spring; beeswax is a side product.
+
+🤝 Help available
+• National Beekeeping and Honey Mission (NBHM)
+• HADP support for beekeeping in J&K
+
+⚠️ Watch out
+• Colonies need care through the Kashmir winter
+• Buyers trust honey only with testing and clear labels
+
+Budgets are rough starting ranges. Scheme terms change: confirm the latest with the office named before you apply.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-17 12:05 · imd reel · published · [open](https://www.instagram.com/reel/DhCjGJ8uDqk/)
 
 ![](202612171203-imd_reel.jpg)
@@ -403,30 +450,6 @@ Lieutenant Governor Manoj Sinha on Tuesday nominated five members, including thr
 Source: Kashmir Life, Kashmir Reader and 1 more. Checked against 3 reports.
 
 🎥 Video: Amirirani on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 19:38 · ca carousel · published · [open](https://www.instagram.com/p/Dg-NYhFjbHt/)
-
-![](202612151937-ca_carousel.jpg)
-
-```
-J&K current affairs · 15 December 📚
-
-1. J&K Class 10 results: Girls outshine boys with over 87 pass percentage
-2. JKBOSE to declare Class 11, 12 results in first week of Jan, says Board secretary
-3. Cold Wave Intensifies in Kashmir, Srinagar Records Coldest Night
-4. Dogs on runway, Delhi-Srinagar flight aborts landing
-5. Kashmir Sees Rise In Winter Heart Attack Cases, Says Sakina Itoo
-
-Save this for revision 📌 Swipe for details.
-
-📷 Photos via Wikimedia Commons (slide: author, licence)
-4: This Photo was taken, CC BY-SA 4.0
-5: Vinayaraj, CC BY-SA 4.0
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
