@@ -47,6 +47,7 @@ Not enough posts yet.
 
 ## Held back by the checks (not posted)
 
+- 2026-12-17 07:07 · weather reel: the summary repeats the headline
 - 2026-12-16 21:10 · news reel: the summary repeats the headline
 - 2026-12-16 10:47 · weather reel: glass card figure does not fit: "Snow · Bandipora 12.3 cm"
 - 2026-12-15 21:08 · news reel: the summary repeats the headline
@@ -59,8 +60,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-17T01:37: weather_reel held back, not posted: the summary repeats the headline
 - 2026-12-16T15:40: news_reel held back, not posted: the summary repeats the headline
 - 2026-12-16T05:17: weather_reel held back, not posted: glass card figure does not fit: "Snow · Bandipora 12.3 cm"
 - 2026-12-16T04:05: exam_alert: Instagram GET /17841477519775291: API access blocked.
 - 2026-12-16T04:04: Instagram GET /17841477519775291: API access blocked.
-- 2026-12-16T03:34: exam_alert: Instagram GET /17841477519775291: API access blocked.
