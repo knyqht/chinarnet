@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-17 12:05 · imd reel · published · [open](https://www.instagram.com/reel/DhCjGJ8uDqk/)
+
+![](202612171203-imd_reel.jpg)
+
+```
+📊 J&K weather in numbers · 17 December
+
+Gulmarg coldest at −10.5°C, Srinagar 0.0°C; rain or snow likely on 18 Dec
+
+Last night's lowest temperatures:
+Gulmarg −10.5°C (−5.5 vs normal)
+Kukernag −5.0°C (−2.9 vs normal)
+Pahalgam −2.6°C (+1.9 vs normal)
+Bhaderwah −2.6°C (−3.4 vs normal)
+Qazigund −1.0°C (+1.3 vs normal)
+Kupwara −1.0°C (+1.7 vs normal)
+Banihal −0.2°C (−1.7 vs normal)
+Srinagar 0.0°C (+2.0 vs normal)
+
+Next 24 hours: Fairly widespread to widespread light to moderate rain/snow over J&K. Then: Mainly dry weather. Warnings: Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: thunderstorms.
+
+Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 17 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-17 10:15 · news reel · published · [open](https://www.instagram.com/reel/DhCWfb5hcg6/)
 
 ![](202612171013-news_reel.jpg)
@@ -399,36 +427,6 @@ Save this for revision 📌 Swipe for details.
 📷 Photos via Wikimedia Commons (slide: author, licence)
 4: This Photo was taken, CC BY-SA 4.0
 5: Vinayaraj, CC BY-SA 4.0
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 17:30 · agromet reel · failed
-
-```
-🌾 Farm advisory for J&K · 16–20 Dec
-
-What this week's weather means for your fields, orchards and animals, from the latest agromet bulletin of IMD and SKUAST.
-
-🌦️ Weather: light rain or snow is likely on 17 and 20 Dec in Kashmir and the hills (Kupwara also on the 19th). Jammu, Samba and Kathua stay dry. Nights fall below freezing in Srinagar, Anantnag and Kupwara (down to −3°C). No weather warnings.
-
-🍎 Kashmir orchards: prune dry, diseased, broken and crossing branches; paste every cut wider than 1–2 cm (Bordeaux paint or Chaubattia paste); don't prune in freezing cold; clear away pruned wood and mummified fruit.
-
-🌱 Field crops: mulch sarson and peas against frost, keep drainage channels clear, no irrigation at night, and stay out of fields in early-morning frost.
-
-🌾 Jammu plains: top-dress urea on wheat at the CRI stage, harvest toria when 75–80% of pods turn brown, earth up potatoes.
-
-⛰️ Hills: postpone hoeing on rain days; 1.5 kg extra concentrate for cows after the 7th month of pregnancy.
-
-🏔️ Ladakh: harvest greenhouse greens between 11 am and 2 pm; no watering 24–48 hours before harvest.
-
-🐄 Animals: lukewarm water; no whole apples, radish or turnips. Lumpy skin disease (fever up to 41°C, skin nodules): isolate the animal and disinfect the shed.
-
-🐟 Fish ponds: cut feed by 30–40%, keep dissolved oxygen above 6 mg/L and pH between 6.5 and 8.5.
-
-Source: India Meteorological Department (Meteorological Centre Srinagar) with SKUAST-Kashmir and SKUAST-Jammu, Agromet Advisory Bulletin No. 100, 15 December. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
