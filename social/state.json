@@ -747,7 +747,11 @@
    "youtube": {
     "id": "VaJc0l3Bt5s",
     "url": "https://youtube.com/shorts/VaJc0l3Bt5s",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 3,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-17T06:54:18.135Z"
    }
   },
   {
