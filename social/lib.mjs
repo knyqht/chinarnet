@@ -107,11 +107,52 @@ export function findPlace(text, fallback = true) {
   const first = s => { let best = null, at = Infinity; for (const p of PLACES) { const m = new RegExp('\\b' + p.name + '\\b', 'i').exec(s); if (m && m.index < at) { best = p; at = m.index } } return best };
   return first(t.replace(roads, ' ')) || first(t) || (fallback ? PLACES[0] : null);
 }
-// The source's summary, unless it only repeats the headline.
-export function summary(s) {
-  const l = lede(s); if (!l) return '';
-  const A = wordSet(l), B = wordSet(s.title); let n = 0; for (const w of A) if (B.has(w)) n++;
-  return A.size && n / A.size >= 0.75 ? '' : l;
+/* ---------- summaries that say more than the headline ----------
+   A summary may mention the headline's words (most good ones do, then add the details). It only "repeats" the headline
+   when it adds almost nothing new: fewer than 5 new words, or under a quarter of its words new. Numbers count as words
+   (a weather reading or a date is news). */
+const infoSet = t => new Set(clean(t).toLowerCase().match(/[a-z]{4,}|\d+(?:\.\d+)?/g) || []);
+const freshWords = (body, title) => { const T = infoSet(title); return [...infoSet(body)].filter(w => !T.has(w)).length };
+export function repeatsHeadline(body, title) {
+  const A = infoSet(body); if (!A.size) return false;
+  const f = freshWords(body, title); return f < 5 || f / A.size < 0.25;
+}
+// Sentences (not split inside numbers like 2.5 or at "Dr. ").
+const sentences = t => String(t || '').split(/(?<=[.!?]["”’]?)(?<!\b(?:Dr|Mr|Mrs|Ms|No|Nos|Rs|St|Lt|Col|Gen|Prof|Sh|Smt|Er|vs|Govt|Dept|Jr|Sr|[A-Z])\.)\s+(?=[A-Z0-9“"‘(])/).map(x => x.trim()).filter(Boolean);
+// Drops the sentences that only restate the headline (fewer than 4 new words), keeping the ones that add something.
+export function trimRepeats(body, title) {
+  const ss = sentences(body); if (ss.length < 2) return String(body || '').trim();
+  const keep = ss.filter(x => freshWords(x, title) >= 4);
+  return (keep.length ? keep : ss).join(' ');
+}
+// The best summary of a story for a post, never just the headline again:
+// 1. every outlet's summary is tried (with its headline-restating sentences dropped); the one adding the most wins;
+// 2. else the other outlets' own headlines, which often carry details this one lacks;
+// 3. else who reported it and exactly when.
+export function summary(s, n = 34) {
+  const ist = s.first ? new Date(Date.parse(s.first) + 5.5 * 3600e3) : null;
+  const day = ist ? WEEKDAYS[ist.getUTCDay()] : '';
+  const when = ist ? `${day}, ${ist.getUTCDate()} ${MONTHS[ist.getUTCMonth()]} at ${(ist.getUTCHours() % 12) || 12}:${String(ist.getUTCMinutes()).padStart(2, '0')} ${ist.getUTCHours() < 12 ? 'am' : 'pm'}` : '';
+  const wrongDay = t => day && WEEKDAYS.some(w => w !== day && new RegExp('\\b' + w + '\\b').test(t));
+  const all = [...new Set([lede(s), ...(s.sources || []).map(x => tidyLede(x.lede))].filter(Boolean))];
+  const pool = all.filter(t => !wrongDay(t)).length ? all.filter(t => !wrongDay(t)) : all;
+  let best = '', score = -1;
+  for (const l of pool) for (const t of [l, trimRepeats(l, s.title)]) {
+    const shown = words(t, n), f = freshWords(shown, s.title);
+    if (!repeatsHeadline(shown, s.title) && f > score) { best = t; score = f }
+  }
+  if (best) return best;
+  const by = sourcesLine(s), k = (s.sources || []).length;
+  const line = s.label === 'official' ? `From the official notice${when ? ', issued ' + when : ''}.`
+    : by ? `${k > 1 ? `Confirmed by ${k} reports (${by})` : 'Reported by ' + by}${when ? ', first on ' + when : ''}.` : '';
+  const alts = [];
+  for (const x of s.sources || []) {
+    const t = cleanTitle(x.title || '');
+    if (t && x.name && freshWords(t, s.title) >= 3 && !alts.some(a => overlap(a.t, t) >= 0.6)) alts.push({ t, name: x.name });
+    if (alts.length === 2) break;
+  }
+  if (alts.length) return words(alts.map(a => `${a.name}: “${a.t.replace(/[.\s]+$/, '')}.”`).join(' ') + ' ' + line, n);
+  return line;
 }
 /** Which word of a headline to print in gold: a number if there is one, else the most telling word. */
 export function highlightIndex(title) {
@@ -125,7 +166,9 @@ export function highlightIndex(title) {
 // Summaries without datelines such as "Srinagar, Dec 13:"
 // a summary naming a different weekday from the story's own day (an outlet's slip, like "on Tuesday" for Wednesday's news) is used only if no other source has one
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-export const lede = s => { const all = (s.sources || []).map(x => x.lede).filter(Boolean), day = s.first ? WEEKDAYS[new Date(Date.parse(s.first) + 5.5 * 3600e3).getUTCDay()] : ''; const l = all.find(t => !day || !WEEKDAYS.some(w => w !== day && new RegExp('\\b' + w + '\\b').test(t))) || all[0]; return clean(String(l || '').replace(/\b[A-Z][a-z]+(\s[A-Z][a-z]+)?,\s(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s\d{1,2}\s?[:–—-]\s*/g, '. ').replace(/^\.\s*/, '').replace(/([.!?])\.\s/g, '$1 ')) };
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const lede = s => { const all = (s.sources || []).map(x => x.lede).filter(Boolean), day = s.first ? WEEKDAYS[new Date(Date.parse(s.first) + 5.5 * 3600e3).getUTCDay()] : ''; const l = all.find(t => !day || !WEEKDAYS.some(w => w !== day && new RegExp('\\b' + w + '\\b').test(t))) || all[0]; return tidyLede(l) };
+function tidyLede(l) { return clean(String(l || '').replace(/\b[A-Z][a-z]+(\s[A-Z][a-z]+)?,\s(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s\d{1,2}\s?[:–—-]\s*/g, '. ').replace(/^\.\s*/, '').replace(/([.!?])\.\s/g, '$1 ')) };
 function sourcesLine(s) {
   const names = [...new Set((s.sources || []).map(x => x.name).filter(Boolean))];
   if (!names.length) return '';
@@ -430,7 +473,7 @@ export function spec(item) {
     const m = item.imd || {};
     return {
       kind: 'reel', place: PLACES[0], imd: m, intro: 'IMD DATA', tag: `OFFICIAL IMD DATA · ${m.date ? shortDay(m.date).toUpperCase() : ''}`,
-      title: m.title || '', hi: highlightIndex(m.title || ''), label: 'IMD SAYS: ', body: words(m.body || '', 40),
+      title: m.title || '', hi: highlightIndex(m.title || ''), label: 'IMD SAYS: ', body: words(trimRepeats(m.body || '', m.title || ''), 40),
       foot: `SOURCE: IMD MET CENTRE SRINAGAR · ${m.date ? shortDay(m.date).toUpperCase() : ''}`, outro: 'ChinarNet', sound: 'weather'
     };
   }
@@ -442,19 +485,19 @@ export function spec(item) {
     const w = item.weather;
     return {
       kind: 'reel', place: PLACES[0], scale: 2.1, weather: w, snowImage: item.snowImage || null, intro: w.intro, tag: `J&K WEATHER · ${shortDay(item.date).toUpperCase()}${w.slot === 'pm' ? ' · AFTERNOON' : w.slot === 'eve' ? ' · EVENING' : ''}`,
-      title: w.title, hi: highlightIndex(w.title), label: w.slot === 'eve' ? 'TONIGHT & TOMORROW: ' : w.now ? 'RIGHT NOW: ' : 'WHAT TO EXPECT: ', body: words(w.body, 42),
+      title: w.title, hi: highlightIndex(w.title), label: w.slot === 'eve' ? 'TONIGHT & TOMORROW: ' : w.now ? 'RIGHT NOW: ' : 'WHAT TO EXPECT: ', body: words(trimRepeats(w.body, w.title), 42),
       foot: `${w.now ? 'LIVE READINGS & FORECAST' : 'FORECAST'}: OPEN-METEO${w.snowDate ? ' · SNOW COVER: NASA ' + shortDay(w.snowDate).toUpperCase() : ''}`, outro: 'ChinarNet', sound: 'weather'
     };
   }
   if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
     const weekly = item.type === 'weekly_roundup';
     const list = weekly ? item.week.map(x => ({ t: cleanTitle(x.t), l: x.l, d: x.d, n: x.n, o: x.o }))
-      : item.stories.map(s => ({ t: cleanTitle(s.title), l: lede(s), d: istDate(s.first), n: (s.sources || []).length, o: s.label === 'official' }));
+      : item.stories.map(s => ({ t: cleanTitle(s.title), l: summary(s, 30), d: istDate(s.first), n: (s.sources || []).length, o: s.label === 'official' }));
     const slides = [{ k: 'cover', tag: weekly ? 'THIS WEEK IN J&K' : 'J&K CURRENT AFFAIRS', light: weekly ? 'This week,' : niceDate(item.date) + ',', bold: `top ${list.length} stories`, sub: 'For JKSSB, JKPSC and other exam aspirants. Swipe →' }];
     // each slide names its own place (only when the story names one) and drops a summary that just repeats the headline
     list.forEach((x, i) => {
       const pl = findPlace(x.t, false);   // headline only: summaries mention offices ("MeT Centre Srinagar") that aren't the story's place
-      const body = x.l && overlap(x.l, x.t) < 0.75 ? words(x.l, 30) : '';
+      const b = x.l ? words(trimRepeats(x.l, x.t), 30) : '', body = b && !repeatsHeadline(b, x.t) ? b : '';
       slides.push({ k: 'story', no: i + 1, title: x.t, hi: highlightIndex(x.t), body, meta: `${shortDay(x.d)}${pl ? ' · ' + pl.name : ''} · ${x.o ? 'Official source' : x.n === 1 ? '1 source' : x.n + ' sources'}`, place: pl || PLACES[0],
         placeName: pl ? pl.name : '', photo: (item.photos || [])[i] || null });
     });
@@ -575,8 +618,8 @@ export function check(item, caption, state = {}, now = Date.now()) {
   }
   for (const t of titles) if (t.replace(/[^a-z]/gi, '').length < 15) out.push(`headline too short: "${t}"`);
   // a summary that only repeats its headline
-  if (sp.title && sp.body && overlap(sp.body, sp.title) >= 0.75) out.push('the summary repeats the headline');
-  for (const s of sp.slides || []) if (s.k === 'story' && s.body && overlap(s.body, s.title) >= 0.75) out.push(`slide ${s.no}: summary repeats the headline`);
+  if (sp.title && sp.body && repeatsHeadline(sp.body, sp.title)) out.push('the summary repeats the headline');
+  for (const s of sp.slides || []) if (s.k === 'story' && s.body && repeatsHeadline(s.body, s.title)) out.push(`slide ${s.no}: summary repeats the headline`);
   // the same story twice in one carousel
   for (let i = 0; i < titles.length; i++) for (let j = i + 1; j < titles.length; j++)
     if (overlap(titles[i], titles[j]) >= 0.6) out.push(`stories ${i + 1} and ${j + 1} look like the same news`);
@@ -860,7 +903,7 @@ export function briefReel(b, m) {
     b.jobs.length ? `New for aspirants: ${b.jobs[0].org} ${b.jobs[0].label.toLowerCase()}.` : ''].filter(Boolean);
   return {
     kind: 'reel', place: PLACES[0], intro: 'MORNING BRIEF', tag: `MORNING BRIEF · J&K · ${shortDay(b.date).toUpperCase()}`,
-    title, hi: highlightIndex(title), label: 'TODAY: ', body: words(bodyBits.join(' ') || 'Weather, the IMD outlook and the latest exam notices for J&K.', 32),
+    title, hi: highlightIndex(title), label: 'TODAY: ', body: words(trimRepeats(bodyBits.join(' '), title) || 'Weather, the IMD outlook and the latest exam notices for J&K.', 32),
     foot: `SOURCES: OPEN-METEO${m && m.days ? ' · IMD SRINAGAR' : ''} · OFFICIAL NOTICES`, outro: 'ChinarNet', sound: 'news',
     brief: { rows, imd: fcast.length ? { days: fcast.map(x => x.d).slice(0, 7), kashmir: fcast.map(x => x.k).slice(0, 7), jammu: fcast.map(x => x.j).slice(0, 7), warnings: m.warnings || [] } : null, top: b.top.slice(0, b.jobs.length ? 2 : 3), jobs: b.jobs.slice(0, 2) }
   };
