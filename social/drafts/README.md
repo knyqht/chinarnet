@@ -2,6 +2,22 @@
 
 Posting is ON.
 
+## 2026-12-17 19:05 · weather reel · published · [open](https://www.instagram.com/reel/DhDTFnpzZ1w/)
+
+![](202612171903-weather_reel.jpg)
+
+```
+🌙 Tonight: Gurez set to drop to −23.6°C
+
+Coldest by morning: Gurez −23.6°C, Kargil −19.9°C, Leh −19.4°C. Tomorrow in Srinagar −10.8°C to 2.8°C, Jammu 4.4°C to 15.1°C. No snow expected tomorrow. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (17 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-17 17:36 · news reel · held
 
 ![](202612171734-news_reel.jpg)
@@ -426,34 +442,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 At 12:30, snow was heavy in Gulmarg and Sonamarg, moderate in Pulwama, Shopian, Anantnag, Gurez and Kargil and light in Srinagar, Budgam and Baramulla. Coldest tonight: Kargil −16°C, Leh −15.9°C, Gurez −11.3°C. Srinagar −5.7°C to 2.1°C, Jammu 8.2°C to 14.5°C. Snow expected: Bandipora 12.3 cm, Sonamarg 11.6 cm, Shopian 9.3 cm, Anantnag 8.3 cm. Mughal Road: latest report says closed or disrupted.
 
 Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (15 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 12:05 · imd reel · published · [open](https://www.instagram.com/reel/Dg_-UZMsh3J/)
-
-![](202612161204-imd_reel.jpg)
-
-```
-📊 J&K weather in numbers · 16 December
-
-Gulmarg coldest at −8.5°C, Srinagar −2.7°C; rain or snow likely on 18 Dec
-
-Last night's lowest temperatures:
-Gulmarg −8.5°C (−3.5 vs normal)
-Srinagar −2.7°C (−1.5 vs normal)
-Kupwara −2.6°C (−0.6 vs normal)
-Pahalgam −2.1°C (+2.0 vs normal)
-Konibal −2.0°C
-Qazigund −1.2°C (+0.2 vs normal)
-Kukernag −1.0°C (+0.5 vs normal)
-Bhaderwah −0.3°C (−1.0 vs normal)
-
-Next 24 hours: Fairly widespread to widespread light to moderate rain/snow over J&K. Then: Mainly dry weather. Warnings: Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: thunderstorms.
-
-Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 16 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

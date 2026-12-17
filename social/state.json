@@ -847,6 +847,27 @@
    "held": [
     "the summary repeats the headline"
    ]
+  },
+  {
+   "id": "202612171903-weather_reel",
+   "type": "weather_reel",
+   "time": "2026-12-17T13:35:09.075Z",
+   "title": "Tonight: Gurez set to drop to −23.6°C",
+   "caption": "🌙 Tonight: Gurez set to drop to −23.6°C\n\nColdest by morning: Gurez −23.6°C, Kargil −19.9°C, Leh −19.4°C. Tomorrow in Srinagar −10.8°C to 2.8°C, Jammu 4.4°C to 15.1°C. No snow expected tomorrow. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.\n\nForecast: Open-Meteo. Snow cover from NASA satellite imagery (17 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18667793113026649",
+   "permalink": "https://www.instagram.com/reel/DhDTFnpzZ1w/",
+   "mediaType": "VIDEO",
+   "story": {
+    "id": "18145714429717706"
+   },
+   "youtube": {
+    "id": "Mm-Ca2E2XQ8",
+    "url": "https://youtube.com/shorts/Mm-Ca2E2XQ8",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -894,7 +915,8 @@
    "2026-12-16:now",
    "2026-12-17:now",
    "imd-2026-12-17",
-   "2026-12-17:pm"
+   "2026-12-17:pm",
+   "2026-12-17:eve"
   ]
  },
  "token": {
