@@ -232,6 +232,33 @@ async function dataUrl(u, type) {
   const b = Buffer.from(await r.arrayBuffer()); if (b.length < 2000) throw new Error('image too small');
   return `data:${type || r.headers.get('content-type') || 'image/jpeg'};base64,` + b.toString('base64');
 }
+// iPhone photos (HEIC/HEIF) made into JPEG with libheif's heif-dec (called heif-convert in older versions).
+// It turns the picture upright and keeps the date and GPS (EXIF), with the orientation reset to normal.
+const isHeic = p => /\.hei[cf]$/i.test(p);
+function heicToJpeg(buf, name) {
+  const dir = path.join(ROOT, 'out/social/heic'); fs.mkdirSync(dir, { recursive: true });
+  const src = path.join(dir, name + '.heic'), out = path.join(dir, name + '.jpg');
+  fs.writeFileSync(src, buf);
+  const mine = () => fs.readdirSync(dir).filter(f => f.startsWith(name));
+  try {
+    let done = false;
+    for (const tool of ['heif-dec', 'heif-convert']) {
+      try { execFileSync(tool, ['-q', '88', src, out], { stdio: 'pipe' }); done = true; break }
+      catch (e) { if (e.code !== 'ENOENT') throw new Error(tool + ': ' + String(e.stderr || e.message).trim().split('\n')[0]) }
+    }
+    if (!done) { const e = new Error('HEIC converter not installed'); e.retry = true; throw e }
+    // a file holding several pictures gives name-1.jpg, name-2.jpg…; depth or other helper images are not wanted
+    const jpg = mine().filter(f => f.endsWith('.jpg') && !/-(depth|aux|alpha|hdr|gain)/i.test(f)).sort()[0];
+    if (!jpg) throw new Error('HEIC gave no picture');
+    return fs.readFileSync(path.join(dir, jpg));
+  } finally { for (const f of mine()) fs.rmSync(path.join(dir, f), { force: true }) }
+}
+// a photographer's photo as a data URL for the drawing page (HEIC is made into JPEG, which Chrome can show)
+async function mediaSrc(m) {
+  if (!isHeic(m.path)) return dataUrl(m.url);
+  const r = await fetch(m.url); if (!r.ok) throw new Error('download ' + r.status);
+  return 'data:image/jpeg;base64,' + heicToJpeg(Buffer.from(await r.arrayBuffer()), m.sha).toString('base64');
+}
 // A stock clip made ready for the drawing page: 1080×1920, 30 fps, 20 s (looped if shorter), no sound, WebM so any Chrome plays it.
 // Returns the path the page loads it from (served by staticServer).
 async function videoClip(u, id) {
@@ -242,11 +269,20 @@ async function videoClip(u, id) {
   if (b.length > 200e6) throw new Error('video too large');
   const dir = path.join(ROOT, 'out/social', id); fs.mkdirSync(dir, { recursive: true });
   const src = path.join(dir, 'stock.mp4'), out = path.join(dir, 'stock.webm'); fs.writeFileSync(src, b);
-  await new Promise((resolve, reject) => {
+  const run = vf => new Promise((resolve, reject) => {
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-stream_loop', '-1', '-i', src, '-t', '20', '-an',
-      '-vf', 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30', '-c:v', 'libvpx', '-b:v', '8M', '-deadline', 'realtime', '-cpu-used', '4', '-auto-alt-ref', '0', out], { stdio: 'inherit' });
+      '-vf', vf, '-c:v', 'libvpx', '-b:v', '8M', '-deadline', 'realtime', '-cpu-used', '4', '-auto-alt-ref', '0', out], { stdio: 'inherit' });
     ff.on('error', reject); ff.on('close', c => c === 0 ? resolve() : reject(new Error('ffmpeg (stock clip) exited with ' + c)));
   });
+  const fit = 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30';
+  // HDR footage (iPhone HLG / Dolby Vision, or HDR10) is brought to normal colours first, or it looks grey and faded
+  let hdr = '';
+  try { hdr = ((JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer', '-print_format', 'json', src], { encoding: 'utf8' })).streams || [])[0] || {}).color_transfer || '' } catch { }
+  if (/arib-std-b67|smpte2084/.test(hdr)) {
+    const tone = 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,';
+    try { await run(tone + fit); log('HDR clip (' + hdr + ') changed to normal colours') }
+    catch (e) { log('HDR colour change failed, using the clip as it is:', e.message); await run(fit) }
+  } else await run(fit);
   fs.rmSync(src, { force: true });
   return '/' + path.relative(ROOT, out).split(path.sep).join('/');
 }
@@ -283,7 +319,7 @@ async function media() {
     execFileSync('git', ['clone', '-q', '--depth', '1', '--filter=blob:none', '--no-checkout', '--branch', MC.branch || 'main', `https://github.com/${MC.repo}.git`, dir], { stdio: 'pipe' });
     const files = execFileSync('git', ['-C', dir, 'ls-tree', '-r', '-l', 'HEAD'], { encoding: 'utf8' }).split('\n')
       .map(l => l.match(/^\d+ blob ([0-9a-f]+)\s+(\d+)\t(.+)$/)).filter(Boolean).map(m => ({ sha: m[1], size: +m[2], path: m[3] }))
-      .filter(f => /\.(jpe?g|png|mp4|mov|m4v|webm)$/i.test(f.path));
+      .filter(f => /\.(jpe?g|png|hei[cf]|mp4|mov|m4v|webm)$/i.test(f.path));
     const known = new Map((cat.items || []).map(i => [i.path + '@' + i.sha, i]));
     let fresh = 0;
     for (const f of files) {
@@ -292,7 +328,7 @@ async function media() {
       if (fresh >= 12) continue;   // a big upload is read over a few runs
       fresh++;
       try { MEDIA.push(await analyse(f)); log('media: read', f.path) }
-      catch (e) { log('media: could not read', f.path, e.message); MEDIA.push({ path: f.path, sha: f.sha, bad: e.message.slice(0, 120) }) }
+      catch (e) { log('media: could not read', f.path, e.message); if (e.retry) continue; MEDIA.push({ path: f.path, sha: f.sha, bad: e.message.slice(0, 120) }) }
     }
     writeJSON('social/media.json', { note: 'The photographer\'s photos and videos as the robot read them (scripts/social.mjs). Made automatically: do not edit.', repo: MC.repo, scanned: new Date().toISOString(), items: MEDIA });
   } catch (e) { log('media repository not read:', String(e.message).split('\n')[0]); MEDIA = (cat.items || []).slice() }
@@ -302,9 +338,11 @@ const rawUrl = p => `https://raw.githubusercontent.com/${MC.repo}/${MC.branch ||
 async function analyse(f) {
   if (f.size > 100e6) throw new Error('over 100 MB');
   const r = await fetch(rawUrl(f.path)); if (!r.ok) throw new Error('download ' + r.status);
-  const buf = Buffer.from(await r.arrayBuffer());
+  let buf = Buffer.from(await r.arrayBuffer());
+  const heic = isHeic(f.path);
+  if (heic) buf = heicToJpeg(buf, f.sha);   // read as the JPEG it becomes (already upright)
   const dir = path.join(ROOT, 'out/social/media-scan'); fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, f.sha + path.extname(f.path).toLowerCase()); fs.writeFileSync(file, buf);
+  const file = path.join(dir, f.sha + (heic ? '.jpg' : path.extname(f.path).toLowerCase())); fs.writeFileSync(file, buf);
   let pr; try { pr = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', file], { encoding: 'utf8' })) } finally { fs.rmSync(file, { force: true }) }
   const video = /\.(mp4|mov|m4v|webm)$/i.test(f.path), v = (pr.streams || []).find(s => s.codec_type === 'video') || {};
   let w = v.width || 0, h = v.height || 0;
@@ -316,7 +354,7 @@ async function analyse(f) {
   if (ct && !isNaN(Date.parse(ct))) date = L.istDate(Date.parse(ct));
   const loc = String(tg['com.apple.quicktime.location.ISO6709'] || tg.location || '').match(/([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)/);
   if (loc) { lat = +loc[1]; lon = +loc[2] }
-  if (!video) { const ex = L.exif(buf); if (ex.date) date = ex.date; if (ex.lat != null) { lat = ex.lat; lon = ex.lon } if (ex.orientation >= 5) [w, h] = [h, w] }
+  if (!video) { const ex = L.exif(buf); if (ex.date) date = ex.date; if (ex.lat != null) { lat = ex.lat; lon = ex.lon } if (ex.orientation >= 5 && !heic) [w, h] = [h, w] }
   if (!w || !h) throw new Error('not a readable picture');
   if (Math.min(w, h) < 600) throw new Error(`too small (${w}×${h})`);
   const tags = L.mediaTags(f.path);
@@ -364,7 +402,7 @@ async function addPictures(it) {
       // the photographer's own photo of that place or topic first (taken in the last 120 days)
       if (MC.repo) {
         const m = L.pickMedia(await media(), { kind: 'photo', text: L.cleanTitle(t), place: place && place.name, days: 120, used: [...usedMedia('photo'), ...it.mediaUsed], now });
-        if (m) try { it.photos[i] = { url: m.url, page: '', tag: (topic && topic.tag) || (m.place || '').toUpperCase(), credit: MC.photoCredit || 'Photo: ChinarNet', short: '© ChinarNet', title: m.path, src: await dataUrl(m.url) }; it.mediaUsed.push(m.path); used.add(m.url); log('photographer photo', i + 1, m.path); continue }
+        if (m) try { it.photos[i] = { url: m.url, page: '', tag: (topic && topic.tag) || (m.place || '').toUpperCase(), credit: MC.photoCredit || 'Photo: ChinarNet', short: '© ChinarNet', title: m.path, src: await mediaSrc(m) }; it.mediaUsed.push(m.path); used.add(m.url); log('photographer photo', i + 1, m.path); continue }
           catch (e) { log('photographer photo not used:', e.message) }
       }
       // a photo of the story's topic first (the tunnel, the airport), then of its place

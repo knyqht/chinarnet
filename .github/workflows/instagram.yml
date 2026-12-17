@@ -51,7 +51,7 @@ jobs:
       - name: Tools
         if: steps.plan.outputs.make == '1'
         run: |
-          (command -v ffmpeg && command -v pdftotext) || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils)
+          (command -v ffmpeg && command -v pdftotext && (command -v heif-dec || command -v heif-convert)) || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils libheif-examples libheif-plugin-libde265)
           npm install --no-save --no-package-lock --ignore-scripts puppeteer-core@26.1.0 libsodium-wrappers@0.8.4
 
       - name: Make and post
