@@ -39,7 +39,7 @@ Not enough posts yet.
 |---|---|---|---|---|---|---|
 | 2026-12-17 | news reel | public | 9 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
 | 2026-12-17 | imd reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/ZxvIxn-t3Bc) |
-| 2026-12-17 | news reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
+| 2026-12-17 | news reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
 | 2026-12-16 | idea reel | public | 27 | 1 | 0 | [open](https://youtube.com/shorts/PmfqLERxP8M) |
 | 2026-12-16 | news reel | public | 196 | 2 | 0 | [open](https://youtube.com/shorts/ghAlHJmVc8c) |
 | 2026-12-16 | weather reel | public | 19 | 1 | 0 | [open](https://youtube.com/shorts/12d6RUb0EBs) |
