@@ -181,6 +181,8 @@ async function refreshToken() {
   state.token.expiresAt = new Date(now + (j.expires_in || 5184000) * 1000).toISOString();
   state.token.warning = '';
   if (j.access_token !== TOKEN) {
+    // GitHub hides only the secrets it already knows in its logs: tell it to hide the renewed key too
+    if (process.env.GITHUB_ACTIONS) console.log('::add-mask::' + j.access_token);
     if (process.env.IG_SECRETS_TOKEN) {
       try { await saveSecret('IG_ACCESS_TOKEN', j.access_token); TOKEN = j.access_token; log('Saved the renewed Instagram key') }
       catch (e) { state.token.warning = 'renewed key could not be saved: ' + e.message }
@@ -436,7 +438,8 @@ function staticServer() {
   const types = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.geojson': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webm': 'video/webm' };
   const srv = http.createServer((req, res) => {
     const p = path.normalize(path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
-    if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end() }
+    // only files inside the project, never its .git folder (which holds the run's GitHub key)
+    if (!p.startsWith(ROOT + path.sep) || /[\\/]\.git([\\/]|$)/.test(p.slice(ROOT.length)) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end() }
     res.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res);
   });
   return new Promise(r => srv.listen(0, '127.0.0.1', () => r(srv)));

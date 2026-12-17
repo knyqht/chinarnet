@@ -27,25 +27,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-      IG_SECRETS_TOKEN: ${{ secrets.IG_SECRETS_TOKEN }}
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       TYPE: ${{ github.event.inputs.type || '' }}
+    # The secrets are given only to the two steps that run our own script, never to the steps that install tools.
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           ref: main
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
           node-version: 22
 
       - name: Anything to post?
         id: plan
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_SECRETS_TOKEN: ${{ secrets.IG_SECRETS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: node scripts/social.mjs --plan --type="$TYPE"
 
       - name: Tools
@@ -56,6 +58,14 @@ jobs:
 
       - name: Make and post
         if: steps.plan.outputs.make == '1'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_SECRETS_TOKEN: ${{ secrets.IG_SECRETS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           git config user.name "chinarnet-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,7 +73,7 @@ jobs:
 
       - name: Keep drafts for download
         if: always() && steps.plan.outputs.make == '1'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: instagram-drafts
           path: |
