@@ -352,6 +352,7 @@ export function typeStats(state, now) {
 }
 /** Daily limit per type, lowered for types that keep doing much worse than average. */
 export function typeLimit(type, base, stats) {
+  if (!(base > 0)) return 0;   // 0 in config: never posted, however well the type did
   const t = stats.types[type];
   if (!t || t.n < 4 || stats.overall == null) return base;
   if (t.mean < stats.overall * 0.4) return Math.max(1, Math.floor(base / 2));

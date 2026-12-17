@@ -28,7 +28,8 @@ state.token ??= {}; state.followers ??= []; state.errors ??= []; state.retry ??=
 let TOKEN = process.env.IG_ACCESS_TOKEN || '';
 const LIVE = cfg.enabled === true && !!TOKEN;
 // after Instagram blocks the account ("We restrict certain activity"), Instagram posting waits 24 hours: more tries only lengthen a block
-const igOn = () => LIVE && !(state.igPauseUntil && Date.now() < Date.parse(state.igPauseUntil));
+// (social/config.json "igPauseUntil" holds it by hand as well)
+const igOn = () => LIVE && ![state.igPauseUntil, cfg.igPauseUntil].some(t => t && Date.now() < Date.parse(t));
 const BLOCKED = /restrict certain activity|action (was |is )?blocked|temporarily blocked|try again later/i;
 // Two kinds of key work: an Instagram-login key (starts "IG", lasts 60 days, renewed here) goes to graph.instagram.com;
 // a system-user key from Facebook Login for Business (never expires) goes to graph.facebook.com with the account id in config.igUserId.
@@ -699,7 +700,7 @@ async function main() {
           lines.push(blocked ? `Instagram: blocked by Instagram (${rec.igError}). Instagram posting is on hold for 24 hours, with no more tries. Check the Instagram app: Settings > Account Status.`
             : `Instagram: failed (${rec.igError}). ${rec.igTries < 2 ? 'One more try on a later run.' : 'Given up for this post.'}`);
         }
-      } else if (doIG && !retryRec) lines.push(LIVE ? `Instagram: on hold after Instagram's block until ${new Date(Date.parse(state.igPauseUntil) + 5.5 * 3600e3).toISOString().slice(11, 16)} IST, kept as a draft` : 'Instagram: paused, kept as a draft');
+      } else if (doIG && !retryRec) lines.push(LIVE ? `Instagram: on hold after Instagram's block until ${new Date(Math.max(...[state.igPauseUntil, cfg.igPauseUntil].map(t => Date.parse(t) || 0)) + 5.5 * 3600e3).toISOString().replace('T', ' ').slice(5, 16)} IST, kept as a draft` : 'Instagram: paused, kept as a draft');
       // YouTube, on its own: a failure here changes nothing for Instagram
       if (doYT && YT_ON && it.type.endsWith('_reel')) {
         if (state.posts.some(p => p !== rec && p.type === it.type && p.title === rec.title && p.youtube && p.youtube.id)) { log('YouTube: this reel is already on YouTube, skipped'); lines.push('YouTube: already uploaded, skipped') }
