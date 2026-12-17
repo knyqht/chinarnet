@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-17 16:08 · news reel · published · [open](https://www.instagram.com/reel/DhC-4UgRytv/)
+
+![](202612171603-news_reel.jpg)
+
+```
+J&K news you should know 👇
+
+Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather
+
+In view of the prevailing adverse weather conditions at Srinagar Airport, 9 flights have been cancelled by the respective airlines this morning. Meanwhile, the Indian Air Force is undertaking a thorough inspection of the runway.
+
+Source: DD News, Kashmir Life and 8 more. Official.
+
+🎥 Video: mariohagen on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-17 14:35 · weather reel · held
 
 ![](202612171433-weather_reel.jpg)
@@ -430,22 +450,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 Coldest tonight: Kargil −16°C, Leh −15.9°C, Gurez −11.3°C. Srinagar −5.7°C to 2.1°C, Jammu 8.2°C to 14.5°C. Snow expected: Bandipora 12.3 cm, Sonamarg 11.6 cm, Shopian 9.3 cm, Anantnag 8.3 cm. Mughal Road: latest report says closed or disrupted.
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (15 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 09:49 · exam alert · draft
-
-![](202612160948-exam_alert.jpg)
-
-```
-🚨 JKSSB · Admit card
-
-Issuance of Admit Cards to the candidates for Written Examination for the post of Constable (Armed/IRP/SDRF), Home Department scheduled to be held on 20.12.2026
-
-Dated 15 December. Official notice on jkssb.nic.in.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
