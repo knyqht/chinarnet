@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-17 | 19:05 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhDTFnpzZ1w/) |
 | 2026-12-17 | 16:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhC-4UgRytv/) |
 | 2026-12-17 | 13:28 | idea card |  |  |  |  |  |  |  | story (5 frames) |
 | 2026-12-17 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhCjGJ8uDqk/) |
@@ -37,6 +38,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-17 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
 | 2026-12-17 | news reel | public | 9 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
 | 2026-12-17 | imd reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/ZxvIxn-t3Bc) |
 | 2026-12-17 | news reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
