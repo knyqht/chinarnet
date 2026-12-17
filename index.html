@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/@supabase/; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/@supabase/ https://unpkg.com/maplibre-gl@4.7.1/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ChinarNet · Kashmir's own social dynamics and news network</title>
 <link rel="icon" href="icons/app-icon.svg?v=6" type="image/svg+xml">
@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="sit.css?v=12">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#000000);--bg2:light-dark(#fafafa,#121212);--el:light-dark(#ffffff,#121212);--ink:light-dark(#0a0a0a,#f5f5f5);--soft:light-dark(#737373,#a8a8a8);
@@ -783,25 +784,18 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
     </div></section>
 
     <section class="view" id="v-map" aria-label="Map">
-      <div class="mapwrap" id="mapbox">
-        <div id="map" aria-label="Satellite map of Jammu, Kashmir and Ladakh"></div>
-        <div class="layers" id="layers" role="group" aria-label="Map layers"></div>
-        <div class="legend" id="legend"></div>
-        <aside class="sheet" id="sheet" aria-live="polite"></aside>
-        <button class="maphint" id="maphint" type="button">Tap to explore the map</button>
-        <div class="mapfail">The map could not load. Check your connection.</div>
-      </div>
+      <div class="sithost" id="sithost-map"></div>
     </section>
 
     <section class="view" id="v-reels" aria-label="Reels"><div class="reels" id="reels"></div></section>
 
-    <section class="view" id="v-weather" aria-label="Weather"><div class="page">
+    <section class="view" id="v-weather" aria-label="Weather"><div class="sithost" id="sithost-wx"></div><div class="page">
       <h1 class="ptitle">Weather &amp; safety</h1>
       <p class="soft" style="margin:0">Alerts, roads, weather, hazards and emergency numbers for Jammu, Kashmir and Ladakh in one place.</p>
       <nav class="wjump" aria-label="Jump to"><a href="#walerts" data-jump>Alerts</a><a href="#wroads" data-jump>Roads</a><a href="#wwx" data-jump>Weather</a><a href="#whaz" data-jump>Hazards</a><a href="#wsos" data-jump>Emergency</a></nav>
       <section id="walerts" class="wsec"></section>
       <section id="wroads" class="wsec"></section>
-      <section id="wwx" class="wsec"><h2>Weather</h2><p class="soft" style="margin:0">Every district, next five days. Tap a place to see it on the map. Forecast by Open-Meteo.</p>
+      <section id="wwx" class="wsec"><h2>Weather</h2><p class="soft" style="margin:0">Every district, next five days. Tap a place to see it on the live map above. Forecast by Open-Meteo.</p>
         <div class="chips" id="wchips" role="group" aria-label="Regions" style="margin-top:12px"></div>
         <div class="wgrid" id="wgrid"></div></section>
       <section id="whaz" class="wsec"></section>
@@ -860,6 +854,7 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 <div class="shov" id="shov" role="dialog" aria-modal="true" aria-label="Share"><div class="shs" id="shs"></div></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="sit.js?v=11"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1957,69 +1952,12 @@ function modAgency(){
     <p class="soft" style="font-size:12px;margin:8px 0 0">Submitted by registered news agencies we have verified, and checked before publishing.</p></section>`;
 }
 
-/* ---------- map ---------- */
-let map=null,ov={},roadLayers={},pinLayer=null,roadsGeo=null,mapReady=false;
-let active={roads:true,weather:true,space:false,snow:false,ndvi:false};
-try{const a=JSON.parse(localStorage.getItem('cn-layers'));if(a)Object.assign(active,a)}catch(e){}
-const minor=new Set(['Budgam','Ganderbal','Pulwama','Shopian','Kulgam','Samba','Reasi','Bandipora','Banihal','Doda']);
-const gibs=(layer,level,ext,date)=>`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/${date}/${level}/{z}/{y}/{x}.${ext}`;
-function initMap(){
-  if(mapReady)return true;
-  if(!window.L){$('mapbox').classList.add('nomap');return false}
-  map=L.map('map',{zoomControl:false,minZoom:6,maxZoom:13,maxBounds:[[30.2,71],[36.8,80.5]]}).setView([33.7,75.1],8);
-  L.control.zoom({position:'bottomright'}).addTo(map);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
-  const zc=()=>{const z=map.getZoom();$('map').classList.toggle('zlo',z<9);$('map').classList.toggle('zhi',z>=9)};map.on('zoomend',zc);zc();
-  if(matchMedia('(pointer:coarse)').matches&&innerWidth>=768){map.dragging.disable();$('mapbox').classList.add('touch');$('maphint').onclick=()=>{map.dragging.enable();$('mapbox').classList.remove('touch')}}
-  mapReady=true;return true;
-}
-function setLayers(){
-  if(!map||!data)return;const L_=data.layers||{};
-  const defs={space:['VIIRS_NOAA20_CorrectedReflectance_TrueColor','GoogleMapsCompatible_Level9','jpg',L_.truecolor,9,1],snow:['VIIRS_NOAA20_NDSI_Snow_Cover','GoogleMapsCompatible_Level8','png',L_.snow,8,.85],ndvi:['MODIS_Terra_NDVI_8Day','GoogleMapsCompatible_Level9','png',L_.ndvi,9,.75]};
-  for(const k in defs){const[ly,lv,ext,date,mz,op]=defs[k];
-    if(ov[k]&&ov[k]._date!==date){map.removeLayer(ov[k]);ov[k]=null}
-    if(!ov[k]&&date){ov[k]=L.tileLayer(gibs(ly,lv,ext,date),{maxNativeZoom:mz,maxZoom:13,opacity:op,attribution:'NASA GIBS'});ov[k]._date=date}
-    if(ov[k]){if(active[k])ov[k].addTo(map);else map.removeLayer(ov[k])}}
-  for(const id in roadLayers)roadLayers[id].forEach(l=>active.roads?l.addTo(map):map.removeLayer(l));
-  if(pinLayer){active.weather?pinLayer.addTo(map):map.removeLayer(pinLayer)}
-  const defsC=[['roads','Roads'],['weather','Weather'],['space','Today from space',L_.truecolor],['snow','Snow cover',L_.snow],['ndvi','Crop greenness',L_.ndvi]];
-  $('layers').innerHTML=defsC.map(([k,n,d])=>{const sat=['space','snow','ndvi'].includes(k),dis=sat&&!d;return`<button class="chip" type="button" data-k="${k}" aria-pressed="${!!active[k]&&!dis}" ${dis?'disabled':''}>${esc(n)}${sat&&d?` <i>${esc(shortDate(d))}</i>`:''}</button>`}).join('');
-  let h='';
-  if(active.roads)h+=`<div class="row">${Object.values(stInfo).map(([n,c])=>`<span class="sw" style="--c:${c}">${esc(n)}</span>`).join('')}</div>`;
-  if(active.snow)h+=`<div class="row">Light snow <span class="grad" style="background:linear-gradient(90deg,#f0f080,#f0d282,#f0a884,#f08484,#ff0000)"></span> full cover</div>`;
-  if(active.ndvi)h+=`<div class="row">Bare <span class="grad" style="background:linear-gradient(90deg,#a5653a,#e8d77a,#7bbf4a,#0c6b23)"></span> green crops</div>`;
-  $('legend').innerHTML=h;$('legend').style.display=h?'grid':'none';
-  try{localStorage.setItem('cn-layers',JSON.stringify(active))}catch(e){}
-}
-function drawMap(){
-  if(!initMap()||!data)return;
-  for(const id in roadLayers)roadLayers[id].forEach(l=>map.removeLayer(l));roadLayers={};
-  if(roadsGeo)roadsGeo.features.forEach(f=>{const id=f.properties.id,r=data.roads.find(x=>x.id===id)||{status:'unknown',name:f.properties.name};const[label,c]=stInfo[r.status]||stInfo.unknown;const ll=f.geometry.coordinates.map(p=>[p[1],p[0]]);
-    const line=L.polyline(ll,{color:c,weight:4,opacity:.95,className:r.status==='closed'?'':'road-flow'});
-    line.bindPopup(`<b>${esc(r.name)}</b><br><span style="color:${c}">● ${esc(label)}</span> · about ${esc(f.properties.km)} km${r.headline?`<br><a href="${esc(safeUrl(r.link))}" target="_blank" rel="noopener">${esc(r.headline)}</a><br><small>${esc(r.source)} · ${esc(agoLong(r.when))}</small>`:''}`);
-    roadLayers[id]=[L.polyline(ll,{color:c,weight:10,opacity:.35,className:'road-glow',interactive:false}),line]});
-  if(pinLayer)map.removeLayer(pinLayer);
-  pinLayer=L.layerGroup(data.weather.filter(w=>w.lat).map(w=>{const m=L.marker([w.lat,w.lon],{title:w.place,keyboard:true,riseOnHover:true,icon:L.divIcon({className:'pin-wrap',iconSize:null,html:`<div class="pin${minor.has(w.place)?' minor':''}" style="--t:${tCol(w.temp)}">${wIcon(w.code,w.day)}<b>${deg(w.temp)}</b><em>${esc(w.place)}</em></div>`})});m.on('click',()=>showPlace(w.place));return m}));
-  setLayers();
-}
-function showPlace(name){
-  const w=data.weather.find(x=>x.place===name);if(!w)return;
-  if(view!=='map'){location.hash='#/map';setTimeout(()=>showPlace(name),350);return}
-  selPlace=name;const rel=data.stories.filter(s=>s.title.toLowerCase().includes(name.toLowerCase())).slice(0,3);
-  $('sheet').innerHTML=`<button class="x" type="button" id="shx" aria-label="Close">${'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'}</button>
-    <small class="soft">${esc(w.group)}</small><h2 style="font:700 22px 'Space Grotesk',sans-serif">${esc(w.place)}</h2>
-    <div class="pbig" style="--t:${tCol(w.temp)}">${wIcon(w.code,w.day)}<div><b>${deg(w.temp)}</b><div class="soft">${esc(codeText(w.code))}</div></div></div>
-    <div class="kv"><div><small>Feels like</small><b>${w.feels!=null?deg(w.feels):'–'}</b></div><div><small>Humidity</small><b>${w.humidity!=null?Math.round(w.humidity)+'%':'–'}</b></div><div><small>Wind</small><b>${Math.round(w.wind)} km/h</b></div></div>
-    <div class="days">${w.days.map((x,i)=>`<div><span>${esc(dayName(x.date,i))}</span>${wIcon(x.code,1)}<span>${x.snow>=.5?`<span class="snowtx">${Math.round(x.snow*10)/10} cm snow</span>`:x.rain>=1?Math.round(x.rain)+' mm rain':esc(codeText(x.code))}</span><span>${deg(x.min)} / ${deg(x.max)}</span></div>`).join('')}</div>
-    ${rel.length?`<div class="hl" style="margin-top:8px">${rel.map(s=>`<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"><b>${esc(s.title)}</b></a>`).join('')}</div>`:''}`;
-  $('sheet').classList.add('on');$('shx').onclick=()=>{$('sheet').classList.remove('on');selPlace=null};
-  if(map)map.flyTo([w.lat,w.lon],Math.max(map.getZoom(),10),{duration:.8});
-}
-
 /* ---------- navigation ---------- */
 const NAV=[['home','Home'],['prep','JK Aspirants'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['weather','Weather & safety'],['reports','Reports'],['saved','Saved'],['account','Account'],['map','Map',1]];
 $('sidenav').innerHTML=NAV.filter(n=>!n[2]).map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
 $('tabbar').innerHTML=['home','explore','prep','reels','weather','account'].map(k=>NAV.find(n=>n[0]===k)).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
+/* the live situation map (sit.js), made on first use with this script's helpers */
+const SIT=()=>SIT.o||(SIT.o=Sit.make({get data(){return data},get view(){return view},esc,safeUrl,ago,agoLong,deg,tCol,wIcon,codeText,ic,clsName,normCat,stInfo,photoOf,HAZ_RE,dayName,clipT,cleanHead,toast,byLink}));
 function route(){
   const parts=(location.hash.replace(/^#\/?/,'')||'home').split('/');
   view=NAV.some(n=>n[0]===parts[0])?parts[0]:'home';
@@ -2038,7 +1976,7 @@ function route(){
   if(view==='reports')renderReports();
   if(view==='saved')renderSaved();
   if(view==='prep')renderPrep();
-  if(view==='map'){drawMap();setTimeout(()=>map&&map.invalidateSize(),60)}
+  if(view==='map'||view==='weather')try{SIT().mount(view)}catch(e){console.error('situation map',e)}
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
@@ -2191,7 +2129,6 @@ function renderLive(d){
 }
 async function load(){
   document.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=true);
-  if(!roadsGeo)fetch('roads.geojson').then(r=>r.ok?r.json():null).then(g=>{if(g){roadsGeo=g;if(view==='map')drawMap()}}).catch(()=>{});
   if(!lib)fetch('img/library.json').then(r=>r.ok?r.json():null).then(j=>{if(j){lib=j;if(data){buildStories();renderFeedKeep();if(view==='explore')renderExplore()}}}).catch(()=>{});
   loadAgencyNews();
   fetch('insights.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){ins=j;if(data){renderFeed(false);if(view==='insights')renderInsights()}}}).catch(()=>{});
@@ -2225,10 +2162,9 @@ document.addEventListener('click',e=>{
   const uf=t.closest('[data-unfollow]');if(uf){const F=lsGet('cn-follow',[]);F.splice(+uf.dataset.unfollow,1);lsSet('cn-follow',F);renderExams();return}  const ch=t.closest('#chips [data-c]');if(ch){cls=ch.dataset.c;renderFeed(true);return}
   const xc=t.closest('#xchips [data-c]');if(xc){xcls=xc.dataset.c;renderExplore();return}
   const wg=t.closest('#wchips [data-g]');if(wg){wgroup=wg.dataset.g;try{localStorage.setItem('cn-wg',wgroup)}catch(_){}renderWeather();return}
-  const pl=t.closest('[data-place]');if(pl){showPlace(pl.dataset.place);return}
+  const pl=t.closest('[data-place]');if(pl&&!pl.closest('.sit')){SIT().place(pl.dataset.place);return}
   const sto=t.closest('[data-sg]');if(sto){openStory(+sto.dataset.sg);return}
   const op=t.closest('[data-open]');if(op){openPost(op.dataset.open);return}
-  const lk=t.closest('[data-k]');if(lk&&lk.closest('#layers')){if(!lk.disabled){active[lk.dataset.k]=!active[lk.dataset.k];setLayers()}return}
   const sc=t.closest('.seg [data-cls]');if(sc){icls=sc.dataset.cls;iclsChosen=true;history.replaceState(null,'','#/insights/'+icls);renderInsights();return}
   if(t.closest('[data-closepost]')||t===$('pov')){closePost();return}
   const pr=t.closest('[data-play]');if(pr){playReel(pr.closest('.reel'));return}
