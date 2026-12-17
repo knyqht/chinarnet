@@ -2,6 +2,22 @@
 
 Posting is ON.
 
+## 2026-12-17 10:15 · news reel · published · [open](https://www.instagram.com/reel/DhCWfb5hcg6/)
+
+![](202612171013-news_reel.jpg)
+
+```
+Note this one for your exam prep 📝
+
+J&K Cabinet approves 18% hike in fares for all passenger vehicles
+
+Source: News On AIR. Official.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-17 07:07 · weather reel · held
 
 ![](202612170705-weather_reel.jpg)
@@ -413,24 +429,6 @@ What this week's weather means for your fields, orchards and animals, from the l
 🐟 Fish ponds: cut feed by 30–40%, keep dissolved oxygen above 6 mg/L and pH between 6.5 and 8.5.
 
 Source: India Meteorological Department (Meteorological Centre Srinagar) with SKUAST-Kashmir and SKUAST-Jammu, Agromet Advisory Bulletin No. 100, 15 December. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 17:08 · news reel · published · [open](https://www.instagram.com/reel/Dg98Jv2TyAX/)
-
-![](202612151703-news_reel.jpg)
-
-```
-Note this one for your exam prep 📝
-
-JKBOSE declares Class 10 results; pass percentage stands at 86.40%
-
-Source: News On AIR, Brighter Kashmir and 2 more. Official.
-
-🎥 Video: aso_2003 on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
