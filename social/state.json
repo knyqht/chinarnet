@@ -773,10 +773,10 @@
     "id": "ZxvIxn-t3Bc",
     "url": "https://youtube.com/shorts/ZxvIxn-t3Bc",
     "privacy": "public",
-    "views": 11,
-    "likes": 0,
+    "views": 64,
+    "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-17T08:51:33.531Z"
+    "metricsAt": "2026-12-17T15:04:57.040Z"
    }
   },
   {
@@ -880,6 +880,18 @@
    "followersAtPost": 5,
    "igError": "Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.",
    "igTries": 1
+  },
+  {
+   "id": "202612172033-ca_carousel",
+   "type": "ca_carousel",
+   "time": "2026-12-17T15:06:10.899Z",
+   "title": "",
+   "caption": "J&K current affairs · 17 December 📚\n\n1. Indian Railways to introduce third Vande Bharat Express service between Jammu Tawi and Srinagar tomorrow\n2. Omar thanks PM Modi, Vaishnaw for 3rd Vande Bharat connecting Jammu, Srinagar\n3. Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather\n4. Srinagar Passport Seva Kendra to Shift to Batmaloo\n5. Winter Vacations Announced For Summer Zone Schools In Jammu Division; Classes Up To 5th To Close From Dec 21, 6th–12th From Dec 26\n\nSave this for revision 📌 Swipe for details.\n\n📷 Photos via Wikimedia Commons (slide: author, licence)\n2: User:Owais khursheed, CC BY-SA 3.0\n3: Revoshots, CC BY-SA 4.0\n4: Vinayaraj, CC BY-SA 4.0\n5: Fulvio Spada from Torino,, CC BY-SA 2.0\n6: This Photo was taken, CC BY-SA 4.0\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "failed",
+   "requested": false,
+   "followersAtPost": 5,
+   "igError": "Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.",
+   "igTries": 1
   }
  ],
  "used": {
@@ -955,10 +967,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-16T02:03:51.555Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
-  {
    "time": "2026-12-16T02:04:08.122Z",
    "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
   },
@@ -1032,6 +1040,10 @@
   },
   {
    "time": "2026-12-17T14:49:52.887Z",
+   "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
+  },
+  {
+   "time": "2026-12-17T15:07:10.135Z",
    "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
   }
  ],
@@ -1471,6 +1483,440 @@
    },
    "at": "2026-12-17T14:49:52.887Z",
    "after": "2026-12-17T15:14:52.887Z"
+  },
+  {
+   "platform": "instagram",
+   "id": "202612172033-ca_carousel",
+   "item": {
+    "date": "2026-12-17",
+    "type": "ca_carousel",
+    "stories": [
+     {
+      "title": "Indian Railways to introduce third Vande Bharat Express service between Jammu Tawi and Srinagar tomorrow",
+      "image": {
+       "url": "https://img-cdn.publive.online/fit-in/1280x960/greater-kashmir/media/media_files/2026/12/17/train-schedue-2026-12-17-17-19-09.jpg",
+       "credit": "Greater Kashmir",
+       "link": "https://www.greaterkashmir.com/jammu-kashmir/northern-railway-issues-timetable-for-third-vande-bharat-express-between-jammu-and-srinagar-12918799"
+      },
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNQTlrY2lFbWRLVzlZYzhwSExodEJkNUdIR3ZXTXlMdzdQV1dUN3h0bGx2NlRWT3djaTByRk8wNmpPYmlZUzVXcTkxNzlpZVlvWHFxM1hXb1c5WThUTWVsVUFVMDhSZ1lDRlhtT3lTVXdrTU90RjRZeklFS3N6Rm9jbFhfcHZaaEp5UUVfdHd5OEl2a3NqbF9GcnBIOTVLRXJMZktwSTFjNVFjMXlsaGhZcW04X0pEZUlLUUhPN2NmUHlBUEFpY1Z1c0pB?oc=5",
+      "cat": "roads",
+      "label": "official",
+      "score": 114,
+      "sensitive": false,
+      "first": "2026-12-16T09:13:17.0000000+00:00",
+      "latest": "2026-12-17T13:55:22.0000000+00:00",
+      "sources": [
+       {
+        "name": "News On AIR",
+        "tier": "official",
+        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNQTlrY2lFbWRLVzlZYzhwSExodEJkNUdIR3ZXTXlMdzdQV1dUN3h0bGx2NlRWT3djaTByRk8wNmpPYmlZUzVXcTkxNzlpZVlvWHFxM1hXb1c5WThUTWVsVUFVMDhSZ1lDRlhtT3lTVXdrTU90RjRZeklFS3N6Rm9jbFhfcHZaaEp5UUVfdHd5OEl2a3NqbF9GcnBIOTVLRXJMZktwSTFjNVFjMXlsaGhZcW04X0pEZUlLUUhPN2NmUHlBUEFpY1Z1c0pB?oc=5",
+        "title": "Indian Railways to introduce third Vande Bharat Express service between Jammu Tawi and Srinagar tomorrow",
+        "lede": null,
+        "logo": "newsonair.gov.in"
+       },
+       {
+        "name": "Greater Kashmir",
+        "tier": "local",
+        "link": "https://www.greaterkashmir.com/jammu-kashmir/northern-railway-issues-timetable-for-third-vande-bharat-express-between-jammu-and-srinagar-12918799",
+        "title": "Northern Railway issues timetable for third Vande Bharat Express between Jammu and Srinagar",
+        "lede": "The third Vande Bharat Express service between Jammu Tawi and Srinagar was flagged off by Union Railway Minister Ashwini Vaishnaw on Thursday, marking another step towards strengthening rail connectivity between the Jammu region and Kashmir Valley.",
+        "logo": "greaterkashmir.com"
+       },
+       {
+        "name": "Kashmir Life",
+        "tier": "local",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSmNmZUltVU8yTHFZNmJaVmpOdkJfRzFSZFc4R3pBTmc3WWdJNWNFelVIY3lyRTdYSnM5VzcyOFVVWDRMVzB2RXNYTVhzbzZ1MEdsaEJzVGZZTEgtRHdJZy0zdThLTzhVXzVCVHB0WjJZSnZnU3ZvN2VoVFBGMzF1QzdBb2VLQi1yWmNjUS03MkxuQXlMYkRzRUREVHNTQWNKS0JGUXdNYjluemxnenFSaTdB?oc=5",
+        "title": "CM Omar Welcomes Launch Of Third Vande Bharat Service Between Jammu And Srinagar",
+        "lede": null,
+        "logo": "kashmirlife.net"
+       },
+       {
+        "name": "Daily Excelsior",
+        "tier": "local",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcDNQQlEtY25JREp0Y1VKQllMYVpwc1BaSHFTRlFqQmlQdUdUdHEtR1BCSERJa0lnZGVaS0hMd0xwOWNuSDBUSFRjRzRud3JJaTM4NU5HeDY4VVI4Smw1VVlWWUJMdklfUFczOHZFdERkLS1Za2RRMFdzdnlDbjBlbFVkSjhhY2JVX2htVXd5TWI2SE42b3Y2VlQ3UV9aVVVlZzRNeHFfcHNoTU1WS1VGM09SVV9PdnPSAbsBQVVfeXFMUDIzc0xzZ256VERya1p2TTlKSWhFWV9LN0F5V2p2RFlsd3hxM2c4U1RLZ2lDcFNDZ0duOFVfLVRIMW1panBUbk9vbVVQMlNDRFJZUU9vODBxMWl4NjJFejVOUGFXWkVfWVRiNVRMWUZyRlRmd0lvdVlFTU1TMVhSNDA0eGFDYWxnTHoybUZ1dVgwek5pWUVKZnFqRUNWanZIT2c5QXhKLUxNMldXMGxPLS14Y1NJUDV3bk9Ncw?oc=5",
+        "title": "Vande Bharat: Locals Welcome Third Train Service Between Jammu & Srinagar, Thank PM Modi",
+        "lede": null,
+        "logo": "dailyexcelsior.com"
+       },
+       {
+        "name": "The Kashmir Monitor",
+        "tier": "local",
+        "link": "https://www.thekashmirmonitor.net/third-vande-bharat-train-between-jammu-srinagar-to-be-flagged-off-tommorow/",
+        "title": "Third Vande Bharat train between Jammu, Srinagar to be flagged off Tommorow",
+        "lede": "The third Vande Bharat Express service between Jammu and Srinagar will be inaugurated by Union Railway Minister Ashwini Vaishnaw tomorrow at Jammu Railway Station, officials said.The inaugural ceremony will commence at 12 noon.",
+        "logo": null
+       },
+       {
+        "name": "Deccan Chronicle",
+        "tier": "national",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdEtMX1V1bFZNUndvZFYzY1pFeHN3MDlOMkFUa0RoLUtOYmtOZDJUNlMySk9aemxialh5LWcyVTZkRkJNQVl0MzZnT3pDVml2STlSa1ZPdzRkb2VCcVUyZWxKcklsVnkzbnNFaTVJeVJyNlloOVZXSDJWMUJUXzRFODh2Q24zeU05TUp0eFk0VUZIT1I5eTcwVU5TQVJDSGJPMUxB0gGoAUFVX3lxTE1RQnpyYzVrdExaRlpIWkxNNk41b1NCYkRLMTVjSDJLdXNoVHkzT0pKeUhJZWVNcWtWZUF1V1R6aEtPak9YYWQxWVJIRlRRRVNBVEpwTHVXbW1kVDF3azNfdmRWZU9MYlBnZzgySkc5eUdUa1pDWmZjdnppb0VNRlcxaUh1aXN2TW8zclU5alhvZGIyWjNhYWU4N09nRW52Skp1QkJYUmxSaw?oc=5",
+        "title": "Third Vande Bharat Launched Between Jammu and Srinagar",
+        "lede": null,
+        "logo": "deccanchronicle.com"
+       },
+       {
+        "name": "The Indian Express",
+        "tier": "national",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeDJabW1YYmNocGRVNFhqSmlQcHg5Q1UxaS0zTTRzaG42Z3ZwTFJsVUZaaWFpQTI3LXZad29jdEpoRFFxUUJNQm9zWG11dTlqczZPY3VkVHZfSkhnNVZOT21XaWJKOGNLd2Rfbll4bWxKaDRXQk1ldjVURDJPZ01HTm03WnhNRU5oX0pYVVdkQmYwVWpSRWpQZnczWnM3Q0ItbG04WU1kelE5UDRaVHRKRllqdkRlbXlpOFEyLTd6WEFqb3NPaW040gHOAUFVX3lxTE9GUEpaN0JCN2hDVUF2Vl9taVJmNUdoTUdPby02NWZOdUVCRktlYlo3a3FPT3VjRG9ZUkpEa2J6bUhIU2luRkFJYTljOVRjQzUweDF5RDBBSVJxWWhTT2s1dW5uWUI3NThfNEpmajRYQzBoQU1za3NkUm93Tm9vVU5ILTFmSjR6aVlOd0k1Nm4xOHRjSEZPd2lnbzJZWU9qOGpEVnBkYlFBdFpJcGM1XzhOQTREaWRXdmo1MFBOVmdyR1VyUERXNDRtNllCRG5n?oc=5",
+        "title": "Railways to run third Vande Bharat between Jammu and Srinagar | Check details",
+        "lede": null,
+        "logo": "indianexpress.com"
+       },
+       {
+        "name": "Magzter",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVlRyekItU2xkb1VBZFBrN2dXUlBGTUF3NG9Jei1MMjJ5S1lwblRWOTBGT08weTZKVFljTFJrRGhPNGlkaVJLUDlOa2VJMXZaNUI2eWk4bmF2VXBneVNGcldYaEVKdzMtdDJ4V2hTRVRlQ05zNklUaWZDUHNNaG5nT2EwUlJSV01LV0VSYmFqMFJYWkFtYkc3T0drNGZXVkxib2F0UllibWU4NnNKdmFwVUdnT3J5VzQxb2VR?oc=5",
+        "title": "Third Vande Bharat Train to Run Between Jammu and Srinagar | The Global Kashmir - newspaper",
+        "lede": null,
+        "logo": "magzter.com"
+       },
+       {
+        "name": "ET Infra",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQMjRUbGpBRzJiLVJIVlQtdFpNLXBaNW1NYThpR2FtdWwwODZfUklrck5HRU9JY0FqOWV0M096dVhNMHhYZkY1dlc3UnFxTFBkQmxkNlczRktuTWZQMFBhYVo5ZjlIbDJmR2ZNMmhGRWFJVlJWNUNxaF9idnBmdHNFcTRQaGdkRGhnNGVEQTY3VVMzWVBmVEZqX09SMHdqRHNweS1fcnJreVJoNnNGdU1CNWYwbnpoQXFBMlBtR1ZHMmR4NEptN0ZxaE9vYVY1a1pfWmF0cjhpT0NKV2JMQkRwTkpxMTB6M0VPZXdzdWlZOTTSAfYBQVVfeXFMUGpWMjAtSmZTNzI4TUlfWDdSTGJISnZLTjJlUE40Ykt4MlNGX0ZjUzVPX25hUkMyLXJEa1JQWm5WbG5jb3RvUVAyYWx1WktoSi1xekp0bVpyU3RpZGhwekJtZDduTi1aY05NUzZ0ZjVUT0lIY3ZoYUFzV2NLSjRRUkx2MEM4WTBNbVNwVlBaTnVoQmMzWXI5Q1o4UHo3ejV2Y1luSjdHTVlpLXFfYzhOZE5tcV9LYkNUR1hka0dSSVVwTE8tVFc5ZXdFS2pYWWt1aUdGV25zVkVpOXJvZk9Zc3lxQnNrelRTZEJrOWxGcDNBZ2JwM0ZR?oc=5",
+        "title": "Vaishnaw flags off third Vande Bharat train between Jammu and Srinagar: What makes it special",
+        "lede": null,
+        "logo": "infra.economictimes.indiatimes.com"
+       },
+       {
+        "name": "The Chenab Times",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaS11MS05WnFDendQeWRPWWJRQ3UyWEJwT0hBTkdUdzJ1VGs5Y2xobHVHSzB0dldod2JWSjhPMlkwYXpnUHFqcFBUbnRKSHZqenY1cG0tcmZ5Sm1OZkVtcFRaWmNuNlY5ck90V2MyZHJURUV0T21vMjkzVGRJNGNBRWcxYjZYbGV0M0d6ZHdETEtuMUd2MXRSazk3YVI5dWZqYndvRXJ6bUtFT3FfVzYxbXFLT29WYTRuU0NOV0NpVQ?oc=5",
+        "title": "Jammu and Kashmir Welcomes Third Vande Bharat Express Connecting Jammu and Srinagar",
+        "lede": null,
+        "logo": "thechenabtimes.com"
+       },
+       {
+        "name": "tennews.in",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNV2VLMlF5c28zZDR6S1dBeUk1YV9Ld1ZyNHJyLXRPYjRxS0FpMmtUZ0RpRzI5bTctNFFxSkpQdWdXRmtDcERlSk5mU1pINnNTZkNJVTM3NTcyY1BhclJqd20xTGtzdGlOdEluZEQwbUNVTWJvNVVlVjlNb051bGhoZWdnS1hxXy1wdHdJbnRKLWlqZWdET3NjUk9wZDdwRkhfTlgxWnRQcUJOVzVGWDA0QzR3?oc=5",
+        "title": "Third Vande Bharat Express between Jammu and Srinagar flagged off; CM Abdullah thanks PM Modi",
+        "lede": null,
+        "logo": "tennews.in"
+       },
+       {
+        "name": "CNBC TV18",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQdjBnZEZUSVBDb0pDa1ZDNnFVMVFjMTI1aUg2NXNUSzh4dVhkOGNIVHZPMDcyWUFTbkh1U1VPZ1J0TGk3R3lNSFliNkx2NndrXy15Y3RpQUttWW1HUXFXcHAyWnpfcHNQNlVhVEJwTUdsaXV0M3pQbXluVUdPWEZzcEdQRGFEOTctY3c3QjJmQXd4emV0NWs3S2Z2MHhNRzN5TTFtV3ZGb09DVjRsbjVMcUdQSWYxcXBPWkF2dzR0My1pQWRNMURCTlU1ekcwblF5Y2h3eGc5MDdlaDhpNF9qY1htQlp5NknSAewBQVVfeXFMTUk0QUJLX0hnak1DaVl4cEpQcU1fS0p4QnExS2xDd05LcFlVdU9uUVRFX1RqNk4tMVNYZml5UFNUV1czZTNDbTFzMG1tUjYwU1oxU2gwUWRnNUF2TlIxZlEtNjc2T0JGc0k5SlcxNWUxWXVfX0duRkRkSUI1eUxHYTJkTkQ2YnZGTlZ4bWpTVFFOdHBMNWlwMndYMURfRmZlU3ViaE5xYTZUSFVoY1l3MHlEVWNhMV8teFBLWjdxaUo5cWxLcFRYMV96RUk2d1pyZzZKSVhvcExrMFlZeFVScFJITXN6ZG9BelpESE4?oc=5",
+        "title": "Third Jammu–Srinagar Vande Bharat Express launched: Destinations in J&K you can now reach easily by train",
+        "lede": null,
+        "logo": "cnbctv18.com"
+       },
+       {
+        "name": "The Financial Express",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPN212NnIzbndYS3M5QnQ1YmJRanhfMkpnWnV5NnA0dzVBSUp1dW5tZHM3YnJyMGFYYVBtSFZqRHJod1ptOXNuOENFNnpGMERTSTZHLWZCb3JWUklKd1k0S01rYVV4NnlPcUJOQ2NmNWJiejlHNTBsQ0VQMnZueE5zWXN0NXM3bTJDNkx5N3RmcUZqazBta2tZSC1TakMxcmhfSTI2QXFxQzE1SUdOYUQ3amhTMHNoS2F0Z09tNTRpVUFfUmdjVDBRcHh2dnl4eEx4UlhETXBHYjNZM3JxaWfSAeQBQVVfeXFMTU10NWRjS0FVSVlMbzdDVTAxczJqVG94aksyZmFvZTN5OVlMc2QtYmVqSGdxYm56cW5SZ2VzZm90Q1BrVjRfT241ZWNDZzFXU2RGalhOQjhITDBSRnEtWlNocnJwdUszUWR6WnhJLS10M3IzUl9oSXUwNlJ1RnNlc3IwbXctLVhZb1ZYMy1VWkxxSjVlaktKYzZHdnNvcDV1OHdkNjZaNG9aT3d5M1l1X1JBNTZsRlczcUZMTm1NMzM2Sl8xUGJnNGRrcHBPZnF6QVM4NWlIRnJYYjdGY1Z1TkZnRFQ3?oc=5",
+        "title": "Third Vande Bharat Express launched on Jammu-Srinagar route: Schedule and key features",
+        "lede": null,
+        "logo": "financialexpress.com"
+       },
+       {
+        "name": "Travel and Leisure Asia",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTi13YnJvS2EzeUZmYlZxLXBWSV9JcUZ6VnJLYzNKU1lhSXlMbWJpZDdjYWxWV013eEtKdlVaUTkyWmlZTW1sVUFDSzVUM1lub0p2UHJKZnk2eHQyOTFiWUJ2SzNDLWxlclkwUW9CZHp0VEtpR3hxdlpMbXByejNyQjh1U2FyeHFJUFBDNHZsV3ZnTktPZ0lBclk1TlFENHpJN1BIUmtmd2JfQdIBrwFBVV95cUxPWWZUaklsWnFyOUZRTTFMcmVqTF96RGxubmh6MElKZzVOUWN2cF9JM2lRWmpMcWNIVmcwSGkyQ194RGJQUXFUTGhLUFFhSFhSQVBDdmF3M1praVU3S3FuZ211SGt5alZoellKRnB2Uk1pUzZ5bVNWeUFnLTZTZUVPLS1SU2tzQkpjMmJ1bWZkQ09Bbk1nNmxjbWFDQ2dramtWTFFpS1BMVnRGVkJRR0U0?oc=5",
+        "title": "Jammu-Srinagar Route To Get Third Vande Bharat Express Train",
+        "lede": null,
+        "logo": "travelandleisureasia.com"
+       },
+       {
+        "name": "Kashmir Age",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWTI1cGVZd1VwRTV2TDhpNnlDRmktOFIwR3pRS3MzYXl2eWpaNFZFLS00bkR2M0VzaHB5NVdocXhPZHFUUUFsNEYydWpRTmNMOUpVZ1VTZVdaa3BOSXlOMlEtVnloUjNzZTNWYzFfS3FydWdya1ltMTcyVnVyTmpMR2ZSNVY1ZVNzU25j?oc=5",
+        "title": "Jammu-Srinagar Rail Link Gets Third Vande Bharat",
+        "lede": null,
+        "logo": "kashmirage.net"
+       },
+       {
+        "name": "Asian Mail",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZE5Pa2lwWGgtQXFNWDItMmlHZGhmX3hTRU9PSEZrY2FsVU9xS3FjcWlMZDZSc1FVVnV3TFMzYXFlUkVLMnZPaTVYUjhubjZPclNUc3V5UjVLOG9ZQjdKRm9lSGc5UktaN1M5MWJZVDJQanZIbjlucVlybTdhczVjZ2VubzdxOW01SnM0bHphei1uYzNwdmtVSmJHdngtWlVhS2E3R1FYV19DeW8?oc=5",
+        "title": "Third Vande Bharat train between Jammu, Srinagar to be flagged off tomorrow",
+        "lede": null,
+        "logo": "asianmail.in"
+       }
+      ]
+     },
+     {
+      "title": "Omar thanks PM Modi, Vaishnaw for 3rd Vande Bharat connecting Jammu, Srinagar",
+      "image": {
+       "url": "https://statetimes.in/wp-content/uploads/2026/12/CM-Omar-2.jpg",
+       "credit": "State Times",
+       "link": "https://statetimes.in/omar-thanks-pm-modi-vaishnaw-for-3rd-vande-bharat-connecting-jammu-srinagar/"
+      },
+      "link": "https://statetimes.in/omar-thanks-pm-modi-vaishnaw-for-3rd-vande-bharat-connecting-jammu-srinagar/",
+      "cat": "roads",
+      "label": "corroborated",
+      "score": 99,
+      "sensitive": false,
+      "first": "2026-12-17T09:04:28.0000000+00:00",
+      "latest": "2026-12-17T14:09:31.0000000+00:00",
+      "sources": [
+       {
+        "name": "State Times",
+        "tier": "local",
+        "link": "https://statetimes.in/omar-thanks-pm-modi-vaishnaw-for-3rd-vande-bharat-connecting-jammu-srinagar/",
+        "title": "Omar thanks PM Modi, Vaishnaw for 3rd Vande Bharat connecting Jammu, Srinagar",
+        "lede": "Jammu and Kashmir Chief Minister Omar Abdullah on Thursday thanked Prime Minister Narendra Modi and Railway Minister Ashwini Vaishnaw for the launch of the third Vande Bharat train service between the two capital cities, saying the additional service would ease passenger inconvenience and give a boost to tourism…",
+        "logo": null
+       },
+       {
+        "name": "Daily Excelsior",
+        "tier": "local",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRTFPdjYzd293TmtJb0VQZ2dJMlY5Rzl0WlJjYl9wV28ya096ZHl1N0pFVnFEQjlfQ3BaU1VHSlZranloZExOd0pJWUtZZE1TOW40REFGZEViSVExRnVlbWNtTXQwN3VPdlpJcU4teUFRNHZIVGtnNHg5WGQ1cjdLNlBMZzJqT201MVJpUEF2SVZ6Y2FOYXVXX05GYVdjLVFSX1FCcFVWa09SQlhBQnRN0gGzAUFVX3lxTE9RNmYtMEhLOHRhdXhRTHZPQ3dGRVRVbTgzOVhzWXhueEtsd2tiYWo4NDdfOGFPMFNLa3ZmclptNmprdVRhY04tTVkwUTFwMi1FbzFUNkN0dUdTRFY2aUlfSEVHUVRTUFdmdkhES2wxWTNQT0lEbGFNOTRmWnJnWUNURVNJZ2F3WjJTc3lvVl94VUUyMXJHdDZ0UGt5c2UybGpqZkNHOXVIVkVSLWtabHkzLVo4?oc=5",
+        "title": "CM Omar Thanks PM Modi, Vaishnaw For 3rd Vande Bharat Connecting Jammu, Srinagar",
+        "lede": null,
+        "logo": "dailyexcelsior.com"
+       },
+       {
+        "name": "Greater Kashmir",
+        "tier": "local",
+        "link": "https://www.greaterkashmir.com/jammu-kashmir/cm-omar-abdullah-thanks-pm-modi-railway-minister-for-launch-of-third-vande-bharat-service-between-jammu-and-srinagar-12918109",
+        "title": "CM Omar Abdullah thanks PM Modi, Railway Minister for launch of third Vande Bharat service between Jammu and Srinagar",
+        "lede": "Chief Minister Omar Abdullah has thanked Prime Minister Narendra Modi and Minister for Railways Ashwini Vaishnaw for the launch of the third Vande Bharat service between Jammu and Srinagar.",
+        "logo": "greaterkashmir.com"
+       },
+       {
+        "name": "Rising Kashmir",
+        "tier": "local",
+        "link": "https://risingkashmir.com/jammu-and-kashmir/cmomarpmmodirailwayminister-12918098",
+        "title": "CM Omar thanks PM Modi, Railway Minister Ashwini Vaishnaw For Launch Of Third Vande Bharat Service Between Jammu & Srinagar",
+        "lede": "Jammu and Kashmir Chief Minister Omar Abdullah on Thursday thanked Prime Minister Narendra Modi and Union Railway Minister Ashwini Vaishnaw for the launch of the third Vande Bharat service between Jammu and Srinagar, welcoming the Centre’s response to earlier discussions on strengthening rail connectivity between the…",
+        "logo": "risingkashmir.com"
+       }
+      ]
+     },
+     {
+      "title": "Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather",
+      "image": {
+       "url": "https://statetimes.in/wp-content/uploads/2023/11/Dense-fog-disrupts-flight-operations-at-Srinagar-airport-1-1024x569-1.jpg",
+       "credit": "State Times",
+       "link": "https://statetimes.in/operations-resume-after-9-flights-cancelled-at-srinagar-airport-due-to-adverse-weather/"
+      },
+      "link": "https://statetimes.in/operations-resume-after-9-flights-cancelled-at-srinagar-airport-due-to-adverse-weather/",
+      "cat": "weather",
+      "label": "corroborated",
+      "score": 99,
+      "sensitive": false,
+      "first": "2026-12-16T14:34:05.0000000+00:00",
+      "latest": "2026-12-17T14:03:02.0000000+00:00",
+      "sources": [
+       {
+        "name": "State Times",
+        "tier": "local",
+        "link": "https://statetimes.in/operations-resume-after-9-flights-cancelled-at-srinagar-airport-due-to-adverse-weather/",
+        "title": "Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather",
+        "lede": "Nine flights were cancelled due to adverse weather conditions at Srinagar International Airport, officials said on Thursday. The flight operations were temporarily suspended as the Indian Air Force assessed the condition of the runway following Wednesday’s snowfall.",
+        "logo": null
+       },
+       {
+        "name": "Kashmir Life",
+        "tier": "local",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUkRGN3lTQ2VvUDJQWng0eVpINmZKS0NqWXF4RzU5QzYtajBidG00RGYwbEw2aVRDT1FjSlNKazg1MkxmeHFEcmxSNnlaTFpIcUVxSmViZGNGSmhCdkQ3UEduNHg3Y291Q0lxN3dObXd5Z1BmbmJkaFg0QXFlRkpSMkNsWnFCS19rYXpPRnliQThkSDR0cndFN3JhX2lZWmxBbEVQbV9OUzRmUQ?oc=5",
+        "title": "Nine Flights Cancelled at Srinagar Airport Amid Adverse Weather Conditions",
+        "lede": null,
+        "logo": "kashmirlife.net"
+       },
+       {
+        "name": "Kashmir Observer",
+        "tier": "local",
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPY1Vjajh2TWQzV0syRjAySTd1Vk00bDFXUTdLdG1wWHhua0w0d3lXdy10Z1lhLUdELVpmanhkQ1RUQ2dPaWZzRHpfc25nWlk5MzRWbE9NTXY0bFpaZ2tSVkFoQ0dyR2Z6eWkySXNwVEkwTFhSNnA4WkR4NDlwVFhMRm5kTFY4d2s?oc=5",
+        "title": "16 Flights Cancelled At Srinagar Airport",
+        "lede": null,
+        "logo": "kashmirobserver.net"
+       },
+       {
+        "name": "ETV Bharat",
+        "tier": "national",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPR184a2E5Q2p1Z0tEbFFwZ1NLdUhEVXZGX295bE5Qc1lMeWt0NVNBREhKZHpQMFMwYzlYWmhkYlQ5X2VIWTJPN0pseDhiREdxSU01aUNoRlctZ0JzTjlPM2FaUEFscDBVYlBIWnZvbVZveXZsb05IQWswYW55YVNkVFRieFhxQXhQUDF0ME1TV05fUWZlM1VrNVRtOGFfUjdHN3dfQTR0RS1IdUpLMFpz0gG0AUFVX3lxTE5CdnBDY0NET3N2b3VzbFJhbDd6aVlGTUV5Q3VKYlVFV3hTZjVUSWpPVHk5UWt1Z0p1R0xvc2kyQnlhVHRGUG8tRkRrTVhGWDBvYm5VU0VJd0JpQ1h6RERVRTI0cFZaWDdZUS1aZkJUSVFYLU5UWUlDNDdGV0VDWXo1MWhGQ0F5UUNZdlNMV1poQjZMY1JlODRUWVIxXzlLVzRzenByY3pSY3lKM043MldxZ19zeA?oc=5",
+        "title": "Multiple Flights Cancelled At Srinagar Airport Amid Adverse Weather Conditions",
+        "lede": null,
+        "logo": "etvbharat.com"
+       },
+       {
+        "name": "Hindustan Times",
+        "tier": "national",
+        "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOZ1Zyd2tHRXdZNXZaUGwtVFRxcDRyeVFQb0tyZ0txQ2hCOTc4aVQwV1ZQSUp4Q0Y2eVNTeXhlMnQ3UWFSeGhfdU9mWVBpT054aW91cndRcDJ1N1JFakJNNFlFdjBaVHR6akpYUW5WcHF6VTVHV2UtTmtMYWJOQmNxMVlodXVLWDZGaExRLVdoYmxIZm1MYnk3a3IwV1h0cVl2dndreFBZRWN1Ul9KVS1HWGk0VEhqeW56V3VGdFFOcXhJeEc0c2FGOVFKLU1MdHAyR0lEVXI2cjF1RWNSTTQzOWQ1WkFNSnJqd1lxY9IB8gFBVV95cUxQSWFYRWRSczIxcGVzUTE0R21QcW5tSWFLTUpZUjRlVjFhR2lWeGFxdjMydHZTNUotd0tZd0pMdDhtYVp4U1FyNE8zajJMdERscFA2REJ6Y1VvbmxkZHlJZ2V6MGJ1dlh1amh3aWxXNTJuUC1Xck1aVjNibjBTczROblZZQUtNWS01OFF6T0RMVS1zTkRocHExcTd3Rk5sS2NtVWFGQjl4NFFvOHh5Qm9EN2RoUzVDYlhTaGhVaWItZHZNT3ZPMHNmX21fMWpQTVZ3NFdUMUNubFBOYklSR2wyRUN2RG5iRTkzaGJ1TmpFOGsyUQ?oc=5",
+        "title": "9 flights cancelled at Srinagar Airport due to adverse weather conditions, IAF inspecting runway | India News",
+        "lede": null,
+        "logo": "hindustantimes.com"
+       },
+       {
+        "name": "The New Indian Express",
+        "tier": "national",
+        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPdUM3Mm1Xd2ZYVm4tVGs3cUVvRG9HTmJPVXhOTE1qaVNlc2JCWnFrTUZsQS1VOWpwN2pUaDRsZ0F4UkhmQXMtUmFhZDdPN1VhcU1mMjh0cm56OTZRelZteEJTRVpuTTc0NVR2TjBjcjBjWWRwTV9sYlpGdVVLb0xDWE1aNndobFZYZlJHVGFQVGI1SGJHc0JFNU52TnJvN0ktbWpKY2s4MUQxaldGVkJ6dllGLVFheVdMWUlDRnhqQnR1RU1UUXkzUjJ3ZkZ4UkJTM0x0TWlGONIB5AFBVV95cUxQbTJkcUlYdnJfM2hjRElaZU9FQnllWk9QWFRodUhrOU9oY1hlM3RKaTh6UF9xdVFkM3NmV2h1VnI4eHcwLV9QZzdOeVVrOFRwRkl5LWNMWHM5UXlmM002M2NSdmVUamxLY0wzU2tYcG0wWnlLRWxDUGZlNkgwS2thY1dOblBJZENFUXhVTHpkdklRWDhsb29Eb1MzLU5ycmVoejllUVBoRFhfWk1aTklmZDhUcXFSM0hOSjZjcEw5TnlLaUNHVVRZNmdsQ0NOdmJsSmo3Vlh1SF9CWkh1V080RVRMU3E?oc=5",
+        "title": "Operations resume at Srinagar airport after nine flights cancelled due to adverse weather",
+        "lede": null,
+        "logo": "newindianexpress.com"
+       },
+       {
+        "name": "ThePrint",
+        "tier": "national",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTUlrY25LRThpLThwTlBIQVk4UXp1V09KdkxJZm5zMGRqUDczaW9yV2psNmJzM2g0ejUwcnp5ZU1WdnEyWDFlVEJjV211TjRBT2pzYUhyLWROQ2VsYmxzZTh6cS14SnNwNFRMeUdYTUp5U05xV0ZHZ0lMRVNZcDJtbFRRTnE4TDhkWkhpUlFKcExLbjI3VnBua2J6NkxvQdIBowFBVV95cUxPb3JaaElOTEFQOHRwdmtKUHVaOHgwT0FBYkl3TElzVzVPWnFnZHEyMVQxRTVETVVyMmp0cXRHLTU3MHlNOUF2ZzloMTE4RDNUMzI4TktlMGtWSkszX25oaWxRYmUwYTN6N3BUT21DbkNlRjBpSGdHWWFMS0xSd0pua3pnUG5CV1BMN2hZbmhhLWZadVBKT1FLc0RWaXZlNzU5SS1V?oc=5",
+        "title": "9 flights cancelled at Srinagar airport due to adverse weather",
+        "lede": null,
+        "logo": "theprint.in"
+       },
+       {
+        "name": "Kashmir Despatch",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdW5SaGNfTkgzcjJ1bUFQZ1hzWU1OckhQdWZWQ09zRkNTeERXSEtQSU53akJqSmc2MHhUZVlwcmJaeFJ1QzljZ1FlR3VRQ2VJUlBfTHNuQXlUQnNzdEVXclAzT0F2Um1ISkkwaWkxV0tSVGZ1eUZBR2pTclE3dU9DT01QbDlWMGhJQktmQ24xek1yNEUyUTdqZnlQSS1lNXEyMk1ZSEprZlhaWDdNVFp2R3F4eWhHNzNBZVE?oc=5",
+        "title": "Srinagar Airport runway declared operational after weather disruption, 9 Flights Cancelled",
+        "lede": null,
+        "logo": "kashmirdespatch.com"
+       },
+       {
+        "name": "Kashmir Age",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaUZYbVVpSlBwd1hESklMZkN4N3ltRG9TaUNyWnprRVdYUkU0YTVCR2JTcEk5ZkVDNmlKTE8wMWw1M2JOTTYybUNGMjRDTklfdlpHVm03dW1JVkdDS1owYW9hSUYzZVF5ZGg3dWVMRmczRmNBTy1kZWF4czRiWTMwZWc4XzRHVzFwejhLU09fT3Z1QmFNNGhEd0hOV2ZUbGs?oc=5",
+        "title": "Nine Flights Cancelled at Srinagar Airport Amid Adverse Weather",
+        "lede": null,
+        "logo": "kashmirage.net"
+       },
+       {
+        "name": "Howl.Link",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1QV0hjUU5QaWJWeW5aR2NzdzZ0V2VsaVdSZkhLbEJzaW9fZmt4OWJ2UWlFdnE1dWJuX2k0?oc=5",
+        "title": "9 Flights Cancelled At Srinagar Airport Amid Bad Weather; IAF Inspects Runway – Newspop",
+        "lede": null,
+        "logo": null
+       },
+       {
+        "name": "Telegraph India",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZWR6aGllT1cyMWxON2ZSbjI0aXFYcEtrekpZRThoR2ZSRmZicERtMjJseldtNVVIV20tMHNjbmgyMmNqTzlBMUM0TFJWclFXZlVZeHlVRU1iY1daYmxTN21tN05yOGdxRjBsLVhlVHFaWlJBaDAzQWVUVFI4YmxwSFBxMmxNTmI4RXBJX1VwT3JiSjFmLW8xS3c2T05uaGJLMnhBbTZVanFhWVhNZnhGbUZYclQ2X3ZtUkwtSnhWMXrSAcYBQVVfeXFMTXFtMTFMZzBVMGx2RnJqNGxfcU1zblFsdk4teFYxLU9ER0p3SllwWXFZZ0JScEZuZ0R4MXlQS1NhZWd4Wks3bEpGelpNM2pQMVowaUhrOU9DUndrZnpwSms4VGFFZEZ4eWNhTkZDdEtJdHFzbmNzX0JpenJ6aXltVzN2cG84cG1WYnJld0NVdHh1akZ2OU5iTVBkb1dIRjZUWmJrSmxnVkdDZnJMUmlhU0Uxa0pDRE1XVFFpcG50ZGNTSGhBS3h3?oc=5",
+        "title": "Nine flights cancelled as snowfall disrupts operations at Srinagar airport",
+        "lede": null,
+        "logo": "telegraphindia.com"
+       },
+       {
+        "name": "Kashmir Independent Media Service",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSDBqY25CVC1nbkZ4ZUQ4Nnh0Yy10WjhjZTA4NXJzbmMxNzFpSGtOdVREcm9YSUM4MFhZM2U4Vm9rVUNwcWhidXpHbkFrZl9WYlRBSDJaVm5QWlZYSEdMa0J0V3NlLUZvN2cwSUliTFdyWjVKME9EaDBvdVdud2dTZDBzekd3ckpPMkRBbENoVVI5S0NVOGJNQk9DLTlQZ1hnOW5j?oc=5",
+        "title": "Snowfall disrupts flight operations at Srinagar Airport, 16 flights cancelled",
+        "lede": null,
+        "logo": "kimskashmir.com"
+       }
+      ]
+     },
+     {
+      "title": "Srinagar Passport Seva Kendra to Shift to Batmaloo",
+      "image": {
+       "url": "https://img-cdn.publive.online/fit-in/1280x960/rising-kashmir/media/media_files/2026/12/17/passport-office-sgr-2026-12-17-16-52-01.jpeg",
+       "credit": "Rising Kashmir",
+       "link": "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/srinagar-passport-seva-kendra-to-shift-to-batmaloo-12918684"
+      },
+      "link": "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/srinagar-passport-seva-kendra-to-shift-to-batmaloo-12918684",
+      "cat": "news",
+      "label": "corroborated",
+      "score": 99,
+      "sensitive": false,
+      "first": "2026-12-17T10:27:29.0000000+00:00",
+      "latest": "2026-12-17T11:43:34.0000000+00:00",
+      "sources": [
+       {
+        "name": "Rising Kashmir",
+        "tier": "local",
+        "link": "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/srinagar-passport-seva-kendra-to-shift-to-batmaloo-12918684",
+        "title": "Srinagar Passport Seva Kendra to Shift to Batmaloo",
+        "lede": "The Passport Seva Kendra (PSK) in Srinagar will shift from its existing premises on Boulevard Road to Batmaloo, with operations at the new location scheduled to begin on December 28, 2026, officials said on Wednesday.",
+        "logo": "risingkashmir.com"
+       },
+       {
+        "name": "Kashmir Vision",
+        "tier": "local",
+        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNVVZxNWRnaEI4QXNWaVpkcFQ1WXhpUWFuZ2t2NGxhcU1zeUJ1Vko5NDFDa0NUMkEwNG9WVDNHOVlSMUx0UUpnb2VfMnNUN1l5d0dlbkhWRzNwOC16Y3ZhSmRZR0dUU2hEZG8zMTY2eWpJeGxjLU9RVEJWTzl6ZEJ5Mk5PT3NWbXJ5T1dfdjdZRk5id1NPeEtwSWlaZUZNdktucU9UQXpJaFNkV2Y3YXVfSF8tbm4zb2UwNl9kVUdiWk1DNzUwcDVHVG1oV1hXNzNMM3JrZGtLazNJZ0pSeHc?oc=5",
+        "title": "Passport Seva Kendra Srinagar to shift to Batmaloo from Dec 28, RPO to continue functioning at Boulevard Road",
+        "lede": null,
+        "logo": "kashmirvision.in"
+       },
+       {
+        "name": "Brighter Kashmir",
+        "tier": "local",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNck54eC1mMDVyTzJ5cHFnWjVqcS1URGJjdjNsR25WaElzTnJJbzhIWmJxandrMWZTX29kMW0xT21WamZjWGhuaVA3SVdtWV9XMy1mbkp1cThoWEFlV01GdlRPZU55TGlOaDBJaWFzelhOakxIYWo4R3kzZzFOUngwR2dOLVB1c2FaOGpCUnRtT2ZOaWtjc1ZVQVZSSQ?oc=5",
+        "title": "Passport Seva Kendra Srinagar to Shift to Batmaloo From December 28",
+        "lede": null,
+        "logo": "brighterkashmir.com"
+       },
+       {
+        "name": "Greater Kashmir",
+        "tier": "local",
+        "link": "https://www.greaterkashmir.com/kashmir/srinagar-passport-office-to-shift-to-batmaloo-from-dec-28-12918468",
+        "title": "Srinagar Passport office to shift to Batmaloo from Dec 28",
+        "lede": "The Passport Seva Kendra (PSK) Srinagar will shift from its existing premises at Hotel Lake Breeze on Boulevard Road to a new location at Ahmad Plaza, Moominabad, Batmaloo, with operations at the new premises commencing from December 28.",
+        "logo": "greaterkashmir.com"
+       },
+       {
+        "name": "Kashmir Reader",
+        "tier": "local",
+        "link": "https://kashmirreader.com/2026/12/17/passport-seva-kendra-srinagar-to-shift-to-batmaloo-from-dec-28-applicants-asked-to-visit-new-premises/",
+        "title": "Passport Seva Kendra Srinagar To Shift To Batmaloo From Dec 28, Applicants Asked To Visit New Premises",
+        "lede": "The Passport Seva Kendra (PSK) Srinagar will shift to its new premises at Batmaloo and will commence operations there from December 28, 2026.",
+        "logo": "kashmirreader.com"
+       },
+       {
+        "name": "Kashmir Life",
+        "tier": "local",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWWZNNUJEaEpOYk1NYTZXREdDZFNXRmt6aVA4akNwQWp4cUVtY1hCcVlpb29mTUtFaklyYUpzc3E0NUwzeUZpZnBLM1d2ZXhSZDJ3RkxCUzJSR2Etb29mbm9UU2hoMVZUSnlBRXU3VHZjZUFpSEgybzJfMTBaQlVBTlZJMlBmUmJuMUEzbWNBYm9RYUE4WFJZNFRvQWZza0sz?oc=5",
+        "title": "Srinagar Passport Seva Kendra to Shift to Batmaloo from December 28",
+        "lede": null,
+        "logo": "kashmirlife.net"
+       }
+      ]
+     },
+     {
+      "title": "Winter Vacations Announced For Summer Zone Schools In Jammu Division; Classes Up To 5th To Close From Dec 21, 6th–12th From Dec 26",
+      "image": {
+       "url": "https://img-cdn.publive.online/fit-in/1280x960/rising-kashmir/media/media_files/2026/12/17/1000742672-2026-12-17-13-53-23.webp",
+       "credit": "Rising Kashmir",
+       "link": "https://risingkashmir.com/jammu/wintervacationssummerzone-12917961"
+      },
+      "link": "https://risingkashmir.com/jammu/wintervacationssummerzone-12917961",
+      "cat": "education",
+      "label": "corroborated",
+      "score": 91,
+      "sensitive": false,
+      "first": "2026-12-17T07:01:53.0000000+00:00",
+      "latest": "2026-12-17T08:24:55.0000000+00:00",
+      "sources": [
+       {
+        "name": "Rising Kashmir",
+        "tier": "local",
+        "link": "https://risingkashmir.com/jammu/wintervacationssummerzone-12917961",
+        "title": "Winter Vacations Announced For Summer Zone Schools In Jammu Division; Classes Up To 5th To Close From Dec 21, 6th–12th From Dec 26",
+        "lede": "The Directorate of School Education Jammu (DSEJ) on Thursday announced winter vacations for all Government Educational Institutions and recognized Private Schools upto Higher Secondary level falling in Summer Zones of Jammu Division.",
+        "logo": "risingkashmir.com"
+       },
+       {
+        "name": "Greater Kashmir",
+        "tier": "local",
+        "link": "https://www.greaterkashmir.com/jammu/winter-vacations-announced-for-summer-zone-schools-in-jammu-division-classes-up-to-5th-to-close-from-dec-21-classes-6th-to-12th-from-dec-26-to-jan-9-12917605",
+        "title": "Winter vacations announced for Summer-Zone schools in Jammu Division; classes up to 5th to close from Dec 21, classes 6th to 12th from Dec 26 to Jan 9",
+        "lede": "The Directorate of School Education Jammu (DSEJ) on Thursday announced winter vacations for all Government Educational Institutions and recognized Private Schools upto Higher Secondary level falling in Summer Zones of Jammu Division.",
+        "logo": "greaterkashmir.com"
+       },
+       {
+        "name": "Kashmir Life",
+        "tier": "local",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOeS16TXRWMktTTW1RTTBTcWZsNVA3LUIxZndTc0dXbEZrUTJOaVR2WkhmMldHdWdKeFFvbTBER1FlOHNRNE40UVg1dE9PNk5OTTBWejgwamJtUkpfWVdnUmplUHg0MDl6YkZCZGlMRmFTMUZfMHBLQndBd005OGgxQU45eGtXakN5d3hOQUltN3JmWFFRQ2Q0?oc=5",
+        "title": "Winter Vacations Announced For Schools in Jammu’s Summer Zone",
+        "lede": null,
+        "logo": "kashmirlife.net"
+       },
+       {
+        "name": "Kashmir Independent Media Service",
+        "tier": "other",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNaThHdmVCUHhOSVl6LTU5Sk9qaTJ2V203Uzl2b25ycWs5WXF4REdpaU9GMTNwQk9OdHJYYWVYdE53ZVpGVlJqQUZHd2NyS2hqeWJRS0s5QkdTcldidlVMX2VaSGxDSDNnSC1LVks0ZUl0RXpjTGVkSS00dGZPYXQ5ZHRFSFJVdHRnNldMckMwZlBLc280dWFvbnpVWVkteXR0SF90WWln?oc=5",
+        "title": "Govt announces Winter Vacations for Jammu Summer Zone Schools from December 21",
+        "lede": null,
+        "logo": "kimskashmir.com"
+       }
+      ]
+     }
+    ],
+    "id": "202612172033-ca_carousel"
+   },
+   "at": "2026-12-17T15:07:10.135Z",
+   "after": "2026-12-17T15:32:10.135Z"
   }
  ]
 }
