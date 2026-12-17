@@ -37,7 +37,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-17 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
+| 2026-12-17 | weather reel | public | 270 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
 | 2026-12-17 | news reel | public | 9 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
 | 2026-12-17 | imd reel | public | 64 | 1 | 0 | [open](https://youtube.com/shorts/ZxvIxn-t3Bc) |
 | 2026-12-17 | news reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
@@ -70,8 +70,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-17T15:43: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
+- 2026-12-17T15:42: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
 - 2026-12-17T15:36: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
 - 2026-12-17T15:35: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
 - 2026-12-17T15:07: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
-- 2026-12-17T14:49: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
-- 2026-12-17T12:06: news_reel held back, not posted: the summary repeats the headline
