@@ -7,6 +7,8 @@
  "audio": "sfx",
  "photos": true,
  "media": { "repo": "knyqht/chinarnet-media", "branch": "main", "credit": "Video: ChinarNet", "photoCredit": "Photo: ChinarNet", "note": "The photographer uploads photos and videos to this repository, into folders that say what they show (snow, traffic, lake …). The robot matches them to news reels and current-affairs posts (scripts/social.mjs, social/media.json)." },
+ "stories": false,
+ "storiesNote": "Feed posts and reels are NOT shared to the story too (set stories to true to share each one). Story-only posts (storyOnly list) still go to the story.",
  "storyOnly": ["exam_alert", "jobs_card", "idea_card", "startup_card"],
  "youtube": {
   "enabled": true,
