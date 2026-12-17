@@ -15,22 +15,24 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    env:
-      VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
-      PUSH_LIST_KEY: ${{ secrets.PUSH_LIST_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
 
       - name: Gather news, weather, reports and global data
         shell: pwsh
         run: ./build.ps1
 
-      - name: Send notifications
-        if: env.VAPID_PRIVATE_KEY != ''
+      - name: Notification tools
         continue-on-error: true
-        run: |
-          npm install --no-save --no-package-lock --ignore-scripts web-push@4.0.0
-          node scripts/push.mjs
+        run: npm install --no-save --no-package-lock --ignore-scripts web-push@4.0.0
+
+      # The secrets are given only to this step (push.mjs skips quietly when they are not set)
+      - name: Send them
+        continue-on-error: true
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_LIST_KEY: ${{ secrets.PUSH_LIST_KEY }}
+        run: node scripts/push.mjs
 
       - name: Save the new data
         run: |
