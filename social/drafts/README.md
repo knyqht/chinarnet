@@ -2,6 +2,30 @@
 
 Posting is ON.
 
+## 2026-12-17 17:36 · news reel · held
+
+![](202612171734-news_reel.jpg)
+
+**Held back, not posted:**
+
+- the summary repeats the headline
+
+```
+J&K news you should know 👇
+
+Srinagar Passport Seva Kendra to Shift to Batmaloo
+
+The Passport Seva Kendra (PSK) Srinagar will shift from its existing premises at Hotel Lake Breeze on Boulevard Road to a new location at Ahmad Plaza, Moominabad, Batmaloo, with operations at the new premises commencing from December 28.
+
+Source: Rising Kashmir, Greater Kashmir and 2 more. Checked against 4 reports.
+
+📷 Photo: Dashrathgoyal85, CC BY-SA 4.0, via Wikimedia Commons
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-17 16:08 · news reel · published · [open](https://www.instagram.com/reel/DhC-4UgRytv/)
 
 ![](202612171603-news_reel.jpg)
@@ -430,26 +454,6 @@ Bhaderwah −0.3°C (−1.0 vs normal)
 Next 24 hours: Fairly widespread to widespread light to moderate rain/snow over J&K. Then: Mainly dry weather. Warnings: Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: thunderstorms.
 
 Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 16 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 10:47 · weather reel · held
-
-![](202612161045-weather_reel.jpg)
-
-**Held back, not posted:**
-
-- glass card figure does not fit: "Snow · Bandipora 12.3 cm"
-
-```
-❄️ Snow likely in Bandipora, Sonamarg and Shopian in the next 48 hours
-
-Coldest tonight: Kargil −16°C, Leh −15.9°C, Gurez −11.3°C. Srinagar −5.7°C to 2.1°C, Jammu 8.2°C to 14.5°C. Snow expected: Bandipora 12.3 cm, Sonamarg 11.6 cm, Shopian 9.3 cm, Anantnag 8.3 cm. Mughal Road: latest report says closed or disrupted.
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (15 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
