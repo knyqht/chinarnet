@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-17 14:35 · weather reel · held
+
+![](202612171433-weather_reel.jpg)
+
+**Held back, not posted:**
+
+- the summary repeats the headline
+
+```
+❄️ Live at 14:30: snow in Shopian, Srinagar 2.1°C
+
+At 14:30, snow was light in Shopian. At 14:30: Srinagar 2.1°C (feels −0.8°C), Leh −9°C (feels −13.1°C), Kargil −4°C (feels −8°C), Gulmarg −1.3°C (feels −4.9°C), Sonamarg −0.7°C (feels −4.6°C). Srinagar −9.5°C to 2.2°C, Jammu 5.8°C to 16.9°C. Snow expected: Bandipora 7.4 cm, Ganderbal 3.1 cm, Shopian 3 cm, Anantnag 2.4 cm. Mughal Road: latest report says closed or disrupted.
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (16 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-17 13:28 · idea card · published
 
 ![](202612171327-idea_card.jpg)
@@ -426,30 +446,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 Issuance of Admit Cards to the candidates for Written Examination for the post of Constable (Armed/IRP/SDRF), Home Department scheduled to be held on 20.12.2026
 
 Dated 15 December. Official notice on jkssb.nic.in.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-15 21:08 · news reel · held
-
-![](202612152103-news_reel.jpg)
-
-**Held back, not posted:**
-
-- the summary repeats the headline
-
-```
-J&K news you should know 👇
-
-LG Manoj Sinha Nominates Five Members to Jammu Kashmir Legislative Assembly
-
-Lieutenant Governor Manoj Sinha on Tuesday nominated five members, including three women, to the Jammu and Kashmir Legislative Assembly, exercising powers vested in him under the Jammu and Kashmir Reorganisation Act, 2019.
-
-Source: Kashmir Life, Kashmir Reader and 1 more. Checked against 3 reports.
-
-🎥 Video: Amirirani on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
