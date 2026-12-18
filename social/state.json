@@ -777,7 +777,7 @@
     "views": 54,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-17T21:34:28.652Z"
+    "metricsAt": "2026-12-18T03:45:33.738Z"
    }
   },
   {
@@ -936,7 +936,11 @@
    "youtube": {
     "id": "EeoD0_Cdi7k",
     "url": "https://youtube.com/shorts/EeoD0_Cdi7k",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 142,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-18T03:45:33.738Z"
    }
   }
  ],
