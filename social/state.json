@@ -107,7 +107,7 @@
     "views": 177,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-18T01:33:53.843Z"
+    "metricsAt": "2026-12-18T08:01:06.246Z"
    }
   },
   {
@@ -752,7 +752,7 @@
     "views": 26,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-18T01:54:58.824Z"
+    "metricsAt": "2026-12-18T08:01:06.246Z"
    }
   },
   {
@@ -831,10 +831,10 @@
     "id": "xKoHL_-esUs",
     "url": "https://youtube.com/shorts/xKoHL_-esUs",
     "privacy": "public",
-    "views": 113,
+    "views": 116,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-18T01:33:53.843Z"
+    "metricsAt": "2026-12-18T08:01:06.246Z"
    }
   },
   {
@@ -978,6 +978,24 @@
     "url": "https://youtube.com/shorts/J016Q-yFLyU",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612181330-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-18T08:02:08.448Z",
+   "title": "3 GMC Kathua Students Killed, Two Injured in Road Accident",
+   "caption": "⚠️ Developing in J&K\n\n3 GMC Kathua Students Killed, Two Injured in Road Accident\n\nThree medicos associated with Government Medical College (GMC) Kathua lost their lives while two others sustained injuries in a road accident, Union Minister Jitendra Singh said on Friday.\n\nSource: Kashmir Observer, Kashmir Life and 3 more. Checked against 5 reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "17925123165243215",
+   "permalink": "https://www.instagram.com/reel/DhFRxe5KC3-/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "nN5R2jNPVTU",
+    "url": "https://youtube.com/shorts/nN5R2jNPVTU",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -993,7 +1011,8 @@
    "https://news.google.com/rss/articles/CBMikwFBVV95cUxNa1ZKMmtUcGxUTTdQd1dJRlJCdGhhbWhBUWdPbWpCUlAtVUdaSkdKeHM1M2RzallQVlp0aDlNOWhSS3lBOFBiWTJXWHhoRVRBQlk3Sk5wT0NOZlRyOE1ZcnVJT3ZyOG4zU1RfQnVlMWlWV1doTm5HUm5SZ3kwUUNFMVh1WElKTDVZaWJiLWhmVHRsRjQ?oc=5",
    "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMF9MaHRpSWRxU1p0Zm43UkpQcmVYd0NvWG1nbHlIanltOExQdnh1UHVkSllpT3B2X2RzaXdmU3pHM1VWQnpnVVBQVmtHeGxkMmtncnNlck5xdVVYOXp5MFNnUFZiUUZQeWJCakN0b1BEZ05IMUU2eXNtUXRUMDljc3c1TVRIZGxqZVNocFVsTFZ0RDJQdWMxcVlqbndwdi1MMDZ2b3V0QzVsa0pyVGloRWJ3?oc=5",
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/srinagar-passport-seva-kendra-to-shift-to-batmaloo-12918684",
-   "https://risingkashmir.com/weather/kaahmirfreezesgulmargsonamarg-12920340"
+   "https://risingkashmir.com/weather/kaahmirfreezesgulmargsonamarg-12920340",
+   "https://kashmirobserver.net/2026/12/18/3-gmc-kathua-students-killed-two-injured-in-road-accident/"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
