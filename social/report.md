@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-18 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhFH4s2gUuE/) |
 | 2026-12-17 | 20:19 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhDbmp4lryf/) |
 | 2026-12-17 | 19:05 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhDTFnpzZ1w/) |
 | 2026-12-17 | 16:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhC-4UgRytv/) |
@@ -38,6 +39,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-18 | imd reel | public |  |  |  | [open](https://youtube.com/shorts/J016Q-yFLyU) |
 | 2026-12-18 | news reel | public |  |  |  | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 | 2026-12-18 | weather reel | public | 142 | 0 | 0 | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 451 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
