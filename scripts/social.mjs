@@ -198,7 +198,28 @@ async function storyImage(acc, url) {
 }
 // exam alerts, jobs and startup cards go to the story only (each slide its own frame), not to the feed; social/config.json "storyOnly" changes the list
 const storyOnly = it => !it.type.endsWith('_reel') && (cfg.storyOnly || ['exam_alert', 'jobs_card', 'idea_card', 'startup_card']).includes(it.type);
+// A reel Instagram will not take (a "ProcessingFailedError" on 18 Dec 2026, though YouTube took the same file) gets two more tries,
+// both before anything is published, so a post never goes up twice:
+//   1. the video re-encoded with plain settings, sent again;  2. that copy shared at a public link (jsDelivr, from this repository)
+//      for Instagram to fetch itself. The shared copy is deleted again; the "Save state" step commits the deletion.
 async function uploadVideo(acc, file, params) {
+  let container;
+  try { container = await sendVideo(acc, file, params) }
+  catch (e) {
+    if (params.media_type !== 'REELS' || !/Video upload failed|could not process/.test(e.message)) throw e;
+    log('Instagram refused the video:', e.message, '· sending it again, re-encoded');
+    const safe = file.replace(/\.mp4$/, '') + '-safe.mp4';
+    await safeEncode(file, safe);
+    try { container = await sendVideo(acc, safe, params) }
+    catch (e2) {
+      log('Instagram refused the re-encoded video too:', e2.message, '· letting Instagram fetch it from a link');
+      try { container = await sendByLink(acc, safe, params) }
+      catch (e3) { throw new Error(`${e.message} · re-encoded: ${e2.message} · by link: ${e3.message}`) }
+    }
+  }
+  return publish(acc, container, params.caption);
+}
+async function sendVideo(acc, file, params) {   // one-piece upload to Meta; returns the finished container
   const c = await ig('POST', `/${acc.id}/media`, params);
   const buf = fs.readFileSync(file);
   const uri = c.uri || `https://rupload.facebook.com/ig-api-upload/${cfg.apiVersion || 'v24.0'}/${c.id}`;
@@ -206,7 +227,41 @@ async function uploadVideo(acc, file, params) {
   const uj = await up.json().catch(() => ({}));
   if (!up.ok || uj.success === false) throw new Error(`Video upload failed (${params.media_type}, HTTP ${up.status}): ` + ((uj.debug_info && [uj.debug_info.type, uj.debug_info.message].filter(Boolean).join(' · ')) || JSON.stringify(uj).slice(0, 200)));
   await waitReady(c.id, 600e3);
-  return publish(acc, c.id, params.caption);
+  return c.id;
+}
+function safeEncode(src, out) {   // H.264 main profile, steady 30 fps, a keyframe every 2 s, AAC 44.1 kHz, no extra metadata
+  return new Promise((resolve, reject) => {
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'main', '-level', '4.0',
+      '-pix_fmt', 'yuv420p', '-vf', 'scale=1080:1920,setsar=1', '-r', '30', '-g', '60', '-keyint_min', '60', '-sc_threshold', '0', '-b:v', '3500k', '-maxrate', '4M', '-bufsize', '8M',
+      '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2', '-map_metadata', '-1', '-movflags', '+faststart', out], { stdio: ['ignore', 'inherit', 'inherit'] });
+    ff.on('error', reject); ff.on('close', c => c === 0 ? resolve() : reject(new Error('ffmpeg (safe copy) exited with ' + c)));
+  });
+}
+function gitRun(...args) {
+  return new Promise((resolve, reject) => { let out = '', err = ''; const g = spawn('git', args, { cwd: ROOT });
+    g.stdout.on('data', d => out += d); g.stderr.on('data', d => err += d); g.on('error', reject);
+    g.on('close', c => c === 0 ? resolve(out) : reject(new Error(`git ${args[0]}: ${err.trim().slice(0, 200)}`))) });
+}
+async function sendByLink(acc, file, params) {
+  if (fs.statSync(file).size > 19e6) throw new Error('video too large to share by link (jsDelivr takes up to 20 MB)');
+  const rel = `social/tmp/${path.basename(path.dirname(file))}.mp4`, abs = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(abs), { recursive: true }); fs.copyFileSync(file, abs);
+  try {
+    await gitRun('add', rel); await gitRun('commit', '-q', '-m', 'Instagram: video shared for a link upload (removed after posting)', '--', rel);
+    let pushed = false;
+    for (let i = 0; i < 4 && !pushed; i++) { try { await gitRun('pull', '-q', '--rebase', '--autostash', 'origin', 'main'); await gitRun('push', '-q', 'origin', 'HEAD:main'); pushed = true } catch (e) { log('push for link upload:', e.message); await sleep(6000) } }
+    if (!pushed) throw new Error('could not share the video');
+    const sha = (await gitRun('rev-parse', 'HEAD')).trim(), url = `https://cdn.jsdelivr.net/gh/${process.env.GITHUB_REPOSITORY || 'knyqht/chinarnet'}@${sha}/${rel}`;
+    // the link must work before Instagram is asked to fetch it
+    let ready = false;
+    for (let i = 0; i < 10 && !ready; i++) { const r = await fetch(url, { method: 'HEAD' }).catch(() => null); ready = !!(r && r.ok && /video/.test(r.headers.get('content-type') || '')); if (!ready) await sleep(6000) }
+    if (!ready) throw new Error('the shared link did not work: ' + url);
+    log('link upload from', url);
+    const p = { ...params, video_url: url }; delete p.upload_type;
+    const c = await ig('POST', `/${acc.id}/media`, p);
+    await waitReady(c.id, 600e3);
+    return c.id;
+  } finally { fs.rmSync(abs, { force: true }) }
 }
 
 /* ---------- keeping the key fresh (it lasts 60 days) ---------- */
@@ -617,8 +672,8 @@ async function main() {
       const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
-    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '', again: requested && force === 'news_reel' && !!req.again, districtName: requested && force === 'district_reel' ? req.district : null });
-    if (requested) items.forEach(i => { i.requested = true; if (req.clip && i.type === 'news_reel') i.clip = req.clip; if (req.photo && i.type === 'news_reel') i.reqPhoto = req.photo });
+    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '', again: requested && !!req.again, districtName: requested && force === 'district_reel' ? req.district : null });
+    if (requested) items.forEach(i => { i.requested = true; if (req.clip && i.type === 'news_reel') i.clip = req.clip; if (req.photo && i.type === 'news_reel') i.reqPhoto = req.photo; const o = req.only && (typeof req.only === 'string' ? req.only : req.only[i.type]); if (o === 'instagram' || o === 'youtube') i.only = o });
     if (note) log(note);
     // Instagram and YouTube are separate: a platform that failed gets ONE more try on a later run the same day,
     // for that platform only; it never holds up new posts or the other platform. Expired retries are dropped.
