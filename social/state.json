@@ -1052,6 +1052,18 @@
    "followersAtPost": 5,
    "igError": "Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed",
    "igTries": 1
+  },
+  {
+   "id": "202612181903-explainer_reel",
+   "type": "explainer_reel",
+   "time": "2026-12-18T13:49:22.744Z",
+   "title": "Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq",
+   "caption": "🏠 Why old Kashmiri houses stood through earthquakes\n\nThe Kashmir valley is in Seismic Zone V, the highest. Long before building codes, Kashmiri builders had their own answer.\n\n🪵 Dhajji dewari (\"patchwork quilt wall\")\nA timber frame of posts, rails and diagonal braces, filled with small panels of brick or stone in mud mortar, then plastered. It is light, it bends without breaking, and a small panel can crack without bringing the wall down.\n\n🧱 Taq\nThick brick walls with flat timber runners laid inside them at plinth, sill, lintel and floor level, notched together at the corners. They tie the walls together like belts.\n\n📍 After the 2005 Kashmir earthquake, engineers found many dhajji and taq houses standing next to collapsed brick and concrete buildings.\n\n🏗️ The same idea in a new house\n• Concrete bands at plinth, sill, lintel and roof level, like taq runners\n• Steel bars at the corners and beside doors and windows, like dhajji posts\n• A light roof, tied down to the walls\nIndia's building codes IS 4326 and IS 13828 explain how. Every house needs its own design by a qualified engineer.\n\nThe shake test in the video is an illustration of typical behaviour, not an engineering test.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#DhajjiDewari #EarthquakeSafety #KashmirArchitecture\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "failed",
+   "requested": true,
+   "followersAtPost": 5,
+   "igError": "Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed · re-encoded: fetch failed · by link: video too large to share by link (jsDelivr takes up to 20 MB)",
+   "igTries": 1
   }
  ],
  "used": {
@@ -1107,6 +1119,7 @@
    "2026-12-17:eve",
    "2026-12-18:am",
    "imd-2026-12-18",
+   "explain-dhajji",
    "explain-dhajji"
   ]
  },
@@ -1137,10 +1150,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-16T03:15:09.910Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
   {
    "time": "2026-12-16T03:15:26.043Z",
    "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
@@ -1216,6 +1225,10 @@
   {
    "time": "2026-12-18T13:18:10.305Z",
    "msg": "instagram news_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed"
+  },
+  {
+   "time": "2026-12-18T13:50:50.864Z",
+   "msg": "instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed · re-encoded: fetch failed · by link: video too large to share by link (jsDelivr takes up to 20 MB)"
   }
  ],
  "live": true,
@@ -1277,6 +1290,22 @@
    },
    "at": "2026-12-18T13:18:10.306Z",
    "after": "2026-12-18T13:43:10.306Z"
+  },
+  {
+   "platform": "instagram",
+   "id": "202612181903-explainer_reel",
+   "item": {
+    "date": "2026-12-18",
+    "type": "explainer_reel",
+    "topic": "dhajji",
+    "key": "explain-dhajji",
+    "title": "Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq",
+    "requested": true,
+    "only": "instagram",
+    "id": "202612181903-explainer_reel"
+   },
+   "at": "2026-12-18T13:50:50.864Z",
+   "after": "2026-12-18T14:15:50.864Z"
   }
  ]
 }
