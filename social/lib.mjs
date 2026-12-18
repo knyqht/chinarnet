@@ -367,7 +367,7 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel'];
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel'];
 export function plan({ data, ca, state, config, now, force, storyMatch, ideas = [], districtName = null }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
@@ -379,7 +379,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
+  const limits = Object.assign({ explainer_reel: 0, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -394,6 +394,8 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
     weather_reel: () => { const k = today + ':' + slot; return wb && !state.used.weather.includes(k) && !(slot === 'am' && state.used.weather.includes(today)) && { type: 'weather_reel', weather: wb, key: k } },
     imd_reel: () => !state.used.weather.includes('imd-' + today) && { type: 'imd_reel', key: 'imd-' + today },
     agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
+    // a one-off explainer, made only when the owner asks for it (social/request.json); each topic once
+    explainer_reel: () => !state.used.weather.includes('explain-dhajji') && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
     // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
     news_reel: () => { const C = storyCandidates(data, state, now, { minScore: P.minStoryScore ?? 85 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
@@ -428,7 +430,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = { explainer_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
@@ -542,6 +544,8 @@ export function spec(item) {
       { k: 'itext', tag: 'HELP AVAILABLE', title: 'Where help comes from', items: [...i.help, ...i.watch], warnFrom: i.help.length, sub: null,
         foot: 'CONFIRM CURRENT TERMS WITH THE OFFICE NAMED' }] };
   }
+  // a 3D explainer (social/render.html with social/explain.js): old Kashmiri building and the same idea in new houses
+  if (item.type === 'explainer_reel') return { kind: 'reel', place: PLACES[0], explain: item.topic || 'dhajji', intro: 'DHAJJI DEWARI', title: item.title, hi: 4, sound: 'news' };
   // the same idea as an animated reel (social/render.html draws it from spec.idea)
   if (item.type === 'idea_reel') {
     const i = item.startup;
@@ -597,6 +601,15 @@ export function caption(item, config) {
   } else if (item.type === 'tomorrow_card') {
     const f = item.fc;
     c = `🌙 Tomorrow's weather in J&K · ${niceDate(f.date)}\n\n${f.rows.map(r => `${r.left}: ${r.right}, ${r.mid.toLowerCase()}`).join('\n')}\n\nLowest / highest temperature. Forecast: Open-Meteo.\n\n${bio}`;
+  } else if (item.type === 'explainer_reel') {
+    c = ['🏠 Why old Kashmiri houses stood through earthquakes',
+      'The Kashmir valley is in Seismic Zone V, the highest. Long before building codes, Kashmiri builders had their own answer.',
+      '🪵 Dhajji dewari ("patchwork quilt wall")\nA timber frame of posts, rails and diagonal braces, filled with small panels of brick or stone in mud mortar, then plastered. It is light, it bends without breaking, and a small panel can crack without bringing the wall down.',
+      '🧱 Taq\nThick brick walls with flat timber runners laid inside them at plinth, sill, lintel and floor level, notched together at the corners. They tie the walls together like belts.',
+      '📍 After the 2005 Kashmir earthquake, engineers found many dhajji and taq houses standing next to collapsed brick and concrete buildings.',
+      '🏗️ The same idea in a new house\n• Concrete bands at plinth, sill, lintel and roof level, like taq runners\n• Steel bars at the corners and beside doors and windows, like dhajji posts\n• A light roof, tied down to the walls\nIndia\'s building codes IS 4326 and IS 13828 explain how. Every house needs its own design by a qualified engineer.',
+      'The shake test in the video is an illustration of typical behaviour, not an engineering test.',
+      bio, '#DhajjiDewari #EarthquakeSafety #KashmirArchitecture'].join('\n\n');
   } else if (item.type === 'agromet_reel') {
     const A = item.agro || {}, day = s => +String(s).slice(8, 10);
     c = `🌾 Farm advisory for J&K · ${day(A.from)}–${shortDay(A.to)}\n\nWhat this week's weather means for your fields, orchards and animals, from the latest agromet bulletin of IMD and SKUAST.\n\n${(A.caption || []).join('\n\n')}\n\nSource: ${A.source}, Agromet Advisory Bulletin No. ${A.no}, ${niceDate(A.issued)}. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.\n\n${bio}`;

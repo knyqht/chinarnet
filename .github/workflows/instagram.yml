@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       type:
-        description: 'Make one now (optional): news_reel, weather_reel, imd_reel, morning_brief, brief_reel, agromet_reel, jobs_card, roads_card, startup_card, tomorrow_card, ca_carousel, idea_card, exam_alert or weekly_roundup'
+        description: 'Make one now (optional): explainer_reel, news_reel, weather_reel, imd_reel, morning_brief, brief_reel, agromet_reel, jobs_card, roads_card, startup_card, tomorrow_card, ca_carousel, idea_card, exam_alert or weekly_roundup'
         default: ''
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
   post:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     env:
       TYPE: ${{ github.event.inputs.type || '' }}
     # The secrets are given only to the two steps that run our own script, never to the steps that install tools.

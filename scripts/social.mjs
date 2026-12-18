@@ -51,7 +51,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
+const KIND = t => ({ explainer_reel: 'Explainer reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -504,7 +504,7 @@ function chromePath() {
 async function render(it) {
   const puppeteer = (await import('puppeteer-core')).default;
   const srv = await staticServer();
-  const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--font-render-hinting=none'] });
+  const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--font-render-hinting=none', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1080, height: 1920 });
@@ -519,7 +519,7 @@ async function render(it) {
     if (sp.kind === 'reel') {
       const info = await page.evaluate(s => window.R.reel(s), sp);
       it.files = [path.join(dir, 'reel.mp4')]; it.cover = path.join(dir, 'cover.jpg');
-      fs.writeFileSync(it.cover, Buffer.from((await page.evaluate(() => window.R.frame(7, .9))).split(',')[1], 'base64'));
+      fs.writeFileSync(it.cover, Buffer.from((await page.evaluate(c => window.R.frame(c, .9), info.cover || 7)).split(',')[1], 'base64'));
       const pins = await page.evaluate(() => typeof RS !== 'undefined' && RS.pins ? RS.pins.length : 0).catch(() => 0);
       await encode(page, info, it.files[0], { mood: sp.sound || 'news', season, pins, seed: parseInt(L.hashStr(it.id), 36), outro: info.outro, cues: info.cues });
     } else {
