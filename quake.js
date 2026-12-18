@@ -13,6 +13,11 @@ const Quake = { make(H) {
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
   const TERR = 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
   const OFM = 'https://tiles.openfreemap.org';
+  const T3 = 'https://unpkg.com/three@0.149.0/build/three.min.js', T3_SRI = 'sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R';
+  let t3P = null, SB = null, under = 0, UL = null;
+  const loadThree = () => window.THREE ? Promise.resolve(window.THREE) : t3P || (t3P = new Promise((ok, fail) => {
+    const s = document.createElement('script'); s.src = T3; s.integrity = T3_SRI; s.crossOrigin = 'anonymous';
+    s.onload = () => ok(window.THREE); s.onerror = () => { t3P = null; fail(new Error('three')) }; document.head.appendChild(s) }));
   const YEARS = 10, DAY = 864e5, YR = 365.25 * DAY;
   const SXR = [74.797, 34.083];
   // colours: depth uses the first three categorical slots (validated together on dark); magnitude bands a blue ramp
@@ -145,8 +150,10 @@ const Quake = { make(H) {
         <div class="eq-seg" role="radiogroup" aria-label="Colour by">${[['depth', 'Colour: depth'], ['age', 'Colour: age']].map(([k, n]) => `<button type="button" data-eq="by" data-v="${k}" aria-pressed="${by === k}">${n}</button>`).join('')}</div>
         <label class="eq-chk"><input type="checkbox" data-eq="faults" ${faults ? 'checked' : ''}> Faults</label>
         <label class="eq-chk"><input type="checkbox" data-eq="dens" ${dens ? 'checked' : ''}> Hot spots</label>
+        <label class="eq-chk eq-und"><input type="checkbox" data-eq="under"> Underground</label>
       </div>
       <div class="eq-mapw"><div class="eq-map" id="eqmap" aria-label="Map of earthquakes"></div><div class="eq-lg" id="eqlg"></div><div class="eq-mload">Loading map</div></div>
+      <section class="sb" id="sbroot" aria-label="Build safe"></section>
       <div class="eq-tiles" id="eqtiles"></div>
       <div class="eq-grid">
         <section class="eq-card w2"><h2>Earthquakes each year <small>10 years</small></h2><div id="eqyear"></div></section>
@@ -360,7 +367,7 @@ const Quake = { make(H) {
     try { await loadML() } catch (e) { $q('.eq-mload').textContent = 'The map could not load.'; return }
     if (M) return;
     const phone = innerWidth < 768;
-    M = new maplibregl.Map({ container: $q('#eqmap'), center: phone ? [74.6, 34.0] : [74.8, 34.1], zoom: phone ? 4.6 : 5.6, minZoom: 3.5, maxZoom: 12, attributionControl: { compact: true }, cooperativeGestures: phone,
+    M = new maplibregl.Map({ container: $q('#eqmap'), center: phone ? [74.6, 34.0] : [74.8, 34.1], zoom: phone ? 4.6 : 5.6, minZoom: 3.5, maxZoom: 12, maxPitch: 78, attributionControl: { compact: true }, cooperativeGestures: phone,
       style: { version: 8, glyphs: OFM + '/fonts/{fontstack}/{range}.pbf',
         sources: { img: { type: 'raster', tiles: [ESRI], tileSize: 256, maxzoom: 18, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }, hs: { type: 'raster-dem', tiles: [TERR], encoding: 'terrarium', tileSize: 256, maxzoom: 10, attribution: 'Terrain: Mapzen, AWS Open Data' },
           eq: { type: 'geojson', data: fc([]) }, flt: { type: 'geojson', data: fc(FAULTS.map(([n, k, c]) => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: c }, properties: { n, k } }))) },
@@ -392,7 +399,76 @@ const Quake = { make(H) {
     M.on('click', 'eq', e => { const p = e.features[0].properties; pop(e.features[0].geometry.coordinates, p) });
     for (const l of ['flt', 'flt-s', 'flt-u']) M.on('click', l, e => { const p = e.features[0].properties; new maplibregl.Popup({ className: 'eq-pop', maxWidth: '260px' }).setLngLat(e.lngLat).setHTML(`<b>${esc(p.n)}</b><br><small>${p.k === 'thrust' ? 'Thrust fault: rock pushed up over rock' : p.k === 'strike' ? 'Strike-slip fault: the sides slide past each other' : 'Suture: where two old plates were welded together'}. Position approximate.</small>`).addTo(M) });
   }
-  function pop(c, p) { new maplibregl.Popup({ className: 'eq-pop', maxWidth: '280px' }).setLngLat(c).setHTML(`<b>Magnitude ${(+p.m).toFixed(1)}</b><br>${esc(p.p)}<br><small>${esc(fmtT(+p.t))} · ${Math.round(+p.d)} km deep (${esc(DN[p.c].split(',')[0].toLowerCase())})<br>${fmtN(km(c[0], c[1]))} km from Srinagar · ${esc(ZN[p.z] || '')}</small><br><a href="https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(p.id)}" target="_blank" rel="noopener">USGS details</a>`).addTo(M) }
+  /* ---------- underground: a see-through slice of the earth under the map (three.js inside MapLibre) ----------
+     Shapes are simplified sketches of published models: the Indian plate's top dips gently north under the Himalaya
+     (the Main Himalayan Thrust) and more steeply under the Karakoram; under the Hindu Kush a slab hangs almost vertically. */
+  const O = [74.5, 33.8], EXD = 1.5, KX = 111.32 * Math.cos(O[1] * Math.PI / 180), KY = 110.57;
+  const loc = (lo, la, dkm) => [(lo - O[0]) * KX, (la - O[1]) * KY, -dkm * EXD];
+  const hftLat = lo => { const c = FAULTS[0][2]; if (lo <= c[0][0]) return c[0][1]; for (let i = 1; i < c.length; i++) if (lo <= c[i][0]) { const [a, b] = [c[i - 1], c[i]]; return a[1] + (b[1] - a[1]) * (lo - a[0]) / (b[0] - a[0]) } return c[c.length - 1][1] };
+  const plateTop = (lo, la) => { const dn = (la - hftLat(lo)) * KY; return dn < 0 ? 6 : 6 + .09 * Math.min(dn, 160) + .32 * Math.max(0, dn - 160) };
+  function makeUnder(T) {
+    const L = { id: 'under', type: 'custom', renderingMode: '3d' };
+    const scene = new T.Scene(), cam = new T.Camera(), mc = maplibregl.MercatorCoordinate.fromLngLat(O, 0), s = mc.meterInMercatorCoordinateUnits() * 1000;
+    const base = new T.Matrix4().makeTranslation(mc.x, mc.y, mc.z).scale(new T.Vector3(s, -s, s));
+    scene.add(new T.AmbientLight('#ffffff', .75)); const dl = new T.DirectionalLight('#ffffff', .6); dl.position.set(-.4, -.6, 1); scene.add(dl);
+    // the Indian plate: a sheet from the plains, dipping north (east of 72.4°E)
+    const NX = 60, NY = 40, lo0 = 72.4, lo1 = 81, la0 = 30, la1 = 37.6, pg = new T.BufferGeometry(), pos = [], idx = [];
+    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const lo = lo0 + (lo1 - lo0) * i / NX, la = la0 + (la1 - la0) * j / NY; pos.push(...loc(lo, la, plateTop(lo, la))) }
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1; idx.push(a, c, b, b, c, d) }
+    pg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); pg.setIndex(idx); pg.computeVertexNormals();
+    scene.add(new T.Mesh(pg, new T.MeshLambertMaterial({ color: '#b5703a', transparent: true, opacity: .38, side: T.DoubleSide, depthWrite: false })));
+    scene.add(new T.LineSegments(new T.WireframeGeometry(pg), new T.LineBasicMaterial({ color: '#e7a86a', transparent: true, opacity: .16 })));
+    // a thick slab under it (the plate is ~100 km thick): its lower face, fainter
+    const pg2 = pg.clone(), p2 = pg2.attributes.position; for (let k = 0; k < p2.count; k++) p2.setZ(k, p2.getZ(k) - 90 * EXD); p2.needsUpdate = true;
+    scene.add(new T.Mesh(pg2, new T.MeshLambertMaterial({ color: '#7a4a26', transparent: true, opacity: .14, side: T.DoubleSide, depthWrite: false })));
+    // the Hindu Kush slab: hanging almost straight down, 60–260 km
+    const hk = [[69.6, 35.9], [70.3, 36.2], [70.9, 36.45], [71.5, 36.6], [72.0, 36.75]], hg = new T.BufferGeometry(), hp = [], hi = [], HZ = 12;
+    hk.forEach(([lo, la]) => { for (let k = 0; k <= HZ; k++) { const d = 40 + 230 * k / HZ; hp.push(...loc(lo, la + .0035 * (d - 40) / 10, d)) } });
+    for (let a = 0; a < hk.length - 1; a++) for (let k = 0; k < HZ; k++) { const p = a * (HZ + 1) + k, q = p + HZ + 1; hi.push(p, q, p + 1, p + 1, q, q + 1) }
+    hg.setAttribute('position', new T.Float32BufferAttribute(hp, 3)); hg.setIndex(hi); hg.computeVertexNormals();
+    scene.add(new T.Mesh(hg, new T.MeshLambertMaterial({ color: '#1fb38f', transparent: true, opacity: .42, side: T.DoubleSide, depthWrite: false })));
+    scene.add(new T.LineSegments(new T.WireframeGeometry(hg), new T.LineBasicMaterial({ color: '#6ff0cf', transparent: true, opacity: .25 })));
+    // depth lines every 50 km on two walls of the box
+    const gp = [], gw = [[68.5, 30], [81, 30]], gn = [[68.5, 30], [68.5, 38]];
+    for (let d = 0; d <= 300; d += 50) for (const w of [gw, gn]) gp.push(...loc(w[0][0], w[0][1], d), ...loc(w[1][0], w[1][1], d));
+    for (let lo = 70; lo <= 80; lo += 2) gp.push(...loc(lo, 30, 0), ...loc(lo, 30, 300));
+    for (let la = 31; la <= 37; la += 2) gp.push(...loc(68.5, la, 0), ...loc(68.5, la, 300));
+    const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(gp, 3));
+    scene.add(new T.LineSegments(gg, new T.LineBasicMaterial({ color: '#9dc8f7', transparent: true, opacity: .35 })));
+    const labs = [], lbox = document.createElement('div'); lbox.className = 'eq-ul'; $q('.eq-mapw').appendChild(lbox); L.lbox = lbox;
+    const label = (txt, at, sz, col) => { const d = document.createElement('span'); d.textContent = txt; d.style.color = col || '#fff'; if (sz >= 34) d.className = 'big'; lbox.appendChild(d); labs.push([d, new T.Vector3(...at)]) };
+    const v3 = new T.Vector3();
+    for (let d = 50; d <= 300; d += 50) label(d + ' km', loc(68.6, 30.05, d), 26, '#cfe3ff');
+    label('INDIAN PLATE', loc(77.4, 32.4, plateTop(77.4, 32.4) + 25), 40, '#ffd0a0'); label('HINDU KUSH SLAB', loc(70.2, 36.0, 200), 40, '#9ff5dd');
+    label('PLATE SLIDES NORTH UNDER ASIA →', loc(75.6, 30.6, 40), 34, '#ffffff');
+    // the quakes themselves, at the depth where they started
+    const sg = new T.SphereGeometry(1, 10, 8), smat = new T.MeshLambertMaterial({ vertexColors: false }); let im = null, lines = null;
+    L.quakes = list => {
+      if (im) { scene.remove(im); im.dispose && im.dispose() } if (lines) { scene.remove(lines); lines.geometry.dispose() }
+      im = new T.InstancedMesh(sg, smat, Math.max(1, list.length)); const mt = new T.Matrix4(), col = new T.Color(), lp = [];
+      list.forEach((r, i) => { const p = loc(r.lo, r.la, r.d), rad = 2.2 + Math.max(0, r.m - 4) * 4.2; mt.makeScale(rad, rad, rad).setPosition(...p); im.setMatrixAt(i, mt); im.setColorAt(i, col.set(DC[r.c]));
+        if (r.m >= 5.5) lp.push(...loc(r.lo, r.la, 0), ...p) });
+      im.count = list.length; scene.add(im);
+      const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(lp, 3)); lines = new T.LineSegments(lg, new T.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: .3 })); scene.add(lines);
+      if (M) M.triggerRepaint();
+    };
+    L.onAdd = (map, gl) => { L.r = new T.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: true }); L.r.autoClear = false };
+    L.render = (gl, matrix) => { cam.projectionMatrix = new T.Matrix4().fromArray(matrix).multiply(base);
+      const cv = M.getCanvas(), w = cv.clientWidth, h = cv.clientHeight;
+      for (const [d, p] of labs) { v3.copy(p).applyMatrix4(cam.projectionMatrix); const ok = v3.z < 1 && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1; d.style.display = ok ? '' : 'none'; if (ok) d.style.transform = `translate(${((v3.x + 1) / 2 * w).toFixed(0)}px,${((1 - v3.y) / 2 * h).toFixed(0)}px)` } L.r.resetState(); L.r.render(scene, cam) };
+    return L;
+  }
+  async function setUnder(v) {
+    under = v ? 1 : 0; if (!M || !mready) return;
+    if (under && !UL) { try { UL = makeUnder(await loadThree()); M.addLayer(UL, 'city') } catch (e) { toast('The underground view could not load.'); under = 0; $q('[data-eq="under"]').checked = false; return } }
+    if (UL) M.setLayoutProperty('under', 'visibility', under ? 'visible' : 'none');
+    if (UL) UL.lbox.hidden = !under;
+    M.setPaintProperty('img', 'raster-opacity', under ? .38 : 1); M.setPaintProperty('hs', 'hillshade-exaggeration', under ? .15 : .35);
+    M.setPaintProperty('eq', 'circle-opacity', under ? .25 : ['get', 'op']);
+    M.easeTo(under ? { pitch: 66, bearing: -28, zoom: innerWidth < 768 ? 4.3 : 5.15, center: [74.2, 33.6], duration: 1600 } : { pitch: 0, bearing: 0, duration: 1200 });
+    drawMap();
+  }
+  function pop(c, p) { new maplibregl.Popup({ className:'eq-pop', maxWidth: '280px' }).setLngLat(c).setHTML(`<b>Magnitude ${(+p.m).toFixed(1)}</b><br>${esc(p.p)}<br><small>${esc(fmtT(+p.t))} · ${Math.round(+p.d)} km deep (${esc(DN[p.c].split(',')[0].toLowerCase())})<br>${fmtN(km(c[0], c[1]))} km from Srinagar · ${esc(ZN[p.z] || '')}</small><br><a href="https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(p.id)}" target="_blank" rel="noopener">USGS details</a>`).addTo(M) }
   function drawMap() {
     if (!M || !mready) return;
     const list = inPer().slice().sort((a, b) => a.m - b.m), now = Date.now();
@@ -400,8 +476,9 @@ const Quake = { make(H) {
       properties: { m: r.m, d: r.d, t: r.t, p: r.p, id: r.id, z: r.z, c: r.c, age: (now - r.t) / DAY, col: by === 'age' ? AGE[ageI(r.t)] : DC[r.c], op: by === 'age' ? [1, .95, .85, .55][ageI(r.t)] : .82 } }))));
     M.setLayoutProperty('heat', 'visibility', dens ? 'visible' : 'none');
     for (const l of ['flt', 'flt-s', 'flt-u', 'flt-t']) M.setLayoutProperty(l, 'visibility', faults ? 'visible' : 'none');
+    if (UL) UL.quakes(list);
     $q('#eqlg').innerHTML = (by === 'age' ? AGE.map((c, i) => [c, AGEN[i]]) : ['s', 'i', 'd'].map(k => [DC[k], DN[k]])).map(([c, n]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')
-      + '<span><i class="ring"></i>Last 7 days</span><span class="sz">Bigger dot, bigger quake</span>' + (faults ? '<span><i class="ln"></i>Thrust</span><span><i class="ln dash"></i>Sideways</span><span><i class="ln dot"></i>Suture</span>' : '');
+      + '<span><i class="ring"></i>Last 7 days</span><span class="sz">Bigger dot, bigger quake</span>' + (faults ? '<span><i class="ln"></i>Thrust</span><span><i class="ln dash"></i>Sideways</span><span><i class="ln dot"></i>Suture</span>' : '') + (under ? '<span class="sz">Underground: the Indian plate (brown), the sinking Hindu Kush slab (green), depth lines every 50 km. Simplified shapes; depth drawn 1.5 times deeper for clarity. Drag with right mouse or two fingers to tilt.</span>' : '');
   }
   let raf = 0;
   function pulse() {
@@ -433,13 +510,14 @@ const Quake = { make(H) {
     }
   }
   function onChange(e) {
-    const t = e.target; if (t.dataset.eq === 'faults') faults = t.checked ? 1 : 0; else if (t.dataset.eq === 'dens') dens = t.checked ? 1 : 0; else return;
+    const t = e.target; if (t.dataset.eq === 'faults') faults = t.checked ? 1 : 0; else if (t.dataset.eq === 'dens') dens = t.checked ? 1 : 0; else if (t.dataset.eq === 'under') { setUnder(t.checked); return } else return;
     drawMap();
   }
   async function mount() {
     if (!el && !build()) return;
     if (!el.isConnected) return;
     initMap().then(() => { if (M) { M.resize(); pulse() } });
+    if (typeof SafeBuild !== 'undefined') { SB = SB || SafeBuild.make({ esc, loadThree, get view() { return H.view } }); SB.mount($q('#sbroot')) }
     if (!loaded || Date.now() - lastFetch > 10 * 60e3) load(); else render();
     // while the page is open: new quakes every 5 minutes
     clearInterval(liveT); liveT = setInterval(() => { if (H.view === 'quakes') load(true); else clearInterval(liveT) }, 5 * 60e3);
