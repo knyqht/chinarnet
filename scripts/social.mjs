@@ -679,7 +679,8 @@ async function main() {
     // for that platform only; it never holds up new posts or the other platform. Expired retries are dropped.
     const h = L.istHour(now);
     state.retry = state.retry.filter(r => L.istDate(Date.parse(r.at)) === L.istDate(now) && h >= 7 && h < 23
-      && (r.platform === 'instagram' ? igOn() : YT_ON) && state.posts.some(p => p.id === r.id));
+      && (r.platform === 'instagram' ? igOn() : YT_ON) && state.posts.some(p => p.id === r.id)
+      && !(Array.isArray(req.stop) && req.stop.includes(r.item && r.item.type)));   // request.json "stop": post types the owner stopped, second tries included
     const due = state.retry.find(r => now >= Date.parse(r.after));
     if (due) {
       state.retry = state.retry.filter(r => r !== due);

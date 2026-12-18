@@ -1,8 +1,8 @@
 {
- "note": "Posts the owner asked for on this date (India time). The robot makes one per run, each once, then this file can stay as it is. \"story\": words from the headline of the news story a requested news_reel should be about. \"again\": true allows a story that was already posted. \"photo\": a Wikimedia Commons file name used as the reel's photo (its licence is checked and it is credited). \"clip\": the owner's own video (in social/clips) used as that reel's background. A type listed twice is made twice that day. \"only\": a post type sent to one platform only (instagram or youtube).",
+ "note": "Posts the owner asked for on this date (India time). The robot makes one per run, each once, then this file can stay as it is. \"story\": words from the headline of the news story a requested news_reel should be about. \"again\": true allows a story that was already posted. \"photo\": a Wikimedia Commons file name used as the reel's photo (its licence is checked and it is credited). \"clip\": the owner's own video (in social/clips) used as that reel's background. A type listed twice is made twice that day. \"only\": a post type sent to one platform only (instagram or youtube). \"stop\": post types not to post, second tries included (any day).",
  "date": "2026-12-18",
- "types": ["news_reel", "news_reel", "explainer_reel"],
- "only": { "explainer_reel": "instagram" },
+ "types": ["news_reel", "news_reel"],
+ "stop": ["explainer_reel"],
  "story": "markhor",
  "again": true,
  "photo": "Markhor Schraubenziege Capra falconeri Zoo Augsburg-02.jpg"
