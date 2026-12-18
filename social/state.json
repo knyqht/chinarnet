@@ -1047,11 +1047,13 @@
    "time": "2026-12-18T13:17:34.055Z",
    "title": "Rare markhor rescued near LoC in JK’s Uri",
    "caption": "Today in J&K 👇\n\nRare markhor rescued near LoC in JK’s Uri\n\nA rare and endangered Markhor, a wild goat species, was rescued near the Line of Control (LoC) in Silikote area of Uri in Baramulla district. Reports reaching GNS said that the rescue was carried out by a joint team of Jammu and Kashmir Police and the Wildlife Department, with the assistance of local residents.\n\nSource: Free Press Kashmir, Greater Kashmir and 1 more. Checked against 3 reports.\n\n📷 Photo: Rufus46, CC BY-SA 3.0, via Wikimedia Commons\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "failed",
+   "status": "published",
    "requested": true,
    "followersAtPost": 5,
-   "igError": "Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed",
-   "igTries": 1
+   "igTries": 1,
+   "mediaId": "18083473748436326",
+   "permalink": "https://www.instagram.com/reel/DhF6YO9h5k3/",
+   "mediaType": "VIDEO"
   },
   {
    "id": "202612181903-explainer_reel",
@@ -1234,63 +1236,6 @@
  "live": true,
  "season": "winter",
  "retry": [
-  {
-   "platform": "instagram",
-   "id": "202612181842-news_reel",
-   "item": {
-    "date": "2026-12-18",
-    "type": "news_reel",
-    "story": {
-     "title": "Rare markhor rescued near LoC in JK’s Uri",
-     "image": {
-      "url": "https://cdn.freepresskashmir.news/wp-content/uploads/2026/12/IMG-20261218-WA0006-300x170.jpg",
-      "credit": "Free Press Kashmir",
-      "link": "https://freepresskashmir.news/2026/12/18/rare-markhor-rescued-near-loc-in-jks-uri/"
-     },
-     "link": "https://freepresskashmir.news/2026/12/18/rare-markhor-rescued-near-loc-in-jks-uri/",
-     "cat": "news",
-     "label": "corroborated",
-     "score": 91,
-     "sensitive": false,
-     "first": "2026-12-18T10:19:49.0000000+00:00",
-     "latest": "2026-12-18T12:23:42.0000000+00:00",
-     "sources": [
-      {
-       "name": "Free Press Kashmir",
-       "tier": "local",
-       "link": "https://freepresskashmir.news/2026/12/18/rare-markhor-rescued-near-loc-in-jks-uri/",
-       "title": "Rare markhor rescued near LoC in JK’s Uri",
-       "lede": "A rare and endangered Markhor, a wild goat species, was rescued near the Line of Control (LoC) in Silikote area of Uri in Baramulla district. Reports reaching GNS said that the rescue was carried out by a joint team of Jammu and Kashmir Police and the Wildlife Department, with the assistance of local residents.",
-       "logo": "freepresskashmir.news"
-      },
-      {
-       "name": "Greater Kashmir",
-       "tier": "local",
-       "link": "https://www.greaterkashmir.com/videos/rare-markhor-rescued-by-police-in-uris-balkote-area-12921969",
-       "title": "Rare markhor rescued by police in Uri’s Balkote area",
-       "lede": null,
-       "logo": "greaterkashmir.com"
-      },
-      {
-       "name": "Kashmir Observer",
-       "tier": "local",
-       "link": "https://kashmirobserver.net/2026/12/18/rare-markhor-saved-near-loc-in-uri-after-timely-rescue-operation/",
-       "title": "Rare Markhor Saved Near LoC In Uri After Timely Rescue Operation",
-       "lede": "Wild Goat To Be Released In Dachigam Wildlife Sanctuary For Safe…",
-       "logo": "kashmirobserver.net"
-      }
-     ]
-    },
-    "key": "https://freepresskashmir.news/2026/12/18/rare-markhor-rescued-near-loc-in-jks-uri/",
-    "title": "Rare markhor rescued near LoC in JK’s Uri",
-    "again": true,
-    "requested": true,
-    "reqPhoto": "Markhor Schraubenziege Capra falconeri Zoo Augsburg-02.jpg",
-    "id": "202612181842-news_reel"
-   },
-   "at": "2026-12-18T13:18:10.306Z",
-   "after": "2026-12-18T13:43:10.306Z"
-  },
   {
    "platform": "instagram",
    "id": "202612181903-explainer_reel",

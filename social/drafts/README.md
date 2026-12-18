@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-18 18:47 · news reel · published · [open](https://www.instagram.com/reel/DhF6YO9h5k3/)
+
+```
+Today in J&K 👇
+
+Rare markhor rescued near LoC in JK’s Uri
+
+A rare and endangered Markhor, a wild goat species, was rescued near the Line of Control (LoC) in Silikote area of Uri in Baramulla district. Reports reaching GNS said that the rescue was carried out by a joint team of Jammu and Kashmir Police and the Wildlife Department, with the assistance of local residents.
+
+Source: Free Press Kashmir, Greater Kashmir and 1 more. Checked against 3 reports.
+
+📷 Photo: Rufus46, CC BY-SA 3.0, via Wikimedia Commons
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-18 17:57 · news reel · deleted · [open](https://www.instagram.com/reel/DhFwJbyiOvK/)
 
 ![](202612181753-news_reel.jpg)
@@ -455,22 +473,6 @@ Fresh sales every week once the first crop is in, plus dried packs that sell all
 • Fresh mushrooms spoil in days, so line up buyers first
 
 Budgets are rough starting ranges. Scheme terms change: confirm the latest with the office named before you apply.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 18:04 · exam alert · deleted · [open](https://www.instagram.com/p/DhAnXjMGrLZ/)
-
-![](202612161803-exam_alert.jpg)
-
-```
-🚨 JKSSB · Result
-
-Final Selection List for the post of Assistant Scientific Officer (Chemistry & Toxicology) UT Cadre, Item No. 19
-
-Dated 16 December. Official notice on jkssb.nic.in.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
