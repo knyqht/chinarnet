@@ -442,11 +442,24 @@ const SafeBuild = { make(H) {
     for (const P of slots) for (const m of P.parts) if (m.userData.kind === 'steel') m.visible = v || (buildStep >= 3 && P.key === 'safe' && buildStep === 3) ; syncBtns() }
 
   /* ---------- the page section ---------- */
+  // one view at a time: the shake table, then the guides
+  const DK = [['shake', 'Shake table'], ['steps', 'Build it right'], ['kashmir', 'Taq and dhajji'], ['check', 'Check your house'], ['retro', 'Make an old house safer'], ['infra', 'Beyond the house'], ['rules', 'The rules']];
+  let dk = 'shake';
+  function setDk(k, focus) {
+    dk = k;
+    for (const b of el.querySelectorAll('.sb-dk .dk-tabs [data-k]')) { const on = b.dataset.k === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on) { const r = b.parentNode; if (b.offsetLeft < r.scrollLeft || b.offsetLeft + b.offsetWidth > r.scrollLeft + r.clientWidth) r.scrollLeft = b.offsetLeft - 16; if (focus) b.focus({ preventScroll: true }) } }
+    for (const p of el.querySelectorAll('.sb-dk .dk-pane')) p.hidden = p.dataset.pane !== k;
+    if (k === 'shake') { needFit = true; play() }
+  }
   function html() {
     const card = k => { const M_ = MODELS[k]; return `<button type="button" class="sb-pick ${M_.verdict}" data-sb="pick" data-k="${k}" aria-pressed="false"><span class="ic" aria-hidden="true">${M_.verdict === 'good' ? '✓' : '✕'}</span><b>${esc(M_.n)}</b><small>${esc(M_.s)}</small></button>` };
     return `
     <header class="sb-head"><p class="eq-kick"><i class="eq-dot" aria-hidden="true"></i>BUILD SAFE</p><h2>Homes that stand up to earthquakes</h2>
       <p class="eq-sub">Most people killed in earthquakes are killed by buildings, not by the shaking itself. Put six kinds of Kashmiri buildings on a shake table, turn up the shaking and see what happens. Drag to turn the view, use X-ray to see the steel and timber inside, and tap the numbers for details.</p></header>
+    <div class="dk sb-dk">
+    <div class="dk-tabs" role="tablist" aria-label="Build safe views">${DK.map(([k, n], i) => `<button type="button" role="tab" data-sb="dk" data-k="${k}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${n}</button>`).join('')}</div>
+    <div class="dk-stage">
+    <div class="dk-pane" data-pane="shake">
     <div class="sb-picks" role="group" aria-label="Choose a building">${ORDER.map(card).join('')}</div>
     <p class="sb-cmpnote" hidden>Compare: the first building you tap goes on the left, the next on the right.</p>
     <div class="sb-view">
@@ -464,43 +477,44 @@ const SafeBuild = { make(H) {
         </div></div>
       <aside class="sb-info" aria-live="polite"></aside>
     </div>
-    <p class="eq-note">Shaking strength uses the intensity scale (VI to X): how hard the ground shakes at one place, not the magnitude. A magnitude 7 can mean X near the fault and VI far away. This is an illustration of typical behaviour seen after real earthquakes, not an engineering test of any building.</p>
+    <p class="eq-note">Shaking strength uses the intensity scale (VI to X): how hard the ground shakes at one place, not the magnitude. A magnitude 7 can mean X near the fault and VI far away. This is an illustration of typical behaviour seen after real earthquakes, not an engineering test of any building.</p></div>
 
-    <section class="eq-sec"><h2 class="eq-h">Build it right, step by step <small>a two-storey brick house as per IS 4326</small></h2>
-      <ol class="sb-steps">${STEPS.map(([t], i) => `<li><button type="button" data-sb="step" data-v="${i + 1}"><b>${i + 1}</b>${esc(t)}</button></li>`).join('')}</ol></section>
+    <div class="dk-pane" data-pane="steps" hidden><h2 class="eq-h">Build it right, step by step <small>a two-storey brick house as per IS 4326</small></h2>
+      <ol class="sb-steps">${STEPS.map(([t], i) => `<li><button type="button" data-sb="step" data-v="${i + 1}"><b>${i + 1}</b>${esc(t)}</button></li>`).join('')}</ol><p class="eq-note">Tap a step: the shake table builds the house one stage at a time.</p></div>
 
-    <section class="eq-sec"><h2 class="eq-h">Kashmir already knew how <small>taq and dhajji dewari</small></h2><div class="sb-cards">
+    <div class="dk-pane" data-pane="kashmir" hidden><h2 class="eq-h">Kashmir already knew how <small>taq and dhajji dewari</small></h2><div class="sb-cards">
       <article><h3>Taq</h3><p>Brick or stone walls with timber runners laid flat inside them at every floor and window level, notched together at the corners. The wood stops cracks from spreading and keeps the walls from peeling apart. Seen in many old Srinagar houses and shrines.</p></article>
       <article><h3>Dhajji dewari</h3><p>"Patchwork quilt wall": a timber frame with small panels of brick or stone. Light and flexible. After the 2005 earthquake, engineers found many old dhajji and taq houses standing next to collapsed concrete and plain brick buildings.</p></article>
       <article><h3>Keep them strong</h3><p>Both need sound, dry timber with good joints. Rotten wood, removed runners or a heavy concrete slab added on top cancel the benefit. Old houses can be repaired the same way they were built.</p></article>
-      <article><h3>Modern versions</h3><p>India's code for low-strength masonry (IS 13828) and guidelines from the National Disaster Management Authority describe bands, corner reinforcement and timber or steel ties that follow the same idea with today's materials.</p></article></div></section>
+      <article><h3>Modern versions</h3><p>India's code for low-strength masonry (IS 13828) and guidelines from the National Disaster Management Authority describe bands, corner reinforcement and timber or steel ties that follow the same idea with today's materials.</p></article></div></div>
 
-    <section class="eq-sec"><h2 class="eq-h">Check your house <small>11 questions, answers stay on your phone</small></h2><div class="sb-quiz"><div class="sb-qs"></div><aside class="sb-res" aria-live="polite"></aside></div></section>
+    <div class="dk-pane" data-pane="check" hidden><h2 class="eq-h">Check your house <small>11 questions, answers stay on your phone</small></h2><div class="sb-quiz"><div class="sb-qs"></div><aside class="sb-res" aria-live="polite"></aside></div></div>
 
-    <section class="eq-sec"><h2 class="eq-h">Making an old house safer <small>retrofitting</small></h2><div class="sb-cards">
+    <div class="dk-pane" data-pane="retro" hidden><h2 class="eq-h">Making an old house safer <small>retrofitting</small></h2><div class="sb-cards">
       <article><h3>Belts on the walls</h3><p>Steel mesh or bars fixed round the walls at lintel and roof level and covered in cement plaster, working like the bands of a new house.</p></article>
       <article><h3>Tie the corners</h3><p>Vertical steel bars or mesh strips at corners and beside openings, anchored into the foundation and the roof band.</p></article>
       <article><h3>Lighten the top</h3><p>Remove heavy parapets, loose stones and unused top floors. Move water tanks down or strap them to the frame.</p></article>
       <article><h3>Fix soft storeys</h3><p>Add concrete walls or steel bracing in some bays of an open ground floor, and wrap weak columns, after an engineer's check.</p></article>
       <article><h3>Inside the house</h3><p>Strap almirahs, gas cylinders and heaters (bukhari) to the wall; keep heavy things low; know the safe spots and keep the way out clear.</p></article>
-      <article><h3>Get it checked</h3><p>IS 13935 sets out how engineers check and strengthen masonry houses. Ask a qualified structural engineer before cutting walls or adding floors.</p></article></div></section>
+      <article><h3>Get it checked</h3><p>IS 13935 sets out how engineers check and strengthen masonry houses. Ask a qualified structural engineer before cutting walls or adding floors.</p></article></div></div>
 
-    <section class="eq-sec"><h2 class="eq-h">Beyond the house <small>local infrastructure</small></h2><div class="sb-cards sb-infra">
+    <div class="dk-pane" data-pane="infra" hidden><h2 class="eq-h">Beyond the house <small>local infrastructure</small></h2><div class="sb-cards sb-infra">
       <article><h3>Schools and hospitals</h3><p>India's code designs them for 1.5 times the force of an ordinary building, because they must stay usable after a quake. Many older school buildings in J&amp;K are plain masonry and need checking and strengthening first.</p></article>
       <article><h3>Bridges</h3><p>Spans can slide off their supports. Wide seats, restrainers that stop spans falling, and flexible bearings keep the Jhelum and highway bridges usable for rescue.</p></article>
       <article><h3>Hill roads and slopes</h3><p>In the hills, quakes trigger landslides that cut roads for days, as after the 2005 earthquake. Retaining walls, drainage, rock bolts and keeping building off unstable slopes reduce this.</p></article>
       <article><h3>Water, power and gas</h3><p>Flexible joints where pipes enter tanks and buildings, anchored transformers and tanks, and automatic shut-off where possible prevent fires and long outages.</p></article>
       <article><h3>Old city lanes</h3><p>Narrow lanes fill with rubble. Open spaces, clear routes for fire and ambulances, and stronger buildings on key lanes save lives in dense areas like downtown Srinagar.</p></article>
-      <article><h3>Soft ground</h3><p>Much of Srinagar sits on soft, wet river and lake deposits, which can make shaking stronger and, in places, turn to mush (liquefaction). Deeper or wider foundations and soil tests matter here.</p></article></div></section>
+      <article><h3>Soft ground</h3><p>Much of Srinagar sits on soft, wet river and lake deposits, which can make shaking stronger and, in places, turn to mush (liquefaction). Deeper or wider foundations and soil tests matter here.</p></article></div></div>
 
-    <section class="eq-sec"><h2 class="eq-h">The rules <small>Bureau of Indian Standards</small></h2><div class="sb-rules">
+    <div class="dk-pane" data-pane="rules" hidden><h2 class="eq-h">The rules <small>Bureau of Indian Standards</small></h2><div class="sb-rules">
       <div><b>IS 1893 (Part 1): 2016</b><span>Earthquake design forces and the zone map. The Kashmir valley is in Zone V, the highest; most of Jammu and Ladakh is in Zone IV. A 2025 revision placed the whole Himalaya, J&amp;K and Ladakh included, in a new Zone VI; news reports say it was withdrawn in March 2026 for review.</span></div>
       <div><b>IS 4326: 2013</b><span>Earthquake-resistant construction of buildings: bands, corner bars, openings.</span></div>
       <div><b>IS 13920: 2016</b><span>Steel detailing for concrete frames so they bend without breaking.</span></div>
       <div><b>IS 13828: 1993</b><span>Making low-strength masonry (mud, stone, brick) houses safer.</span></div>
       <div><b>IS 13935: 2009</b><span>Checking, repairing and strengthening existing masonry buildings.</span></div>
       <div><b>Building permission</b><span>In towns, plans need approval from the local body or development authority. Ask for a structural design by a qualified engineer.</span></div></div>
-      <p class="eq-note">This section is general public information, not a design. Every building needs its own design by a qualified engineer.</p></section>`;
+      <p class="eq-note">This section is general public information, not a design. Every building needs its own design by a qualified engineer.</p></div>
+    </div></div>`;
   }
 
   /* ---------- the house check ---------- */
@@ -530,7 +544,9 @@ const SafeBuild = { make(H) {
   /* ---------- events ---------- */
   function onClick(e) {
     const b = e.target.closest('[data-sb]'); if (!b) return; const k = b.dataset.sb;
-    if (k === 'pick') {
+    if (k === 'step') setDk('shake');
+    if (k === 'dk') setDk(b.dataset.k);
+    else if (k === 'pick') {
       if (buildStep) { buildStep = 0 }
       if (compare) { if (b.dataset.k === modelA || b.dataset.k === modelB) return; modelA = modelB; modelB = b.dataset.k } else modelA = b.dataset.k;
       if (R) setModels(); else syncBtns();
@@ -565,6 +581,7 @@ const SafeBuild = { make(H) {
     if (!host) return;
     if (!el) {
       el = host; el.innerHTML = html(); el.addEventListener('click', onClick); quiz(); syncBtns(); panel();
+      el.querySelector('.sb-dk .dk-tabs').addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const i = DK.findIndex(x => x[0] === dk); setDk(DK[(i + d + DK.length) % DK.length][0], true) });
       new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { start(); play() } }, { rootMargin: '200px' }).observe(el.querySelector('.sb-view'));
     } else if (visible) play();
   }
