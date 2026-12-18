@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-18 13:32 · news reel · published · [open](https://www.instagram.com/reel/DhFRxe5KC3-/)
+
+![](202612181330-news_reel.jpg)
+
+```
+⚠️ Developing in J&K
+
+3 GMC Kathua Students Killed, Two Injured in Road Accident
+
+Three medicos associated with Government Medical College (GMC) Kathua lost their lives while two others sustained injuries in a road accident, Union Minister Jitendra Singh said on Friday.
+
+Source: Kashmir Observer, Kashmir Life and 3 more. Checked against 5 reports.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-18 12:05 · imd reel · published · [open](https://www.instagram.com/reel/DhFH4s2gUuE/)
 
 ![](202612181203-imd_reel.jpg)
@@ -433,22 +451,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 🚨 JKSSB · Interview / tests
 
 Document Verification of candidates falling under consideration zone for the post of (1) Health Educator (2) Junior Laboratory Technician (3) Junior Theatre Tec…
-
-Dated 16 December. Official notice on jkssb.nic.in.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 16:04 · exam alert · deleted · [open](https://www.instagram.com/p/DhAZmB8DQIv/)
-
-![](202612161603-exam_alert.jpg)
-
-```
-🚨 JKSSB · Result
-
-Final Selection List for the post of Assistant Scientific Officer (Crime Scene) UT Cadre, Item No. 21
 
 Dated 16 December. Official notice on jkssb.nic.in.
 
