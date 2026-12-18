@@ -2,6 +2,47 @@
 
 Posting is ON.
 
+## 2026-12-18 07:04 · weather reel · draft
+
+![](202612180703-weather_reel.jpg)
+
+```
+❄️ Snow likely in Kargil, Leh and Sonamarg in the next 48 hours
+
+Coldest tonight: Gurez −23°C, Kargil −21.4°C, Leh −20.3°C. Srinagar −11.7°C to 2.3°C, Jammu 4.7°C to 15.2°C. Snow expected: Kargil 0.6 cm, Leh 0.6 cm, Sonamarg 0.6 cm. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (17 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-17 20:19 · ca carousel · published · [open](https://www.instagram.com/p/DhDbmp4lryf/)
+
+```
+J&K current affairs · 17 December 📚
+
+1. Indian Railways to introduce third Vande Bharat Express service between Jammu Tawi and Srinagar tomorrow
+2. Omar thanks PM Modi, Vaishnaw for 3rd Vande Bharat connecting Jammu, Srinagar
+3. Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather
+4. Srinagar Passport Seva Kendra to Shift to Batmaloo
+5. Winter Vacations Announced For Summer Zone Schools In Jammu Division; Classes Up To 5th To Close From Dec 21, 6th–12th From Dec 26
+
+Save this for revision 📌 Swipe for details.
+
+📷 Photos via Wikimedia Commons (slide: author, licence)
+2: User:Owais khursheed, CC BY-SA 3.0
+3: Revoshots, CC BY-SA 4.0
+4: Suhail Skindar Sofi, CC BY-SA 4.0
+5: Fulvio Spada from Torino,, CC BY-SA 2.0
+6: Pradeep Parihar, CC BY-SA 4.0
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-17 19:05 · weather reel · published · [open](https://www.instagram.com/reel/DhDTFnpzZ1w/)
 
 ![](202612171903-weather_reel.jpg)
@@ -406,42 +447,6 @@ Inside TBX’s Push To Turn Banking Connections Into More Business
 Source: Inc42.
 
 Could this work in J&K?
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 13:39 · news reel · published · [open](https://www.instagram.com/reel/DhAJB-INOFr/)
-
-![](202612161333-news_reel.jpg)
-
-```
-Today in J&K 👇
-
-Srinagar areas receive season’s first snowfall, Dachigam-Harwan receive light snow
-
-Winter finally made its presence felt in the summer capital as several areas on the outskirts of Srinagar witnessed the season’s first snowfall today. Reports said that light snowfall was reported around 9:30 AM from Dachigam, Harwan and Shalimar, marking the first snowfall of the…
-
-Source: Kashmir Vision, Free Press Kashmir and 2 more. Checked against 4 reports.
-
-🎥 Video: ChinarNet
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 12:58 · weather reel · published · [open](https://www.instagram.com/reel/DhAESZDBfJ7/)
-
-![](202612161255-weather_reel.jpg)
-
-```
-❄️ Snow falling now in Pulwama, Shopian, Anantnag and more
-
-At 12:30, snow was heavy in Gulmarg and Sonamarg, moderate in Pulwama, Shopian, Anantnag, Gurez and Kargil and light in Srinagar, Budgam and Baramulla. Coldest tonight: Kargil −16°C, Leh −15.9°C, Gurez −11.3°C. Srinagar −5.7°C to 2.1°C, Jammu 8.2°C to 14.5°C. Snow expected: Bandipora 12.3 cm, Sonamarg 11.6 cm, Shopian 9.3 cm, Anantnag 8.3 cm. Mughal Road: latest report says closed or disrupted.
-
-Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (15 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
