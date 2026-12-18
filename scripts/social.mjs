@@ -424,6 +424,12 @@ async function addPictures(it) {
     it.video = { credit: it.clip.credit || 'Video: ChinarNet', short: it.clip.credit || 'Video: ChinarNet', tag: it.clip.tag ?? 'OUR CAMERA', src: await videoClip(it.clip.file, it.id) };
     log('own clip:', it.clip.file); return;
   }
+  // the photo the owner chose (social/request.json "photo": a Wikimedia Commons file name)
+  if (it.reqPhoto && it.type === 'news_reel' && !it.video) {
+    const text = L.cleanTitle(it.story.title) + ' ' + L.lede(it.story);
+    try { const p = await L.commonsFile(it.reqPhoto, L.findTopic(text)); it.photo = { ...p, src: await dataUrl(p.url) }; log('chosen photo:', p.title, p.credit); return }
+    catch (e) { log('chosen photo not used:', e.message) }
+  }
   if (it.type === 'news_reel' && cfg.photos !== false) {
     const text = L.cleanTitle(it.story.title) + ' ' + L.lede(it.story);
     const topic = L.findTopic(text), place = L.findPlace(text, false);
@@ -611,8 +617,8 @@ async function main() {
       const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
-    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '', districtName: requested && force === 'district_reel' ? req.district : null });
-    if (requested) items.forEach(i => { i.requested = true; if (req.clip && i.type === 'news_reel') i.clip = req.clip });
+    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '', again: requested && force === 'news_reel' && !!req.again, districtName: requested && force === 'district_reel' ? req.district : null });
+    if (requested) items.forEach(i => { i.requested = true; if (req.clip && i.type === 'news_reel') i.clip = req.clip; if (req.photo && i.type === 'news_reel') i.reqPhoto = req.photo });
     if (note) log(note);
     // Instagram and YouTube are separate: a platform that failed gets ONE more try on a later run the same day,
     // for that platform only; it never holds up new posts or the other platform. Expired retries are dropped.
