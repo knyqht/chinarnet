@@ -16,7 +16,6 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-18 | 17:57 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhFwJbyiOvK/) |
 | 2026-12-18 | 13:32 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhFRxe5KC3-/) |
 | 2026-12-18 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhFH4s2gUuE/) |
 | 2026-12-17 | 20:19 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhDbmp4lryf/) |
@@ -81,8 +80,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-18T13:05: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
 - 2026-12-18T12:22: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
 - 2026-12-17T15:43: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
 - 2026-12-17T15:42: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
 - 2026-12-17T15:36: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
-- 2026-12-17T15:35: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
