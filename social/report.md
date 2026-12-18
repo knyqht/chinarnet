@@ -38,6 +38,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-18 | news reel | public |  |  |  | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 | 2026-12-18 | weather reel | public | 142 | 0 | 0 | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 451 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
 | 2026-12-17 | news reel | public | 113 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
@@ -49,7 +50,7 @@ Not enough posts yet.
 | 2026-12-16 | imd reel | public | 85 | 1 | 0 | [open](https://youtube.com/shorts/zSnsh4i31es) |
 | 2026-12-15 | agromet reel | public | 4 | 3 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
-| 2026-12-15 | brief reel | public | 114 | 3 | 0 | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
+| 2026-12-15 | brief reel | public | 113 | 3 | 0 | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/D6W6mxpo-ow) |
 | 2026-12-15 | news reel | public | 96 | 1 | 0 | [open](https://youtube.com/shorts/yoicP21hVHU) |
 | 2026-12-15 | weather reel | public | 177 | 2 | 1 | [open](https://youtube.com/shorts/dXPHTQyp3Gs) |
@@ -66,6 +67,7 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-18 10:22 · news reel: Kashmir Freezes As Gulmarg Records Season’s Coldest Night At Minus 11.2°C; Sonmarg Shivers At Minus 12.2°C
 - 2026-12-18 07:04 · weather reel: Snow likely in Kargil, Leh and Sonamarg in the next 48 hours
 - 2026-12-16 09:49 · exam alert
 - 2026-12-14 16:03 · idea card: GEM Women's Report Reveals Entrepreneurs' Untapped Potential
