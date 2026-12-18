@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-18 10:22 · news reel · draft
+
+![](202612181017-news_reel.jpg)
+
+```
+Note this one for your exam prep 📝
+
+Kashmir Freezes As Gulmarg Records Season’s Coldest Night At Minus 11.2°C; Sonmarg Shivers At Minus 12.2°C
+
+Cold conditions intensified across Kashmir, with Gulmarg recording its coldest night of the ongoing winter season as temperatures remained below freezing point at several places in the Valley, officials said on Friday.
+
+Source: Rising Kashmir, Greater Kashmir and 1 more. Checked against 3 reports.
+
+🎥 Video: adege on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-18 07:04 · weather reel · draft
 
 ![](202612180703-weather_reel.jpg)
@@ -425,28 +445,6 @@ A bigger American opportunity? What the India-US trade deal means for Indian bus
 Source: YourStory.
 
 Do you agree?
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 15:04 · idea card · deleted · [open](https://www.instagram.com/p/DhASxeUnV1c/)
-
-![](202612161503-idea_card.jpg)
-
-```
-🌍 Startup idea from around the world
-
-Inside TBX’s Push To Turn Banking Connections Into More Business
-
-📰 What's the story: An NBFC customer of corporate banking infrastructure startup TBX previously employed around 40-48 people to compile cash reports across…
-
-💡 Why it matters: Small, low-cost business models like this can be tried in J&K's towns and villages.
-
-Source: Inc42.
-
-Could this work in J&K?
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

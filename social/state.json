@@ -176,10 +176,10 @@
     "id": "PPT8vcCMp0E",
     "url": "https://youtube.com/shorts/PPT8vcCMp0E",
     "privacy": "public",
-    "views": 114,
+    "views": 113,
     "likes": 3,
     "comments": 0,
-    "metricsAt": "2026-12-17T22:34:05.752Z"
+    "metricsAt": "2026-12-18T04:47:59.686Z"
    }
   },
   {
@@ -299,7 +299,7 @@
     "views": 4,
     "likes": 3,
     "comments": 0,
-    "metricsAt": "2026-12-17T22:34:05.752Z"
+    "metricsAt": "2026-12-18T04:47:59.686Z"
    }
   },
   {
@@ -517,7 +517,7 @@
     "views": 85,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-17T22:34:05.752Z"
+    "metricsAt": "2026-12-18T04:47:59.686Z"
    }
   },
   {
@@ -670,7 +670,7 @@
     "views": 28,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-17T22:34:05.752Z"
+    "metricsAt": "2026-12-18T04:47:59.686Z"
    }
   },
   {
@@ -942,6 +942,20 @@
     "comments": 0,
     "metricsAt": "2026-12-18T03:45:33.738Z"
    }
+  },
+  {
+   "id": "202612181017-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-18T04:52:46.099Z",
+   "title": "Kashmir Freezes As Gulmarg Records Season’s Coldest Night At Minus 11.2°C; Sonmarg Shivers At Minus 12.2°C",
+   "caption": "Note this one for your exam prep 📝\n\nKashmir Freezes As Gulmarg Records Season’s Coldest Night At Minus 11.2°C; Sonmarg Shivers At Minus 12.2°C\n\nCold conditions intensified across Kashmir, with Gulmarg recording its coldest night of the ongoing winter season as temperatures remained below freezing point at several places in the Valley, officials said on Friday.\n\nSource: Rising Kashmir, Greater Kashmir and 1 more. Checked against 3 reports.\n\n🎥 Video: adege on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "youtube": {
+    "id": "rqLH_L-Btww",
+    "url": "https://youtube.com/shorts/rqLH_L-Btww",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -956,7 +970,8 @@
    "https://statetimes.in/army-vehicle-falls-into-gorge-in-ramban-six-soldiers-injured/",
    "https://news.google.com/rss/articles/CBMikwFBVV95cUxNa1ZKMmtUcGxUTTdQd1dJRlJCdGhhbWhBUWdPbWpCUlAtVUdaSkdKeHM1M2RzallQVlp0aDlNOWhSS3lBOFBiWTJXWHhoRVRBQlk3Sk5wT0NOZlRyOE1ZcnVJT3ZyOG4zU1RfQnVlMWlWV1doTm5HUm5SZ3kwUUNFMVh1WElKTDVZaWJiLWhmVHRsRjQ?oc=5",
    "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMF9MaHRpSWRxU1p0Zm43UkpQcmVYd0NvWG1nbHlIanltOExQdnh1UHVkSllpT3B2X2RzaXdmU3pHM1VWQnpnVVBQVmtHeGxkMmtncnNlck5xdVVYOXp5MFNnUFZiUUZQeWJCakN0b1BEZ05IMUU2eXNtUXRUMDljc3c1TVRIZGxqZVNocFVsTFZ0RDJQdWMxcVlqbndwdi1MMDZ2b3V0QzVsa0pyVGloRWJ3?oc=5",
-   "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/srinagar-passport-seva-kendra-to-shift-to-batmaloo-12918684"
+   "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/srinagar-passport-seva-kendra-to-shift-to-batmaloo-12918684",
+   "https://risingkashmir.com/weather/kaahmirfreezesgulmargsonamarg-12920340"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
