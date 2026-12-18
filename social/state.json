@@ -107,7 +107,7 @@
     "views": 177,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-18T08:01:06.246Z"
+    "metricsAt": "2026-12-18T14:06:48.945Z"
    }
   },
   {
@@ -752,7 +752,7 @@
     "views": 26,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-18T08:01:06.246Z"
+    "metricsAt": "2026-12-18T14:06:48.945Z"
    }
   },
   {
@@ -831,10 +831,10 @@
     "id": "xKoHL_-esUs",
     "url": "https://youtube.com/shorts/xKoHL_-esUs",
     "privacy": "public",
-    "views": 116,
+    "views": 119,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-18T08:01:06.246Z"
+    "metricsAt": "2026-12-18T14:06:48.945Z"
    }
   },
   {
@@ -1235,22 +1235,5 @@
  ],
  "live": true,
  "season": "winter",
- "retry": [
-  {
-   "platform": "instagram",
-   "id": "202612181903-explainer_reel",
-   "item": {
-    "date": "2026-12-18",
-    "type": "explainer_reel",
-    "topic": "dhajji",
-    "key": "explain-dhajji",
-    "title": "Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq",
-    "requested": true,
-    "only": "instagram",
-    "id": "202612181903-explainer_reel"
-   },
-   "at": "2026-12-18T13:50:50.864Z",
-   "after": "2026-12-18T14:15:50.864Z"
-  }
- ]
+ "retry": []
 }
