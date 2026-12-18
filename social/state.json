@@ -1015,7 +1015,7 @@
    "requested": false,
    "followersAtPost": 5,
    "igError": "Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed",
-   "igTries": 1,
+   "igTries": 2,
    "youtube": {
     "id": "NCHK2X3D6bc",
     "url": "https://youtube.com/shorts/NCHK2X3D6bc",
@@ -1028,7 +1028,7 @@
    "time": "2026-12-18T12:27:31.465Z",
    "title": "Rare Markhor Saved Near LoC In North Kashmir After Timely Rescue Operation",
    "caption": "Today in J&K 👇\n\nRare Markhor Saved Near LoC In North Kashmir After Timely Rescue Operation\n\nA rare and endangered Markhor, a wild goat species, was rescued near the Line of Control (LoC) in Silikote area of Uri in Baramulla district. Reports said that the rescue was carried out by a joint team of Jammu and Kashmir Police and the Wildlife Department, with the assistance of local residents.\n\nSource: Kashmir Life and Kashmir Observer. Checked against 2 reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "published",
+   "status": "deleted",
    "requested": true,
    "followersAtPost": 5,
    "mediaId": "18123238367086472",
@@ -1038,7 +1038,8 @@
     "id": "6MoZiDBwfjI",
     "url": "https://youtube.com/shorts/6MoZiDBwfjI",
     "privacy": "public"
-   }
+   },
+   "deletedSeen": "2026-12-18T12:49:18.810Z"
   }
  ],
  "used": {
@@ -1124,10 +1125,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-16T03:04:02.113Z",
-   "msg": "Instagram GET /17841477519775291: API access blocked."
-  },
-  {
    "time": "2026-12-16T03:04:31.663Z",
    "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
   },
@@ -1202,24 +1199,13 @@
   {
    "time": "2026-12-18T12:22:40.097Z",
    "msg": "instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed"
+  },
+  {
+   "time": "2026-12-18T13:05:11.095Z",
+   "msg": "instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed"
   }
  ],
  "live": true,
  "season": "winter",
- "retry": [
-  {
-   "platform": "instagram",
-   "id": "202612181725-explainer_reel",
-   "item": {
-    "date": "2026-12-18",
-    "type": "explainer_reel",
-    "topic": "dhajji",
-    "key": "explain-dhajji",
-    "title": "Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq",
-    "id": "202612181725-explainer_reel"
-   },
-   "at": "2026-12-18T12:22:40.097Z",
-   "after": "2026-12-18T12:47:40.097Z"
-  }
- ]
+ "retry": []
 }
