@@ -2,6 +2,38 @@
 
 Posting is ON.
 
+## 2026-12-18 17:52 · explainer reel · failed
+
+![](202612181725-explainer_reel.jpg)
+
+```
+🏠 Why old Kashmiri houses stood through earthquakes
+
+The Kashmir valley is in Seismic Zone V, the highest. Long before building codes, Kashmiri builders had their own answer.
+
+🪵 Dhajji dewari ("patchwork quilt wall")
+A timber frame of posts, rails and diagonal braces, filled with small panels of brick or stone in mud mortar, then plastered. It is light, it bends without breaking, and a small panel can crack without bringing the wall down.
+
+🧱 Taq
+Thick brick walls with flat timber runners laid inside them at plinth, sill, lintel and floor level, notched together at the corners. They tie the walls together like belts.
+
+📍 After the 2005 Kashmir earthquake, engineers found many dhajji and taq houses standing next to collapsed brick and concrete buildings.
+
+🏗️ The same idea in a new house
+• Concrete bands at plinth, sill, lintel and roof level, like taq runners
+• Steel bars at the corners and beside doors and windows, like dhajji posts
+• A light roof, tied down to the walls
+India's building codes IS 4326 and IS 13828 explain how. Every house needs its own design by a qualified engineer.
+
+The shake test in the video is an illustration of typical behaviour, not an engineering test.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#DhajjiDewari #EarthquakeSafety #KashmirArchitecture
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-18 13:32 · news reel · published · [open](https://www.instagram.com/reel/DhFRxe5KC3-/)
 
 ![](202612181330-news_reel.jpg)
@@ -435,22 +467,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 🚨 JKSSB · Interview / tests
 
 Supplementary Document Verification of candidates falling under consideration zone for the post of Junior Assistant under various Item Nos
-
-Dated 16 December. Official notice on jkssb.nic.in.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 16:34 · exam alert · deleted · [open](https://www.instagram.com/p/DhAdCmAoECD/)
-
-![](202612161633-exam_alert.jpg)
-
-```
-🚨 JKSSB · Interview / tests
-
-Document Verification of candidates falling under consideration zone for the post of (1) Health Educator (2) Junior Laboratory Technician (3) Junior Theatre Tec…
 
 Dated 16 December. Official notice on jkssb.nic.in.
 
