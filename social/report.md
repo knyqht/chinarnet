@@ -45,14 +45,14 @@ Not enough posts yet.
 | 2026-12-18 | explainer reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/NCHK2X3D6bc) |
 | 2026-12-18 | news reel | public | 41 | 0 | 0 | [open](https://youtube.com/shorts/nN5R2jNPVTU) |
 | 2026-12-18 | imd reel | public | 13 | 2 | 0 | [open](https://youtube.com/shorts/J016Q-yFLyU) |
-| 2026-12-18 | news reel | public | 179 | 0 | 0 | [open](https://youtube.com/shorts/rqLH_L-Btww) |
+| 2026-12-18 | news reel | public | 153 | 0 | 0 | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 | 2026-12-18 | weather reel | public | 161 | 0 | 0 | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 453 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
 | 2026-12-17 | news reel | public | 119 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
 | 2026-12-17 | imd reel | public | 54 | 1 | 0 | [open](https://youtube.com/shorts/ZxvIxn-t3Bc) |
 | 2026-12-17 | news reel | public | 26 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
 | 2026-12-16 | idea reel | public | 28 | 1 | 0 | [open](https://youtube.com/shorts/PmfqLERxP8M) |
-| 2026-12-16 | news reel | public | 196 | 2 | 0 | [open](https://youtube.com/shorts/ghAlHJmVc8c) |
+| 2026-12-16 | news reel | public | 197 | 2 | 0 | [open](https://youtube.com/shorts/ghAlHJmVc8c) |
 | 2026-12-16 | weather reel | public | 19 | 1 | 0 | [open](https://youtube.com/shorts/12d6RUb0EBs) |
 | 2026-12-16 | imd reel | public | 86 | 1 | 0 | [open](https://youtube.com/shorts/zSnsh4i31es) |
 | 2026-12-15 | agromet reel | public | 5 | 3 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
