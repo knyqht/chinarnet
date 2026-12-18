@@ -41,7 +41,7 @@ Not enough posts yet.
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
 | 2026-12-18 | news reel | public |  |  |  | [open](https://youtube.com/shorts/nN5R2jNPVTU) |
-| 2026-12-18 | imd reel | public |  |  |  | [open](https://youtube.com/shorts/J016Q-yFLyU) |
+| 2026-12-18 | imd reel | public | 2 | 0 | 0 | [open](https://youtube.com/shorts/J016Q-yFLyU) |
 | 2026-12-18 | news reel | public | 179 | 0 | 0 | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 | 2026-12-18 | weather reel | public | 142 | 0 | 0 | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 451 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
