@@ -104,10 +104,10 @@
     "id": "dXPHTQyp3Gs",
     "url": "https://youtube.com/shorts/dXPHTQyp3Gs",
     "privacy": "public",
-    "views": 179,
+    "views": 177,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-17T19:04:07.176Z"
+    "metricsAt": "2026-12-18T01:33:53.843Z"
    }
   },
   {
@@ -831,10 +831,10 @@
     "id": "xKoHL_-esUs",
     "url": "https://youtube.com/shorts/xKoHL_-esUs",
     "privacy": "public",
-    "views": 106,
+    "views": 113,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-17T19:04:07.176Z"
+    "metricsAt": "2026-12-18T01:33:53.843Z"
    }
   },
   {
@@ -880,11 +880,14 @@
    "time": "2026-12-17T14:49:01.741Z",
    "title": "",
    "caption": "J&K current affairs · 17 December 📚\n\n1. Indian Railways to introduce third Vande Bharat Express service between Jammu Tawi and Srinagar tomorrow\n2. Omar thanks PM Modi, Vaishnaw for 3rd Vande Bharat connecting Jammu, Srinagar\n3. Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather\n4. Srinagar Passport Seva Kendra to Shift to Batmaloo\n5. Winter Vacations Announced For Summer Zone Schools In Jammu Division; Classes Up To 5th To Close From Dec 21, 6th–12th From Dec 26\n\nSave this for revision 📌 Swipe for details.\n\n📷 Photos via Wikimedia Commons (slide: author, licence)\n2: User:Owais khursheed, CC BY-SA 3.0\n3: Revoshots, CC BY-SA 4.0\n4: Suhail Skindar Sofi, CC BY-SA 4.0\n5: Fulvio Spada from Torino,, CC BY-SA 2.0\n6: Pradeep Parihar, CC BY-SA 4.0\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "failed",
+   "status": "published",
    "requested": false,
    "followersAtPost": 5,
-   "igError": "Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.",
-   "igTries": 2
+   "igTries": 2,
+   "mediaId": "18133252642652378",
+   "permalink": "https://www.instagram.com/p/DhDbmp4lryf/",
+   "mediaType": "CAROUSEL_ALBUM",
+   "igWarning": "Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
   },
   {
    "id": "202612172033-ca_carousel",
@@ -921,6 +924,20 @@
    "followersAtPost": 5,
    "igError": "Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.",
    "igTries": 1
+  },
+  {
+   "id": "202612180703-weather_reel",
+   "type": "weather_reel",
+   "time": "2026-12-18T01:34:45.897Z",
+   "title": "Snow likely in Kargil, Leh and Sonamarg in the next 48 hours",
+   "caption": "❄️ Snow likely in Kargil, Leh and Sonamarg in the next 48 hours\n\nColdest tonight: Gurez −23°C, Kargil −21.4°C, Leh −20.3°C. Srinagar −11.7°C to 2.3°C, Jammu 4.7°C to 15.2°C. Snow expected: Kargil 0.6 cm, Leh 0.6 cm, Sonamarg 0.6 cm. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.\n\nForecast: Open-Meteo. Snow cover from NASA satellite imagery (17 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "youtube": {
+    "id": "EeoD0_Cdi7k",
+    "url": "https://youtube.com/shorts/EeoD0_Cdi7k",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -969,7 +986,8 @@
    "2026-12-17:now",
    "imd-2026-12-17",
    "2026-12-17:pm",
-   "2026-12-17:eve"
+   "2026-12-17:eve",
+   "2026-12-18:am"
   ]
  },
  "token": {

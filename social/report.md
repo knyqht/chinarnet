@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-17 | 20:19 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhDbmp4lryf/) |
 | 2026-12-17 | 19:05 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhDTFnpzZ1w/) |
 | 2026-12-17 | 16:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhC-4UgRytv/) |
 | 2026-12-17 | 13:28 | idea card |  |  |  |  |  |  |  | story (5 frames) |
@@ -37,8 +38,9 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-18 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 449 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
-| 2026-12-17 | news reel | public | 106 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
+| 2026-12-17 | news reel | public | 113 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
 | 2026-12-17 | imd reel | public | 54 | 1 | 0 | [open](https://youtube.com/shorts/ZxvIxn-t3Bc) |
 | 2026-12-17 | news reel | public | 25 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
 | 2026-12-16 | idea reel | public | 28 | 1 | 0 | [open](https://youtube.com/shorts/PmfqLERxP8M) |
@@ -50,7 +52,7 @@ Not enough posts yet.
 | 2026-12-15 | brief reel | public | 114 | 3 | 0 | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/D6W6mxpo-ow) |
 | 2026-12-15 | news reel | public | 97 | 1 | 0 | [open](https://youtube.com/shorts/yoicP21hVHU) |
-| 2026-12-15 | weather reel | public | 179 | 2 | 1 | [open](https://youtube.com/shorts/dXPHTQyp3Gs) |
+| 2026-12-15 | weather reel | public | 177 | 2 | 1 | [open](https://youtube.com/shorts/dXPHTQyp3Gs) |
 | 2026-12-14 | news reel | public | 115 | 2 | 0 | [open](https://youtube.com/shorts/0mt8qRVcUio) |
 
 ## Held back by the checks (not posted)
@@ -64,6 +66,7 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-18 07:04 · weather reel: Snow likely in Kargil, Leh and Sonamarg in the next 48 hours
 - 2026-12-16 09:49 · exam alert
 - 2026-12-14 16:03 · idea card: GEM Women's Report Reveals Entrepreneurs' Untapped Potential
 - 2026-12-14 14:03 · exam alert
