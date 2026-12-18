@@ -202,7 +202,7 @@ function closing(cx,cy,a,t,title){
 /* ---------- reel ---------- */
 let RS=null,RM=null;const RW=1080,RH=1920,SX=540,SY=640;
 const JK={name:'J&K',lon:75.35,lat:33.95},WY=700,WPK=2.25;
-R.reel=async spec=>{if(spec.agro)return agroSetup(spec);if(spec.idea)return ideaSetup(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
+R.reel=async spec=>{if(spec.agro)return agroSetup(spec);if(spec.idea)return ideaSetup(spec);if(spec.explain)return exSetup(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   // a district reel (spec.mapAt) zooms the weather map onto its district
   RM=spec.mapAt?makeMap(RW,RH,1,spec.mapAt,SX,WY,spec.mapAt.pk):wx||spec.imd||spec.brief?makeMap(RW,RH,1,JK,SX,WY,WPK):makeMap(RW,RH,1.25,spec.place,SX,SY);
   if(spec.imd&&!(spec.imd.stations||[]).length)R.issue('no IMD stations to draw');
@@ -268,7 +268,7 @@ function placePins(pins,maxY,minY=330){const out=[];
 function reelFrame(t){
   const W=RW,H=RH;g.fillStyle='#000';g.fillRect(0,0,W,H);
   let bx;if(t<.15)bx=-40;else if(t<.72)bx=lerp(-40,W*.86,eio((t-.15)/.57));else if(t<1.12)bx=lerp(W*.86,W*.05,eio((t-.72)/.4));else bx=lerp(W*.05,W+40,eio(clamp((t-1.12)/.45)));
-  const scene=RS.agro?agroScene:RS.idea?ideaScene:reelScene;if(t>=1.6){scene(t);return}
+  const scene=RS.agro?agroScene:RS.idea?ideaScene:RS.explain?exScene:reelScene;if(t>=1.6){scene(t);return}
   g.save();g.globalAlpha=.32*ss(.1,.5,t);g.drawImage(RS.satL?RS.satL.tc:RM.canvas,0,0,RM.canvas.width,RM.canvas.height,0,0,W,H);g.restore();
   g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H);
   const cl=t<.72?[0,bx]:[bx,W];g.save();g.beginPath();g.rect(cl[0],0,Math.max(0,cl[1]-cl[0]),H);g.clip();
@@ -903,6 +903,81 @@ function idOutro(t){
   const ta=ss(b+.8,b+1.3,t);if(!ta)return;g.globalAlpha=ta;g.textAlign='center';
   g.font='700 58px "Space Grotesk"';g.fillStyle='#fff';g.fillText('ChinarNet',cx,SY+255+(1-ta)*14);
   g.font='500 32px Poppins';g.fillStyle='#e6e9ee';g.fillText('Startup ideas for Kashmir, every week',cx,SY+312+(1-ta)*14);g.textAlign='left';
+  g.globalAlpha=ss(b+1.2,b+1.7,t);g.font='600 24px Poppins';g.fillStyle=GOLD;spaced('WEBSITE & APP LAUNCHING SOON',cx,SY+384,4,'center');g.globalAlpha=1;
+}
+/* ---------- explainer reel (about 52 s): 3D houses drawn by social/explain.js, the words drawn here ----------
+   Dhajji dewari and taq (old Srinagar houses), a shake test beside a plain brick house, why it works, and the same idea in a new brick house. */
+const T3='https://unpkg.com/three@0.149.0/build/three.min.js',T3_SRI='sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R';
+const loadJS=(src,sri)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;if(sri){s.integrity=sri;s.crossOrigin='anonymous'}s.onload=ok;s.onerror=()=>no(new Error('could not load '+src));document.head.appendChild(s)});
+const EXT={
+  old:{tag:'KASHMIR’S OWN ENGINEERING',head:'Why old Kashmiri houses stood through earthquakes',hi:4,body:'Dhajji dewari and taq: how the old houses of Srinagar were built, and what new houses can learn from them.'},
+  dhajji:{tag:'DHAJJI DEWARI',head:'A “patchwork quilt” wall',hi:1,body:'A timber frame of posts, rails and diagonal braces, filled with small panels of brick or stone in mud mortar, then plastered.'},
+  taq:{tag:'TAQ',head:'Timber runners laid inside brick walls',hi:1,body:'Flat timbers at plinth, sill, lintel and floor level, notched together at the corners, tie the walls together like belts.'},
+  test:{tag:'SHAKE TEST · ILLUSTRATION',head:'Same shaking, two houses',hi:-1},
+  why:{tag:'WHY IT WORKS',head:'Light, flexible, and held together',hi:0,items:[['Light','Less weight means less force from the shaking.'],['Small panels','Cracks stay small, and rubbing between timber and brick soaks up the energy.'],['Timber frame','It bends without snapping and keeps the wall from falling apart.']]},
+  modern:{tag:'THE SAME IDEA, TODAY',head:'New houses can work the same way',hi:5,body:'Inside the walls of a well-built brick house:',items:[['#3fb6ff','Concrete bands at plinth, sill, lintel and roof: today’s taq runners'],['#e8513b','Steel bars at the corners and beside doors and windows, like dhajji’s posts'],['#f1f1ee','A light roof, tied down to the walls']]}};
+let EXD=52,EXO=48.4,EXS=[];
+async function exSetup(spec){
+  RS=spec;cv.width=RW;cv.height=RH;RS.L={head:{lines:[]},body:[]};RS.intro=spec.intro||'DHAJJI DEWARI';
+  RM=makeMap(RW,RH,1.25,spec.place,SX,SY);RS.ok3d=false;
+  try{if(!window.THREE)await loadJS(T3,T3_SRI);if(!window.EX)await loadJS('explain.js?v=1');EX.setup(THREE,RW,RH);RS.ok3d=true;EXD=EX.D;EXO=EX.OUT;EXS=EX.S}
+  catch(e){R.issue('the 3D scenes did not load: '+e.message)}
+  // every headline is measured now, so one that does not fit is reported before posting
+  RS.EH={};for(const k in EXT)RS.EH[k]=fitHead(EXT[k].head,EXT[k].hi,920,3,[66,60,54,50]);
+  return{fps:30,duration:EXD,outro:EXO,cover:5,cues:EXS.slice(1).map(s=>s.t0)};
+}
+function exPill(text,x,y,a,col='#fff',bg='rgba(10,12,16,.82)'){g.save();g.globalAlpha=a;g.font='600 28px Poppins';const w=g.measureText(text).width+40;
+  g.fillStyle=bg;g.beginPath();g.roundRect(x,y-40,w,56,28);g.fill();g.fillStyle=col;g.fillText(text,x+20,y-3);g.restore();return w}
+function exLabel(text,p,lx,ly,a){if(a<=0||!p)return;const [px,py]=p;g.save();g.globalAlpha=a;g.strokeStyle=GOLD;g.lineWidth=3;g.beginPath();g.moveTo(px,py);g.lineTo(lx,ly);g.stroke();
+  g.fillStyle=GOLD;g.beginPath();g.arc(px,py,9,0,7);g.fill();g.restore();g.font='600 28px Poppins';const w=g.measureText(text).width+40;exPill(text,lx<px?lx-w:lx,ly+14,a,GOLD)}
+function exChip(text,ok,x,y,a){if(a<=0)return;g.save();g.globalAlpha=a;g.font='700 30px Poppins';const w=g.measureText(text).width+92;
+  g.fillStyle=ok?'rgba(10,172,35,.92)':'rgba(220,60,61,.94)';g.beginPath();g.roundRect(x,y,w,60,30);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(x+32,y+30,17,0,7);g.fill();g.strokeStyle=ok?'#0aac23':'#dc3c3d';g.lineWidth=5;g.beginPath();
+  if(ok){g.moveTo(x+23,y+30);g.lineTo(x+30,y+37);g.lineTo(x+42,y+23)}else{g.moveTo(x+25,y+23);g.lineTo(x+39,y+37);g.moveTo(x+39,y+23);g.lineTo(x+25,y+37)}g.stroke();
+  g.fillStyle='#fff';g.fillText(text,x+64,y+41);g.restore()}
+function exHead(k,a,y0=380){const s=EXT[k];g.save();g.globalAlpha=a;redTag(s.tag,78,y0);g.restore();
+  const H_=RS.EH[k];let y=y0+44+34+H_.size;H_.lines.forEach((l,j)=>drawWords(l,78,y+j*H_.lh,a));return y+(H_.lines.length-1)*H_.lh}
+function exScene(t){
+  const W=RW,H=RH;
+  if(RS.ok3d){try{g.drawImage(EX.render(Math.min(t,EXO-.01)),0,0)}catch(e){R.issue('the 3D drawing failed: '+e.message);RS.ok3d=false}}
+  if(!RS.ok3d){g.fillStyle='#1a1d22';g.fillRect(0,0,W,H)}
+  // dark behind the words at the top, and under Instagram's caption at the bottom
+  let gr=g.createLinearGradient(0,0,0,960);gr.addColorStop(0,'rgba(4,5,8,.9)');gr.addColorStop(.6,'rgba(4,5,8,.6)');gr.addColorStop(1,'rgba(4,5,8,0)');g.fillStyle=gr;g.fillRect(0,0,W,960);
+  gr=g.createLinearGradient(0,1560,0,H);gr.addColorStop(0,'rgba(4,5,8,0)');gr.addColorStop(1,'rgba(4,5,8,.75)');g.fillStyle=gr;g.fillRect(0,1560,W,H-1560);
+  for(const s of EXS){if(t<s.t0||t>=s.t1)continue;const a=ss(s.t0+.05,s.t0+.5,t)*(s.k==='modern'?1:1-ss(s.t1-.4,s.t1-.02,t)),u=t-s.t0,X=EXT[s.k];if(a<=0)continue;
+    if(s.k==='old'||s.k==='dhajji'||s.k==='taq'){const y=exHead(s.k,a);idText(X.body,78,y+24,900,32,a*ss(s.t0+.6,s.t0+1.1,t),{max:4,color:'rgba(230,233,238,.9)'});
+      if(s.k==='dhajji'){const la=a*ss(s.t0+2.2,s.t0+2.8,t);exLabel('Timber frame',EX.at(1.69,5.75,3.62),760,1020,la);exLabel('Small brick panels',EX.at(2.81,3.65,3.42),330,1420,a*ss(s.t0+2.8,s.t0+3.4,t))}
+      if(s.k==='taq'){exLabel('Timber runners',EX.at(-4.53,2.62,3.0),300,1000,a*ss(s.t0+2.3,s.t0+2.9,t));exLabel('Brick wall',EX.at(-4.6,1.8,1.6),760,1400,a*ss(s.t0+2.8,s.t0+3.3,t))}}
+    else if(s.k==='test'){exHead('test',a,390);
+      const sh=u>1.2&&u<8.6;if(sh){g.save();g.globalAlpha=a*(.6+.4*Math.sin(u*9));g.fillStyle='#ff4d3d';g.beginPath();g.arc(W-60,622,10,0,7);g.fill();g.font="700 24px Poppins";g.textAlign="right";spaced("SHAKING",W-82,631,3,"right");g.textAlign='left';g.restore()}
+      g.save();g.globalAlpha=a;g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=2;g.strokeRect(1,570,W-2,500);g.strokeRect(1,1090,W-2,500);g.restore();
+      exPill('Plain brick, heavy concrete roof',40,640,a);exPill('Dhajji dewari',40,1160,a,GOLD);
+      exChip('Collapsed',false,40,990,a*ss(5.2,5.7,u));exChip('Still standing',true,40,1510,a*ss(8.4,8.9,u));
+      g.save();g.globalAlpha=a*.85;g.font='500 24px Poppins';g.fillStyle='rgba(230,233,238,.8)';g.fillText('An illustration of typical behaviour, not an engineering test.',78,1640);g.restore()}
+    else if(s.k==='why'){let y=exHead('why',a)+50;
+      X.items.forEach(([h,b],i)=>{const q=a*eo(clamp((u-.8-i*1.3)/.5));if(q<=0)return;const L=layout([{t:b,font:'400 30px Poppins',color:'#fff'}],760).slice(0,3),hh=60+L.length*42;
+        g.save();g.globalAlpha=q;g.translate((1-q)*-50,0);glass(70,y,940,hh,24,1);g.fillStyle=GOLD;g.beginPath();g.arc(128,y+52,30,0,7);g.fill();g.fillStyle='#111';g.font='800 32px "Space Grotesk"';g.textAlign='center';g.fillText(String(i+1),128,y+63);g.textAlign='left';
+        g.font='700 32px Poppins';g.fillStyle=GOLD;g.fillText(h,186,y+52);g.restore();L.forEach((l,j)=>drawWords(l,186,y+96+j*42,q));y+=hh+18});
+      idText('After the 2005 earthquake, engineers found many dhajji and taq houses standing next to collapsed brick and concrete ones.',78,1610,920,26,a*ss(s.t0+4.6,s.t0+5.2,t),{max:3,color:'rgba(230,233,238,.85)'})}
+    else if(s.k==='modern'){const ha=a*(1-ss(2.2,2.7,u));if(ha>0){const y=exHead('modern',ha);idText('Walls of brick, as in the photos of new houses across the valley. What makes them safe is hidden inside.',78,y+24,900,32,ha*ss(s.t0+.6,s.t0+1.1,t),{max:3,color:'rgba(230,233,238,.9)'})}
+      const ia=a*ss(2.5,3,u);if(ia>0){g.save();g.globalAlpha=ia;redTag('X-RAY · '+EXT.modern.tag,78,380);g.restore();let y=470;
+        X.items.forEach(([c,b],i)=>{const q=ia*eo(clamp((u-2.8-i*.7)/.45));if(q<=0)return;const L=layout([{t:b,font:'500 31px Poppins',color:'#fff'}],800).slice(0,3),hh=40+L.length*43;
+          g.save();g.globalAlpha=q;glass(70,y,940,hh,22,1);g.fillStyle=c;g.fillRect(70,y,10,hh);g.beginPath();g.arc(126,y+hh/2,14,0,7);g.fill();g.restore();L.forEach((l,j)=>drawWords(l,164,y+52+j*43,q));y+=hh+14});
+        g.save();g.globalAlpha=ia*ss(5,5.5,u);g.font='600 22px Poppins';g.fillStyle=GOLD;spaced('IS 4326 · IS 13828 · ASK A QUALIFIED ENGINEER',78,y+40,2.6,'left');g.restore()}
+      exChip('Bands and bars hold it together',true,40,1500,a*ss(9.6,10.1,u))}
+  }
+  brand(1,W);exOutro(t);
+}
+function exOutro(t){
+  const b=EXO,W=RW,H=RH,out=ss(b,b+.6,t);if(!out)return;
+  g.fillStyle=`rgba(4,5,7,${.82*out})`;g.fillRect(0,0,W,H);
+  const p=clamp((t-b-.35)/.55);if(p<=0)return;
+  const sc=p<.6?lerp(.55,1.08,eo(p/.6)):lerp(1.08,1,eio((p-.6)/.4)),cx=W/2,cy=SY+40,sz=200*sc;
+  closing(cx,cy,clamp(p*2),t-b-.3);
+  g.save();g.globalAlpha=clamp(p*2);g.beginPath();g.roundRect(cx-sz/2,cy-sz/2,sz,sz,sz*.22);g.clip();g.drawImage(ICON,cx-sz/2,cy-sz/2,sz,sz);g.restore();g.globalAlpha=1;
+  const ta=ss(b+.8,b+1.3,t);if(!ta)return;g.globalAlpha=ta;g.textAlign='center';
+  g.font='700 58px "Space Grotesk"';g.fillStyle='#fff';g.fillText('ChinarNet',cx,SY+255+(1-ta)*14);
+  g.font='500 32px Poppins';g.fillStyle='#e6e9ee';g.fillText('Earthquake safety for Kashmir',cx,SY+312+(1-ta)*14);g.textAlign='left';
   g.globalAlpha=ss(b+1.2,b+1.7,t);g.font='600 24px Poppins';g.fillStyle=GOLD;spaced('WEBSITE & APP LAUNCHING SOON',cx,SY+384,4,'center');g.globalAlpha=1;
 }
 /* ---------- cards (1080 x 1350) ---------- */
