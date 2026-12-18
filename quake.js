@@ -135,6 +135,16 @@ const Quake = { make(H) {
   const kt = j => j / 4.184e12;                               // kilotonnes of TNT
 
   /* ---------- build ---------- */
+  // the data panel: one view at a time, picked from the tab row or the arrows
+  const DK = [['year', 'Each year'], ['mon', 'Last 24 months'], ['gr', 'Size vs how often'], ['dep', 'Depth'], ['x', 'Slice through the earth'], ['zones', 'Sources'], ['en', 'Energy'], ['chg', 'What is changing'], ['why', 'Why it shakes here'], ['lists', 'Latest and strongest'], ['safe', 'If the ground shakes']];
+  let dk = 'year';
+  function setDk(k, focus) {
+    dk = k; const i = DK.findIndex(d => d[0] === k);
+    for (const b of el.querySelectorAll('.dk-tabs [data-dk]')) { const on = b.dataset.dk === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on) { const r = b.parentNode; if (b.offsetLeft < r.scrollLeft || b.offsetLeft + b.offsetWidth > r.scrollLeft + r.clientWidth) r.scrollLeft = b.offsetLeft - 16; if (focus) b.focus({ preventScroll: true }) } }
+    for (const p of el.querySelectorAll('.dk-pane')) p.hidden = p.dataset.pane !== k;
+    $q('[data-dk="prev"] span').textContent = DK[(i + DK.length - 1) % DK.length][1];
+    $q('[data-dk="next"] span').textContent = DK[(i + 1) % DK.length][1];
+  }
   function build() {
     el = document.getElementById('eqroot'); if (!el) return false;
     el.innerHTML = `
@@ -153,25 +163,30 @@ const Quake = { make(H) {
         <label class="eq-chk eq-und"><input type="checkbox" data-eq="under"> Underground</label>
       </div>
       <div class="eq-mapw"><div class="eq-map" id="eqmap" aria-label="Map of earthquakes"></div><div class="eq-lg" id="eqlg"></div><div class="eq-mload">Loading map</div></div>
-      <section class="sb" id="sbroot" aria-label="Build safe"></section>
-      <div class="eq-tiles" id="eqtiles"></div>
-      <div class="eq-grid">
-        <section class="eq-card w2"><h2>Earthquakes each year <small>10 years</small></h2><div id="eqyear"></div></section>
-        <section class="eq-card"><h2>Last 24 months <small>each month</small></h2><div id="eqmon"></div></section>
-        <section class="eq-card"><h2>How often each size happens <small>magnitude and frequency</small></h2><div id="eqgr"></div></section>
-        <section class="eq-card"><h2>How deep they start <small>the focus, in km below the surface</small></h2><div id="eqdep"></div></section>
-        <section class="eq-card w3"><h2>Slice through the earth, west to east <small>each dot is a quake: where it started, by longitude and depth</small></h2><div id="eqx"></div></section>
-        <section class="eq-card w2"><h2>Where they happen <small>the region's earthquake sources</small></h2><div id="eqzones"></div></section>
-        <section class="eq-card"><h2>Energy released each year <small>in kilotonnes of TNT</small></h2><div id="eqen"></div></section>
-      </div>
-      <section class="eq-sec"><h2 class="eq-h">Why the ground shakes here</h2><div class="eq-why" id="eqwhy"></div></section>
-      <section class="eq-sec"><h2 class="eq-h">What is changing</h2><div class="eq-chg" id="eqchg"></div></section>
-      <section class="eq-sec eq-lists"><div><h2 class="eq-h">Latest</h2><div id="eqlatest"></div></div><div><h2 class="eq-h">Strongest <small id="eqstrongp"></small></h2><div id="eqstrong"></div></div><div><h2 class="eq-h">Big ones since 1900 <small>magnitude 6.3 and above</small></h2><div id="eqbig"></div></div></section>
-      <section class="eq-sec"><h2 class="eq-h">If the ground shakes</h2><div class="eq-safe">
+      <section class="dk" id="eqdeck" aria-label="Earthquake data">
+        <div class="dk-head"><p class="eq-kick"><i class="eq-dot" aria-hidden="true"></i>THE DATA</p><p class="dk-hint">Pick a view. The filters above the map change these too.</p></div>
+        <div class="eq-tiles" id="eqtiles"></div>
+        <div class="dk-tabs" role="tablist" aria-label="Earthquake data views">${DK.map(([k, n], i) => `<button type="button" role="tab" data-dk="${k}" aria-selected="${i === 0}">${n}</button>`).join('')}</div>
+        <div class="dk-stage">
+          <div class="dk-pane" data-pane="year"><h2 class="eq-h">Earthquakes each year <small>10 years, by size</small></h2><div id="eqyear"></div></div>
+          <div class="dk-pane" data-pane="mon" hidden><h2 class="eq-h">Last 24 months <small>each month</small></h2><div id="eqmon"></div></div>
+          <div class="dk-pane" data-pane="gr" hidden><h2 class="eq-h">How often each size happens <small>magnitude and frequency</small></h2><div id="eqgr"></div></div>
+          <div class="dk-pane" data-pane="dep" hidden><h2 class="eq-h">How deep they start <small>the focus, in km below the surface</small></h2><div id="eqdep"></div></div>
+          <div class="dk-pane" data-pane="x" hidden><h2 class="eq-h">Slice through the earth, west to east <small>each dot is a quake: where it started, by longitude and depth</small></h2><div id="eqx"></div></div>
+          <div class="dk-pane" data-pane="zones" hidden><h2 class="eq-h">Where they happen <small>the region's earthquake sources</small></h2><div id="eqzones"></div></div>
+          <div class="dk-pane" data-pane="en" hidden><h2 class="eq-h">Energy released each year <small>in kilotonnes of TNT</small></h2><div id="eqen"></div></div>
+          <div class="dk-pane" data-pane="chg" hidden><h2 class="eq-h">What is changing <small>last 3 years against the 7 before</small></h2><div class="eq-chg" id="eqchg"></div></div>
+          <div class="dk-pane" data-pane="why" hidden><h2 class="eq-h">Why the ground shakes here</h2><div class="eq-why" id="eqwhy"></div></div>
+          <div class="dk-pane" data-pane="lists" hidden><div class="eq-lists"><div><h2 class="eq-h">Latest</h2><div id="eqlatest"></div></div><div><h2 class="eq-h">Strongest <small id="eqstrongp"></small></h2><div id="eqstrong"></div></div><div><h2 class="eq-h">Big ones since 1900 <small>M 6.3+</small></h2><div id="eqbig"></div></div></div><p class="eq-note">Tap a quake to see it on the map.</p></div>
+          <div class="dk-pane" data-pane="safe" hidden><h2 class="eq-h">If the ground shakes</h2><div class="eq-safe">
         <div><b>Drop, cover, hold on</b><p>Get under a strong table or bed and hold on. Stay away from windows, shelves and heavy things that can fall.</p></div>
         <div><b>Outside, find open ground</b><p>Move away from buildings, walls, electric wires and slopes. Do not run inside or out while it shakes.</p></div>
         <div><b>After the shaking</b><p>Expect aftershocks. In the hills, watch for landslides and falling rocks. Check gas and electricity before using them.</p></div>
-        <div><b>Emergency</b><p>Call <b>112</b> for police, fire and ambulance, or <b>1077</b> for the district disaster control room.</p></div></div></section>
+        <div><b>Emergency</b><p>Call <b>112</b> for police, fire and ambulance, or <b>1077</b> for the district disaster control room.</p></div></div></div>
+        </div>
+        <div class="dk-nav"><button type="button" data-dk="prev" aria-label="Previous view">← <span></span></button><button type="button" data-dk="next" aria-label="Next view"><span></span> →</button></div>
+      </section>
+      <section class="sb" id="sbroot" aria-label="Build safe"></section>
       <p class="eq-src">Source: <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener">US Geological Survey earthquake catalogue</a> (public domain), for the area 30–38°N, 68.5–81°E. The catalogue is complete from about magnitude 4–4.5 in this region: smaller quakes are only partly recorded, so trends use magnitude 4.5 and above. India's National Center for Seismology (<a href="https://seismo.gov.in" target="_blank" rel="noopener">seismo.gov.in</a>) also reports smaller local quakes. Faults are a simplified sketch drawn by ChinarNet from published geological maps; positions are approximate. Zones are rough boxes. Nobody can predict earthquakes; these numbers describe the past.</p>
       <div class="eq-tip" id="eqtip" role="tooltip" hidden></div>`;
     el.classList.add('eq-loading');
@@ -182,6 +197,8 @@ const Quake = { make(H) {
     el.addEventListener('pointermove', e => { const t = e.target.closest && e.target.closest('[data-t]'); if (!t || !el.contains(t)) { tip.hidden = true; return }
       tip.innerHTML = t.dataset.t; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY - h - 10; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y < 8) y = e.clientY + 16; tip.style.left = x + 'px'; tip.style.top = y + 'px' });
     el.addEventListener('pointerleave', () => { tip.hidden = true });
+    $q('.dk-tabs').addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const i = DK.findIndex(x => x[0] === dk); setDk(DK[(i + d + DK.length) % DK.length][0], true) });
+    setDk(dk);
     return true;
   }
 
@@ -496,6 +513,8 @@ const Quake = { make(H) {
     live(); tiles(list); yearChart(); monthChart(); grChart(list); depthChart(list); xsection(list); zonesTable(list); energyChart(); why(); changing(); renderLists(); drawMap();
   }
   function onClick(e) {
+    const t = e.target.closest('[data-dk]');
+    if (t) { const i = DK.findIndex(x => x[0] === dk), v = t.dataset.dk; setDk(v === 'prev' ? DK[(i + DK.length - 1) % DK.length][0] : v === 'next' ? DK[(i + 1) % DK.length][0] : v); return }
     const b = e.target.closest('[data-eq]'); if (!b || b.tagName === 'INPUT') return;
     const k = b.dataset.eq;
     if (k === 'per' || k === 'mag' || k === 'by') {
