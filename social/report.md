@@ -44,7 +44,7 @@ Not enough posts yet.
 | 2026-12-18 | news reel | public | 178 | 0 | 0 | [open](https://youtube.com/shorts/6MoZiDBwfjI) |
 | 2026-12-18 | explainer reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/NCHK2X3D6bc) |
 | 2026-12-18 | news reel | public | 41 | 0 | 0 | [open](https://youtube.com/shorts/nN5R2jNPVTU) |
-| 2026-12-18 | imd reel | public | 13 | 2 | 0 | [open](https://youtube.com/shorts/J016Q-yFLyU) |
+| 2026-12-18 | imd reel | public | 12 | 2 | 0 | [open](https://youtube.com/shorts/J016Q-yFLyU) |
 | 2026-12-18 | news reel | public | 153 | 0 | 0 | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 | 2026-12-18 | weather reel | public | 161 | 0 | 0 | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 453 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
