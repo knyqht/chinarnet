@@ -998,7 +998,11 @@
    "youtube": {
     "id": "nN5R2jNPVTU",
     "url": "https://youtube.com/shorts/nN5R2jNPVTU",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-18T10:04:50.431Z"
    }
   }
  ],
