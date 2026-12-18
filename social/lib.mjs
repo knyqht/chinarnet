@@ -39,6 +39,8 @@ export const matters = s => !TRIVIAL.test(s.title) && (ALWAYS.has(s.cat) || MATT
 /* Topics with their own freely licensed photos (Wikimedia Commons) and stock video search words (Pixabay).
    [what the story says, Commons search, words the photo title must have, tag on screen, Pixabay search] */
 export const TOPICS = [
+  [/markhor/i, 'Markhor Capra falconeri', /markhor|capra.falconeri/i, 'MARKHOR', 'wild goat mountain'],
+  [/hangul|kashmir stag/i, 'Hangul Kashmir stag Cervus hanglu', /hangul|hanglu|kashmir.stag/i, 'HANGUL', 'deer forest'],
   [/zoji-?la tunnel/i, 'Zojila tunnel', /zoji-?la/i, 'ZOJILA TUNNEL', 'tunnel snow'],
   [/z-?morh|sonamarg tunnel/i, 'Z-Morh tunnel Sonamarg', /z-?morh|sonamarg/i, 'Z-MORH TUNNEL', 'tunnel snow'],
   [/chenab (rail(way)? )?bridge|anji (khad )?bridge/i, 'Chenab Rail Bridge', /chenab/i, 'CHENAB BRIDGE', 'railway bridge'],
@@ -178,13 +180,13 @@ const fmtT = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10) + '°
 
 /* ---------- what is available to post ---------- */
 // Good new articles: confirmed (official, or 2+ outlets), high score, first seen recently, not a repeat.
-export function storyCandidates(data, state, now, { hours = 8, minScore = 85 } = {}) {
+export function storyCandidates(data, state, now, { hours = 8, minScore = 85, again = false } = {}) {
   const used = new Set(state.used.stories || []);
   const recent = (state.posts || []).filter(p => now - Date.parse(p.time) < 3 * 864e5 && p.title).map(p => p.title);
   const cut = now - hours * 3600e3;
   return (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && s.score >= minScore &&
     new Date(s.first).getTime() > cut && cleanTitle(s.title).split(' ').length >= 6 &&
-    !NOT_NEWS.test(s.title) && matters(s) && !used.has(s.link) && !recent.some(t => overlap(t, s.title) >= 0.5))
+    !NOT_NEWS.test(s.title) && matters(s) && (again || !used.has(s.link) && !recent.some(t => overlap(t, s.title) >= 0.5)))
     .sort((a, b) => b.score - a.score || Date.parse(b.first) - Date.parse(a.first));
 }
 export function digestStories(data, now) {
@@ -368,7 +370,7 @@ export function typeLimit(type, base, stats) {
 
 /* ---------- the plan for one run (called after every data update) ---------- */
 export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel'];
-export function plan({ data, ca, state, config, now, force, storyMatch, ideas = [], districtName = null }) {
+export function plan({ data, ca, state, config, now, force, storyMatch, again = false, ideas = [], districtName = null }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
   const today = istDate(now), h = istHour(now), dow = istDow(now);
@@ -398,7 +400,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
     explainer_reel: () => !state.used.weather.includes('explain-dhajji') && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
     // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
     // a story the owner named (social/request.json "story") needs no minimum score: it must still be confirmed and not posted before
-    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : P.minStoryScore ?? 85 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
+    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && Object.assign({ type: 'news_reel', story: s, key: s.link, title: s.title }, storyMatch && again ? { again: true } : {}) },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
     // startup ideas from social/ideas.json: each once before any repeats; a card post most days, an animated reel on Wednesdays and Sundays
     idea_card: () => { const i = nextIdea(ideas, state); return i && { type: 'idea_card', startup: i, key: i.id, title: i.name } },
@@ -720,7 +722,7 @@ export function check(item, caption, state = {}, now = Date.now()) {
   // weather numbers that cannot be right
   for (const p of (item.weather && item.weather.pins) || []) if (!(p.min > -45 && p.min < 50)) out.push(`odd temperature for ${p.name}: ${p.min}`);
   // a news story already posted in the last 7 days under a near-identical headline
-  if (item.type === 'news_reel') for (const p of state.posts || []) {
+  if (item.type === 'news_reel' && !item.again) for (const p of state.posts || []) {   // a repost the owner asked for (request.json "again") is allowed
     if (p.status !== 'published' || now - Date.parse(p.time) > 7 * 864e5 || !p.title) continue;
     if (overlap(cleanTitle(p.title), sp.title) >= 0.8) { out.push(`already posted: "${p.title}"`); break }
   }
@@ -729,6 +731,21 @@ export function check(item, caption, state = {}, now = Date.now()) {
 
 /* ---------- freely licensed photos (Wikimedia Commons), only with a licence that allows reuse ---------- */
 const OK_LICENCE = /^(cc0|public domain|pd|cc by(-sa)? \d(\.\d)?)/i;
+// one photo the owner chose (social/request.json "photo": its Commons file name), with its licence checked and its credit
+export async function commonsFile(file, topic = null, fetchFn = fetch, ua = 'ChinarNet-social/1.0 (https://github.com/knyqht/chinarnet)') {
+  const name = 'File:' + String(file).replace(/^File:/i, '');
+  const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&titles=' + encodeURIComponent(name);
+  const r = await fetchFn(u, { headers: { 'User-Agent': ua, 'Api-User-Agent': ua } });
+  if (!r.ok) throw new Error('Commons ' + r.status);
+  const p = Object.values(((await r.json()).query || {}).pages || {})[0] || {}, ii = (p.imageinfo || [])[0];
+  if (!ii) throw new Error('no such file on Commons: ' + name);
+  const m = ii.extmetadata || {}, lic = (m.LicenseShortName && m.LicenseShortName.value) || '';
+  if (!OK_LICENCE.test(lic) || /\b(nc|nd)\b/i.test(lic)) throw new Error('licence does not allow reuse: ' + lic);
+  const artist = clean(String((m.Artist && m.Artist.value) || '').replace(/<[^>]+>/g, ' ').replace(/\([^)]*\)/g, '')).split(' ').slice(0, 4).join(' ') || 'Wikimedia Commons';
+  const licShort = lic.replace(/^Creative Commons\s*/i, 'CC ').replace(/^Public domain$/i, 'public domain');
+  return { url: ii.thumburl || ii.url, page: ii.descriptionurl, title: p.title, tag: topic ? topic.tag : '', topic: topic ? topic.re.source : undefined,
+    credit: `Photo: ${artist}, ${licShort}, via Wikimedia Commons`, short: `© ${artist} · ${licShort}` };
+}
 // placeName: a place from PLACES; with topic (a TOPICS entry) the photo is of that topic instead
 export async function commonsPhoto(placeName, seed = '', fetchFn = fetch, ua = 'ChinarNet-social/1.0 (https://github.com/knyqht/chinarnet)', topic = null) {
   const term = topic ? topic.commons : placeName;
