@@ -80,8 +80,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-18T13:50: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed · re-encoded: fetch failed · by link: video too large to share by link (jsDelivr takes up to 20 MB)
 - 2026-12-18T13:18: instagram news_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
 - 2026-12-18T13:05: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
 - 2026-12-18T12:22: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
 - 2026-12-17T15:43: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
-- 2026-12-17T15:42: instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake.
