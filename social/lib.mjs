@@ -326,7 +326,13 @@ export function weatherBrief(data, slot = 'am') {
   const pins = W.filter(w => ['Srinagar', 'Gulmarg', 'Sonamarg', 'Pahalgam', 'Gurez', 'Kupwara', 'Qazigund', 'Banihal', 'Jammu', 'Kargil', 'Leh', 'Kishtwar', 'Bandipora', 'Anantnag', 'Baramulla'].includes(w.place))
     .map(w => ({ name: w.place, lon: w.lon, lat: w.lat, min: (slot === 'eve' && w.days[1] ? w.days[1] : w.days[0]).min, max: (slot === 'eve' && w.days[1] ? w.days[1] : w.days[0]).max, snow: Math.round(((w.days[0].snow || 0) + ((w.days[1] && w.days[1].snow) || 0)) * 10) / 10 }))
     .sort((a, b) => (b.name === 'Srinagar') - (a.name === 'Srinagar') || ((b.snow >= .5 ? b.snow : 0) - (a.snow >= .5 ? a.snow : 0)) || (a.min - b.min));
-  return { title, intro, now: snowNow.length > 0 || live, slot, body: parts.join(' '), pins, snowDate: (data.layers || {}).snow || null, key: istDate(Date.now()) + ':' + hashStr(title) };
+  // the forecast district by district, north to south: the valley's ten district towns over the next 3 days
+  // (from today in the morning, from tomorrow after noon); a panel in the reel and a list in the caption
+  const from = slot === 'am' ? 0 : 1;
+  const districts = ['Kupwara', 'Bandipora', 'Baramulla', 'Ganderbal', 'Srinagar', 'Budgam', 'Pulwama', 'Shopian', 'Kulgam', 'Anantnag'].map(n => W.find(w => w.place === n)).filter(w => w && w.days.length >= from + 3)
+    .map(w => ({ name: w.place, days: w.days.slice(from, from + 3).map(d => ({ date: d.date, code: d.code, min: d.min, max: d.max, snow: Math.round((d.snow || 0) * 10) / 10, rain: Math.round((d.rain || 0) * 10) / 10 })) }))
+    .filter(d => d.days.every(x => typeof x.min === 'number' && typeof x.max === 'number'));
+  return { title, intro, now: snowNow.length > 0 || live, slot, body: parts.join(' '), pins, districts, snowDate: (data.layers || {}).snow || null, key: istDate(Date.now()) + ':' + hashStr(title) };
 }
 function listNames(a) { return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] }
 
@@ -403,13 +409,14 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
     startup_card: () => { const s = startupStories(data, state, now); return s.length >= 2 && { type: 'startup_card', stories: s, key: 'startup-' + today } },
     tomorrow_card: () => { const f = tomorrowRows(data, now); return f && { type: 'tomorrow_card', fc: f, key: 'tomorrow-' + today } },
     // one of the valley's districts: its news of the last day and a half, and its weather (social/request.json "district" names one)
+    // (not scheduled: district figures are a panel in the weather reel; made only when asked for in social/request.json)
     district_reel: () => { const d = districtReel(data, state, now, force === 'district_reel' ? districtName : null); return d && { type: 'district_reel', district: d, key: `district-${d.name}-${today}`, title: `${d.name} today: ${cleanTitle(d.stories[0].title)}` } },
   };
   if (force) { const it = build[force] ? build[force]() : null; return it ? { items: [Object.assign({ date: today }, it)] } : { items: [], note: 'Nothing to make for ' + force } }
   // posting windows (the schedule in use before and again since 15 Dec): the first post worth making whose time window is open
   // and whose gap since the last post has passed. Each entry: type, window [from, to) in India hours, minimum gap in minutes.
   // (The other post types, such as the morning brief, are made only on request: social/request.json.)
-  const WINDOWS = [['exam_alert', 0, 24, 30], ['weather_reel', 7, 11, 45], ['weather_reel', 13, 16, 60], ['weather_reel', 18, 21, 60], ['imd_reel', 12, 16, 45], ['district_reel', 10, 13, 60], ['district_reel', 16, 19, 60], ['ca_carousel', 18, 22, 60],
+  const WINDOWS = [['exam_alert', 0, 24, 30], ['weather_reel', 7, 11, 45], ['weather_reel', 13, 16, 60], ['weather_reel', 18, 21, 60], ['imd_reel', 12, 16, 45], ['ca_carousel', 18, 22, 60],
     ['weekly_roundup', 19, 22.5, 60], [dow === 3 || dow === 0 ? 'idea_reel' : 'idea_card', 12, 17, 75], ['news_reel', 0, 24, P.minGapMinutes ?? 75]];
   const want = WINDOWS.filter(([t, from, to]) => h >= from && h < to && can(t) && (t !== 'weekly_roundup' || dow === 0))
     .map(([t, , , gap]) => { const it = build[t](); return it && Object.assign(it, { gap }) }).filter(Boolean);
@@ -594,8 +601,9 @@ export function caption(item, config) {
     const A = item.agro || {}, day = s => +String(s).slice(8, 10);
     c = `🌾 Farm advisory for J&K · ${day(A.from)}–${shortDay(A.to)}\n\nWhat this week's weather means for your fields, orchards and animals, from the latest agromet bulletin of IMD and SKUAST.\n\n${(A.caption || []).join('\n\n')}\n\nSource: ${A.source}, Agromet Advisory Bulletin No. ${A.no}, ${niceDate(A.issued)}. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.\n\n${bio}`;
   } else if (item.type === 'weather_reel') {
-    const w = item.weather;
-    c =`${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : w.intro === 'TONIGHT' ? '🌙' : w.intro === 'NOW' ? '🌡️' : '🌤️'} ${w.title}\n\n${w.body}\n\n${w.now ? 'Live readings and forecast' : 'Forecast'}: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
+    const w = item.weather, dg = v => { v = Math.round(v); return (v < 0 ? '−' : '') + Math.abs(v) + '°' }, wd = d => WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()].slice(0, 3);
+    const dl = (w.districts || []).length ? `District forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? ` ❄️${x.snow}cm` : x.rain >= 1 ? ` 🌧️${x.rain}mm` : ''}`).join(' · ')}`).join('\n')}\n\n` : '';
+    c =`${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : w.intro === 'TONIGHT' ? '🌙' : w.intro === 'NOW' ? '🌡️' : '🌤️'} ${w.title}\n\n${w.body}\n\n${dl}${w.now ? 'Live readings and forecast' : 'Forecast'}: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
   } else if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
     const weekly = item.type === 'weekly_roundup';
     const list = weekly ? item.week.map(x => cleanTitle(x.t)) : item.stories.map(s => cleanTitle(s.title));
