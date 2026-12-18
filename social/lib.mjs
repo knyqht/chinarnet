@@ -361,8 +361,8 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel'];
-export function plan({ data, ca, state, config, now, force, storyMatch, ideas = [] }) {
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel'];
+export function plan({ data, ca, state, config, now, force, storyMatch, ideas = [], districtName = null }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
   const today = istDate(now), h = istHour(now), dow = istDow(now);
@@ -373,7 +373,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1 }, P.perType || {});
+  const limits = Object.assign({ exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -402,12 +402,14 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
     roads_card: () => { const r = roadRows(data, now); return r.length >= 2 && { type: 'roads_card', roads: r, key: 'roads-' + today } },
     startup_card: () => { const s = startupStories(data, state, now); return s.length >= 2 && { type: 'startup_card', stories: s, key: 'startup-' + today } },
     tomorrow_card: () => { const f = tomorrowRows(data, now); return f && { type: 'tomorrow_card', fc: f, key: 'tomorrow-' + today } },
+    // one of the valley's districts: its news of the last day and a half, and its weather (social/request.json "district" names one)
+    district_reel: () => { const d = districtReel(data, state, now, force === 'district_reel' ? districtName : null); return d && { type: 'district_reel', district: d, key: `district-${d.name}-${today}`, title: `${d.name} today: ${cleanTitle(d.stories[0].title)}` } },
   };
   if (force) { const it = build[force] ? build[force]() : null; return it ? { items: [Object.assign({ date: today }, it)] } : { items: [], note: 'Nothing to make for ' + force } }
   // posting windows (the schedule in use before and again since 15 Dec): the first post worth making whose time window is open
   // and whose gap since the last post has passed. Each entry: type, window [from, to) in India hours, minimum gap in minutes.
   // (The other post types, such as the morning brief, are made only on request: social/request.json.)
-  const WINDOWS = [['exam_alert', 0, 24, 30], ['weather_reel', 7, 11, 45], ['weather_reel', 13, 16, 60], ['weather_reel', 18, 21, 60], ['imd_reel', 12, 16, 45], ['ca_carousel', 18, 22, 60],
+  const WINDOWS = [['exam_alert', 0, 24, 30], ['weather_reel', 7, 11, 45], ['weather_reel', 13, 16, 60], ['weather_reel', 18, 21, 60], ['imd_reel', 12, 16, 45], ['district_reel', 10, 13, 60], ['district_reel', 16, 19, 60], ['ca_carousel', 18, 22, 60],
     ['weekly_roundup', 19, 22.5, 60], [dow === 3 || dow === 0 ? 'idea_reel' : 'idea_card', 12, 17, 75], ['news_reel', 0, 24, P.minGapMinutes ?? 75]];
   const want = WINDOWS.filter(([t, from, to]) => h >= from && h < to && can(t) && (t !== 'weekly_roundup' || dow === 0))
     .map(([t, , , gap]) => { const it = build[t](); return it && Object.assign(it, { gap }) }).filter(Boolean);
@@ -419,10 +421,11 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = { news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
+  if (it.type === 'district_reel') { for (const s of it.district.stories || []) state.used.stories.push(s.link); state.used.stories = state.used.stories.slice(-400) }   // not made into a news reel of its own later
   if (it.type === 'startup_card') { for (const s of it.stories || []) state.used.stories.push(s.link); state.used.stories = state.used.stories.slice(-400) }   // no separate alert for these later
 }
 
@@ -470,6 +473,20 @@ export function spec(item) {
       photo: item.photo || null, video: item.video || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news',
       // shown on glass cards over the map: how many reports confirm it, and when (IST) it was first reported
       stats: { reports: n, official: s.label === 'official', first: s.first ? new Date(Date.parse(s.first) + 5.5 * 3600e3).toISOString().slice(11, 16) : '' }
+    };
+  }
+  // a district reel: the map zoomed onto the district with its towns' temperatures, two figures, and its top stories
+  if (item.type === 'district_reel') {
+    const d = item.district, dg = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v)) + '°';
+    const heads = d.stories.map((s, i) => `${i + 1}) ${words(cleanTitle(s.title), 15).replace(/[.…]+$/, '')}.`).join(' ');
+    return {
+      kind: 'reel', place: { name: d.name, lon: d.lon, lat: d.lat }, mapAt: { name: d.name, lon: d.lon, lat: d.lat, pk: 5.5 },
+      weather: { pins: [d.pins[0], ...(item.townPins || []), ...d.pins.slice(1)], slot: d.eve ? 'eve' : 'am', now: false, district: d.name },
+      wcards: [{ col: '#9fdcff', icon: '❄', label: (d.eve ? 'Tonight · ' : 'Today · ') + d.name, value: `${dg(d.min)} / ${dg(d.max)}` },
+        d.snow >= 0.5 ? { col: '#e6f4ff', icon: '❅', label: 'Snow expected', value: d.snow + ' cm' } : { col: '#f2b84b', icon: '✓', label: 'In the news', value: d.n + ' stories' }],
+      intro: d.name.toUpperCase(), tag: `${d.name.toUpperCase()} DISTRICT · ${shortDay(item.date).toUpperCase()}`,
+      title: `${d.name} district today`, hi: 0, label: 'IN THE NEWS: ', body: words(heads, 48),
+      foot: `NEWS: ${d.reports} REPORT${d.reports === 1 ? '' : 'S'} · WEATHER: OPEN-METEO`, outro: 'ChinarNet', sound: 'news'
     };
   }
   if (item.type === 'imd_reel') {
@@ -547,6 +564,13 @@ export function caption(item, config) {
     const s = item.story, n = (s.sources || []).length, l = summary(s);
     const hook = s.sensitive ? pickOne(['⚠️ Developing in J&K', 'Breaking from J&K']) : pickOne(['Today in J&K 👇', 'J&K news you should know 👇', 'Note this one for your exam prep 📝']);
     c = `${hook}\n\n${cleanTitle(s.title)}\n\n${l ? words(l, 90) + '\n\n' : ''}Source: ${sourcesLine(s)}.${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
+  } else if (item.type === 'district_reel') {
+    const d = item.district, t = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10) + '°C';
+    const towns = (item.townPins || []).filter(p => p.min != null).map(p => `${p.name} ${t(p.min)} to ${t(p.max)}`).join(', ');
+    const list = d.stories.map((s, i) => { const l = summary(s), b = l && !repeatsHeadline(l, s.title) ? '\n' + words(l, 45) : '';
+      return `${i + 1}. ${cleanTitle(s.title)}${b}\n(${s.label === 'official' ? 'Official' : sourcesLine(s)})` }).join('\n\n');
+    const tag = '#' + d.name.replace(/\W/g, '');
+    c = `📍 ${d.name} district today · ${niceDate(item.date)}\n\n${list}\n\n🌡️ ${d.eve ? 'Tonight and tomorrow' : 'Today'} in ${d.name}: ${t(d.min)} to ${t(d.max)}${d.snow >= 0.5 ? `, snow ${d.snow} cm` : ''}.${towns ? ` ${towns}.` : ''} Forecast: Open-Meteo.\n\nEvery district of the valley gets its turn. ${tag} ${tag}District\n\n${bio}`;
   } else if (item.type === 'imd_reel') {
     const m = item.imd || {}, deg = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '°C';
     const lows = (m.stations || []).slice(0, 8).map(s => `${s.name} ${deg(s.min)}${s.minD != null ? ` (${s.minD > 0 ? '+' : s.minD < 0 ? '−' : '±'}${Math.abs(s.minD).toFixed(1)} vs normal)` : ''}`).join('\n');
@@ -627,6 +651,14 @@ export function check(item, caption, state = {}, now = Date.now()) {
   for (let i = 0; i < titles.length; i++) for (let j = i + 1; j < titles.length; j++)
     if (overlap(titles[i], titles[j]) >= 0.6) out.push(`stories ${i + 1} and ${j + 1} look like the same news`);
   if ((item.type === 'ca_carousel' || item.type === 'weekly_roundup') && titles.length < 3) out.push('fewer than 3 stories');
+  // district reel: at least 2 stories, each really about the district, none posted already in the last 3 days
+  if (item.type === 'district_reel') {
+    const d = item.district || {}, S = d.stories || [];
+    if (S.length < 2) out.push('district reel has fewer than 2 stories');
+    for (const s of S) if (!storyDistricts(s).includes(d.name)) out.push(`story is not about ${d.name}: "${s.title}"`);
+    for (const s of S) for (const p of state.posts || []) if (p.status === 'published' && now - Date.parse(p.time) < 3 * 864e5 && p.title && p.type === 'news_reel' && overlap(cleanTitle(p.title), cleanTitle(s.title)) >= 0.8) { out.push(`already posted: "${p.title}"`); break }
+    if (!(d.min > -45 && d.min < 50)) out.push(`odd temperature for ${d.name}: ${d.min}`);
+  }
   // IMD data reel: needs today's bulletin, enough stations, believable numbers
   if (item.type === 'imd_reel') {
     const m = item.imd || {};
@@ -884,6 +916,65 @@ export function startupStories(data, state, now, days = 4) {
     (s.cat === 'employment' || STARTUP.test(s.title)) && STARTUP.test(s.title + ' ' + lede(s)) && !NOT_STARTUP.test(s.title) && !TRIVIAL.test(s.title) && !used.has(s.link))
     .sort((a, b) => rank(b) - rank(a) || b.score - a.score || Date.parse(b.first) - Date.parse(a.first)).slice(0, 4);
 }
+/* ---------- district reels: one of the valley's ten districts, its news of the last day and a half and its weather ----------
+   Each district: its towns and places (to find its news), and the towns with a weather pin on the map ([name, lat, lon]). */
+export const DISTRICTS = [
+  { name: 'Srinagar', places: ['Lal Chowk', 'Dal Lake', 'Hazratbal', 'Soura', 'SKIMS', 'Rajbagh', 'Batmaloo', 'Bemina', 'Zakura', 'Nishat', 'Nowhatta', 'Downtown', 'Pantha Chowk', 'Harwan', 'Khanyar', 'Habba Kadal', 'Zadibal', 'Shalimar', 'Rainawari', 'Hyderpora', 'Parimpora', 'Qamarwari', 'Eidgah', 'Sonwar', 'Natipora', 'Jhelum'],
+    towns: [['Hazratbal', 34.13, 74.84], ['Pantha Chowk', 34.04, 74.87]] },
+  { name: 'Baramulla', places: ['Sopore', 'Uri', 'Pattan', 'Tangmarg', 'Gulmarg', 'Kreeri', 'Rafiabad', 'Boniyar', 'Wagoora', 'Kunzer', 'Sheeri', 'Delina', 'Watergam', 'Dangiwacha'],
+    towns: [['Sopore', 34.30, 74.47], ['Uri', 34.08, 74.03], ['Pattan', 34.16, 74.56], ['Tangmarg', 34.06, 74.43], ['Gulmarg', 34.05, 74.38]] },
+  { name: 'Anantnag', places: ['Pahalgam', 'Kokernag', 'Bijbehara', 'Dooru', 'Verinag', 'Qazigund', 'Achabal', 'Mattan', 'Aishmuqam', 'Shangus', 'Larnoo', 'Daksum', 'Srigufwara', 'Khanabal', 'Chandanwari'],
+    towns: [['Pahalgam', 34.01, 75.32], ['Kokernag', 33.58, 75.31], ['Bijbehara', 33.79, 75.11], ['Qazigund', 33.59, 75.16], ['Achabal', 33.68, 75.23]] },
+  { name: 'Pulwama', places: ['Pampore', 'Tral', 'Awantipora', 'Rajpora', 'Kakapora', 'Litter', 'Lethpora', 'Khrew', 'Aripal', 'Ratnipora'],
+    towns: [['Pampore', 34.02, 74.93], ['Tral', 33.93, 75.11], ['Awantipora', 33.92, 75.01]] },
+  { name: 'Shopian', places: ['Zainapora', 'Keller', 'Hirpora', 'Imamsahib', 'Chitragam', 'Peer Ki Gali', 'Pir Ki Gali', 'Mughal Road'], towns: [] },
+  { name: 'Kulgam', places: ['Devsar', 'D H Pora', 'DH Pora', 'Damhal Hanjipora', 'Yaripora', 'Qaimoh', 'Frisal', 'Manzgam', 'Aharbal'], towns: [] },
+  { name: 'Budgam', places: ['Chadoora', 'Beerwah', 'Khansahib', 'Charar-e-Sharief', 'Chrar-i-Sharief', 'Magam', 'Doodhpathri', 'Yousmarg', 'Narbal', 'Ompora', 'Pakherpora', 'Khag', 'Soibugh', 'Nagam', 'Humhama'],
+    towns: [['Chadoora', 33.95, 74.79], ['Beerwah', 34.01, 74.59], ['Charar-e-Sharief', 33.86, 74.76], ['Yousmarg', 33.83, 74.66]] },
+  { name: 'Ganderbal', places: ['Kangan', 'Sonamarg', 'Manasbal', 'Safapora', 'Wakura', 'Tulmulla', 'Kheer Bhawani', 'Gund', 'Baltal'],
+    towns: [['Kangan', 34.26, 74.90], ['Sonamarg', 34.30, 75.29]] },
+  { name: 'Kupwara', places: ['Handwara', 'Karnah', 'Tangdhar', 'Langate', 'Keran', 'Machil', 'Lolab', 'Trehgam', 'Kralpora', 'Drugmulla', 'Sogam', 'Villgam', 'Kalaroos', 'Teetwal', 'Bangus', 'Chowkibal'],
+    towns: [['Handwara', 34.40, 74.28]] },
+  { name: 'Bandipora', places: ['Gurez', 'Sumbal', 'Hajin', 'Ajas', 'Aloosa', 'Arin', 'Dawar', 'Tulail', 'Wular', 'Nadihal', 'Razdan'],
+    towns: [['Gurez', 34.63, 74.84], ['Sumbal', 34.23, 74.65], ['Hajin', 34.30, 74.62]] },
+];
+const reName = n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[\s-]+/g, '[\\s-]*');
+const DISTRICT_RE = DISTRICTS.map(d => ({ d, re: new RegExp('\\b(' + [d.name, ...d.places].map(reName).join('|') + ')\\b', 'i') }));
+// a story's districts, from its headline (and the start of its first report): road names like "Srinagar-Baramulla" don't count
+// (headOnly: from the headline alone)
+export function storyDistricts(s, headOnly = false) {
+  const t = (cleanTitle(s.title) + (headOnly ? '' : ' ' + words(lede(s) || '', 25))).replace(/Jammu\s*(and|&|-)\s*Kashmir/gi, ' ').replace(/\b[A-Z][a-z]+(\s*[-–]\s*[A-Z][a-z]+)+\b/g, ' ')
+    .replace(/MeT (Centre|office|department)[^.,]*|Met Centre Srinagar|Srinagar-based|Doordarshan Kendra Srinagar|Radio Kashmir Srinagar/gi, ' ');
+  return DISTRICT_RE.filter(x => x.re.test(t)).map(x => x.d.name);
+}
+// the district to post about now: the most news in the last 36 hours, not one posted about in the last 5 days; null when none has 2 stories
+export function districtReel(data, state, now, only = null) {
+  const used = (state.used && state.used.weather) || [], cut = now - 36 * 3600e3;
+  const recent = d => [0, 1, 2, 3, 4].some(k => used.includes(`district-${d}-${istDate(now - k * 864e5)}`));
+  // stories not posted already (as a news reel or in an earlier district reel), and about the place: not J&K-wide news that only passes through it
+  const usedS = new Set((state.used && state.used.stories) || []), recentT = (state.posts || []).filter(p => now - Date.parse(p.time) < 3 * 864e5 && p.title).map(p => p.title);
+  const WIDE = /\bJammu\b(?!\s*(and|&|-)\s*Kashmir)|Ladakh|\bLeh\b|Kargil|Delhi|\bIndia\b|nationwide|across (J&K|Kashmir|the valley)/i;
+  const stories = (data.stories || []).filter(s => ['official', 'corroborated', 'reported'].includes(s.label) && Date.parse(s.first) > cut && s.cat !== 'global' &&
+    !s.sensitive && !NOT_NEWS.test(s.title) && !TRIVIAL.test(s.title) && cleanTitle(s.title).split(' ').length >= 5 && !WIDE.test(cleanTitle(s.title)) &&
+    !usedS.has(s.link) && !recentT.some(t => overlap(t, s.title) >= 0.5) && storyDistricts(s).length === 1);
+  const W = data.weather || [], wOf = n => W.find(w => w.place === n && w.days && w.days.length);
+  const picks = DISTRICTS.filter(d => (only ? d.name.toLowerCase() === String(only).toLowerCase() : !recent(d.name)) && wOf(d.name)).map(d => {
+    const mine = stories.filter(s => storyDistricts(s).includes(d.name)).sort((a, b) => storyDistricts(b, true).includes(d.name) - storyDistricts(a, true).includes(d.name) || (b.label === 'official') - (a.label === 'official') || b.score - a.score);   // named in the headline first
+    const out = [];   // no two stories about the same thing
+    for (const s of mine) if (!out.some(o => overlap(o.title, s.title) >= 0.5)) out.push(s);
+    return { d, stories: out.slice(0, 3) };
+  }).filter(x => x.stories.length >= 2 && storyDistricts(x.stories[0], true).includes(x.d.name)).sort((a, b) => b.stories.length - a.stories.length || b.stories.reduce((n, s) => n + s.score, 0) - a.stories.reduce((n, s) => n + s.score, 0));
+  const p = picks[0]; if (!p) return null;
+  const eve = istHour(now) >= 17, day = w => (eve && w.days[1]) || w.days[0], hq = wOf(p.d.name), D = day(hq);
+  // weather pins: the headquarters, then neighbouring headquarters within 45 km (the towns are added from Open-Meteo when the reel is made)
+  const km = (a, b) => Math.hypot((a.lon - b.lon) * 92.5, (a.lat - b.lat) * 111);
+  const pin = w => ({ name: w.place, lat: w.lat, lon: w.lon, min: day(w).min, max: day(w).max, snow: Math.round(((day(w).snow || 0)) * 10) / 10 });
+  const near = W.filter(w => w !== hq && w.group === 'Kashmir' && w.days && w.days.length && km(w, hq) < 45).sort((a, b) => km(a, hq) - km(b, hq)).slice(0, 3);
+  const n = p.stories.length, reports = p.stories.reduce((k, s) => k + Math.max(1, (s.sources || []).length), 0);
+  return { name: p.d.name, lat: hq.lat, lon: hq.lon, eve, towns: p.d.towns, stories: p.stories, reports, now: typeof hq.temp === 'number' ? hq.temp : null,
+    min: D.min, max: D.max, snow: Math.round((D.snow || 0) * 10) / 10, pins: [pin(hq), ...near.map(pin)], n };
+}
+
 export function tomorrowRows(data, now) {
   const d = istDate(now + 864e5), rows = placeRows(data, d);
   return rows.length >= 6 ? { date: d, rows } : null;

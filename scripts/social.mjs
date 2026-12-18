@@ -51,7 +51,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ news_reel: 'News reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
+const KIND = t => ({ news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -458,6 +458,18 @@ async function addPictures(it) {
       }
     }
   }
+  // district reel: today's temperatures for the district's towns from Open-Meteo (no key needed); the reel goes ahead without them if this fails
+  if (it.type === 'district_reel' && (it.district.towns || []).length) {
+    const T = it.district.towns, D = it.district.eve ? 1 : 0;
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${T.map(t => t[1]).join(',')}&longitude=${T.map(t => t[2]).join(',')}&daily=temperature_2m_min,temperature_2m_max,snowfall_sum&timezone=Asia%2FKolkata&forecast_days=2`);
+      if (!r.ok) throw new Error('Open-Meteo ' + r.status);
+      const j = [].concat(await r.json());
+      it.townPins = T.map((t, i) => { const d = (j[i] || {}).daily || {}; return { name: t[0], lat: t[1], lon: t[2], min: (d.temperature_2m_min || [])[D], max: (d.temperature_2m_max || [])[D], snow: Math.round(((d.snowfall_sum || [])[D] || 0) * 10) / 10 } })
+        .filter(p => typeof p.min === 'number' && typeof p.max === 'number');
+      log('town temperatures for', it.district.name + ':', it.townPins.length);
+    } catch (e) { log('town temperatures', e.message) }
+  }
   if (it.type === 'weather_reel') {
     const bbox = [29.0, 72.7, 36.8, 78.0];   // south, west, north, east
     const wms = (layer, fmt, date) => `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&CRS=EPSG:4326&BBOX=${bbox.join(',')}&WIDTH=1100&HEIGHT=1950&FORMAT=${fmt}&TRANSPARENT=TRUE&TIME=${date}`;
@@ -599,7 +611,7 @@ async function main() {
       const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
-    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '' });
+    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '', districtName: requested && force === 'district_reel' ? req.district : null });
     if (requested) items.forEach(i => { i.requested = true; if (req.clip && i.type === 'news_reel') i.clip = req.clip });
     if (note) log(note);
     // Instagram and YouTube are separate: a platform that failed gets ONE more try on a later run the same day,
