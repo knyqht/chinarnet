@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-18 12:05 · imd reel · published · [open](https://www.instagram.com/reel/DhFH4s2gUuE/)
+
+![](202612181203-imd_reel.jpg)
+
+```
+📊 J&K weather in numbers · 18 December
+
+Gulmarg coldest at −11.2°C, Srinagar −1.7°C; rain or snow likely on 19 Dec
+
+Last night's lowest temperatures:
+Gulmarg −11.2°C (−6.2 vs normal)
+Pahalgam −10.4°C (−5.9 vs normal)
+Kupwara −4.2°C (−1.5 vs normal)
+Bhaderwah −2.7°C (−3.5 vs normal)
+Srinagar −1.7°C (+0.3 vs normal)
+Kukernag −0.9°C (+1.2 vs normal)
+Qazigund −0.1°C (+2.2 vs normal)
+Konibal 0.0°C
+
+Next 24 hours: Mainly dry weather over Jammu division and isolated light rain/snow over Kashmir division. Warnings: Kashmir: cold day; Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: heavy rain; Jammu: thunderstorms.
+
+Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 18 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-18 10:22 · news reel · draft
 
 ![](202612181017-news_reel.jpg)
@@ -423,28 +451,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 Final Selection List for the post of Assistant Scientific Officer (Crime Scene) UT Cadre, Item No. 21
 
 Dated 16 December. Official notice on jkssb.nic.in.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 15:22 · idea card · deleted · [open](https://www.instagram.com/p/DhAUy0FDvGR/)
-
-![](202612161521-idea_card.jpg)
-
-```
-🌍 Startup idea from around the world
-
-A bigger American opportunity? What the India-US trade deal means for Indian businesses
-
-📰 What's the story: From spacetech and energy software to semiconductors and manufacturing, Indian industry leaders see potential in the Indo-US pact, but gains for startups and smaller businesses will depend on final terms and implementation.
-
-💡 Why it matters: Small, low-cost business models like this can be tried in J&K's towns and villages.
-
-Source: YourStory.
-
-Do you agree?
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
