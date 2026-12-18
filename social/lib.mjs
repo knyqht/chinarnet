@@ -397,7 +397,8 @@ export function plan({ data, ca, state, config, now, force, storyMatch, ideas = 
     // a one-off explainer, made only when the owner asks for it (social/request.json); each topic once
     explainer_reel: () => !state.used.weather.includes('explain-dhajji') && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
     // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
-    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: P.minStoryScore ?? 85 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
+    // a story the owner named (social/request.json "story") needs no minimum score: it must still be confirmed and not posted before
+    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : P.minStoryScore ?? 85 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && { type: 'news_reel', story: s, key: s.link, title: s.title } },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
     // startup ideas from social/ideas.json: each once before any repeats; a card post most days, an animated reel on Wednesdays and Sundays
     idea_card: () => { const i = nextIdea(ideas, state); return i && { type: 'idea_card', startup: i, key: i.id, title: i.name } },
