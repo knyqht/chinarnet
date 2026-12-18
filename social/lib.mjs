@@ -397,7 +397,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     imd_reel: () => !state.used.weather.includes('imd-' + today) && { type: 'imd_reel', key: 'imd-' + today },
     agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
     // a one-off explainer, made only when the owner asks for it (social/request.json); each topic once
-    explainer_reel: () => !state.used.weather.includes('explain-dhajji') && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
+    explainer_reel: () => (again || !state.used.weather.includes('explain-dhajji')) && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
     // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
     // a story the owner named (social/request.json "story") needs no minimum score: it must still be confirmed and not posted before
     news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && Object.assign({ type: 'news_reel', story: s, key: s.link, title: s.title }, storyMatch && again ? { again: true } : {}) },
