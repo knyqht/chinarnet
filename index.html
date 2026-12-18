@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="sit.css?v=13">
+<link rel="stylesheet" href="quake.css?v=1">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#000000);--bg2:light-dark(#fafafa,#121212);--el:light-dark(#ffffff,#121212);--ink:light-dark(#0a0a0a,#f5f5f5);--soft:light-dark(#737373,#a8a8a8);
@@ -786,11 +787,14 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
     <section class="view" id="v-map" aria-label="Map">
       <div class="sithost" id="sithost-map"></div>
     </section>
+    <section class="view" id="v-quakes" aria-label="Earthquakes">
+      <div class="eq" id="eqroot"></div>
+    </section>
 
     <section class="view" id="v-reels" aria-label="Reels"><div class="reels" id="reels"></div></section>
 
     <section class="view" id="v-weather" aria-label="Weather"><div class="page">
-      <a class="wxmap" href="#/map"><i class="dotl" aria-hidden="true"></i><span><b>SITUATION ROOM</b><small>Live 3D map: news, weather, snow, roads and quakes across J&amp;K and Ladakh</small></span><span class="go">Open map</span></a>
+      <a class="wxmap" href="#/map"><i class="dotl" aria-hidden="true"></i><span><b>SITUATION ROOM</b><small>Live 3D map: news, weather, snow, roads and quakes across J&amp;K and Ladakh</small></span><span class="go">Open map</span></a><a class="wxmap eqlink" href="#/quakes"><i class="dotl" aria-hidden="true"></i><span><b>EARTHQUAKE WATCH</b><small>Ten years of quakes in the region, the latest ones, and why the ground shakes here</small></span><span class="go">Open</span></a>
       <h1 class="ptitle">Weather &amp; safety</h1>
       <p class="soft" style="margin:0">Alerts, roads, weather, hazards and emergency numbers for Jammu, Kashmir and Ladakh in one place.</p>
       <nav class="wjump" aria-label="Jump to"><a href="#walerts" data-jump>Alerts</a><a href="#wroads" data-jump>Roads</a><a href="#wwx" data-jump>Weather</a><a href="#whaz" data-jump>Hazards</a><a href="#wsos" data-jump>Emergency</a></nav>
@@ -856,6 +860,7 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="sit.js?v=12"></script>
+<script src="quake.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -871,7 +876,7 @@ const deg=t=>Math.round(t)+'°';
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)};
 
 /* icons */
-const P={reels:'M4 4h16v16H4zM4 9h16M9 4l2.5 5M15 4l2.5 5M10.5 12v6l4.5-3z',jobs:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',startups:'M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3zM12 9.5a1.5 1.5 0 1 0 0 .1M9 17l-2 4 3-1M15 17l2 4-3-1',home:'M3 11 12 4l9 7v9h-6v-6H9v6H3z',explore:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',map:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
+const P={quakes:'M2 12h4l2-5 3 11 3-14 3 10 2-2h3',reels:'M4 4h16v16H4zM4 9h16M9 4l2.5 5M15 4l2.5 5M10.5 12v6l4.5-3z',jobs:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',startups:'M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3zM12 9.5a1.5 1.5 0 1 0 0 .1M9 17l-2 4 3-1M15 17l2 4-3-1',home:'M3 11 12 4l9 7v9h-6v-6H9v6H3z',explore:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',map:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
  weather:'M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 7 18z',insights:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
  reports:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',saved:'M6 3h12v18l-6-4.5L6 21z',share:'M21 3 10 14M21 3l-7 18-4-7-7-4z',open:'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
  news:'M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7 9h6M7 12h6M7 15h4',roads:'M9 3 4 21M15 3l5 18M12 5v2M12 11v2M12 17v2',
@@ -1954,10 +1959,11 @@ function modAgency(){
 }
 
 /* ---------- navigation ---------- */
-const NAV=[['home','Home'],['prep','JK Aspirants'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['map','Situation Room'],['weather','Weather & safety'],['reports','Reports'],['saved','Saved'],['account','Account']];
+const NAV=[['home','Home'],['prep','JK Aspirants'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['map','Situation Room'],['quakes','Earthquakes'],['weather','Weather & safety'],['reports','Reports'],['saved','Saved'],['account','Account']];
 $('sidenav').innerHTML=NAV.filter(n=>!n[2]).map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
 $('tabbar').innerHTML=['home','explore','prep','reels','map','weather','account'].map(k=>NAV.find(n=>n[0]===k)).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
 /* the live situation map (sit.js), made on first use with this script's helpers */
+const QK=()=>QK.o||(QK.o=Quake.make({get view(){return view},esc,ago,agoLong,toast}));
 const SIT=()=>SIT.o||(SIT.o=Sit.make({get data(){return data},get view(){return view},esc,safeUrl,ago,agoLong,deg,tCol,wIcon,codeText,ic,clsName,normCat,stInfo,photoOf,HAZ_RE,dayName,clipT,cleanHead,toast,byLink}));
 function route(){
   const parts=(location.hash.replace(/^#\/?/,'')||'home').split('/');
@@ -1970,6 +1976,7 @@ function route(){
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.body.classList.toggle('mapview',view==='map');
   if(view==='map')try{SIT().mount('map')}catch(e){console.error('situation map',e)}
+  if(view==='quakes')try{QK().mount()}catch(e){console.error('earthquakes',e)}
   if(!data){if(view==='insights')renderInsights();return}
   if(view==='reels')renderReels();else stopAllReels();
   if(view==='account')renderAccount();
