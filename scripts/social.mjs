@@ -604,7 +604,7 @@ async function encode(page, info, out, snd) {
   if (cfg.audio !== 'none') {
     const { soundtrack, seasonSuite } = await import('../social/sound.mjs');
     const wav = path.join(path.dirname(out), 'sound.wav');
-    fs.writeFileSync(wav, (snd.suite ? seasonSuite : soundtrack)({ ...snd, duration: dur }));   // a suite: one season's sound after another (the introduction reel)
+    fs.writeFileSync(wav, (snd.suite ? seasonSuite : soundtrack)({ ...snd, parts: snd.suite, duration: dur }));   // a suite: one season's sound after another (the introduction reel)
     args.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', dur > 30 ? '128k' : '160k', '-ar', '48000');
   } else args.push('-an');
   const long = dur > 30;   // a long reel (the 89 s farm advisory) is kept small: Instagram's one-piece upload failed on a 45 MB file
