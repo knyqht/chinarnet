@@ -872,7 +872,7 @@
     "views": 453,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-19T05:34:15.234Z"
+    "metricsAt": "2026-12-19T12:02:51.630Z"
    }
   },
   {
@@ -1004,7 +1004,7 @@
     "views": 44,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-19T05:34:15.234Z"
+    "metricsAt": "2026-12-19T12:02:51.630Z"
    }
   },
   {
@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-17T12:06:00.508Z",
-   "msg": "news_reel held back, not posted: the summary repeats the headline"
-  },
-  {
    "time": "2026-12-17T14:49:52.887Z",
    "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T11:34:50.503Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T12:03:13.592Z",
    "msg": "season suite came out silent"
   }
  ],
