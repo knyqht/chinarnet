@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-17T15:42:51.701Z",
-   "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
-  },
-  {
    "time": "2026-12-17T15:43:39.512Z",
    "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T13:36:29.754Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T13:41:41.037Z",
    "msg": "season suite came out silent"
   }
  ],
