@@ -539,7 +539,7 @@
     "views": 19,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-19T06:47:34.288Z"
+    "metricsAt": "2026-12-19T12:48:42.921Z"
    }
   },
   {
@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-17T15:07:10.135Z",
-   "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
-  },
-  {
    "time": "2026-12-17T15:35:22.735Z",
    "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T12:34:39.486Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T12:49:20.548Z",
    "msg": "season suite came out silent"
   }
  ],
