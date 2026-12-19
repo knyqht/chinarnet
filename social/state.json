@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-16T03:15:26.043Z",
-   "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
-  },
-  {
    "time": "2026-12-16T03:33:47.847Z",
    "msg": "Instagram GET /17841477519775291: API access blocked."
   },
@@ -1268,6 +1264,10 @@
   {
    "time": "2026-12-18T13:50:50.864Z",
    "msg": "instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed · re-encoded: fetch failed · by link: video too large to share by link (jsDelivr takes up to 20 MB)"
+  },
+  {
+   "time": "2026-12-19T08:35:22.311Z",
+   "msg": "season suite came out silent"
   }
  ],
  "live": true,
