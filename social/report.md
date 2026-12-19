@@ -48,7 +48,7 @@ Not enough posts yet.
 | 2026-12-18 | news reel | public | 153 | 0 | 0 | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 | 2026-12-18 | weather reel | public | 160 | 0 | 0 | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 453 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
-| 2026-12-17 | news reel | public | 118 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
+| 2026-12-17 | news reel | public | 119 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
 | 2026-12-17 | imd reel | public | 54 | 1 | 0 | [open](https://youtube.com/shorts/ZxvIxn-t3Bc) |
 | 2026-12-17 | news reel | public | 26 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
 | 2026-12-16 | idea reel | public | 28 | 1 | 0 | [open](https://youtube.com/shorts/PmfqLERxP8M) |
@@ -80,8 +80,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-19T08:40: season suite came out silent
 - 2026-12-19T08:35: season suite came out silent
 - 2026-12-18T13:50: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed · re-encoded: fetch failed · by link: video too large to share by link (jsDelivr takes up to 20 MB)
 - 2026-12-18T13:18: instagram news_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
 - 2026-12-18T13:05: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
-- 2026-12-18T12:22: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
