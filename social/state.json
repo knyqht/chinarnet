@@ -979,10 +979,10 @@
     "id": "J016Q-yFLyU",
     "url": "https://youtube.com/shorts/J016Q-yFLyU",
     "privacy": "public",
-    "views": 12,
+    "views": 16,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-19T03:41:18.822Z"
+    "metricsAt": "2026-12-19T10:05:22.854Z"
    }
   },
   {
@@ -1093,10 +1093,10 @@
     "id": "sQOFtMr6_Hs",
     "url": "https://youtube.com/shorts/sQOFtMr6_Hs",
     "privacy": "public",
-    "views": 29,
+    "views": 64,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-19T03:41:18.822Z"
+    "metricsAt": "2026-12-19T10:05:22.854Z"
    }
   }
  ],
@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-16T05:17:02.022Z",
-   "msg": "weather_reel held back, not posted: glass card figure does not fit: \"Snow · Bandipora 12.3 cm\""
-  },
-  {
    "time": "2026-12-16T15:40:25.388Z",
    "msg": "news_reel held back, not posted: the summary repeats the headline"
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T09:37:16.714Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T10:05:57.976Z",
    "msg": "season suite came out silent"
   }
  ],
