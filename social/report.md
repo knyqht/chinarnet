@@ -20,13 +20,11 @@ Not enough posts yet.
 | 2026-12-18 | 18:47 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhF6YO9h5k3/) |
 | 2026-12-18 | 13:32 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhFRxe5KC3-/) |
 | 2026-12-18 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhFH4s2gUuE/) |
-| 2026-12-17 | 20:19 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhDbmp4lryf/) |
 | 2026-12-17 | 19:05 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhDTFnpzZ1w/) |
 | 2026-12-17 | 16:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhC-4UgRytv/) |
 | 2026-12-17 | 13:28 | idea card |  |  |  |  |  |  |  | story (5 frames) |
 | 2026-12-17 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhCjGJ8uDqk/) |
 | 2026-12-17 | 10:15 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhCWfb5hcg6/) |
-| 2026-12-16 | 19:26 | ca carousel |  |  |  |  |  |  |  | [open](https://www.instagram.com/p/DhAwyamFkc8/) |
 | 2026-12-16 | 18:19 | idea reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhApEQchKEp/) |
 | 2026-12-16 | 13:39 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAJB-INOFr/) |
 | 2026-12-16 | 12:58 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAESZDBfJ7/) |
