@@ -561,7 +561,7 @@
     "views": 198,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-19T08:04:10.578Z"
+    "metricsAt": "2026-12-19T14:06:31.262Z"
    }
   },
   {
@@ -960,7 +960,7 @@
     "views": 153,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-19T08:04:10.578Z"
+    "metricsAt": "2026-12-19T14:06:31.262Z"
    }
   },
   {
@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-17T15:43:39.512Z",
-   "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
-  },
-  {
    "time": "2026-12-18T12:22:40.097Z",
    "msg": "instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed"
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T13:41:41.037Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T14:07:18.837Z",
    "msg": "season suite came out silent"
   }
  ],
