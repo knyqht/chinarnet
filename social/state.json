@@ -980,7 +980,7 @@
     "views": 12,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-18T21:34:35.050Z"
+    "metricsAt": "2026-12-19T03:41:18.822Z"
    }
   },
   {
@@ -1090,7 +1090,11 @@
    "youtube": {
     "id": "sQOFtMr6_Hs",
     "url": "https://youtube.com/shorts/sQOFtMr6_Hs",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 29,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-19T03:41:18.822Z"
    }
   }
  ],
