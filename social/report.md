@@ -41,7 +41,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-19 | news reel | public |  |  |  | [open](https://youtube.com/shorts/60GWjwwXk_4) |
+| 2026-12-19 | news reel | public | 36 | 1 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
 | 2026-12-19 | weather reel | public | 66 | 0 | 0 | [open](https://youtube.com/shorts/sQOFtMr6_Hs) |
 | 2026-12-18 | news reel | public | 217 | 0 | 0 | [open](https://youtube.com/shorts/6MoZiDBwfjI) |
 | 2026-12-18 | explainer reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/NCHK2X3D6bc) |
@@ -55,7 +55,7 @@ Not enough posts yet.
 | 2026-12-17 | news reel | public | 26 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
 | 2026-12-16 | idea reel | public | 28 | 1 | 0 | [open](https://youtube.com/shorts/PmfqLERxP8M) |
 | 2026-12-16 | news reel | public | 198 | 2 | 0 | [open](https://youtube.com/shorts/ghAlHJmVc8c) |
-| 2026-12-16 | weather reel | public | 19 | 1 | 0 | [open](https://youtube.com/shorts/12d6RUb0EBs) |
+| 2026-12-16 | weather reel | public | 20 | 1 | 0 | [open](https://youtube.com/shorts/12d6RUb0EBs) |
 | 2026-12-16 | imd reel | public | 86 | 1 | 0 | [open](https://youtube.com/shorts/zSnsh4i31es) |
 | 2026-12-15 | agromet reel | public | 4 | 3 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
