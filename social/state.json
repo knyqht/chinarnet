@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-18T12:22:40.097Z",
-   "msg": "instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed"
-  },
-  {
    "time": "2026-12-18T13:05:11.095Z",
    "msg": "instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed"
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T14:07:18.837Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T14:32:19.896Z",
    "msg": "season suite came out silent"
   }
  ],
