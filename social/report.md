@@ -40,11 +40,11 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-19 | weather reel | public | 29 | 0 | 0 | [open](https://youtube.com/shorts/sQOFtMr6_Hs) |
+| 2026-12-19 | weather reel | public | 64 | 0 | 0 | [open](https://youtube.com/shorts/sQOFtMr6_Hs) |
 | 2026-12-18 | news reel | public | 214 | 0 | 0 | [open](https://youtube.com/shorts/6MoZiDBwfjI) |
 | 2026-12-18 | explainer reel | public | 17 | 0 | 0 | [open](https://youtube.com/shorts/NCHK2X3D6bc) |
 | 2026-12-18 | news reel | public | 44 | 0 | 0 | [open](https://youtube.com/shorts/nN5R2jNPVTU) |
-| 2026-12-18 | imd reel | public | 12 | 2 | 0 | [open](https://youtube.com/shorts/J016Q-yFLyU) |
+| 2026-12-18 | imd reel | public | 16 | 2 | 0 | [open](https://youtube.com/shorts/J016Q-yFLyU) |
 | 2026-12-18 | news reel | public | 153 | 0 | 0 | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 | 2026-12-18 | weather reel | public | 160 | 0 | 0 | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 453 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
@@ -80,8 +80,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-19T09:37: season suite came out silent
 - 2026-12-19T09:34: season suite came out silent
 - 2026-12-19T09:04: season suite came out silent
 - 2026-12-19T08:40: season suite came out silent
 - 2026-12-19T08:35: season suite came out silent
-- 2026-12-18T13:50: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed · re-encoded: fetch failed · by link: video too large to share by link (jsDelivr takes up to 20 MB)
