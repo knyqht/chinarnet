@@ -179,7 +179,7 @@
     "views": 113,
     "likes": 3,
     "comments": 0,
-    "metricsAt": "2026-12-19T06:05:03.138Z"
+    "metricsAt": "2026-12-19T12:34:00.808Z"
    }
   },
   {
@@ -299,7 +299,7 @@
     "views": 4,
     "likes": 3,
     "comments": 0,
-    "metricsAt": "2026-12-19T06:05:03.138Z"
+    "metricsAt": "2026-12-19T12:34:00.808Z"
    }
   },
   {
@@ -517,7 +517,7 @@
     "views": 86,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-19T06:05:03.138Z"
+    "metricsAt": "2026-12-19T12:34:00.808Z"
    }
   },
   {
@@ -670,7 +670,7 @@
     "views": 28,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-19T06:05:03.138Z"
+    "metricsAt": "2026-12-19T12:34:00.808Z"
    }
   },
   {
@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-17T14:49:52.887Z",
-   "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
-  },
-  {
    "time": "2026-12-17T15:07:10.135Z",
    "msg": "instagram ca_carousel: Instagram POST /17841477519775291/media_publish: We restrict certain activity to protect our community. Tell us if you think that we've made a mistake."
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T12:03:13.592Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T12:34:39.486Z",
    "msg": "season suite came out silent"
   }
  ],
