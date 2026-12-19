@@ -211,7 +211,7 @@ export function storyCandidates(data, state, now, { hours = 8, minScore = 85, ag
   return (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && s.score >= minScore &&
     new Date(s.first).getTime() > cut && cleanTitle(s.title).split(' ').length >= 6 &&
     !NOT_NEWS.test(s.title) && matters(s) && (again || !used.has(s.link) && !recent.some(t => overlap(t, s.title) >= 0.5)))
-    .sort((a, b) => b.score - a.score || Date.parse(b.first) - Date.parse(a.first));
+    .sort((a, b) => Date.parse(b.first) - Date.parse(a.first) || b.score - a.score);   // newest first (owner, 19 Dec 2026)
 }
 export function digestStories(data, now) {
   const out = [];

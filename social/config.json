@@ -17,13 +17,14 @@
   "note": "Every reel is also uploaded as a YouTube Short, public (Google said on 2026-12-14 that public uploads need no audit; if YouTube locks one as private, appeal in YouTube Studio). Set enabled to false to stop."
  },
  "pacing": {
-  "note": "Strictly 4 reels a day, nothing else (set 2026-12-17 after Instagram's block; a type at 0 is never posted). District reels: one valley district a day, 10 am-1 pm or 4-7 pm. Posting windows (see plan in social/lib.mjs): the first post worth making whose window is open, at least the gap after the last post. Other post types only on request (social/request.json).",
-  "maxPerDay": 4,
+  "note": "Up to 6 reels a day, reels only (raised from 4 on 2026-12-19 by the owner; news from score 75, newest story first; a type at 0 is never posted). District reels: one valley district a day, 10 am-1 pm or 4-7 pm. Posting windows (see plan in social/lib.mjs): the first post worth making whose window is open, at least the gap after the last post. Other post types only on request (social/request.json).",
+  "maxPerDay": 6,
   "minGapMinutes": 60,
   "quietFrom": 23,
   "quietTo": 7,
-  "minStoryScore": 85,
-  "perType": { "news_reel": 2, "weather_reel": 1, "imd_reel": 1, "district_reel": 1, "idea_reel": 1, "brief_reel": 1, "agromet_reel": 1, "exam_alert": 0, "ca_carousel": 0, "idea_card": 0, "weekly_roundup": 0, "morning_brief": 0, "jobs_card": 0, "roads_card": 0, "startup_card": 0, "tomorrow_card": 0 }
+  "minStoryScore": 75,
+  "pushScore": 75,
+  "perType": { "news_reel": 4, "weather_reel": 1, "imd_reel": 1, "district_reel": 1, "idea_reel": 1, "brief_reel": 1, "agromet_reel": 1, "exam_alert": 0, "ca_carousel": 0, "idea_card": 0, "weekly_roundup": 0, "morning_brief": 0, "jobs_card": 0, "roads_card": 0, "startup_card": 0, "tomorrow_card": 0 }
  },
  "hashtags": ["#JammuKashmir", "#KashmirNews", "#JKSSB", "#JKPSC", "#KashmirCurrentAffairs"]
 }
