@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-16T15:40:25.388Z",
-   "msg": "news_reel held back, not posted: the summary repeats the headline"
-  },
-  {
    "time": "2026-12-17T01:37:15.072Z",
    "msg": "weather_reel held back, not posted: the summary repeats the headline"
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T10:05:57.976Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T10:34:00.801Z",
    "msg": "season suite came out silent"
   }
  ],
