@@ -85,7 +85,7 @@
     "views": 115,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-19T04:34:12.665Z"
+    "metricsAt": "2026-12-19T11:04:37.254Z"
    },
    "deletedSeen": "2026-12-14T17:32:51.241Z"
   },
@@ -128,7 +128,7 @@
     "views": 96,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-19T04:34:12.665Z"
+    "metricsAt": "2026-12-19T11:04:37.254Z"
    }
   },
   {
@@ -778,7 +778,7 @@
     "views": 54,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-19T04:34:12.665Z"
+    "metricsAt": "2026-12-19T11:04:37.254Z"
    }
   },
   {
@@ -939,10 +939,10 @@
     "id": "EeoD0_Cdi7k",
     "url": "https://youtube.com/shorts/EeoD0_Cdi7k",
     "privacy": "public",
-    "views": 160,
+    "views": 162,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-19T04:34:12.665Z"
+    "metricsAt": "2026-12-19T11:04:37.254Z"
    }
   },
   {
@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-17T01:37:15.072Z",
-   "msg": "weather_reel held back, not posted: the summary repeats the headline"
-  },
-  {
    "time": "2026-12-17T09:05:45.163Z",
    "msg": "weather_reel held back, not posted: the summary repeats the headline"
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T10:34:00.801Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T11:05:02.219Z",
    "msg": "season suite came out silent"
   }
  ],
