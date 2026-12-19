@@ -80,8 +80,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-19T09:04: season suite came out silent
 - 2026-12-19T08:40: season suite came out silent
 - 2026-12-19T08:35: season suite came out silent
 - 2026-12-18T13:50: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed · re-encoded: fetch failed · by link: video too large to share by link (jsDelivr takes up to 20 MB)
 - 2026-12-18T13:18: instagram news_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
-- 2026-12-18T13:05: instagram explainer_reel: Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed
