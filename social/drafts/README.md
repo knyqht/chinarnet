@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-19 22:11 · news reel · published · [open](https://www.instagram.com/reel/DhIx_scgA69/)
+
+![](202612192203-news_reel.jpg)
+
+```
+Note this one for your exam prep 📝
+
+New Magarkoot-Panthiyal Tunnel Opens on Jammu-Srinagar National Highway
+
+BANIHAL/JAMMU: In a significant boost to road connectivity and passenger safety along the Jammu-Srinagar national highway (NH-44), traffic has been allowed through the newly-constructed Magarkoot-Panthiyal tunnel in Ramban district, officials said.
+
+Source: News On AIR, Kashmir Life and 3 more. Official.
+
+🎥 Video: blackmarketmusic on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-19 07:08 · weather reel · published · [open](https://www.instagram.com/reel/DhHKq63BFVU/)
 
 ![](202612190703-weather_reel.jpg)
@@ -438,22 +458,6 @@ Save this for revision 📌 Swipe for details.
 📷 Photos via Wikimedia Commons (slide: author, licence)
 4: Garvbhargav, CC BY-SA 4.0
 5: This Photo was taken, CC BY-SA 4.0
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 19:04 · exam alert · deleted · [open](https://www.instagram.com/p/DhAuP8EDTqY/)
-
-![](202612161903-exam_alert.jpg)
-
-```
-📢 JKSSB · New jobs
-
-Veterinary Pharmacist, Item No. 145 (District Cadre, Baramulla), Item No. 146 (District Cadre, Budgam), and Item No. 151 (Division… (Advertisement No. 4 of 2022)
-
-Dated 16 December. Read the full notice for posts, eligibility, fee and how to apply on jkssb.nic.in.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

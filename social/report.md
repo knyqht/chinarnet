@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | 22:11 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhIx_scgA69/) |
 | 2026-12-19 | 07:08 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhHKq63BFVU/) |
 | 2026-12-18 | 18:47 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhF6YO9h5k3/) |
 | 2026-12-18 | 13:32 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhFRxe5KC3-/) |
@@ -40,11 +41,12 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-19 | weather reel | public | 64 | 0 | 0 | [open](https://youtube.com/shorts/sQOFtMr6_Hs) |
+| 2026-12-19 | news reel | public |  |  |  | [open](https://youtube.com/shorts/60GWjwwXk_4) |
+| 2026-12-19 | weather reel | public | 66 | 0 | 0 | [open](https://youtube.com/shorts/sQOFtMr6_Hs) |
 | 2026-12-18 | news reel | public | 217 | 0 | 0 | [open](https://youtube.com/shorts/6MoZiDBwfjI) |
 | 2026-12-18 | explainer reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/NCHK2X3D6bc) |
 | 2026-12-18 | news reel | public | 44 | 0 | 0 | [open](https://youtube.com/shorts/nN5R2jNPVTU) |
-| 2026-12-18 | imd reel | public | 16 | 2 | 0 | [open](https://youtube.com/shorts/J016Q-yFLyU) |
+| 2026-12-18 | imd reel | public | 17 | 2 | 0 | [open](https://youtube.com/shorts/J016Q-yFLyU) |
 | 2026-12-18 | news reel | public | 153 | 0 | 0 | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 | 2026-12-18 | weather reel | public | 162 | 0 | 0 | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 453 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
@@ -59,7 +61,6 @@ Not enough posts yet.
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
 | 2026-12-15 | brief reel | public | 113 | 3 | 0 | [open](https://youtube.com/shorts/PPT8vcCMp0E) |
 | 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/D6W6mxpo-ow) |
-| 2026-12-15 | news reel | public | 96 | 1 | 0 | [open](https://youtube.com/shorts/yoicP21hVHU) |
 
 ## Held back by the checks (not posted)
 
@@ -80,8 +81,8 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-19T16:03: season suite came out silent
 - 2026-12-19T15:34: season suite came out silent
 - 2026-12-19T15:05: season suite came out silent
 - 2026-12-19T14:32: season suite came out silent
 - 2026-12-19T14:07: season suite came out silent
-- 2026-12-19T13:41: season suite came out silent
