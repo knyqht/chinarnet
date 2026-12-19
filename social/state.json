@@ -1022,10 +1022,10 @@
     "id": "NCHK2X3D6bc",
     "url": "https://youtube.com/shorts/NCHK2X3D6bc",
     "privacy": "public",
-    "views": 16,
+    "views": 17,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-19T03:34:14.903Z"
+    "metricsAt": "2026-12-19T09:36:42.571Z"
    }
   },
   {
@@ -1044,10 +1044,10 @@
     "id": "6MoZiDBwfjI",
     "url": "https://youtube.com/shorts/6MoZiDBwfjI",
     "privacy": "public",
-    "views": 206,
+    "views": 214,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-19T03:34:14.904Z"
+    "metricsAt": "2026-12-19T09:36:42.571Z"
    },
    "deletedSeen": "2026-12-18T12:49:18.810Z"
   },
@@ -1190,10 +1190,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-16T04:05:01.587Z",
-   "msg": "exam_alert: Instagram GET /17841477519775291: API access blocked."
-  },
-  {
    "time": "2026-12-16T05:17:02.022Z",
    "msg": "weather_reel held back, not posted: glass card figure does not fit: \"Snow · Bandipora 12.3 cm\""
   },
@@ -1267,6 +1263,10 @@
   },
   {
    "time": "2026-12-19T09:34:55.528Z",
+   "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-19T09:37:16.714Z",
    "msg": "season suite came out silent"
   }
  ],
