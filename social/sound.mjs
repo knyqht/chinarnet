@@ -143,3 +143,26 @@ export function soundtrack({ mood = 'news', season = 'autumn', duration = 20, pi
   for (let i = 0, o = 44; i < N; i++, o += 4) { dv.setInt16(o, Math.max(-1, Math.min(1, L[i] * g)) * 32767, true); dv.setInt16(o + 2, Math.max(-1, Math.min(1, R[i] * g)) * 32767, true) }
   return new Uint8Array(buf);
 }
+
+// One season's sound after another, for a reel that moves through the year (the introduction reel):
+// parts [{ season, t0, t1 }] in order; each part plays that season's full soundtrack, crossfaded at the joins.
+export function seasonSuite({ parts = [], duration = 20, ...rest } = {}) {
+  const N = Math.round(SR * duration), L = new Float32Array(N), R = new Float32Array(N), X = .35;
+  const ramp = (t, a) => Math.max(0, Math.min(1, (t - a + X) / (2 * X)));
+  parts.forEach((p, n) => {
+    const w = soundtrack({ ...rest, season: p.season, duration }), dv = new DataView(w.buffer, w.byteOffset, w.byteLength);
+    const first = n === 0, last = n === parts.length - 1;
+    for (let i = 0; i < N; i++) {
+      const t = i / SR, k = (first ? 1 : ramp(t, p.t0)) * (last ? 1 : 1 - ramp(t, p.t1));
+      if (k > 0) { L[i] += k * dv.getInt16(44 + i * 4, true) / 32767; R[i] += k * dv.getInt16(46 + i * 4, true) / 32767 }
+    }
+  });
+  let peak = 0; for (let i = 0; i < N; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
+  if (!(peak > 0)) throw new Error('season suite came out silent');
+  const g = .89 / peak, buf = new ArrayBuffer(44 + N * 4), dv = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)) };
+  str(0, 'RIFF'); dv.setUint32(4, 36 + N * 4, true); str(8, 'WAVE'); str(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+  dv.setUint32(24, SR, true); dv.setUint32(28, SR * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); str(36, 'data'); dv.setUint32(40, N * 4, true);
+  for (let i = 0, o = 44; i < N; i++, o += 4) { dv.setInt16(o, Math.max(-1, Math.min(1, L[i] * g)) * 32767, true); dv.setInt16(o + 2, Math.max(-1, Math.min(1, R[i] * g)) * 32767, true) }
+  return new Uint8Array(buf);
+}
