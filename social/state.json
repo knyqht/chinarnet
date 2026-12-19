@@ -1074,6 +1074,24 @@
    "followersAtPost": 5,
    "igError": "Video upload failed (REELS, HTTP 400): ProcessingFailedError · Request processing failed · re-encoded: fetch failed · by link: video too large to share by link (jsDelivr takes up to 20 MB)",
    "igTries": 1
+  },
+  {
+   "id": "202612190703-weather_reel",
+   "type": "weather_reel",
+   "time": "2026-12-19T01:38:34.435Z",
+   "title": "Snow falling now in Kargil",
+   "caption": "❄️ Snow falling now in Kargil\n\nAt 07:00, snow was light in Kargil. Coldest tonight: Leh −12.4°C, Kargil −10.8°C, Gurez −10.2°C. Srinagar −4.2°C to 7.4°C, Jammu 7.6°C to 17.1°C. Snow expected: Gulmarg 7.5 cm, Sonamarg 3.6 cm, Kargil 2.9 cm. Srinagar-Leh road (Zojila): latest report says closed or disrupted.\n\nDistrict forecast, lowest / highest (Sat, Sun, Mon):\nKupwara: −3°/11° · −1°/9° 🌧️29mm · −1°/8° 🌧️53.5mm\nBandipora: −4°/8° · −4°/7° 🌧️9.5mm · 1°/7° 🌧️24.1mm\nBaramulla: 1°/12° · 1°/7° 🌧️9.5mm · 3°/9° ❄️4.8cm\nGanderbal: −3°/9° · −2°/7° 🌧️10.9mm · 1°/6° 🌧️52.8mm\nSrinagar: −4°/7° · −4°/4° 🌧️2.3mm · 0°/7° ❄️0.6cm\nBudgam: −1°/9° · −2°/6° 🌧️4.5mm · 1°/7° 🌧️19.3mm\nPulwama: −1°/8° · 0°/6° 🌧️2.9mm · 1°/6° 🌧️10.4mm\nShopian: 0°/8° · 0°/8° 🌧️8.3mm · 2°/7° ❄️4.1cm\nKulgam: 1°/9° · 3°/9° 🌧️4.4mm · 4°/9° 🌧️19.5mm\nAnantnag: −2°/8° · −1°/5° 🌧️1.8mm · 1°/10° 🌧️10.6mm\n\nLive readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (18 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18123837511760869",
+   "permalink": "https://www.instagram.com/reel/DhHKq63BFVU/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "sQOFtMr6_Hs",
+    "url": "https://youtube.com/shorts/sQOFtMr6_Hs",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -1130,7 +1148,8 @@
    "2026-12-18:am",
    "imd-2026-12-18",
    "explain-dhajji",
-   "explain-dhajji"
+   "explain-dhajji",
+   "2026-12-19:am"
   ]
  },
  "token": {

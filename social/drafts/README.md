@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-19 07:08 · weather reel · published · [open](https://www.instagram.com/reel/DhHKq63BFVU/)
+
+![](202612190703-weather_reel.jpg)
+
+```
+❄️ Snow falling now in Kargil
+
+At 07:00, snow was light in Kargil. Coldest tonight: Leh −12.4°C, Kargil −10.8°C, Gurez −10.2°C. Srinagar −4.2°C to 7.4°C, Jammu 7.6°C to 17.1°C. Snow expected: Gulmarg 7.5 cm, Sonamarg 3.6 cm, Kargil 2.9 cm. Srinagar-Leh road (Zojila): latest report says closed or disrupted.
+
+District forecast, lowest / highest (Sat, Sun, Mon):
+Kupwara: −3°/11° · −1°/9° 🌧️29mm · −1°/8° 🌧️53.5mm
+Bandipora: −4°/8° · −4°/7° 🌧️9.5mm · 1°/7° 🌧️24.1mm
+Baramulla: 1°/12° · 1°/7° 🌧️9.5mm · 3°/9° ❄️4.8cm
+Ganderbal: −3°/9° · −2°/7° 🌧️10.9mm · 1°/6° 🌧️52.8mm
+Srinagar: −4°/7° · −4°/4° 🌧️2.3mm · 0°/7° ❄️0.6cm
+Budgam: −1°/9° · −2°/6° 🌧️4.5mm · 1°/7° 🌧️19.3mm
+Pulwama: −1°/8° · 0°/6° 🌧️2.9mm · 1°/6° 🌧️10.4mm
+Shopian: 0°/8° · 0°/8° 🌧️8.3mm · 2°/7° ❄️4.1cm
+Kulgam: 1°/9° · 3°/9° 🌧️4.4mm · 4°/9° 🌧️19.5mm
+Anantnag: −2°/8° · −1°/5° 🌧️1.8mm · 1°/10° 🌧️10.6mm
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (18 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-18 18:47 · news reel · published · [open](https://www.instagram.com/reel/DhF6YO9h5k3/)
 
 ```
@@ -426,53 +454,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 Veterinary Pharmacist, Item No. 145 (District Cadre, Baramulla), Item No. 146 (District Cadre, Budgam), and Item No. 151 (Division… (Advertisement No. 4 of 2022)
 
 Dated 16 December. Read the full notice for posts, eligibility, fee and how to apply on jkssb.nic.in.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 18:19 · idea reel · published · [open](https://www.instagram.com/reel/DhApEQchKEp/)
-
-![](202612161817-idea_reel.jpg)
-
-```
-💡 Startup idea for Kashmir: Oyster mushroom unit
-
-Grow oyster mushrooms indoors on paddy straw and sell them fresh and dried to sabzi sellers, hotels and online buyers.
-
-🧭 What it is
-Oyster mushrooms grow in bags of pasteurised straw inside a clean, shaded room. A crop is ready about a month after spawning, and one room can be filled again and again through the year. Dried mushrooms keep for months, which helps in winter when roads close.
-
-🛒 Who buys
-• Vegetable sellers and supermarkets
-• Hotels, restaurants and wazwan cooks
-• Online buyers of dried mushrooms
-
-🪜 How to start
-1. Take a short mushroom-growing training at SKUAST-Kashmir or your Krishi Vigyan Kendra
-2. Set up one room with racks, shade and good air flow
-3. Buy spawn from a certified lab and start with a few dozen bags
-4. Sell fresh locally and dry the rest under your own label
-
-🧰 What you need
-• A clean room you can keep shaded and ventilated
-• Paddy straw, spawn, polythene bags
-• A small drier for the surplus
-Rough starting budget: under about ₹2 lakh.
-
-💰 How it earns
-Fresh sales every week once the first crop is in, plus dried packs that sell all year.
-
-🤝 Help available
-• J&K's Holistic Agriculture Development Programme (HADP) supports mushroom units
-• Training at SKUAST-Kashmir and Krishi Vigyan Kendras
-
-⚠️ Watch out
-• Contamination ruins bags: keep the room clean
-• Fresh mushrooms spoil in days, so line up buyers first
-
-Budgets are rough starting ranges. Scheme terms change: confirm the latest with the office named before you apply.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
