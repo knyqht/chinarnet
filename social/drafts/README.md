@@ -180,7 +180,7 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
 
-## 2026-12-17 20:19 · ca carousel · published · [open](https://www.instagram.com/p/DhDbmp4lryf/)
+## 2026-12-17 20:19 · ca carousel · deleted · [open](https://www.instagram.com/p/DhDbmp4lryf/)
 
 ```
 J&K current affairs · 17 December 📚
@@ -420,7 +420,7 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
 
-## 2026-12-16 19:26 · ca carousel · published · [open](https://www.instagram.com/p/DhAwyamFkc8/)
+## 2026-12-16 19:26 · ca carousel · deleted · [open](https://www.instagram.com/p/DhAwyamFkc8/)
 
 ![](202612161925-ca_carousel.jpg)
 
