@@ -51,7 +51,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ explainer_reel: 'Explainer reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
+const KIND = t => ({ explainer_reel: 'Explainer reel', intro_reel: 'Introduction reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -582,7 +582,7 @@ async function render(it) {
       it.files = [path.join(dir, 'reel.mp4')]; it.cover = path.join(dir, 'cover.jpg');
       fs.writeFileSync(it.cover, Buffer.from((await page.evaluate(c => window.R.frame(c, .9), info.cover || 7)).split(',')[1], 'base64'));
       const pins = await page.evaluate(() => typeof RS !== 'undefined' && RS.pins ? RS.pins.length : 0).catch(() => 0);
-      await encode(page, info, it.files[0], { mood: sp.sound || 'news', season, pins, seed: parseInt(L.hashStr(it.id), 36), outro: info.outro, cues: info.cues });
+      await encode(page, info, it.files[0], { mood: sp.sound || 'news', season, pins, seed: parseInt(L.hashStr(it.id), 36), outro: info.outro, cues: info.cues, suite: info.suite });
     } else {
       const urls = await page.evaluate(s => window.R.cards(s), sp);
       it.files = urls.map((u, i) => { const f = path.join(dir, `${i + 1}.jpg`); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); return f });
@@ -602,9 +602,9 @@ async function encode(page, info, out, snd) {
   const fps = info.fps, dur = info.duration, frames = Math.round(fps * dur);
   const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-'];
   if (cfg.audio !== 'none') {
-    const { soundtrack } = await import('../social/sound.mjs');
+    const { soundtrack, seasonSuite } = await import('../social/sound.mjs');
     const wav = path.join(path.dirname(out), 'sound.wav');
-    fs.writeFileSync(wav, soundtrack({ ...snd, duration: dur }));
+    fs.writeFileSync(wav, (snd.suite ? seasonSuite : soundtrack)({ ...snd, duration: dur }));   // a suite: one season's sound after another (the introduction reel)
     args.push('-i', wav, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', dur > 30 ? '128k' : '160k', '-ar', '48000');
   } else args.push('-an');
   const long = dur > 30;   // a long reel (the 89 s farm advisory) is kept small: Instagram's one-piece upload failed on a 45 MB file
@@ -709,6 +709,7 @@ async function main() {
       if (it.imd.problem && !/read wrongly/.test(it.imd.problem)) {
         log('IMD reel skipped:', it.imd.problem);
         if (!it.retryOf && L.istHour(now) >= 14) { L.markUsed(state, it); problem('IMD reel skipped today: ' + it.imd.problem) }
+        else state.imdWait = new Date(now + 55 * 60e3).toISOString();   // try again in an hour; other posts go out meanwhile (plan() in lib.mjs)
         continue;
       }
       it.title = it.imd.title || 'IMD weather data';

@@ -202,7 +202,7 @@ function closing(cx,cy,a,t,title){
 /* ---------- reel ---------- */
 let RS=null,RM=null;const RW=1080,RH=1920,SX=540,SY=640;
 const JK={name:'J&K',lon:75.35,lat:33.95},WY=700,WPK=2.25;
-R.reel=async spec=>{if(spec.agro)return agroSetup(spec);if(spec.idea)return ideaSetup(spec);if(spec.explain)return exSetup(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
+R.reel=async spec=>{if(spec.seasons)return introSetup(spec);if(spec.agro)return agroSetup(spec);if(spec.idea)return ideaSetup(spec);if(spec.explain)return exSetup(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   // a district reel (spec.mapAt) zooms the weather map onto its district
   RM=spec.mapAt?makeMap(RW,RH,1,spec.mapAt,SX,WY,spec.mapAt.pk):wx||spec.imd||spec.brief?makeMap(RW,RH,1,JK,SX,WY,WPK):makeMap(RW,RH,1.25,spec.place,SX,SY);
   if(spec.imd&&!(spec.imd.stations||[]).length)R.issue('no IMD stations to draw');
@@ -267,6 +267,7 @@ function placePins(pins,maxY,minY=330){const out=[];
   return out}
 function reelFrame(t){
   const W=RW,H=RH;g.fillStyle='#000';g.fillRect(0,0,W,H);
+  if(RS.seasons){introScene(t);return}   // the introduction reel opens with its own ring, not the wipe
   let bx;if(t<.15)bx=-40;else if(t<.72)bx=lerp(-40,W*.86,eio((t-.15)/.57));else if(t<1.12)bx=lerp(W*.86,W*.05,eio((t-.72)/.4));else bx=lerp(W*.05,W+40,eio(clamp((t-1.12)/.45)));
   const scene=RS.agro?agroScene:RS.idea?ideaScene:RS.explain?exScene:reelScene;if(t>=1.6){scene(t);return}
   g.save();g.globalAlpha=.32*ss(.1,.5,t);g.drawImage(RS.satL?RS.satL.tc:RM.canvas,0,0,RM.canvas.width,RM.canvas.height,0,0,W,H);g.restore();
@@ -904,6 +905,187 @@ function idOutro(t){
   g.font='700 58px "Space Grotesk"';g.fillStyle='#fff';g.fillText('ChinarNet',cx,SY+255+(1-ta)*14);
   g.font='500 32px Poppins';g.fillStyle='#e6e9ee';g.fillText('Startup ideas for Kashmir, every week',cx,SY+312+(1-ta)*14);g.textAlign='left';
   g.globalAlpha=ss(b+1.2,b+1.7,t);g.font='600 24px Poppins';g.fillStyle=GOLD;spaced('WEBSITE & APP LAUNCHING SOON',cx,SY+384,4,'center');g.globalAlpha=1;
+}
+/* ---------- introduction reel (42 s): what ChinarNet makes, how it checks, all in one place, through the year ----------
+   opening ring in the four seasons' colours · how we check (the latest update's real figures, reports pouring through a funnel)
+   · spring: an exam alert · summer: current affairs · autumn: a news story confirmed by several outlets · winter: the weather
+   (each season over the drawn terrain of a valley place, in its own colours) · everything in one place · the closing card.
+   Scenes from INTRO in lib.mjs (spec.seasons), figures and examples from introFacts() (spec.facts). Nothing here is a photo. */
+const INO=2.6,INC=9.6,INS=5.4,INE=INC+4*INS,INOUT=37.2,IND=42;
+const INL={};let INHOME=null,INDOTS=null;
+function useSeason(k){const s=k?INL[k]:INHOME;SEA=s.S;GOLD=SEA.hi;RED=SEA.accent;LOGO=s.logo}
+const inFmt=n=>Number(n||0).toLocaleString('en-IN');
+function inClip(text,font,w){g.font=font;if(g.measureText(text).width<=w)return text;let s=text;while(s.length>4&&g.measureText(s+'…').width>w)s=s.slice(0,-1);return s.replace(/[\s,.:;-]+$/,'')+'…'}
+async function introSetup(spec){
+  RS=spec;cv.width=RW;cv.height=RH;RS.L={head:{lines:[]},body:[]};RS.F=spec.facts||{};
+  const lib=await import('./lib.mjs');INHOME={S:SEA,logo:LOGO};
+  let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(const s of spec.seasons){const S=lib.SEASONS[s.season];if(!S){R.issue('unknown season '+s.season);continue}
+    INL[s.season]={S,logo:SEASON===s.season?LOGO:await img(`../icons/logo${S.logo}.svg?v=5`)};
+    const pl=PLACES.find(p=>p.name===s.place)||PLACES[0];s.pl=pl;s.M=makeMap(RW,RH,1,pl,SX,470);
+    useSeason(s.season);s.H=fitHead(s.head,s.hi,920,3,[64,58,52]);
+    s.parts=Array.from({length:s.season==='winter'?170:s.season==='autumn'?26:s.season==='spring'?70:46},()=>({x:r(),y:r(),z:.35+.65*r(),p:r()*6.3,v:r()}))}
+  useSeason(null);RM=spec.seasons[0].M;
+  RS.CH=fitHead('Every story is checked against the other reports',3,920,3,[62,56,50]);
+  RS.SH=fitHead('Everything a J&K aspirant needs, in one place',6,920,3,[66,60,54]);
+  // the funnel's dots, in the update's real proportions: duplicates, weak items, held back, kept
+  const st=RS.F.stats||{},tot=Math.max(1,st.fetched||1),fr=[(st.duplicates||0)/tot,(st.lowQuality||0)/tot,(st.held||0)/tot];
+  INDOTS=Array.from({length:150},()=>{const x=r();return{x:r(),o:r(),j:r(),k:x<fr[0]?'dup':x<fr[0]+fr[1]?'low':x<fr[0]+fr[1]+fr[2]?'held':'ok'}});
+  if(!st.fetched)R.issue('no update figures for the introduction reel');
+  if(!RS.F.news||!RS.F.exam||!(RS.F.ca||[]).length||!(RS.F.weather||[]).length)R.issue('an example is missing in the introduction reel');
+  if(!IDN)IDN=Array.from({length:34},()=>({x:r()*RW,y:300+r()*1300,vx:(r()-.5)*14,vy:(r()-.5)*10,p:r()*6.3}));
+  const cut=[0,1,2,3].map(i=>INC+i*INS);
+  return{fps:30,duration:IND,outro:INOUT,cover:1.9,cues:[INO,...cut,INE],suite:spec.seasons.map((s,i)=>({season:s.season,t0:i?INC+i*INS:0,t1:INC+(i+1)*INS}))};
+}
+function inParticles(s,t,u,a){
+  const W=RW,H=RH;g.save();
+  if(s.season==='spring'){   // almond and cherry petals drifting down on the breeze
+    for(const q of s.parts){const y=((q.y*H+t*(40+70*q.z))%(H+80))-40,x=((q.x*W+t*(25+30*q.z)+Math.sin(t*1.3+q.p)*30)%(W+60)+W+60)%(W+60)-30,sz=5+9*q.z;
+      g.globalAlpha=a*(.45+.5*q.z);g.fillStyle=q.v>.5?'#f7b6cf':'#fde3ee';g.save();g.translate(x,y);g.rotate(t*(1+q.v)+q.p);g.scale(1,.55+.4*Math.sin(t*2+q.p));
+      g.beginPath();g.ellipse(0,0,sz,sz*.62,0,0,7);g.fill();g.restore()}}
+  else if(s.season==='summer'){   // a warm sun, glints on the water, motes of light rising
+    const sg=g.createRadialGradient(W*.8,300,10,W*.8,300,420);sg.addColorStop(0,`rgba(255,236,170,${.5*a})`);sg.addColorStop(.35,`rgba(255,210,120,${.16*a})`);sg.addColorStop(1,'rgba(255,200,100,0)');g.fillStyle=sg;g.fillRect(0,0,W,800);
+    for(const q of s.parts){const tw=Math.max(0,Math.sin(t*(2+q.v*3)+q.p));const x=q.x*W,y=420+q.y*240;g.globalAlpha=a*tw*.8;g.fillStyle='#e9fff9';g.fillRect(x-14*q.z,y,28*q.z,2.4);
+      const my=((q.y*H-t*(18+30*q.z))%H+H)%H;g.globalAlpha=a*.35*q.z;g.beginPath();g.arc((q.x*W+Math.sin(t+q.p)*20),my,2+2*q.z,0,7);g.fill()}}
+  else if(s.season==='autumn'){   // chinar leaves falling, turning as they go
+    for(const q of s.parts){const y=((q.y*H+t*(60+90*q.z))%(H+160))-80,x=q.x*W+Math.sin(t*(.8+q.v)+q.p)*70,sz=34+44*q.z;
+      g.globalAlpha=a*(.55+.45*q.z);g.save();g.translate(x,y);g.rotate(Math.sin(t*(1.1+q.v)+q.p)*1.2);g.scale(Math.cos(t*(1.4+q.v)+q.p)*.6+.4,1);g.drawImage(INL.autumn.logo,-sz/2,-sz/2,sz,sz);g.restore()}}
+  else {   // snow: near flakes big and fast, far ones small and slow, all leaning in the wind
+    g.fillStyle='#fff';for(const q of s.parts){const y=((q.y*H+t*(50+130*q.z))%(H+20))-10,x=((q.x*W+t*(18+20*q.z)+Math.sin(t*1.5+q.p)*14)%W+W)%W;
+      g.globalAlpha=a*(.3+.65*q.z);g.beginPath();g.arc(x,y,1.2+3.6*q.z*q.z,0,7);g.fill()}}
+  g.restore();g.globalAlpha=1;
+}
+/* what ChinarNet makes, one example a season, from the latest update; each returns nothing, drawn from y down to at most 1400 */
+function inMock(s,y,u){
+  const F=RS.F,a=eo(clamp((u-1.1)/.5));if(a<=0)return;const x=70,w=940;
+  g.save();g.translate((1-a)*-50,0);
+  if(s.season==='spring'&&F.exam){const E=F.exam,T=fits(layout([{t:E.title,font:'500 32px Poppins',color:'#fff'}],860)).slice(0,3),h=96+T.length*44+64;
+    glass(x,y,w,h,28,a);g.globalAlpha=a;g.fillStyle=RED;g.font='700 22px Poppins';const ow=g.measureText(E.org).width+36;g.beginPath();g.roundRect(x+36,y+30,ow,40,8);g.fill();
+    g.fillStyle='#fff';g.fillText(E.org,x+54,y+58);g.font='700 22px Poppins';g.fillStyle=GOLD;spaced(String(E.label).toUpperCase(),x+56+ow,y+58,3,'left');g.globalAlpha=1;
+    T.forEach((l,j)=>drawWords(l,x+36,y+124+j*44,a));g.globalAlpha=a;g.font='500 22px Poppins';g.fillStyle='rgba(225,229,236,.7)';g.fillText('Official notice on '+(E.site||'the official website'),x+36,y+h-30)}
+  else if(s.season==='summer'){const C=(F.ca||[]).slice(0,4),h=86+C.length*62+20;
+    glass(x,y,w,h,28,a);g.globalAlpha=a;g.font='700 22px Poppins';g.fillStyle=GOLD;spaced('TODAY’S CURRENT AFFAIRS',x+36,y+54,3.4,'left');
+    C.forEach((c,j)=>{const q=eo(clamp((u-1.5-j*.3)/.4));if(q<=0)return;g.globalAlpha=a*q;const yy=y+112+j*62;
+      g.font='800 30px "Space Grotesk"';g.fillStyle=GOLD;g.fillText(String(j+1).padStart(2,'0'),x+36,yy);
+      g.font='500 30px Poppins';g.fillStyle='#fff';g.fillText(inClip(c,'500 30px Poppins',780),x+100,yy)})}
+  else if(s.season==='autumn'&&F.news){const N=F.news,T=fits(layout([{t:N.title,font:'700 34px Poppins',color:'#fff'}],860)).slice(0,3),h=60+T.length*46+150;
+    glass(x,y,w,h,28,a);T.forEach((l,j)=>drawWords(l,x+36,y+70+j*46,a));let yy=y+70+T.length*46+16;
+    const q=eo(clamp((u-1.7)/.4));g.globalAlpha=a*q;g.fillStyle='#4ccf6a';g.beginPath();g.arc(x+52,yy-8,16,0,7);g.fill();g.strokeStyle='#0b0c0e';g.lineWidth=4;g.beginPath();g.moveTo(x+44,yy-8);g.lineTo(x+50,yy-2);g.lineTo(x+61,yy-15);g.stroke();
+    g.font='600 28px Poppins';g.fillStyle='#8be39d';g.fillText(`Checked against ${N.n} reports`,x+80,yy);
+    yy+=30;let cx=x+36;N.sources.forEach((n,j)=>{const p=eo(clamp((u-2-j*.25)/.35));g.font='600 21px Poppins';const cw=g.measureText(n).width+32;if(cx+cw>x+w-30||p<=0){cx+=cw+12;return}
+      g.globalAlpha=a*p;g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.roundRect(cx,yy,cw,40,20);g.fill();g.fillStyle='#e6e9ee';g.fillText(n,cx+16,yy+28);cx+=cw+12})}
+  else if(s.season==='winter'){const Wx=(F.weather||[]).slice(0,4),h=86+Wx.length*64+56;
+    glass(x,y,w,h,28,a);g.globalAlpha=a;g.font='700 22px Poppins';g.fillStyle=GOLD;spaced('TODAY · LOWEST / HIGHEST',x+36,y+54,3.4,'left');
+    const dg=v=>(v<0?'−':'')+Math.abs(v)+'°';
+    Wx.forEach((p,j)=>{const q=eo(clamp((u-1.5-j*.25)/.4));if(q<=0)return;g.globalAlpha=a*q;const yy=y+114+j*64;
+      g.font='600 32px Poppins';g.fillStyle='#fff';g.fillText(p.name,x+36,yy);
+      if(p.snow>=.5){g.font='600 24px Poppins';g.fillStyle='#bfe8ff';g.fillText('❄ '+(Math.round(p.snow*10)/10)+' cm snow',x+330,yy)}
+      g.font='700 34px "Space Grotesk"';g.textAlign='right';g.fillStyle='#bfe8ff';g.fillText(dg(p.min),x+w-150,yy);g.fillStyle='#fff';g.fillText(dg(p.max),x+w-36,yy);g.textAlign='left';
+      if(j<Wx.length-1){g.fillStyle='rgba(255,255,255,.12)';g.fillRect(x+36,yy+22,w-72,1.5)}});
+    g.globalAlpha=a;g.font='500 21px Poppins';g.fillStyle='rgba(225,229,236,.65)';g.fillText('Forecast: Open-Meteo · roads and snow updated through the day',x+36,y+h-26)}
+  g.restore();g.globalAlpha=1;
+}
+function inSeason(s,t,u,i){
+  useSeason(s.season);const W=RW,H=RH,M=s.M;s.S=SEA;
+  mapLayer(M,t,1.03+.07*u/INS,0,clamp(u/2.6),()=>0);
+  g.save();g.globalCompositeOperation='color';g.fillStyle=`rgba(${SEA.glow.join()},.4)`;g.fillRect(0,0,W,H);g.restore();
+  shade(W,H,380,560,1000,.92);
+  const pa=ss(.5,1,u),ph=(t*.8)%1;if(pa>0){g.save();g.globalAlpha=pa;g.strokeStyle=rgba(SEA.dot,(1-ph)*.8);g.lineWidth=2.5;g.beginPath();g.arc(SX,470,8+ph*34,0,7);g.stroke();
+    g.fillStyle=rgba(SEA.dot,1);g.beginPath();g.arc(SX,470,7,0,7);g.fill();g.font='600 24px Poppins';g.fillStyle='rgba(240,242,246,.9)';g.textBaseline='middle';spaced(s.pl.name.toUpperCase(),SX+24,470,3.4,'left');g.textBaseline='alphabetic';g.restore()}
+  inParticles(s,t,u,ss(0,.5,u));
+  g.save();g.globalAlpha=.1*ss(.2,.9,u);g.font='800 230px Poppins';g.fillStyle=GOLD;g.fillText(SEA.local.toUpperCase(),60-u*14,680);g.restore();
+  const y0=690;g.save();g.globalAlpha=ss(.25,.7,u);redTag(`${SEA.name.toUpperCase()} · ${SEA.local.toUpperCase()}`,78,y0,1,ss(.25,.8,u));g.restore();
+  const Hd=s.H;let y=y0+44+30+Hd.size;Hd.lines.forEach((l,j)=>drawWords(l,78,y+j*Hd.lh,ss(.5+j*.12,1+j*.12,u)));y+=(Hd.lines.length-1)*Hd.lh+50;
+  g.save();g.globalAlpha=ss(.9,1.3,u);g.font='600 27px Poppins';g.fillStyle=GOLD;g.fillText(inClip(s.feature,'600 27px Poppins',920),78,y);g.restore();
+  inMock(s,y+26,u);inSteps(i,u/INS);brand(1,W);
+}
+function inSteps(cur,p){   // the year as four bars: seasons gone, the one now filling, the ones to come
+  const x0=78,w=216,gap=20,y=1440;
+  RS.seasons.forEach((s,k)=>{const S=INL[s.season].S,x=x0+k*(w+gap),f=k<cur?1:k===cur?clamp(p):0;
+    g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.roundRect(x,y,w,6,3);g.fill();if(f>0){g.fillStyle=S.hi;g.beginPath();g.roundRect(x,y,w*f,6,3);g.fill()}
+    g.font='600 19px Poppins';g.fillStyle=k===cur?S.hi:'rgba(225,229,236,.6)';spaced(S.name.toUpperCase(),x,y+38,3,'left')});
+}
+function inOpen(t){
+  useSeason(null);const W=RW,H=RH,M=RS.seasons[3].M;
+  g.save();g.globalAlpha=.4*ss(0,.8,t);g.drawImage(M.canvas,0,0,M.canvas.width,M.canvas.height,0,0,W,H);g.restore();
+  g.fillStyle='rgba(3,4,8,.62)';g.fillRect(0,0,W,H);
+  const p=eio(clamp((t-.1)/1.3));g.save();g.lineWidth=10;g.lineCap='round';
+  RS.seasons.forEach((s,k)=>{const a0=-Math.PI/2+k*Math.PI/2+.07;g.strokeStyle=INL[s.season].S.hi;g.beginPath();g.arc(SX,SY,196,a0,a0+(Math.PI/2-.14)*p);g.stroke()});g.restore();
+  emblem(t,SX,SY,ss(.2,.9,t),1);
+  const a=ss(.9,1.4,t);g.save();g.globalAlpha=a;g.textAlign='center';
+  g.font='300 86px Poppins';g.fillStyle='#fff';g.fillText('Kashmir,',SX,1000+(1-a)*24);
+  g.font='800 96px Poppins';const tw=g.measureText('in every season').width,gr=g.createLinearGradient(SX-tw/2,0,SX+tw/2,0);
+  RS.seasons.forEach((s,k)=>gr.addColorStop(k/3,INL[s.season].S.hi));g.fillStyle=gr;g.fillText('in every season',SX,1112+(1-a)*24);
+  g.globalAlpha=ss(1.4,1.9,t);g.font='600 24px Poppins';g.fillStyle='rgba(230,233,238,.85)';spaced('J&K NEWS · WEATHER · EXAM UPDATES',SX,1190,4,'center');
+  g.restore();g.textAlign='left';brand(ss(.3,.8,t),W);
+}
+// how we check: reports pour in from every source, duplicates and weak items fall away, checked stories come out
+function inCheck(t){
+  useSeason(null);const W=RW,H=RH,u=t-INO,st=RS.F.stats||{},M=RS.seasons[1].M;
+  g.drawImage(M.canvas,0,0,M.canvas.width,M.canvas.height,0,0,W,H);g.fillStyle='rgba(3,4,8,.86)';g.fillRect(0,0,W,H);idNet(t,.6*ss(0,.6,u));
+  g.save();g.globalAlpha=ss(.1,.5,u);redTag('HOW WE CHECK THE NEWS',78,330);g.restore();
+  const Hd=RS.CH;Hd.lines.forEach((l,j)=>drawWords(l,78,330+44+34+Hd.size+j*Hd.lh,ss(.3+j*.12,.8+j*.12,u)));
+  // the count of reports read, rising
+  const ca=ss(.6,1,u),n=Math.round((st.fetched||0)*eo(clamp((u-.6)/2)));
+  g.save();g.globalAlpha=ca;g.textAlign='center';g.font='800 92px "Space Grotesk"';g.fillStyle='#fff';g.fillText(inFmt(n),SX,720);
+  g.font='600 23px Poppins';g.fillStyle='rgba(230,233,238,.85)';spaced(`REPORTS READ FROM ${inFmt(st.sources)} SOURCES`,SX,764,3.4,'center');g.restore();g.textAlign='left';
+  // the funnel
+  const fy0=800,fy1=1100,hw=y=>y<fy0?420:lerp(420,70,clamp((y-fy0)/(fy1-fy0)));
+  const fa=ss(.8,1.3,u);g.save();g.globalAlpha=fa;g.strokeStyle=ga(.7);g.lineWidth=3;g.beginPath();g.moveTo(SX-420,fy0);g.lineTo(SX-70,fy1);g.lineTo(SX-70,fy1+40);g.moveTo(SX+420,fy0);g.lineTo(SX+70,fy1);g.lineTo(SX+70,fy1+40);g.stroke();g.restore();
+  const col={dup:'#ff6b6b',low:'#8a93a3',held:'#e8a317',ok:GOLD};
+  if(u>.9)for(const q of INDOTS){const p=((u-.9)*.42+q.o)%1;
+    let y=lerp(fy0-30,fy1+60,p),x=SX+(q.x*2-1)*hw(y)*.92,al=1;
+    if(q.k!=='ok'&&p>.4){const k=(p-.4)/.6,side=q.x<.5?-1:1;x+=side*k*k*520;y-=k*120;al=1-k}
+    g.globalAlpha=fa*al*.9;g.fillStyle=col[q.k];g.beginPath();g.arc(x,y,q.k==='ok'&&p>.7?6:4.5,0,7);g.fill()}
+  g.globalAlpha=1;
+  // what fell away, and what was left
+  const rows=[[col.dup,'−',`${inFmt(st.duplicates)} duplicates removed`],[col.low,'−',`${inFmt(st.lowQuality)} weak or off-topic items dropped`],[col.held,'‖',`${inFmt(st.held)} held back for more checks`]];
+  rows.forEach(([c,ic,tx],j)=>{const q=eo(clamp((u-2.4-j*.55)/.4));if(q<=0)return;const yy=1196+j*56;g.save();g.globalAlpha=q;g.translate((1-q)*-40,0);
+    g.fillStyle=c;g.beginPath();g.arc(100,yy-10,15,0,7);g.fill();g.fillStyle='#0b0c0e';g.font='800 22px Poppins';g.textAlign='center';g.fillText(ic,100,yy-2);g.textAlign='left';
+    g.font='500 30px Poppins';g.fillStyle='#e6e9ee';g.fillText(tx,132,yy);g.restore()});
+  const ra=eo(clamp((u-4.3)/.5));if(ra>0){g.save();g.globalAlpha=ra;glass(70,1356,940,92,24,1);g.fillStyle=GOLD;g.fillRect(70,1356,8,92);
+    g.font='800 44px "Space Grotesk"';g.fillStyle=GOLD;g.fillText(inFmt(st.stories),104,1418);const nw=g.measureText(inFmt(st.stories)).width;
+    g.font='600 32px Poppins';g.fillStyle='#fff';g.fillText('checked stories, every 30 minutes',118+nw,1416);g.restore()}
+  brand(1,W);
+}
+function inSummary(t){
+  useSeason(null);const W=RW,H=RH,u=t-INE,M=RS.seasons[3].M;
+  g.drawImage(M.canvas,0,0,M.canvas.width,M.canvas.height,0,0,W,H);g.fillStyle='rgba(3,4,8,.84)';g.fillRect(0,0,W,H);idNet(t,ss(0,.6,u));
+  g.save();g.globalAlpha=ss(.1,.5,u);redTag('ONE PLACE · FREE',78,380);g.restore();
+  const Hd=RS.SH;Hd.lines.forEach((l,j)=>drawWords(l,78,380+44+34+Hd.size+j*Hd.lh,ss(.3+j*.15,.8+j*.15,u)));
+  const st=RS.F.stats||{};
+  const tiles=[['autumn','✓','Checked news',`From ${inFmt(st.sources)} sources`],['winter','❄','Weather & snow','Every district, live'],['spring','!','Exam alerts','JKSSB · JKPSC'],
+    ['summer','≡','Current affairs','Every day, for revision'],['winter','↔','Roads','Highways open or closed'],['autumn','◎','Map & earthquakes','J&K on one live map']];
+  tiles.forEach(([k,ic,label,sub],n)=>{const S=INL[k].S,x=70+(n%2)*480,y=700+Math.floor(n/2)*200,q=eo(clamp((u-.7-n*.22)/.4));if(q<=0)return;
+    g.save();g.translate(0,(1-q)*40);glass(x,y,460,180,28,q);g.globalAlpha=q;g.fillStyle=S.hi;g.fillRect(x,y+22,7,136);
+    g.beginPath();g.arc(x+64,y+62,26,0,7);g.fill();g.fillStyle='#0b0c0e';g.font='700 28px Poppins';g.textAlign='center';g.textBaseline='middle';g.fillText(ic,x+64,y+63);
+    g.textAlign='left';g.textBaseline='alphabetic';g.font='700 33px Poppins';g.fillStyle='#fff';g.fillText(label,x+36,y+130);
+    g.font='500 21px Poppins';g.fillStyle='rgba(225,229,236,.75)';g.fillText(sub,x+36,y+162);g.restore()});
+  g.save();g.globalAlpha=ss(2.4,2.9,u);g.font='500 32px Poppins';g.fillStyle='#e6e9ee';g.fillText('For JKSSB and JKPSC aspirants, all year.',78,1340);g.restore();
+  brand(1,W);
+}
+function inOutro(t){
+  useSeason(null);const b=INOUT,W=RW,H=RH,out=ss(b,b+.6,t);if(!out)return;
+  g.fillStyle=`rgba(4,5,7,${out})`;g.fillRect(0,0,W,H);
+  const p=clamp((t-b-.35)/.55);if(p<=0)return;
+  const sc=p<.6?lerp(.55,1.08,eo(p/.6)):lerp(1.08,1,eio((p-.6)/.4)),cx=W/2,cy=SY+40,sz=200*sc;
+  closing(cx,cy,clamp(p*2),t-b-.3);
+  g.save();g.lineWidth=8;g.lineCap='round';g.globalAlpha=clamp(p*2);RS.seasons.forEach((s,k)=>{const a0=-Math.PI/2+k*Math.PI/2+.08+t*.25;g.strokeStyle=INL[s.season].S.hi;g.beginPath();g.arc(cx,cy,170*sc,a0,a0+Math.PI/2-.16);g.stroke()});g.restore();
+  g.save();g.globalAlpha=clamp(p*2);g.beginPath();g.roundRect(cx-sz/2,cy-sz/2,sz,sz,sz*.22);g.clip();g.drawImage(ICON,cx-sz/2,cy-sz/2,sz,sz);g.restore();g.globalAlpha=1;
+  const ta=ss(b+.8,b+1.3,t);if(!ta)return;g.globalAlpha=ta;g.textAlign='center';
+  g.font='700 62px "Space Grotesk"';g.fillStyle='#fff';g.fillText('ChinarNet',cx,SY+265+(1-ta)*14);
+  g.font='500 32px Poppins';g.fillStyle='#e6e9ee';g.fillText('Kashmir’s news, checked. Weather. Exam updates.',cx,SY+322+(1-ta)*14);
+  g.globalAlpha=ss(b+1.2,b+1.7,t);g.font='700 28px Poppins';g.fillStyle=GOLD;spaced('FOLLOW FOR DAILY UPDATES',cx,SY+404,5,'center');
+  g.globalAlpha=ss(b+1.5,b+2,t);g.font='600 22px Poppins';g.fillStyle='rgba(230,233,238,.8)';spaced('WEBSITE & APP LAUNCHING SOON',cx,SY+452,4,'center');g.globalAlpha=1;g.textAlign='left';
+}
+function introScene(t){
+  const W=RW,H=RH;g.fillStyle='#000';g.fillRect(0,0,W,H);
+  if(t<INO)inOpen(t);else if(t<INC)inCheck(t);else if(t<INE){const i=Math.min(3,Math.floor((t-INC)/INS));inSeason(RS.seasons[i],t,t-INC-i*INS,i)}else inSummary(t);
+  // at each join the next scene's colour washes over the picture
+  const joins=[[INO,null],...RS.seasons.map((s,k)=>[INC+k*INS,s.season]),[INE,null]];
+  for(const [b,k] of joins){const d=Math.abs(t-b);if(d<.3){const c=(k?INL[k].S:INHOME.S).glow;g.fillStyle=`rgba(${c.join()},${.6*(1-d/.3)})`;g.fillRect(0,0,W,H)}}
+  if(t>=INOUT)inOutro(t);
+  useSeason(null);
 }
 /* ---------- explainer reel (about 52 s): 3D houses drawn by social/explain.js, the words drawn here ----------
    Dhajji dewari and taq (old Srinagar houses), a shake test beside a plain brick house, why it works, and the same idea in a new brick house. */

@@ -15,6 +15,30 @@ export const SEASONS = {
   summer: { name: 'Summer', local: 'Grishm', accent: '#0f8f7e', hi: '#5ee0c8', word: ['#0f8f7e', '#1aa88f', '#3fc9a8', '#b7e36b'],
     glow: [15, 143, 126], glow2: [94, 224, 200], road: '94,224,200', roadGlow: '30,170,150', dot: '70,210,180', logo: '-summer' },
 };
+// the introduction reel's four scenes, in the order of the year: the season, a picture of it, and what ChinarNet gives then
+export const INTRO = [
+  { season: 'spring', place: 'Pulwama', head: 'Blossoms on the hills, exams on the calendar', hi: 4, icon: '!', feature: 'JKSSB and JKPSC exam alerts, the day they are out' },
+  { season: 'summer', place: 'Srinagar', head: 'Long days on the Dal, long hours of study', hi: 5, icon: '≡', feature: 'J&K current affairs every day, ready for revision' },
+  { season: 'autumn', place: 'Budgam', head: 'Chinars turn red, the news keeps moving', hi: 4, icon: '✓', feature: 'J&K news, checked against many reports' },
+  { season: 'winter', place: 'Gulmarg', head: 'Snow on the passes, updates through the day', hi: 4, icon: '❄', feature: 'Live weather, snow and road updates' },
+];
+// real figures and examples for the introduction reel, from the latest update: how many reports were checked, and one of
+// each thing ChinarNet makes (a news story confirmed by several outlets, an exam notice, current affairs, the weather)
+const SAD = /police|ndps|drug|seiz|crime|court|jail|kill|dead|died|death|dies|accident|attack|terror|militant|injur|arrest|murder|suicide|drown|blast|encounter|crash|rape|missing/i;
+export function introFacts(data = {}, ca = {}, now = Date.now()) {
+  const st = data.stats || {}, blank = { used: { stories: [], exams: [], ideas: [], weather: [] }, posts: [] };
+  const news = storyCandidates(data, blank, now, { minScore: 0, hours: 36 }).filter(s => !s.sensitive && !SAD.test(s.title) && (s.sources || []).length >= 2)
+    .sort((a, b) => b.sources.length - a.sources.length || b.score - a.score)[0];
+  const e = examCandidates(data, blank, now).find(x => !SAD.test(x.title)) || (data.exams || [])[0];
+  const caT = ((ca && ca.items) || []).filter(x => x.t && !SAD.test(x.t)).sort((a, b) => (b.d || '').localeCompare(a.d || '') || (b.s || 0) - (a.s || 0)).slice(0, 4).map(x => cleanTitle(x.t));
+  const W = ['Srinagar', 'Gulmarg', 'Pahalgam', 'Jammu'].map(n => (data.weather || []).find(w => w.place === n)).filter(w => w && w.days && w.days[0])
+    .map(w => ({ name: w.place, min: Math.round(w.days[0].min), max: Math.round(w.days[0].max), snow: w.days[0].snow || 0 }));
+  return {
+    stats: { fetched: st.fetched || 0, sources: st.sources || 0, stories: st.stories || 0, duplicates: st.duplicates || 0, lowQuality: st.lowQuality || 0, held: st.held || 0 },
+    news: news ? { title: cleanTitle(news.title), n: news.sources.length, sources: news.sources.map(s => s.name).slice(0, 4) } : null,
+    exam: e ? { org: e.org, label: e.label || e.kind, title: words(e.title, 22), site: e.site || ORGS[e.org] || '' } : null,
+    ca: caT, weather: W };
+}
 export const seasonOf = data => (data && data.season && SEASONS[data.season.name]) ? data.season.name : 'autumn';
 
 export const PLACES = [
@@ -369,7 +393,7 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel'];
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel', 'intro_reel'];
 export function plan({ data, ca, state, config, now, force, storyMatch, again = false, ideas = [], districtName = null }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
@@ -381,7 +405,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ explainer_reel: 0, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
+  const limits = Object.assign({ explainer_reel: 0, intro_reel: 0, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -400,7 +424,10 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     explainer_reel: () => (again || !state.used.weather.includes('explain-dhajji')) && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
     // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
     // a story the owner named (social/request.json "story") needs no minimum score: it must still be confirmed and not posted before
-    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && Object.assign({ type: 'news_reel', story: s, key: s.link, title: s.title }, storyMatch && again ? { again: true } : {}) },
+    // the ChinarNet introduction reel (all four seasons): made only when the owner asks for it (social/request.json)
+    intro_reel: () => (again || !state.used.weather.includes('intro-seasons')) && { type: 'intro_reel', key: 'intro-seasons', title: 'ChinarNet: Kashmir news, weather and exam updates in every season', facts: introFacts(data, ca, now) },
+    // a quiet day (no post for pacing.pushAfterMinutes, 3 h by default) takes a news story from pacing.pushScore (70) up, so reels keep coming
+    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : gapMin >= (P.pushAfterMinutes ?? 180) ? (P.pushScore ?? 70) : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && Object.assign({ type: 'news_reel', story: s, key: s.link, title: s.title }, storyMatch && again ? { again: true } : {}) },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
     // startup ideas from social/ideas.json: each once before any repeats; a card post most days, an animated reel on Wednesdays and Sundays
     idea_card: () => { const i = nextIdea(ideas, state); return i && { type: 'idea_card', startup: i, key: i.id, title: i.name } },
@@ -423,7 +450,9 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   // (The other post types, such as the morning brief, are made only on request: social/request.json.)
   const WINDOWS = [['exam_alert', 0, 24, 30], ['weather_reel', 7, 11, 45], ['weather_reel', 13, 16, 60], ['weather_reel', 18, 21, 60], ['imd_reel', 12, 16, 45], ['ca_carousel', 18, 22, 60],
     ['weekly_roundup', 19, 22.5, 60], [dow === 3 || dow === 0 ? 'idea_reel' : 'idea_card', 12, 17, 75], ['news_reel', 0, 24, P.minGapMinutes ?? 75]];
-  const want = WINDOWS.filter(([t, from, to]) => h >= from && h < to && can(t) && (t !== 'weekly_roundup' || dow === 0))
+  // IMD late with its bulletin: the robot waits an hour before trying again (state.imdWait) and posts something else meanwhile
+  const imdWait = t => t === 'imd_reel' && state.imdWait && now < Date.parse(state.imdWait);
+  const want = WINDOWS.filter(([t, from, to]) => h >= from && h < to && can(t) && !imdWait(t) && (t !== 'weekly_roundup' || dow === 0))
     .map(([t, , , gap]) => { const it = build[t](); return it && Object.assign(it, { gap }) }).filter(Boolean);
   const pick = want.find(w => gapMin >= w.gap);
   if (!pick) return { items: [], note: want.length ? `Waiting: last post ${Math.round(gapMin)} min ago` : 'Nothing new worth posting' };
@@ -433,7 +462,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = { explainer_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = { explainer_reel: 'weather', intro_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
@@ -549,6 +578,8 @@ export function spec(item) {
   }
   // a 3D explainer (social/render.html with social/explain.js): old Kashmiri building and the same idea in new houses
   if (item.type === 'explainer_reel') return { kind: 'reel', place: PLACES[0], explain: item.topic || 'dhajji', intro: 'DHAJJI DEWARI', title: item.title, hi: 4, sound: 'news' };
+  // the introduction reel: Kashmir through spring, summer, autumn and winter, each season with what ChinarNet gives (social/render.html, introSetup)
+  if (item.type === 'intro_reel') return { kind: 'reel', place: PLACES[0], intro: 'CHINARNET', title: item.title, hi: -1, sound: 'news', seasons: INTRO, facts: item.facts || introFacts() };
   // the same idea as an animated reel (social/render.html draws it from spec.idea)
   if (item.type === 'idea_reel') {
     const i = item.startup;
@@ -597,6 +628,12 @@ export function caption(item, config) {
     c = `☀️ Morning brief · J&K · ${niceDate(b.date)}\n\nToday's weather (lowest / highest):\n${wx}${imd}${b.top.length ? '\n\nIn the news:\n' + b.top.map((t, i) => `${i + 1}. ${t}`).join('\n') : ''}${b.jobs.length ? '\n\nExams & jobs:\n' + b.jobs.map(j => `• ${j.org} ${j.label}: ${j.text}`).join('\n') : ''}\n\nSources: Open-Meteo forecast${m ? ', IMD Meteorological Centre Srinagar' : ''}, official notices and news reports.\n\n${bio}`;
   } else if (item.type === 'jobs_card') {
     c = `📝 Exams & jobs · ${niceDate(item.date)}\n\n${item.jobs.slice(0, 5).map(j => `• ${j.org} ${j.label} (${shortDay(j.date)}): ${j.text}`).join('\n')}\n\nFull notices on each organisation's official website.\n\nSave this and share it with someone preparing 📌\n\n${bio}`;
+  } else if (item.type === 'intro_reel') {
+    c = ['🍁 This is ChinarNet: Kashmir, in every season',
+      'Free J&K news, weather and exam updates for JKSSB and JKPSC aspirants, all year round, in one place.',
+      ...(item.facts && item.facts.stats && item.facts.stats.fetched ? [`🔎 How we check: in one update we read ${item.facts.stats.fetched} reports from ${item.facts.stats.sources} sources, removed ${item.facts.stats.duplicates} duplicates, dropped ${item.facts.stats.lowQuality} weak items and held back ${item.facts.stats.held} for more checks. ${item.facts.stats.stories} stories were left, each matched against the other reports. This runs every 30 minutes.`] : []),
+      '🌸 Spring (Sonth): JKSSB and JKPSC exam alerts, the day they are out\n☀️ Summer (Grishm): J&K current affairs every day, ready for revision\n🍂 Autumn (Harud): J&K news, checked against many reports\n❄️ Winter (Wandeh): live weather, snow and road updates',
+      bio, '#ChinarNet #Kashmir #KashmirSeasons'].join('\n\n');
   } else if (item.type === 'roads_card') {
     c = `🚗 J&K highway status · ${niceDate(item.date)}\n\n${item.roads.map(r => `• ${r.left}: ${r.status.toLowerCase()} (${r.note})`).join('\n')}\n\nThis is from the latest news reports, not live traffic. Always check with the J&K Traffic Police before you travel.\n\n${bio}`;
   } else if (item.type === 'startup_card') {
