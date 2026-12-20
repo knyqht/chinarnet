@@ -68,7 +68,16 @@ async function ytToken() {
   return ytAccess = j.access_token;
 }
 const ytClean = (s, n) => { s = String(s || '').replace(/[<>]/g, '').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s };
-function ytUploadsToday() { const d = L.istDate(now); return state.posts.filter(p => p.youtube && p.youtube.id && L.istDate(p.time) === d).length }
+// YouTube's own cap per channel ("The user has exceeded the number of videos they may upload"; hit on 20 Dec 2026 after
+// 9 Shorts in 4½ hours) is far below 100 for a new channel. On it, YouTube waits until the oldest upload of the last 24 hours
+// is a day old, and the number that got through becomes the cap for 3 days (state.ytCap), so the robot stops short of it;
+// after that it tries the configured maxPerDay again (verifying the channel raises YouTube's limit).
+const YT_LIMIT = /exceeded the number of videos|uploadLimitExceeded/i;
+const ytUp = () => YT_ON && !(state.ytPauseUntil && Date.now() < Date.parse(state.ytPauseUntil));
+const ytDay = () => state.posts.filter(p => p.youtube && p.youtube.id && Date.parse(p.time) > Date.now() - 24 * 3600e3);
+const ytCap = () => Math.min(YTC.maxPerDay || 5, state.ytCap && Date.now() - Date.parse(state.ytCap.at) < 3 * 864e5 ? state.ytCap.n : Infinity);
+const ytLeft = () => ytUp() ? Math.max(0, ytCap() - ytDay().length) : 0;
+const istTime = t => new Date(t + 5.5 * 3600e3).toISOString().replace('T', ' ').slice(5, 16) + ' IST';
 async function postShort(it, file) {
   const tok = await ytToken(), buf = fs.readFileSync(file);
   const title = ytClean(L.cleanTitle(it.title || (it.story && it.story.title) || (it.weather && it.weather.title) || 'J&K news today'), 100);
@@ -679,7 +688,7 @@ async function main() {
     // for that platform only; it never holds up new posts or the other platform. Expired retries are dropped.
     const h = L.istHour(now);
     state.retry = state.retry.filter(r => L.istDate(Date.parse(r.at)) === L.istDate(now) && h >= 7 && h < 23
-      && (r.platform === 'instagram' ? igOn() : YT_ON) && state.posts.some(p => p.id === r.id)
+      && (r.platform === 'instagram' ? igOn() : ytUp()) && state.posts.some(p => p.id === r.id)
       && !(Array.isArray(req.stop) && req.stop.includes(r.item && r.item.type)));   // request.json "stop": post types the owner stopped, second tries included
     const due = state.retry.find(r => now >= Date.parse(r.after));
     if (due) {
@@ -688,8 +697,11 @@ async function main() {
       log(`Second try on ${due.platform}:`, due.item.type);
     }
     // YouTube only: every new checked story from config.youtube.newsMinScore, made after the main post (not one it already covers)
+    // (only as many as YouTube still takes in the last 24 hours, one place kept for the main post)
     if (YT_ON && !arg.type) {
-      const yt = L.ytNews(data, state, now, cfg).filter(y => !items.some(i => i.key === y.key));
+      const left = Math.max(0, ytLeft() - (items.length ? 1 : 0));
+      if (!ytUp()) log('YouTube on hold after its upload limit until', istTime(Date.parse(state.ytPauseUntil)));
+      const yt = L.ytNews(data, state, now, cfg).filter(y => !items.some(i => i.key === y.key)).slice(0, left);
       if (yt.length) { log('YouTube-only news reels:', yt.length); items.push(...yt) }
     }
     const stamp = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 16).replace(/[-:T]/g, '');
@@ -788,7 +800,8 @@ async function main() {
       // YouTube, on its own: a failure here changes nothing for Instagram
       if (doYT && YT_ON && it.type.endsWith('_reel')) {
         if (state.posts.some(p => p !== rec && p.type === it.type && p.title === rec.title && p.youtube && p.youtube.id)) { log('YouTube: this reel is already on YouTube, skipped'); lines.push('YouTube: already uploaded, skipped') }
-        else if (ytUploadsToday() >= (YTC.maxPerDay || 5)) { log('YouTube: daily limit reached, skipped'); lines.push('YouTube: daily limit reached, skipped') }
+        else if (!ytUp()) { log('YouTube: on hold after its upload limit'); lines.push(`YouTube: on hold after YouTube's upload limit until ${istTime(Date.parse(state.ytPauseUntil))}, skipped`) }
+        else if (!ytLeft()) { log('YouTube: daily limit reached, skipped'); lines.push(`YouTube: ${ytCap()} Shorts in the last 24 hours (the most YouTube takes), skipped`) }
         else try {
           rec.youtube = await postShort(it, it.files[0]); ok++;
           log('YouTube', rec.youtube.privacy, rec.youtube.url); lines.push(`YouTube Short (${rec.youtube.privacy}): ${rec.youtube.url}`);
@@ -796,8 +809,16 @@ async function main() {
           const tries = ((rec.youtube && rec.youtube.tries) || 0) + 1; bad++;
           rec.youtube = { status: 'failed', error: e.message.slice(0, 200), tries };
           problem(`youtube ${it.type}: ${e.message}`);
-          if (tries < 2) retryLater('youtube');
-          lines.push(`YouTube: failed (${rec.youtube.error}). ${tries < 2 ? 'One more try on a later run.' : 'Given up for this post.'}`);
+          if (YT_LIMIT.test(e.message)) {
+            const ups = ytDay(), first = Math.min(Date.now(), ...ups.map(p => Date.parse(p.time)));
+            state.ytPauseUntil = new Date(Math.max(first + 24 * 3600e3, Date.now() + 3 * 3600e3)).toISOString();
+            state.ytCap = { n: Math.max(1, ups.length), at: new Date().toISOString() };
+            state.retry = state.retry.filter(r => r.platform !== 'youtube');
+            lines.push(`YouTube: YouTube's upload limit reached (${ups.length} Shorts in 24 hours). No more tries: YouTube waits until ${istTime(Date.parse(state.ytPauseUntil))}, then keeps under ${state.ytCap.n} a day. Nothing to do; verifying the channel in YouTube Studio raises the limit.`);
+          } else {
+            if (tries < 2) retryLater('youtube');
+            lines.push(`YouTube: failed (${rec.youtube.error}). ${tries < 2 ? 'One more try on a later run.' : 'Given up for this post.'}`);
+          }
         }
       }
     }
