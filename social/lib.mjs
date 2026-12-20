@@ -204,9 +204,11 @@ const fmtT = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10) + '°
 
 /* ---------- what is available to post ---------- */
 // Good new articles: confirmed (official, or 2+ outlets), high score, first seen recently, not a repeat.
-export function storyCandidates(data, state, now, { hours = 8, minScore = 85, again = false } = {}) {
-  const used = new Set(state.used.stories || []);
-  const recent = (state.posts || []).filter(p => now - Date.parse(p.time) < 3 * 864e5 && p.title).map(p => p.title);
+// youtube: the YouTube-only news step (every new story from config.youtube.newsMinScore): its own list of stories used, and
+// it sees every post; the main plan ignores YouTube-only posts, so a story there can still go to Instagram later
+export function storyCandidates(data, state, now, { hours = 8, minScore = 85, again = false, youtube = false } = {}) {
+  const used = new Set([...(state.used.stories || []), ...(youtube ? state.used.ytStories || [] : [])]);
+  const recent = (state.posts || []).filter(p => (youtube || !p.ytOnly) && now - Date.parse(p.time) < 3 * 864e5 && p.title).map(p => p.title);
   const cut = now - hours * 3600e3;
   return (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && s.score >= minScore &&
     new Date(s.first).getTime() > cut && cleanTitle(s.title).split(' ').length >= 6 &&
@@ -419,7 +421,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   const today = istDate(now), h = istHour(now), dow = istDow(now);
   // every post made uses its turn, failed ones too: a failed post gets one retry of its own, never a fresh copy on the next run
   // (Instagram can report a failure for a post that did go up, so remaking it posted duplicates)
-  const posts = state.posts || [];
+  const posts = (state.posts || []).filter(p => !p.ytOnly);   // YouTube-only news reels do not count against the main plan
   const todays = posts.filter(p => istDate(p.time) === today);
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
@@ -481,10 +483,19 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   return { items: [Object.assign({ date: today }, pick)] };
 
 }
+// YouTube gets every new checked story from config.youtube.newsMinScore (owner, 20 Dec 2026: from 15), as soon as the site
+// updates, any hour, no daily count of its own; newsPerRun keeps one run short (the rest go on the next update)
+export function ytNews(data, state, now, config) {
+  const Y = config.youtube || {};
+  if (!Y.newsAll) return [];
+  state.used = state.used || {}; ['stories', 'ytStories'].forEach(k => state.used[k] = state.used[k] || []);
+  return storyCandidates(data, state, now, { minScore: Y.newsMinScore ?? 15, hours: Y.newsHours ?? 8, youtube: true }).slice(0, Y.newsPerRun ?? 6)
+    .map(s => ({ type: 'news_reel', story: s, key: s.link, title: s.title, only: 'youtube', ytOnly: true, date: istDate(now) }));
+}
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = { explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
-  state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(x => state.used[x] = state.used[x] || []);
+  const k = it.ytOnly ? 'ytStories' : { explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather', 'ytStories'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
   if (it.type === 'district_reel') { for (const s of it.district.stories || []) state.used.stories.push(s.link); state.used.stories = state.used.stories.slice(-400) }   // not made into a news reel of its own later
@@ -787,7 +798,7 @@ export function check(item, caption, state = {}, now = Date.now()) {
   for (const p of (item.weather && item.weather.pins) || []) if (!(p.min > -45 && p.min < 50)) out.push(`odd temperature for ${p.name}: ${p.min}`);
   // a news story already posted in the last 7 days under a near-identical headline
   if (item.type === 'news_reel' && !item.again) for (const p of state.posts || []) {   // a repost the owner asked for (request.json "again") is allowed
-    if (p.status !== 'published' || now - Date.parse(p.time) > 7 * 864e5 || !p.title) continue;
+    if ((p.status !== 'published' && !(item.ytOnly && p.youtube && p.youtube.id)) || now - Date.parse(p.time) > 7 * 864e5 || !p.title) continue;
     if (overlap(cleanTitle(p.title), sp.title) >= 0.8) { out.push(`already posted: "${p.title}"`); break }
   }
   return [...new Set(out)];

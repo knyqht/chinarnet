@@ -13,18 +13,22 @@
  "youtube": {
   "enabled": true,
   "privacy": "public",
-  "maxPerDay": 15,
+  "maxPerDay": 95,
+  "newsAll": true,
+  "newsMinScore": 15,
+  "newsPerRun": 6,
+  "newsNote": "YouTube only (owner, 2026-12-20): every new checked story from score 15 becomes a Short as soon as the site updates, any hour, up to newsPerRun per run. maxPerDay 95 keeps under Google's 100 uploads a day. Instagram news stays from score 50 (pacing).",
   "note": "Every reel is also uploaded as a YouTube Short, public (Google said on 2026-12-14 that public uploads need no audit; if YouTube locks one as private, appeal in YouTube Studio). Set enabled to false to stop."
  },
  "pacing": {
-  "note": "Up to 15 reels a day, reels only (raised from 6 on 2026-12-20 by the owner: news up to 12, weather alert reels up to 2, never road closures; igMaxPerDay caps Instagram alone; YouTube has its own maxPerDay (Google allows 100 uploads a day); raised from 4 on 2026-12-19; news from score 75, newest story first; a type at 0 is never posted). District reels: one valley district a day, 10 am-1 pm or 4-7 pm. Posting windows (see plan in social/lib.mjs): the first post worth making whose window is open, at least the gap after the last post. Other post types only on request (social/request.json).",
+  "note": "Up to 15 reels a day, reels only (raised from 6 on 2026-12-20 by the owner: news up to 12, weather alert reels up to 2, never road closures; igMaxPerDay caps Instagram alone; YouTube has its own maxPerDay (Google allows 100 uploads a day); raised from 4 on 2026-12-19; Instagram news from score 50 (owner, 2026-12-20; was 75), newest story first; a type at 0 is never posted). District reels: one valley district a day, 10 am-1 pm or 4-7 pm. Posting windows (see plan in social/lib.mjs): the first post worth making whose window is open, at least the gap after the last post. Other post types only on request (social/request.json).",
   "maxPerDay": 15,
   "igMaxPerDay": 15,
   "minGapMinutes": 45,
   "quietFrom": 23,
   "quietTo": 7,
-  "minStoryScore": 75,
-  "pushScore": 75,
+  "minStoryScore": 50,
+  "pushScore": 50,
   "perType": { "news_reel": 12, "weather_reel": 1, "alert_reel": 2, "imd_reel": 1, "district_reel": 1, "idea_reel": 1, "brief_reel": 1, "agromet_reel": 1, "exam_alert": 0, "ca_carousel": 0, "idea_card": 0, "weekly_roundup": 0, "morning_brief": 0, "jobs_card": 0, "roads_card": 0, "startup_card": 0, "tomorrow_card": 0 }
  },
  "hashtags": ["#JammuKashmir", "#KashmirNews", "#JKSSB", "#JKPSC", "#KashmirCurrentAffairs"]

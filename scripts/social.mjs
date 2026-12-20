@@ -687,8 +687,13 @@ async function main() {
       items.unshift(Object.assign(JSON.parse(JSON.stringify(due.item)), { retryOf: due.id, only: due.platform }));
       log(`Second try on ${due.platform}:`, due.item.type);
     }
+    // YouTube only: every new checked story from config.youtube.newsMinScore, made after the main post (not one it already covers)
+    if (YT_ON && !arg.type) {
+      const yt = L.ytNews(data, state, now, cfg).filter(y => !items.some(i => i.key === y.key));
+      if (yt.length) { log('YouTube-only news reels:', yt.length); items.push(...yt) }
+    }
     const stamp = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 16).replace(/[-:T]/g, '');
-    items.forEach(it => { it.id = `${stamp}-${it.type}${it.retryOf ? '-retry' : ''}` });
+    items.forEach((it, n) => { it.id = `${stamp}-${it.type}${it.retryOf ? '-retry' : ''}${it.ytOnly ? '-yt' + n : ''}` });
     fs.writeFileSync(PLAN, JSON.stringify(items));
     if (items.length) log('Planned:', items.map(i => i.type).join(', '));
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `make=${items.length ? 1 : 0}\n`);
@@ -727,7 +732,7 @@ async function main() {
     await addPictures(it);
     it.caption = L.caption(it, cfg);
     await render(it);
-    const rec = retryRec || { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft', requested: !!it.requested };
+    const rec = retryRec || { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft', requested: !!it.requested, ...(it.ytOnly ? { ytOnly: true } : {}) };
     // preview and caption kept in the repository (social/drafts); full files in the run's download
     const dd = path.join(ROOT, 'social/drafts'); fs.mkdirSync(dd, { recursive: true });
     if (!retryRec) fs.writeFileSync(path.join(dd, it.id + '.jpg'), it.thumb);
@@ -803,7 +808,8 @@ async function main() {
     const what = L.cleanTitle(rec.title || String(it.caption || '').split('\n')[0]);
     const again = retryRec ? ' (second try)' : '';
     const click = (rec.status === 'published' && rec.permalink) || (rec.youtube && rec.youtube.url) || `https://github.com/${REPO}/actions`;
-    if (rec.status === 'held') await notify(`Held back: ${KIND(it.type)}`, `${what}\n\nNot posted because:\n- ${rec.held.join('\n- ')}`, { tags: ['warning'], priority: 4, click: `https://github.com/${REPO}/blob/main/social/report.md` });
+    if (it.ytOnly && !bad) log('YouTube-only news reel:', rec.status === 'held' ? 'held: ' + rec.held.join('; ') : lines.join(' | '));   // many a day: the phone hears only of failures
+    else if (rec.status === 'held') await notify(`Held back: ${KIND(it.type)}`, `${what}\n\nNot posted because:\n- ${rec.held.join('\n- ')}`, { tags: ['warning'], priority: 4, click: `https://github.com/${REPO}/blob/main/social/report.md` });
     else if (ok || bad) await notify(`${bad ? (ok ? 'Partly posted' : 'Posting failed') : 'Posted'}${again}: ${KIND(it.type)}`, `${what}\n\n${lines.join('\n')}`, { tags: [bad ? (ok ? 'warning' : 'x') : 'white_check_mark'], priority: bad ? 4 : 3, click });
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${it.type}${again} (${rec.status})\n\n${lines.join('  \n')}\n\n\`\`\`\n${it.caption}\n\`\`\`\n\n`);
   }
