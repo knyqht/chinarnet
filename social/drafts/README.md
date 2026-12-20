@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-20 13:08 · imd reel · published · [open](https://www.instagram.com/reel/DhKYq3zBoYX/)
+
+![](202612201303-imd_reel.jpg)
+
+```
+📊 J&K weather in numbers · 20 December
+
+Gulmarg coldest at −5.8°C, Srinagar −2.5°C; rain or snow likely on 21 Dec
+
+Last night's lowest temperatures:
+Gulmarg −5.8°C (−0.8 vs normal)
+Pahalgam −4.0°C (+0.5 vs normal)
+Kupwara −3.4°C (−0.7 vs normal)
+Konibal −3.4°C
+Kukernag −2.8°C (−0.7 vs normal)
+Srinagar −2.5°C (−0.5 vs normal)
+Qazigund −2.5°C (−0.2 vs normal)
+Bhaderwah 0.8°C (±0.0 vs normal)
+
+Next 24 hours: Fairly widespread light to moderate rain/snow/ts over J&K. Then: Widespread light to moderate rain/snow. Warnings: Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: thunderstorms.
+
+Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 20 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 12:11 · news reel · draft
 
 ![](202612201203-news_reel-yt1.jpg)
@@ -415,22 +443,6 @@ Cold conditions intensified across Kashmir, with Gulmarg recording its coldest n
 Source: Rising Kashmir, Greater Kashmir and 1 more. Checked against 3 reports.
 
 🎥 Video: adege on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-18 07:04 · weather reel · draft
-
-![](202612180703-weather_reel.jpg)
-
-```
-❄️ Snow likely in Kargil, Leh and Sonamarg in the next 48 hours
-
-Coldest tonight: Gurez −23°C, Kargil −21.4°C, Leh −20.3°C. Srinagar −11.7°C to 2.3°C, Jammu 4.7°C to 15.2°C. Snow expected: Kargil 0.6 cm, Leh 0.6 cm, Sonamarg 0.6 cm. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (17 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

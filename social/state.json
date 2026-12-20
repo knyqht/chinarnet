@@ -1180,7 +1180,11 @@
    "youtube": {
     "id": "bo3_DDsBIJQ",
     "url": "https://youtube.com/shorts/bo3_DDsBIJQ",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 84,
+    "likes": 1,
+    "comments": 0,
+    "metricsAt": "2026-12-20T07:34:00.626Z"
    }
   },
   {
@@ -1195,7 +1199,11 @@
    "youtube": {
     "id": "vZPz02MPGQs",
     "url": "https://youtube.com/shorts/vZPz02MPGQs",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 1,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-20T07:34:00.626Z"
    }
   },
   {
@@ -1210,7 +1218,11 @@
    "youtube": {
     "id": "zu0jQm33060",
     "url": "https://youtube.com/shorts/zu0jQm33060",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 3,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-20T07:34:00.626Z"
    }
   },
   {
@@ -1225,7 +1237,11 @@
    "youtube": {
     "id": "9ejc1yJeSmE",
     "url": "https://youtube.com/shorts/9ejc1yJeSmE",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-20T07:34:00.626Z"
    }
   },
   {
@@ -1240,7 +1256,11 @@
    "youtube": {
     "id": "Jo-wppqPdZ4",
     "url": "https://youtube.com/shorts/Jo-wppqPdZ4",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-20T07:34:00.626Z"
    }
   },
   {
@@ -1300,6 +1320,19 @@
    "status": "draft",
    "requested": false,
    "ytOnly": true
+  },
+  {
+   "id": "202612201303-imd_reel",
+   "type": "imd_reel",
+   "time": "2026-12-20T07:38:38.441Z",
+   "title": "Gulmarg coldest at −5.8°C, Srinagar −2.5°C; rain or snow likely on 21 Dec",
+   "caption": "📊 J&K weather in numbers · 20 December\n\nGulmarg coldest at −5.8°C, Srinagar −2.5°C; rain or snow likely on 21 Dec\n\nLast night's lowest temperatures:\nGulmarg −5.8°C (−0.8 vs normal)\nPahalgam −4.0°C (+0.5 vs normal)\nKupwara −3.4°C (−0.7 vs normal)\nKonibal −3.4°C\nKukernag −2.8°C (−0.7 vs normal)\nSrinagar −2.5°C (−0.5 vs normal)\nQazigund −2.5°C (−0.2 vs normal)\nBhaderwah 0.8°C (±0.0 vs normal)\n\nNext 24 hours: Fairly widespread light to moderate rain/snow/ts over J&K. Then: Widespread light to moderate rain/snow. Warnings: Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: thunderstorms.\n\nSource: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 20 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "17987819168904657",
+   "permalink": "https://www.instagram.com/reel/DhKYq3zBoYX/",
+   "mediaType": "VIDEO"
   }
  ],
  "used": {
@@ -1363,7 +1396,8 @@
    "2026-12-20:am",
    "alert-2026-12-20:snow",
    "alert-2026-12-20:cold",
-   "region-2026-12-20-north"
+   "region-2026-12-20-north",
+   "imd-2026-12-20"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",

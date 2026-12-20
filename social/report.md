@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | 13:08 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKYq3zBoYX/) |
 | 2026-12-20 | 12:07 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKRp6uCPht/) |
 | 2026-12-20 | 10:38 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKHgN0ixfC/) |
 | 2026-12-20 | 09:42 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKBB9SPVDX/) |
@@ -47,11 +48,11 @@ Not enough posts yet.
 |---|---|---|---|---|---|---|
 | 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/jL__TjUW91I) |
 | 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/NJ3FqbeOMQU) |
-| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/Jo-wppqPdZ4) |
-| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/9ejc1yJeSmE) |
-| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/zu0jQm33060) |
-| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/vZPz02MPGQs) |
-| 2026-12-20 | alert reel | public |  |  |  | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
+| 2026-12-20 | news reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/Jo-wppqPdZ4) |
+| 2026-12-20 | news reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/9ejc1yJeSmE) |
+| 2026-12-20 | news reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/zu0jQm33060) |
+| 2026-12-20 | news reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/vZPz02MPGQs) |
+| 2026-12-20 | alert reel | public | 84 | 1 | 0 | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
 | 2026-12-20 | news reel | public | 2 | 0 | 0 | [open](https://youtube.com/shorts/rMAI1DVttvo) |
 | 2026-12-20 | weather reel | public | 9 | 1 | 0 | [open](https://youtube.com/shorts/gqtId8hH9gE) |
 | 2026-12-19 | news reel | public | 101 | 1 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
