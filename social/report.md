@@ -42,7 +42,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-20 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/gqtId8hH9gE) |
+| 2026-12-20 | weather reel | public | 9 | 1 | 0 | [open](https://youtube.com/shorts/gqtId8hH9gE) |
 | 2026-12-19 | news reel | public | 101 | 1 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
 | 2026-12-19 | weather reel | public | 64 | 0 | 0 | [open](https://youtube.com/shorts/sQOFtMr6_Hs) |
 | 2026-12-18 | news reel | public | 225 | 0 | 0 | [open](https://youtube.com/shorts/6MoZiDBwfjI) |
