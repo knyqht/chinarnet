@@ -2,6 +2,47 @@
 
 Posting is ON.
 
+## 2026-12-20 12:11 · news reel · draft
+
+![](202612201203-news_reel-yt1.jpg)
+
+```
+Breaking from J&K
+
+Unidentified Body Found Inside Swift Car in Rajouri
+
+A body was found inside a Swift car in the Rajal area of Nowshera in Rajouri district on Sunday. Officials said the body was found inside a vehicle bearing registration number JK11D 5448.
+
+Source: Kashmir Life and Kashmir Observer. Checked against 2 reports.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-20 12:07 · region reel · published · [open](https://www.instagram.com/reel/DhKRp6uCPht/)
+
+![](202612201203-region_reel.jpg)
+
+```
+🌦️ North Kashmir forecast: snow in Gulmarg and Baramulla, up to 24 cm in 3 days
+
+Today: Kupwara 1.1°C to 6.3°C, Bandipora −2.4°C to 5.5°C, Baramulla 0.8°C to 5.9°C, Gulmarg −6.1°C to 1.3°C, Gurez −8.5°C to 1.8°C. Snow (3 days): Gulmarg 24.2 cm, Baramulla 8.5 cm, Gurez 7.1 cm. Rain (3 days): Kupwara 97.3 mm, Gurez 53.3 mm, Baramulla 46.3 mm, Bandipora 38 mm.
+
+3-day forecast, lowest / highest (Sun, Mon, Tue):
+Kupwara: 1°/6° 🌧️24.6mm · −1°/6° 🌧️72.2mm · −2°/7°
+Bandipora: −2°/6° 🌧️8.2mm · 2°/6° 🌧️28.1mm · −2°/6° 🌧️1.7mm
+Baramulla: 1°/6° 🌧️9.2mm · 1°/6° ❄️8.3cm · −1°/6° 🌧️2mm
+Gulmarg: −6°/1° ❄️7.6cm · −2°/1° ❄️15.1cm · −10°/2° ❄️1.5cm
+Gurez: −8°/2° 🌧️16.8mm · −4°/4° ❄️4.5cm · −8°/3° ❄️2.3cm
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 11:11 · news reel · draft
 
 ![](202612201034-news_reel-yt6.jpg)
@@ -388,47 +429,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 ❄️ Snow likely in Kargil, Leh and Sonamarg in the next 48 hours
 
 Coldest tonight: Gurez −23°C, Kargil −21.4°C, Leh −20.3°C. Srinagar −11.7°C to 2.3°C, Jammu 4.7°C to 15.2°C. Snow expected: Kargil 0.6 cm, Leh 0.6 cm, Sonamarg 0.6 cm. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (17 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-17 20:19 · ca carousel · deleted · [open](https://www.instagram.com/p/DhDbmp4lryf/)
-
-```
-J&K current affairs · 17 December 📚
-
-1. Indian Railways to introduce third Vande Bharat Express service between Jammu Tawi and Srinagar tomorrow
-2. Omar thanks PM Modi, Vaishnaw for 3rd Vande Bharat connecting Jammu, Srinagar
-3. Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather
-4. Srinagar Passport Seva Kendra to Shift to Batmaloo
-5. Winter Vacations Announced For Summer Zone Schools In Jammu Division; Classes Up To 5th To Close From Dec 21, 6th–12th From Dec 26
-
-Save this for revision 📌 Swipe for details.
-
-📷 Photos via Wikimedia Commons (slide: author, licence)
-2: User:Owais khursheed, CC BY-SA 3.0
-3: Revoshots, CC BY-SA 4.0
-4: Suhail Skindar Sofi, CC BY-SA 4.0
-5: Fulvio Spada from Torino,, CC BY-SA 2.0
-6: Pradeep Parihar, CC BY-SA 4.0
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-17 19:05 · weather reel · published · [open](https://www.instagram.com/reel/DhDTFnpzZ1w/)
-
-![](202612171903-weather_reel.jpg)
-
-```
-🌙 Tonight: Gurez set to drop to −23.6°C
-
-Coldest by morning: Gurez −23.6°C, Kargil −19.9°C, Leh −19.4°C. Tomorrow in Srinagar −10.8°C to 2.8°C, Jammu 4.4°C to 15.1°C. No snow expected tomorrow. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (17 December).
 

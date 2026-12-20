@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | 12:07 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKRp6uCPht/) |
 | 2026-12-20 | 10:38 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKHgN0ixfC/) |
 | 2026-12-20 | 09:42 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKBB9SPVDX/) |
 | 2026-12-20 | 07:09 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhJvnX6Ma32/) |
@@ -51,7 +52,7 @@ Not enough posts yet.
 | 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/zu0jQm33060) |
 | 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/vZPz02MPGQs) |
 | 2026-12-20 | alert reel | public |  |  |  | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
-| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/rMAI1DVttvo) |
+| 2026-12-20 | news reel | public | 2 | 0 | 0 | [open](https://youtube.com/shorts/rMAI1DVttvo) |
 | 2026-12-20 | weather reel | public | 9 | 1 | 0 | [open](https://youtube.com/shorts/gqtId8hH9gE) |
 | 2026-12-19 | news reel | public | 101 | 1 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
 | 2026-12-19 | weather reel | public | 64 | 0 | 0 | [open](https://youtube.com/shorts/sQOFtMr6_Hs) |
@@ -76,6 +77,7 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-20 12:11 · news reel: Unidentified Body Found Inside Swift Car in Rajouri
 - 2026-12-20 11:11 · news reel: Docs perform life-saving emergency surgery at DH Pulwama
 - 2026-12-20 11:04 · news reel: Srinagar launches ‘Prashasan Gaon Ki Ore’ campaign in tribal area
 - 2026-12-20 11:01 · news reel: Grievance redressal camps held across Baramulla
@@ -85,12 +87,17 @@ Not enough posts yet.
 - 2026-12-18 10:22 · news reel: Kashmir Freezes As Gulmarg Records Season’s Coldest Night At Minus 11.2°C; Sonmarg Shivers At Minus 12.2°C
 - 2026-12-18 07:04 · weather reel: Snow likely in Kargil, Leh and Sonamarg in the next 48 hours
 - 2026-12-16 09:49 · exam alert
-- 2026-12-14 16:03 · idea card: GEM Women's Report Reveals Entrepreneurs' Untapped Potential
 
 ## Recent problems
 
+- 2026-12-20T06:37: youtube region_reel: YouTube upload start 400: {
+  "error": {
+    "code": 400,
+    "message": "The user has exceeded the number of videos they may upload.",
+    "errors": [
+      {
+        "message": "The user has exceeded the number of videos the
 - 2026-12-19T16:03: season suite came out silent
 - 2026-12-19T15:34: season suite came out silent
 - 2026-12-19T15:05: season suite came out silent
 - 2026-12-19T14:32: season suite came out silent
-- 2026-12-19T14:07: season suite came out silent

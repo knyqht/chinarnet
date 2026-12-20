@@ -1158,7 +1158,11 @@
    "youtube": {
     "id": "rMAI1DVttvo",
     "url": "https://youtube.com/shorts/rMAI1DVttvo",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 2,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-20T06:33:52.156Z"
    }
   },
   {
@@ -1268,6 +1272,34 @@
     "url": "https://youtube.com/shorts/jL__TjUW91I",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612201203-region_reel",
+   "type": "region_reel",
+   "time": "2026-12-20T06:37:18.619Z",
+   "title": "North Kashmir forecast: snow in Gulmarg and Baramulla, up to 24 cm in 3 days",
+   "caption": "🌦️ North Kashmir forecast: snow in Gulmarg and Baramulla, up to 24 cm in 3 days\n\nToday: Kupwara 1.1°C to 6.3°C, Bandipora −2.4°C to 5.5°C, Baramulla 0.8°C to 5.9°C, Gulmarg −6.1°C to 1.3°C, Gurez −8.5°C to 1.8°C. Snow (3 days): Gulmarg 24.2 cm, Baramulla 8.5 cm, Gurez 7.1 cm. Rain (3 days): Kupwara 97.3 mm, Gurez 53.3 mm, Baramulla 46.3 mm, Bandipora 38 mm.\n\n3-day forecast, lowest / highest (Sun, Mon, Tue):\nKupwara: 1°/6° 🌧️24.6mm · −1°/6° 🌧️72.2mm · −2°/7°\nBandipora: −2°/6° 🌧️8.2mm · 2°/6° 🌧️28.1mm · −2°/6° 🌧️1.7mm\nBaramulla: 1°/6° 🌧️9.2mm · 1°/6° ❄️8.3cm · −1°/6° 🌧️2mm\nGulmarg: −6°/1° ❄️7.6cm · −2°/1° ❄️15.1cm · −10°/2° ❄️1.5cm\nGurez: −8°/2° 🌧️16.8mm · −4°/4° ❄️4.5cm · −8°/3° ❄️2.3cm\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "17871047895676962",
+   "permalink": "https://www.instagram.com/reel/DhKRp6uCPht/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "status": "failed",
+    "error": "YouTube upload start 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceede",
+    "tries": 1
+   }
+  },
+  {
+   "id": "202612201203-news_reel-yt1",
+   "type": "news_reel",
+   "time": "2026-12-20T06:41:44.861Z",
+   "title": "Unidentified Body Found Inside Swift Car in Rajouri",
+   "caption": "Breaking from J&K\n\nUnidentified Body Found Inside Swift Car in Rajouri\n\nA body was found inside a Swift car in the Rajal area of Nowshera in Rajouri district on Sunday. Officials said the body was found inside a vehicle bearing registration number JK11D 5448.\n\nSource: Kashmir Life and Kashmir Observer. Checked against 2 reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true
   }
  ],
  "used": {
@@ -1330,7 +1362,8 @@
    "2026-12-19:am",
    "2026-12-20:am",
    "alert-2026-12-20:snow",
-   "alert-2026-12-20:cold"
+   "alert-2026-12-20:cold",
+   "region-2026-12-20-north"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -1338,7 +1371,8 @@
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/adc-handwara-hands-over-residential-building-at-ntphc-nutnussa-12929610",
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/grievance-redressal-camps-held-across-baramulla-12929607",
    "https://risingkashmir.com/city/srinagar-launches-prashasan-gaon-ki-ore-campaign-in-tribal-area-12929593",
-   "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/docs-perform-life-saving-emergency-surgery-at-dh-pulwama-12929587"
+   "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/docs-perform-life-saving-emergency-surgery-at-dh-pulwama-12929587",
+   "https://kashmirlife.net/unidentified-body-found-inside-swift-car-in-rajouri-466134/"
   ]
  },
  "token": {
@@ -1376,10 +1410,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-19T08:35:22.311Z",
-   "msg": "season suite came out silent"
-  },
   {
    "time": "2026-12-19T08:40:30.733Z",
    "msg": "season suite came out silent"
@@ -1455,9 +1485,18 @@
   {
    "time": "2026-12-19T16:03:52.458Z",
    "msg": "season suite came out silent"
+  },
+  {
+   "time": "2026-12-20T06:37:56.415Z",
+   "msg": "youtube region_reel: YouTube upload start 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos the"
   }
  ],
  "live": true,
  "season": "winter",
- "retry": []
+ "retry": [],
+ "ytPauseUntil": "2026-12-20T16:41:26.514Z",
+ "ytCap": {
+  "n": 10,
+  "at": "2026-12-20T06:37:56.415Z"
+ }
 }
