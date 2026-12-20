@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | 17:07 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhK0EZ7uvnY/) |
 | 2026-12-20 | 16:06 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKs-dsytLj/) |
 | 2026-12-20 | 14:06 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKfUfBu8tl/) |
 | 2026-12-20 | 13:08 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKYq3zBoYX/) |

@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-20 17:07 · news reel · published · [open](https://www.instagram.com/reel/DhK0EZ7uvnY/)
+
+![](202612201703-news_reel.jpg)
+
+```
+Breaking from J&K
+
+Police attach properties belonging to four terrorists from Bandipora
+
+Jammu and Kashmir DGP Nalin Prabhat on Sunday ordered the attachment of land measuring five kanals (0.25 ha) belonging to four alleged terrorists, operating from across the border, in Jammu and Kashmir's Bandipora district.
+
+Source: Greater Kashmir and Daily Excelsior. Checked against 2 reports.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 16:06 · region reel · published · [open](https://www.instagram.com/reel/DhKs-dsytLj/)
 
 ![](202612201601-region_reel.jpg)
@@ -410,38 +428,6 @@ A rare and endangered Markhor, a wild goat species, was rescued near the Line of
 Source: Kashmir Life and Kashmir Observer. Checked against 2 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-18 17:52 · explainer reel · failed
-
-![](202612181725-explainer_reel.jpg)
-
-```
-🏠 Why old Kashmiri houses stood through earthquakes
-
-The Kashmir valley is in Seismic Zone V, the highest. Long before building codes, Kashmiri builders had their own answer.
-
-🪵 Dhajji dewari ("patchwork quilt wall")
-A timber frame of posts, rails and diagonal braces, filled with small panels of brick or stone in mud mortar, then plastered. It is light, it bends without breaking, and a small panel can crack without bringing the wall down.
-
-🧱 Taq
-Thick brick walls with flat timber runners laid inside them at plinth, sill, lintel and floor level, notched together at the corners. They tie the walls together like belts.
-
-📍 After the 2005 Kashmir earthquake, engineers found many dhajji and taq houses standing next to collapsed brick and concrete buildings.
-
-🏗️ The same idea in a new house
-• Concrete bands at plinth, sill, lintel and roof level, like taq runners
-• Steel bars at the corners and beside doors and windows, like dhajji posts
-• A light roof, tied down to the walls
-India's building codes IS 4326 and IS 13828 explain how. Every house needs its own design by a qualified engineer.
-
-The shake test in the video is an illustration of typical behaviour, not an engineering test.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#DhajjiDewari #EarthquakeSafety #KashmirArchitecture
 
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
