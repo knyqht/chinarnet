@@ -521,13 +521,18 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   return { items: [Object.assign({ date: today }, pick)] };
 
 }
-// YouTube gets every new checked story from config.youtube.newsMinScore (owner, 20 Dec 2026: from 15), as soon as the site
-// updates, any hour, no daily count of its own; newsPerRun keeps one run short (the rest go on the next update)
+// YouTube gets every new checked story from config.youtube.newsMinScore (owner, 20 Dec 2026: from 50, was 15, as YouTube's
+// own upload limit is only about 9 a day), as soon as the site updates, any hour; the most important (highest score) first,
+// never two on the same event in one run; newsPerRun keeps one run short (the rest go on the next update)
 export function ytNews(data, state, now, config) {
   const Y = config.youtube || {};
   if (!Y.newsAll) return [];
   state.used = state.used || {}; ['stories', 'ytStories'].forEach(k => state.used[k] = state.used[k] || []);
-  return storyCandidates(data, state, now, { minScore: Y.newsMinScore ?? 15, hours: Y.newsHours ?? 8, youtube: true, single: Y.newsSingle !== false }).slice(0, Y.newsPerRun ?? 6)
+  const out = [];
+  for (const s of storyCandidates(data, state, now, { minScore: Y.newsMinScore ?? 50, hours: Y.newsHours ?? 8, youtube: true, single: Y.newsSingle !== false })
+    .sort((a, b) => b.score - a.score || Date.parse(b.first) - Date.parse(a.first)))
+    if (!out.some(o => overlap(o.title, s.title) >= 0.5)) out.push(s);
+  return out.slice(0, Y.newsPerRun ?? 6)
     .map(s => ({ type: 'news_reel', story: s, key: s.link, title: s.title, only: 'youtube', ytOnly: true, date: istDate(now) }));
 }
 /** Mark a planned item as done so it is not made again. */
