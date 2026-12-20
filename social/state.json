@@ -104,10 +104,10 @@
     "id": "dXPHTQyp3Gs",
     "url": "https://youtube.com/shorts/dXPHTQyp3Gs",
     "privacy": "public",
-    "views": 177,
+    "views": 178,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-20T10:32:48.167Z"
+    "metricsAt": "2026-12-20T16:34:57.742Z"
    }
   },
   {
@@ -753,7 +753,7 @@
     "views": 26,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-20T10:32:48.167Z"
+    "metricsAt": "2026-12-20T16:34:57.742Z"
    }
   },
   {
@@ -835,7 +835,7 @@
     "views": 120,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-20T10:32:48.167Z"
+    "metricsAt": "2026-12-20T16:34:57.742Z"
    }
   },
   {
@@ -1448,6 +1448,18 @@
    "mediaId": "18120912569596128",
    "permalink": "https://www.instagram.com/reel/DhLPjESCxnj/",
    "mediaType": "VIDEO"
+  },
+  {
+   "id": "202612202203-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-20T16:42:17.418Z",
+   "title": "Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather",
+   "caption": "J&K news you should know 👇\n\nOperations resume after 9 flights cancelled at Srinagar airport due to adverse weather\n\nFrom the official notice, issued Sunday, 20 December at 8:31 pm.\n\nSource: DD India. Official.\n\n🎥 Video: RoyBuri on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "held",
+   "requested": false,
+   "held": [
+    "already posted: \"Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather\""
+   ]
   }
  ],
  "used": {
@@ -1472,7 +1484,8 @@
    "https://freepresskashmir.news/2026/12/20/qazi-touqeer-the-mirror-kashmir-doesnt-want-to-look-into/",
    "https://www.greaterkashmir.com/kashmir/police-attach-properties-belonging-to-four-terrorists-from-bandipora-12930429",
    "https://kashmirobserver.net/2026/12/20/real-kashmir-beat-rajasthan-united-3-0-in-srinagar/",
-   "https://kashmirobserver.net/2026/12/20/a-dermatologists-warning-on-kashmirs-skincare-boom/"
+   "https://kashmirobserver.net/2026/12/20/a-dermatologists-warning-on-kashmirs-skincare-boom/",
+   "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOaEt1ZjFNZ1kwWFplNVEzMlVUVjVTZ0ZkLVBHMlotazE4LVQyZ2dCS3pFbGJYY3pzWms5VzNzemJVdllSTjBYaE95NW5kQjU5SzVyRTBZVjV6Nkg0T0psR0kyc2J6Z2JlNjUzSHRnSEhxNmZscGpVVW41ZzNxcXpMOWVMNi1UN0pjQnhBWGhSWnlIemhJQkppdGE5cy1hTXZPR08yZVNUOS1abW1PaTk4UjFhMk55Z0xq?oc=5"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -1568,10 +1581,6 @@
  ],
  "errors": [
   {
-   "time": "2026-12-19T08:40:30.733Z",
-   "msg": "season suite came out silent"
-  },
-  {
    "time": "2026-12-19T09:04:39.628Z",
    "msg": "season suite came out silent"
   },
@@ -1646,6 +1655,10 @@
   {
    "time": "2026-12-20T06:37:56.415Z",
    "msg": "youtube region_reel: YouTube upload start 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos the"
+  },
+  {
+   "time": "2026-12-20T16:42:17.422Z",
+   "msg": "news_reel held back, not posted: already posted: \"Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather\""
   }
  ],
  "live": true,

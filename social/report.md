@@ -74,6 +74,7 @@ Not enough posts yet.
 
 ## Held back by the checks (not posted)
 
+- 2026-12-20 22:12 · news reel: already posted: "Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather"
 - 2026-12-17 17:36 · news reel: the summary repeats the headline
 - 2026-12-17 14:35 · weather reel: the summary repeats the headline
 - 2026-12-17 07:07 · weather reel: the summary repeats the headline
@@ -96,6 +97,7 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-20T16:42: news_reel held back, not posted: already posted: "Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather"
 - 2026-12-20T06:37: youtube region_reel: YouTube upload start 400: {
   "error": {
     "code": 400,
@@ -106,4 +108,3 @@ Not enough posts yet.
 - 2026-12-19T16:03: season suite came out silent
 - 2026-12-19T15:34: season suite came out silent
 - 2026-12-19T15:05: season suite came out silent
-- 2026-12-19T14:32: season suite came out silent

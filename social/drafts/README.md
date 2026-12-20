@@ -2,6 +2,30 @@
 
 Posting is ON.
 
+## 2026-12-20 22:12 · news reel · held
+
+![](202612202203-news_reel.jpg)
+
+**Held back, not posted:**
+
+- already posted: "Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather"
+
+```
+J&K news you should know 👇
+
+Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather
+
+From the official notice, issued Sunday, 20 December at 8:31 pm.
+
+Source: DD India. Official.
+
+🎥 Video: RoyBuri on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 21:08 · news reel · published · [open](https://www.instagram.com/reel/DhLPjESCxnj/)
 
 ![](202612202103-news_reel.jpg)
@@ -399,34 +423,6 @@ From the official notice, issued Sunday, 20 December at 9:19 am.
 Source: News On AIR. Official.
 
 🎥 Video: xat-ch on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 07:09 · weather reel · published · [open](https://www.instagram.com/reel/DhJvnX6Ma32/)
-
-![](202612200703-weather_reel.jpg)
-
-```
-❄️ Snow falling now in Gurez
-
-At 07:00, snow was light in Gurez. Coldest tonight: Leh −12.4°C, Kargil −11.2°C, Sonamarg −8.7°C. Srinagar −4.2°C to 3.9°C, Jammu 8.6°C to 17.5°C. Snow expected: Gulmarg 26.4 cm, Sonamarg 16.5 cm, Kargil 14.2 cm, Gurez 6.7 cm. Mughal Road: latest report says closed or disrupted.
-
-District forecast, lowest / highest (Sun, Mon, Tue):
-Kupwara: 1°/7° 🌧️26.1mm · −2°/6° 🌧️62.3mm · −3°/6° 🌧️2.2mm
-Bandipora: −1°/5° 🌧️11mm · 2°/6° 🌧️22.6mm · −2°/6° 🌧️6.9mm
-Baramulla: 1°/6° 🌧️13mm · 3°/7° ❄️2.6cm · −1°/7° 🌧️2.6mm
-Ganderbal: −4°/6° 🌧️15.4mm · 2°/6° 🌧️44.9mm · −2°/5° ❄️0.6cm
-Srinagar: −4°/4° 🌧️4mm · 0°/7° ❄️0.8cm · −4°/4° ❄️13.2cm
-Budgam: −1°/5° 🌧️7.2mm · 1°/7° 🌧️18.9mm · 0°/6° 🌧️3.2mm
-Pulwama: −2°/4° 🌧️5.4mm · 1°/6° 🌧️9.3mm · −1°/3° ❄️4.7cm
-Shopian: 0°/6° 🌧️11.6mm · 2°/8° ❄️5.3cm · 1°/5° ❄️33.4cm
-Kulgam: 2°/8° 🌧️6.3mm · 3°/8° 🌧️15.2mm · 1°/6° 🌧️5.5mm
-Anantnag: −2°/5° 🌧️3.3mm · 1°/9° 🌧️11.5mm · −2°/2° ❄️1.8cm
-
-Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (19 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
