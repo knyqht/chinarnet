@@ -325,6 +325,40 @@ export function alertWeather(w, a) {
   const intro = { 'heavy snow': 'SNOW ALERT', snow: 'SNOW ALERT', cold: 'COLD ALERT', rain: 'RAIN ALERT' }[a.kind] || 'ALERT';
   return { ...w, title, intro, alert: a.text, now: false, body: [a.text, w.body].join(' ') };
 }
+// region forecast reels (owner, 20 Dec 2026): one region at a time, its districts and hill stations over the next 3 days.
+// (regionBrief zooms the map so all of a region's places fit)
+export const REGIONS = [
+  { id: 'north', name: 'North Kashmir', places: ['Kupwara', 'Bandipora', 'Baramulla', 'Gulmarg', 'Gurez'] },
+  { id: 'central', name: 'Central Kashmir', places: ['Srinagar', 'Budgam', 'Ganderbal', 'Sonamarg'] },
+  { id: 'south', name: 'South Kashmir', places: ['Anantnag', 'Pulwama', 'Shopian', 'Kulgam', 'Pahalgam'] },
+  { id: 'jammu', name: 'Jammu', places: ['Jammu', 'Samba', 'Kathua', 'Udhampur', 'Reasi', 'Rajouri', 'Poonch'] },
+  { id: 'chenab', name: 'Chenab Valley', places: ['Doda', 'Kishtwar', 'Ramban', 'Banihal'] },
+  { id: 'ladakh', name: 'Ladakh', places: ['Leh', 'Kargil'] },
+];
+export function regionBrief(data, R, now) {
+  const W = R.places.map(n => (data.weather || []).find(w => w.place === n)).filter(w => w && (w.days || []).length >= 3 && w.days.slice(0, 3).every(d => typeof d.min === 'number' && typeof d.max === 'number'));
+  if (W.length < Math.min(2, R.places.length)) return null;
+  const from = istHour(now) < 15 ? 0 : 1, D = w => w.days.slice(from, from + 3).filter(Boolean);
+  if (W.some(w => D(w).length < 3)) return null;
+  const r1 = v => Math.round(v * 10) / 10, sum = (w, k) => r1(D(w).reduce((s, d) => s + (d[k] || 0), 0));
+  const snow = W.filter(w => sum(w, 'snow') >= 0.5).sort((a, b) => sum(b, 'snow') - sum(a, 'snow'));
+  const rain = W.filter(w => sum(w, 'rain') >= 1).sort((a, b) => sum(b, 'rain') - sum(a, 'rain'));
+  const cold = W.slice().sort((a, b) => D(a)[0].min - D(b)[0].min)[0];
+  const when = from ? 'from tomorrow' : 'next 3 days';
+  const title = snow.length ? `${R.name} forecast: snow in ${listNames(snow.slice(0, 2).map(w => w.place))}, up to ${Math.round(sum(snow[0], 'snow'))} cm in 3 days`
+    : rain.length ? `${R.name} forecast: rain in ${listNames(rain.slice(0, 2).map(w => w.place))}; ${cold.place} down to ${fmtT(D(cold)[0].min)}`
+    : `${R.name} forecast: dry days ahead; ${cold.place} down to ${fmtT(D(cold)[0].min)}`;
+  const body = [`${from ? 'Tomorrow' : 'Today'}: ${W.map(w => `${w.place} ${fmtT(D(w)[0].min)} to ${fmtT(D(w)[0].max)}`).join(', ')}.`,
+    snow.length ? `Snow (3 days): ${snow.slice(0, 4).map(w => `${w.place} ${sum(w, 'snow')} cm`).join(', ')}.` : '',
+    rain.length ? `Rain (3 days): ${rain.slice(0, 4).map(w => `${w.place} ${sum(w, 'rain')} mm`).join(', ')}.` : ''].filter(Boolean).join(' ');
+  const pins = W.map(w => ({ name: w.place, lon: w.lon, lat: w.lat, min: D(w)[0].min, max: D(w)[0].max, snow: sum(w, 'snow') }));
+  const districts = W.map(w => ({ name: w.place, days: D(w).map(d => ({ date: d.date, code: d.code, min: d.min, max: d.max, snow: r1(d.snow || 0), rain: r1(d.rain || 0) })) }));
+  // zoom so every place fits the map band above the headline (about 560 x 330 px), centred in it
+  const lo = pins.map(p => p.lon), la = pins.map(p => p.lat), cLat = (Math.min(...la) + Math.max(...la)) / 2;
+  const kx = (Math.max(...lo) - Math.min(...lo)) * 111 * Math.cos(cLat * Math.PI / 180) || 1, ky = (Math.max(...la) - Math.min(...la)) * 111 || 1;
+  const at = { name: R.name, lon: (Math.min(...lo) + Math.max(...lo)) / 2, lat: cLat, pk: Math.min(8, 520 / kx, 300 / ky), cy: 530 };
+  return { region: R.id, name: R.name, title, intro: R.name.toUpperCase(), when, body, pins, districts, mapAt: at, panelTitle: `${R.name.toUpperCase()} · 3-DAY FORECAST`, slot: 'am', now: false };
+}
 export function weatherBrief(data, slot = 'am', { roads = true } = {}) {
   const W = (data.weather || []).filter(w => w.days && w.days.length);
   if (!W.length) return null;
@@ -415,7 +449,7 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel', 'intro_reel', 'alert_reel'];
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel', 'intro_reel', 'alert_reel', 'region_reel'];
 export function plan({ data, ca, state, config, now, force, storyMatch, again = false, ideas = [], districtName = null }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
@@ -427,7 +461,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ explainer_reel: 0, intro_reel: 0, alert_reel: 2, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
+  const limits = Object.assign({ explainer_reel: 0, intro_reel: 0, alert_reel: 2, region_reel: 6, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -441,6 +475,9 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     // snow falling now makes a reel of its own, apart from the morning forecast reel
     weather_reel: () => { const k = today + ':' + slot; return wb && !state.used.weather.includes(k) && !(slot === 'am' && state.used.weather.includes(today)) && { type: 'weather_reel', weather: wb, key: k } },
     imd_reel: () => !state.used.weather.includes('imd-' + today) && { type: 'imd_reel', key: 'imd-' + today },
+    // the forecast for one region (North, Central, South Kashmir, Jammu, Chenab valley, Ladakh), each once a day in that order;
+    // never two region reels in a row, so news and other posts come in between
+    region_reel: () => { if (posts.length && posts[posts.length - 1].type === 'region_reel' && !force) return null; for (const R of REGIONS) { const k = `region-${today}-${R.id}`; if (state.used.weather.includes(k)) continue; const w = regionBrief(data, R, now); if (w) return { type: 'region_reel', weather: w, key: k, title: w.title } } return null },
     // a weather alert from the website (snow, severe cold, rain; never roads): the weather reel's map with the alert as headline
     alert_reel: () => { const a = alertCandidates(data, state, today)[0], w = a && weatherBrief(data, 'am', { roads: false }); return w && { type: 'alert_reel', alert: a, key: a.key, weather: alertWeather(w, a) } },
     agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
@@ -472,7 +509,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   // posting windows (the schedule in use before and again since 15 Dec): the first post worth making whose time window is open
   // and whose gap since the last post has passed. Each entry: type, window [from, to) in India hours, minimum gap in minutes.
   // (The other post types, such as the morning brief, are made only on request: social/request.json.)
-  const WINDOWS = [['exam_alert', 0, 24, 30], ['alert_reel', 7, 21, 30], ['weather_reel', 7, 11, 45], ['weather_reel', 13, 16, 60], ['weather_reel', 18, 21, 60], ['imd_reel', 12, 16, 45], ['ca_carousel', 18, 22, 60],
+  const WINDOWS = [['exam_alert', 0, 24, 30], ['alert_reel', 7, 21, 30], ['region_reel', 8, 21, 45], ['weather_reel', 7, 11, 45], ['weather_reel', 13, 16, 60], ['weather_reel', 18, 21, 60], ['imd_reel', 12, 16, 45], ['ca_carousel', 18, 22, 60],
     ['weekly_roundup', 19, 22.5, 60], [dow === 3 || dow === 0 ? 'idea_reel' : 'idea_card', 12, 17, 75], ['news_reel', 0, 24, P.minGapMinutes ?? 75]];
   // IMD late with its bulletin: the robot waits an hour before trying again (state.imdWait) and posts something else meanwhile
   const imdWait = t => t === 'imd_reel' && state.imdWait && now < Date.parse(state.imdWait);
@@ -495,7 +532,7 @@ export function ytNews(data, state, now, config) {
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = it.ytOnly ? 'ytStories' : { explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = it.ytOnly ? 'ytStories' : { explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', region_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather', 'ytStories'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
@@ -574,6 +611,14 @@ export function spec(item) {
   if (item.type === 'agromet_reel') {
     const A = item.agro || {};
     return { kind: 'reel', place: PLACES[0], agro: A, intro: 'AGROMET', tag: 'FARM ADVISORY', title: item.title || A.title || '', hi: 0, outro: 'ChinarNet', sound: 'farm' };
+  }
+  // one region's forecast: the map zoomed onto the region, its places pinned, then its 3-day panel
+  if (item.type === 'region_reel') {
+    const w = item.weather;
+    return {
+      kind: 'reel', place: { name: w.name, lon: w.mapAt.lon, lat: w.mapAt.lat }, mapAt: w.mapAt, scale: 2.1, weather: w, intro: w.intro, tag: `${w.name.toUpperCase()} · ${shortDay(item.date).toUpperCase()}`,
+      title: w.title, hi: highlightIndex(w.title), label: 'NEXT 3 DAYS: ', body: words(w.body, 42), foot: 'FORECAST: OPEN-METEO', outro: 'ChinarNet', sound: 'weather'
+    };
   }
   if (item.type === 'weather_reel' || item.type === 'alert_reel') {
     const w = item.weather, al = item.type === 'alert_reel';
@@ -686,6 +731,11 @@ export function caption(item, config) {
   } else if (item.type === 'agromet_reel') {
     const A = item.agro || {}, day = s => +String(s).slice(8, 10);
     c = `🌾 Farm advisory for J&K · ${day(A.from)}–${shortDay(A.to)}\n\nWhat this week's weather means for your fields, orchards and animals, from the latest agromet bulletin of IMD and SKUAST.\n\n${(A.caption || []).join('\n\n')}\n\nSource: ${A.source}, Agromet Advisory Bulletin No. ${A.no}, ${niceDate(A.issued)}. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.\n\n${bio}`;
+  } else if (item.type === 'region_reel') {
+    const w = item.weather, dg = v => { v = Math.round(v); return (v < 0 ? '−' : '') + Math.abs(v) + '°' }, wd = d => WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()].slice(0, 3);
+    const dl = `3-day forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? ` ❄️${x.snow}cm` : x.rain >= 1 ? ` 🌧️${x.rain}mm` : ''}`).join(' · ')}`).join('\n')}`;
+    const tag = '#' + w.name.replace(/\W/g, '');
+    c = `🌦️ ${w.title}\n\n${w.body}\n\n${dl}\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. ${tag}Weather\n\n${bio}`;
   } else if (item.type === 'alert_reel') {
     // a weather alert from the website: the alert in full, the rest of the forecast, the district panel's figures
     const w = item.weather, dg = v => { v = Math.round(v); return (v < 0 ? '−' : '') + Math.abs(v) + '°' }, wd = d => WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()].slice(0, 3);

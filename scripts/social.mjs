@@ -51,7 +51,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ explainer_reel: 'Explainer reel', intro_reel: 'Introduction reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', alert_reel: 'Weather alert reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
+const KIND = t => ({ explainer_reel: 'Explainer reel', intro_reel: 'Introduction reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', alert_reel: 'Weather alert reel', region_reel: 'Region forecast reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
