@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-20 21:08 · news reel · published · [open](https://www.instagram.com/reel/DhLPjESCxnj/)
+
+![](202612202103-news_reel.jpg)
+
+```
+Note this one for your exam prep 📝
+
+A Dermatologist’s Warning on Kashmir’s Skincare Boom
+
+The Srinagar-based dermatologist discusses social media beauty standards, dangerous fairness creams, steroid misuse, winter skin damage, hair loss and the growing risks of unregulated aesthetic treatments.
+
+Reported by Kashmir Observer, not yet confirmed by others.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 20:07 · region reel · published · [open](https://www.instagram.com/reel/DhLImJox6c2/)
 
 ![](202612202003-region_reel.jpg)
@@ -409,26 +427,6 @@ Kulgam: 2°/8° 🌧️6.3mm · 3°/8° 🌧️15.2mm · 1°/6° 🌧️5.5mm
 Anantnag: −2°/5° 🌧️3.3mm · 1°/9° 🌧️11.5mm · −2°/2° ❄️1.8cm
 
 Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (19 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-19 22:11 · news reel · published · [open](https://www.instagram.com/reel/DhIx_scgA69/)
-
-![](202612192203-news_reel.jpg)
-
-```
-Note this one for your exam prep 📝
-
-New Magarkoot-Panthiyal Tunnel Opens on Jammu-Srinagar National Highway
-
-BANIHAL/JAMMU: In a significant boost to road connectivity and passenger safety along the Jammu-Srinagar national highway (NH-44), traffic has been allowed through the newly-constructed Magarkoot-Panthiyal tunnel in Ramban district, officials said.
-
-Source: News On AIR, Kashmir Life and 3 more. Official.
-
-🎥 Video: blackmarketmusic on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
