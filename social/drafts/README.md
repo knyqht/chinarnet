@@ -2,6 +2,154 @@
 
 Posting is ON.
 
+## 2026-12-20 11:11 · news reel · draft
+
+![](202612201034-news_reel-yt6.jpg)
+
+```
+Note this one for your exam prep 📝
+
+Docs perform life-saving emergency surgery at DH Pulwama
+
+Doctors at District Hospital Pulwama successfully performed an emergency surgery on a 22-year-old patient from Droosu, Pulwama. The patient had a perforated peptic ulcer, which means a hole had formed in the stomach or intestine wall.
+
+Reported by Rising Kashmir, not yet confirmed by others.
+
+🎥 Video: AlexKopeykin on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-20 11:04 · news reel · draft
+
+![](202612201034-news_reel-yt5.jpg)
+
+```
+Note this one for your exam prep 📝
+
+Srinagar launches ‘Prashasan Gaon Ki Ore’ campaign in tribal area
+
+In an effort to strengthen grassroots governance and improve access to public services, the Srinagar district administration launched the district-level ‘Prashasan Gaon Ki Ore’ campaign at Sangri in Khonmoh block on Saturday, with a special focus on tribal communities.
+
+Reported by Rising Kashmir, not yet confirmed by others.
+
+📷 Photo: Fulvio Spada from Torino,, CC BY-SA 2.0, via Wikimedia Commons
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-20 11:01 · news reel · draft
+
+![](202612201034-news_reel-yt4.jpg)
+
+```
+Today in J&K 👇
+
+Grievance redressal camps held across Baramulla
+
+As part of the ongoing Good Governance Week under Prashasan Gaon Ki Ore campaign, a series of programmes, public consultations and grievance redressal camps were organised at Sub-Division, Block and Panchayat levels across Baramulla district to discuss the preparation of District Vision Document and Five-Year Action…
+
+Reported by Rising Kashmir, not yet confirmed by others.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-20 10:58 · news reel · draft
+
+![](202612201034-news_reel-yt3.jpg)
+
+```
+J&K news you should know 👇
+
+ADC Handwara hands over residential building at NTPHC Nutnussa
+
+Additional Deputy Commissioner, (ADC), Handwara, Javed Naseem Masoodi, on Saturday handed over the newly completed two-storey residential building comprising eight sets at the NTPHC, Nutnussa, marking an important step towards strengthening residential facilities for healthcare personnel in the area.
+
+Reported by Rising Kashmir, not yet confirmed by others.
+
+🎥 Video: AlexKopeykin on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-20 10:51 · news reel · draft
+
+![](202612201034-news_reel-yt2.jpg)
+
+```
+Note this one for your exam prep 📝
+
+Cold Tightens Grip on Kashmir as MeT Predicts Wet Spell
+
+Minimum temperatures dropped sharply across most parts of Kashmir after a brief respite, as the Meteorological Centre Srinagar forecast two spells of widespread rain and snowfall across Jammu and Kashmir between December 20 and 26, with moderate to heavy snowfall likely over higher reaches.
+
+Reported by Kashmir Life, not yet confirmed by others.
+
+🎥 Video: NickyPe on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-20 10:45 · news reel · draft
+
+![](202612201034-news_reel-yt1.jpg)
+
+```
+Today in J&K 👇
+
+Kashmir braces for 40 harsh days as Chillai Kalan begins tomorrow
+
+Mercury dips to minus 2.5°C in Sgr, minus 5.8°C in Gulmarg; two spells of rain and snowfall forecast from Dec…
+
+Reported by Kashmir Observer, not yet confirmed by others.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-20 10:38 · alert reel · published · [open](https://www.instagram.com/reel/DhKHgN0ixfC/)
+
+![](202612201034-alert_reel.jpg)
+
+```
+⚠️ Weather alert: Heavy snow forecast in 48 hours: Gulmarg 23 cm, Sonamarg 17 cm
+
+Heavy snow forecast in the next two days: Gulmarg (23 cm), Sonamarg (17 cm), Kargil (15 cm).
+
+At 10:31, snow was moderate in Gulmarg and Gurez. Coldest tonight: Leh −12.5°C, Kargil −11.5°C, Gurez −8.5°C. Srinagar −3.8°C to 4.1°C, Jammu 7.8°C to 17.2°C. Snow expected: Gulmarg 22.7 cm, Sonamarg 16.7 cm, Kargil 15 cm, Baramulla 8.3 cm.
+
+District forecast, lowest / highest (Sun, Mon, Tue):
+Kupwara: 1°/6° 🌧️24.6mm · −1°/6° 🌧️72.2mm · −2°/7°
+Bandipora: −2°/6° 🌧️8.2mm · 2°/6° 🌧️28.1mm · −2°/6° 🌧️1.7mm
+Baramulla: 1°/6° 🌧️9.2mm · 1°/6° ❄️8.3cm · −1°/6° 🌧️2mm
+Ganderbal: −3°/6° 🌧️16mm · 2°/5° 🌧️75.6mm · −4°/5° 🌧️18.5mm
+Srinagar: −4°/4° 🌧️2.7mm · 0°/6° 🌧️5.6mm · −5°/4° ❄️11.9cm
+Budgam: −1°/6° 🌧️5.4mm · 1°/7° 🌧️11.8mm · −2°/6° 🌧️1.6mm
+Pulwama: −1°/5° 🌧️4.4mm · 0°/7° 🌧️10.2mm · −1°/4° ❄️2.9cm
+Shopian: 0°/6° 🌧️9.7mm · 2°/8° ❄️7.8cm · −1°/5° ❄️12.2cm
+Kulgam: 1°/7° 🌧️6.4mm · 3°/8° 🌧️19.9mm · 1°/5° 🌧️8.2mm
+Anantnag: −1°/4° 🌧️3.6mm · 0°/9° 🌧️13.7mm · −3°/1° ❄️1.5cm
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (19 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 09:42 · news reel · published · [open](https://www.instagram.com/reel/DhKBB9SPVDX/)
 
 ![](202612200933-news_reel.jpg)
@@ -283,181 +431,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 Coldest by morning: Gurez −23.6°C, Kargil −19.9°C, Leh −19.4°C. Tomorrow in Srinagar −10.8°C to 2.8°C, Jammu 4.4°C to 15.1°C. No snow expected tomorrow. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (17 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-17 17:36 · news reel · held
-
-![](202612171734-news_reel.jpg)
-
-**Held back, not posted:**
-
-- the summary repeats the headline
-
-```
-J&K news you should know 👇
-
-Srinagar Passport Seva Kendra to Shift to Batmaloo
-
-The Passport Seva Kendra (PSK) Srinagar will shift from its existing premises at Hotel Lake Breeze on Boulevard Road to a new location at Ahmad Plaza, Moominabad, Batmaloo, with operations at the new premises commencing from December 28.
-
-Source: Rising Kashmir, Greater Kashmir and 2 more. Checked against 4 reports.
-
-📷 Photo: Dashrathgoyal85, CC BY-SA 4.0, via Wikimedia Commons
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-17 16:08 · news reel · published · [open](https://www.instagram.com/reel/DhC-4UgRytv/)
-
-![](202612171603-news_reel.jpg)
-
-```
-J&K news you should know 👇
-
-Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather
-
-In view of the prevailing adverse weather conditions at Srinagar Airport, 9 flights have been cancelled by the respective airlines this morning. Meanwhile, the Indian Air Force is undertaking a thorough inspection of the runway.
-
-Source: DD News, Kashmir Life and 8 more. Official.
-
-🎥 Video: mariohagen on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-17 14:35 · weather reel · held
-
-![](202612171433-weather_reel.jpg)
-
-**Held back, not posted:**
-
-- the summary repeats the headline
-
-```
-❄️ Live at 14:30: snow in Shopian, Srinagar 2.1°C
-
-At 14:30, snow was light in Shopian. At 14:30: Srinagar 2.1°C (feels −0.8°C), Leh −9°C (feels −13.1°C), Kargil −4°C (feels −8°C), Gulmarg −1.3°C (feels −4.9°C), Sonamarg −0.7°C (feels −4.6°C). Srinagar −9.5°C to 2.2°C, Jammu 5.8°C to 16.9°C. Snow expected: Bandipora 7.4 cm, Ganderbal 3.1 cm, Shopian 3 cm, Anantnag 2.4 cm. Mughal Road: latest report says closed or disrupted.
-
-Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (16 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-17 13:28 · idea card · published
-
-![](202612171327-idea_card.jpg)
-
-```
-💡 Startup idea for Kashmir: Beekeeping and a Kashmiri honey brand
-
-Keep bee colonies near orchards and acacia trees, and sell tested, labelled Kashmiri honey under your own brand.
-
-🧭 What it is
-Bee boxes are placed near flowering orchards and trees; in season the bees fill the frames with honey, which is extracted, filtered and bottled. Orchard owners also pay for colonies during bloom, because bees raise apple yields through better pollination.
-
-🛒 Who buys
-• Families and gift buyers who want pure local honey
-• Shops, pharmacies and online stores
-• Apple growers who rent colonies for pollination
-
-🪜 How to start
-1. Train with the Agriculture Department, SKUAST or a KVK
-2. Start with a small number of boxes and learn one full season
-3. Get your honey tested and labelled with FSSAI registration
-4. Sell in jars online and in local shops, and rent colonies at bloom
-
-🧰 What you need
-• Bee boxes, colonies and protective gear
-• An extractor and clean bottling space
-• FSSAI food registration
-Rough starting budget: under about ₹2 lakh.
-
-💰 How it earns
-Honey sales and pollination fees in spring; beeswax is a side product.
-
-🤝 Help available
-• National Beekeeping and Honey Mission (NBHM)
-• HADP support for beekeeping in J&K
-
-⚠️ Watch out
-• Colonies need care through the Kashmir winter
-• Buyers trust honey only with testing and clear labels
-
-Budgets are rough starting ranges. Scheme terms change: confirm the latest with the office named before you apply.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-17 12:05 · imd reel · published · [open](https://www.instagram.com/reel/DhCjGJ8uDqk/)
-
-![](202612171203-imd_reel.jpg)
-
-```
-📊 J&K weather in numbers · 17 December
-
-Gulmarg coldest at −10.5°C, Srinagar 0.0°C; rain or snow likely on 18 Dec
-
-Last night's lowest temperatures:
-Gulmarg −10.5°C (−5.5 vs normal)
-Kukernag −5.0°C (−2.9 vs normal)
-Pahalgam −2.6°C (+1.9 vs normal)
-Bhaderwah −2.6°C (−3.4 vs normal)
-Qazigund −1.0°C (+1.3 vs normal)
-Kupwara −1.0°C (+1.7 vs normal)
-Banihal −0.2°C (−1.7 vs normal)
-Srinagar 0.0°C (+2.0 vs normal)
-
-Next 24 hours: Fairly widespread to widespread light to moderate rain/snow over J&K. Then: Mainly dry weather. Warnings: Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: thunderstorms.
-
-Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 17 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-17 10:15 · news reel · published · [open](https://www.instagram.com/reel/DhCWfb5hcg6/)
-
-![](202612171013-news_reel.jpg)
-
-```
-Note this one for your exam prep 📝
-
-J&K Cabinet approves 18% hike in fares for all passenger vehicles
-
-Source: News On AIR. Official.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-17 07:07 · weather reel · held
-
-![](202612170705-weather_reel.jpg)
-
-**Held back, not posted:**
-
-- the summary repeats the headline
-
-```
-❄️ Snow falling now in Kupwara, Baramulla and Shopian
-
-At 07:00, snow was moderate in Kupwara and light in Baramulla, Shopian, Kishtwar, Sonamarg, Gurez and Kargil. Coldest tonight: Sonamarg −20.4°C, Kargil −19.7°C, Leh −18.6°C. Srinagar −9°C to 1.7°C, Jammu 5.9°C to 17°C. Snow expected: Bandipora 6.9 cm, Ganderbal 3.2 cm, Shopian 3.1 cm, Kupwara 2.7 cm. Mughal Road: latest report says closed or disrupted.
-
-Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (16 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | 10:38 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKHgN0ixfC/) |
 | 2026-12-20 | 09:42 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKBB9SPVDX/) |
 | 2026-12-20 | 07:09 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhJvnX6Ma32/) |
 | 2026-12-19 | 22:11 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhIx_scgA69/) |
@@ -43,6 +44,13 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/jL__TjUW91I) |
+| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/NJ3FqbeOMQU) |
+| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/Jo-wppqPdZ4) |
+| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/9ejc1yJeSmE) |
+| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/zu0jQm33060) |
+| 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/vZPz02MPGQs) |
+| 2026-12-20 | alert reel | public |  |  |  | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
 | 2026-12-20 | news reel | public |  |  |  | [open](https://youtube.com/shorts/rMAI1DVttvo) |
 | 2026-12-20 | weather reel | public | 9 | 1 | 0 | [open](https://youtube.com/shorts/gqtId8hH9gE) |
 | 2026-12-19 | news reel | public | 101 | 1 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
@@ -56,13 +64,6 @@ Not enough posts yet.
 | 2026-12-17 | weather reel | public | 453 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
 | 2026-12-17 | news reel | public | 119 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
 | 2026-12-17 | imd reel | public | 51 | 1 | 0 | [open](https://youtube.com/shorts/ZxvIxn-t3Bc) |
-| 2026-12-17 | news reel | public | 26 | 0 | 0 | [open](https://youtube.com/shorts/VaJc0l3Bt5s) |
-| 2026-12-16 | idea reel | public | 28 | 1 | 0 | [open](https://youtube.com/shorts/PmfqLERxP8M) |
-| 2026-12-16 | news reel | public | 198 | 2 | 0 | [open](https://youtube.com/shorts/ghAlHJmVc8c) |
-| 2026-12-16 | weather reel | public | 20 | 1 | 0 | [open](https://youtube.com/shorts/12d6RUb0EBs) |
-| 2026-12-16 | imd reel | public | 86 | 1 | 0 | [open](https://youtube.com/shorts/zSnsh4i31es) |
-| 2026-12-15 | agromet reel | public | 4 | 3 | 0 | [open](https://youtube.com/shorts/7fFBiGLx7Rg) |
-| 2026-12-15 | brief reel | public |  |  |  | [open](https://youtube.com/shorts/8-edMAf1txE) |
 
 ## Held back by the checks (not posted)
 
@@ -75,11 +76,16 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-20 11:11 · news reel: Docs perform life-saving emergency surgery at DH Pulwama
+- 2026-12-20 11:04 · news reel: Srinagar launches ‘Prashasan Gaon Ki Ore’ campaign in tribal area
+- 2026-12-20 11:01 · news reel: Grievance redressal camps held across Baramulla
+- 2026-12-20 10:58 · news reel: ADC Handwara hands over residential building at NTPHC Nutnussa
+- 2026-12-20 10:51 · news reel: Cold Tightens Grip on Kashmir as MeT Predicts Wet Spell
+- 2026-12-20 10:45 · news reel: Kashmir braces for 40 harsh days as Chillai Kalan begins tomorrow
 - 2026-12-18 10:22 · news reel: Kashmir Freezes As Gulmarg Records Season’s Coldest Night At Minus 11.2°C; Sonmarg Shivers At Minus 12.2°C
 - 2026-12-18 07:04 · weather reel: Snow likely in Kargil, Leh and Sonamarg in the next 48 hours
 - 2026-12-16 09:49 · exam alert
 - 2026-12-14 16:03 · idea card: GEM Women's Report Reveals Entrepreneurs' Untapped Potential
-- 2026-12-14 14:03 · exam alert
 
 ## Recent problems
 
