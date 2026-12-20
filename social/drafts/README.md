@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-20 07:09 · weather reel · published · [open](https://www.instagram.com/reel/DhJvnX6Ma32/)
+
+![](202612200703-weather_reel.jpg)
+
+```
+❄️ Snow falling now in Gurez
+
+At 07:00, snow was light in Gurez. Coldest tonight: Leh −12.4°C, Kargil −11.2°C, Sonamarg −8.7°C. Srinagar −4.2°C to 3.9°C, Jammu 8.6°C to 17.5°C. Snow expected: Gulmarg 26.4 cm, Sonamarg 16.5 cm, Kargil 14.2 cm, Gurez 6.7 cm. Mughal Road: latest report says closed or disrupted.
+
+District forecast, lowest / highest (Sun, Mon, Tue):
+Kupwara: 1°/7° 🌧️26.1mm · −2°/6° 🌧️62.3mm · −3°/6° 🌧️2.2mm
+Bandipora: −1°/5° 🌧️11mm · 2°/6° 🌧️22.6mm · −2°/6° 🌧️6.9mm
+Baramulla: 1°/6° 🌧️13mm · 3°/7° ❄️2.6cm · −1°/7° 🌧️2.6mm
+Ganderbal: −4°/6° 🌧️15.4mm · 2°/6° 🌧️44.9mm · −2°/5° ❄️0.6cm
+Srinagar: −4°/4° 🌧️4mm · 0°/7° ❄️0.8cm · −4°/4° ❄️13.2cm
+Budgam: −1°/5° 🌧️7.2mm · 1°/7° 🌧️18.9mm · 0°/6° 🌧️3.2mm
+Pulwama: −2°/4° 🌧️5.4mm · 1°/6° 🌧️9.3mm · −1°/3° ❄️4.7cm
+Shopian: 0°/6° 🌧️11.6mm · 2°/8° ❄️5.3cm · 1°/5° ❄️33.4cm
+Kulgam: 2°/8° 🌧️6.3mm · 3°/8° 🌧️15.2mm · 1°/6° 🌧️5.5mm
+Anantnag: −2°/5° 🌧️3.3mm · 1°/9° 🌧️11.5mm · −2°/2° ❄️1.8cm
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (19 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-19 22:11 · news reel · published · [open](https://www.instagram.com/reel/DhIx_scgA69/)
 
 ![](202612192203-news_reel.jpg)
@@ -434,30 +462,6 @@ RAMBAN/JAMMU: At least six Army personnel were injured after their vehicle skidd
 Source: State Times, Greater Kashmir and 1 more. Checked against 3 reports.
 
 🎥 Video: blackmarketmusic on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 19:26 · ca carousel · deleted · [open](https://www.instagram.com/p/DhAwyamFkc8/)
-
-![](202612161925-ca_carousel.jpg)
-
-```
-J&K current affairs · 16 December 📚
-
-1. J&K Lieutenant Governor Manoj Sinha nominates five members to Legislative Assembly
-2. JKBOSE declares Class 10 results; pass percentage stands at 86.40%
-3. Fresh Snowfall Closes Srinagar-Leh Highway, Mughal Road
-4. Third Vande Bharat Train on Jammu-Srinagar Route to Be Flagged Off Tomorrow
-5. Kashmir woman allegedly raped on pretext of job interview in Delhi; accused arrested
-
-Save this for revision 📌 Swipe for details.
-
-📷 Photos via Wikimedia Commons (slide: author, licence)
-4: Garvbhargav, CC BY-SA 4.0
-5: This Photo was taken, CC BY-SA 4.0
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
