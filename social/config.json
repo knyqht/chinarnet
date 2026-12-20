@@ -15,10 +15,10 @@
   "privacy": "public",
   "maxPerDay": 95,
   "newsAll": true,
-  "newsMinScore": 50,
+  "newsMinScore": 80,
   "newsPerRun": 6,
   "newsSingle": true,
-  "newsNote": "YouTube only (owner, 2026-12-20): every new checked story from score 50 (was 15; YouTube's own limit is about 9 a day), most important first, becomes a Short as soon as the site updates, any hour, up to newsPerRun per run. maxPerDay 95 is only an upper bound: YouTube's own per-channel limit is much lower for a new channel (hit on 2026-12-20 after 9 Shorts in 4.5 hours); on that error the robot pauses YouTube until the oldest upload of the last 24 h is a day old and keeps under the number that got through for 3 days (state.ytPauseUntil, state.ytCap). Instagram news stays from score 50 (pacing).",
+  "newsNote": "YouTube only (owner, 2026-12-20): every new checked story from score 80 (was 15; YouTube's own limit is about 9 a day), most important first, becomes a Short as soon as the site updates, any hour, up to newsPerRun per run. maxPerDay 95 is only an upper bound: YouTube's own per-channel limit is much lower for a new channel (hit on 2026-12-20 after 9 Shorts in 4.5 hours); on that error the robot pauses YouTube until the oldest upload of the last 24 h is a day old and keeps under the number that got through for 3 days (state.ytPauseUntil, state.ytCap). Instagram news stays from score 50 (pacing).",
   "note": "Every reel is also uploaded as a YouTube Short, public (Google said on 2026-12-14 that public uploads need no audit; if YouTube locks one as private, appeal in YouTube Studio). Set enabled to false to stop."
  },
  "pacing": {

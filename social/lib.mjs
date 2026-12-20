@@ -521,7 +521,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   return { items: [Object.assign({ date: today }, pick)] };
 
 }
-// YouTube gets every new checked story from config.youtube.newsMinScore (owner, 20 Dec 2026: from 50, was 15, as YouTube's
+// YouTube gets every new checked story from config.youtube.newsMinScore (owner, 20 Dec 2026: from 80, was 15, as YouTube's
 // own upload limit is only about 9 a day), as soon as the site updates, any hour; the most important (highest score) first,
 // never two on the same event in one run; newsPerRun keeps one run short (the rest go on the next update)
 export function ytNews(data, state, now, config) {
@@ -529,7 +529,7 @@ export function ytNews(data, state, now, config) {
   if (!Y.newsAll) return [];
   state.used = state.used || {}; ['stories', 'ytStories'].forEach(k => state.used[k] = state.used[k] || []);
   const out = [];
-  for (const s of storyCandidates(data, state, now, { minScore: Y.newsMinScore ?? 50, hours: Y.newsHours ?? 8, youtube: true, single: Y.newsSingle !== false })
+  for (const s of storyCandidates(data, state, now, { minScore: Y.newsMinScore ?? 80, hours: Y.newsHours ?? 8, youtube: true, single: Y.newsSingle !== false })
     .sort((a, b) => b.score - a.score || Date.parse(b.first) - Date.parse(a.first)))
     if (!out.some(o => overlap(o.title, s.title) >= 0.5)) out.push(s);
   return out.slice(0, Y.newsPerRun ?? 6)
