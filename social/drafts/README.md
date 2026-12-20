@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-20 09:42 · news reel · published · [open](https://www.instagram.com/reel/DhKBB9SPVDX/)
+
+![](202612200933-news_reel.jpg)
+
+```
+Today in J&K 👇
+
+Vande Bharat Express trains between Jammu Tawi and Srinagar set new records
+
+From the official notice, issued Sunday, 20 December at 9:19 am.
+
+Source: News On AIR. Official.
+
+🎥 Video: xat-ch on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 07:09 · weather reel · published · [open](https://www.instagram.com/reel/DhJvnX6Ma32/)
 
 ![](202612200703-weather_reel.jpg)
@@ -438,30 +458,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 At 07:00, snow was moderate in Kupwara and light in Baramulla, Shopian, Kishtwar, Sonamarg, Gurez and Kargil. Coldest tonight: Sonamarg −20.4°C, Kargil −19.7°C, Leh −18.6°C. Srinagar −9°C to 1.7°C, Jammu 5.9°C to 17°C. Snow expected: Bandipora 6.9 cm, Ganderbal 3.2 cm, Shopian 3.1 cm, Kupwara 2.7 cm. Mughal Road: latest report says closed or disrupted.
 
 Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (16 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-16 21:10 · news reel · held
-
-![](202612162103-news_reel.jpg)
-
-**Held back, not posted:**
-
-- the summary repeats the headline
-
-```
-Today in J&K 👇
-
-Army vehicle falls into gorge in Ramban, six soldiers injured
-
-RAMBAN/JAMMU: At least six Army personnel were injured after their vehicle skidded off the road and plunged into a 70-foot-deep gorge in Jammu and Kashmir’s Ramban district on Wednesday, officials said.
-
-Source: State Times, Greater Kashmir and 1 more. Checked against 3 reports.
-
-🎥 Video: blackmarketmusic on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

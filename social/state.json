@@ -107,7 +107,7 @@
     "views": 177,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-19T22:01:29.737Z"
+    "metricsAt": "2026-12-20T04:04:14.902Z"
    }
   },
   {
@@ -753,7 +753,7 @@
     "views": 26,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-19T22:01:29.737Z"
+    "metricsAt": "2026-12-20T04:04:14.902Z"
    }
   },
   {
@@ -835,7 +835,7 @@
     "views": 119,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-19T22:01:29.737Z"
+    "metricsAt": "2026-12-20T04:04:14.902Z"
    }
   },
   {
@@ -1142,6 +1142,24 @@
     "comments": 0,
     "metricsAt": "2026-12-20T03:40:37.147Z"
    }
+  },
+  {
+   "id": "202612200933-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-20T04:12:04.100Z",
+   "title": "Vande Bharat Express trains between Jammu Tawi and Srinagar set new records",
+   "caption": "Today in J&K 👇\n\nVande Bharat Express trains between Jammu Tawi and Srinagar set new records\n\nFrom the official notice, issued Sunday, 20 December at 9:19 am.\n\nSource: News On AIR. Official.\n\n🎥 Video: xat-ch on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18022033007745115",
+   "permalink": "https://www.instagram.com/reel/DhKBB9SPVDX/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "rMAI1DVttvo",
+    "url": "https://youtube.com/shorts/rMAI1DVttvo",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -1161,7 +1179,8 @@
    "https://kashmirobserver.net/2026/12/18/3-gmc-kathua-students-killed-two-injured-in-road-accident/",
    "https://kashmirlife.net/rare-markhor-saved-near-loc-in-north-kashmir-after-timely-rescue-operation-465865/",
    "https://freepresskashmir.news/2026/12/18/rare-markhor-rescued-near-loc-in-jks-uri/",
-   "https://news.google.com/rss/articles/CBMingFBVV95cUxOcW5URzdJZTRxVWpqTjZyQm1Gazl3UEVUTnV2ang5VmtuRWc0UnIyc3ZSOW1nRE9pMUEwTGtvWS01ckxNWVpOWW40NmYyZl9nelN5WDU5N1VFQ29UU0gxSkJncUVaUWNITVpyQUdPeVBKQTVYSGs1QUpaNldVUTlFVVVXeHJCSTY0V0VudjRqRlJlU3h0ZXpzcW9SMUVWUQ?oc=5"
+   "https://news.google.com/rss/articles/CBMingFBVV95cUxOcW5URzdJZTRxVWpqTjZyQm1Gazl3UEVUTnV2ang5VmtuRWc0UnIyc3ZSOW1nRE9pMUEwTGtvWS01ckxNWVpOWW40NmYyZl9nelN5WDU5N1VFQ29UU0gxSkJncUVaUWNITVpyQUdPeVBKQTVYSGs1QUpaNldVUTlFVVVXeHJCSTY0V0VudjRqRlJlU3h0ZXpzcW9SMUVWUQ?oc=5",
+   "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbjhsa0xCOWR5dnQyRXdnRUJucDB5WW1MTjA3c3puekk1VnJsd0RQZFcta2p2a0tzVm54UThhTlVEOUNXYkxBcXB2TEtaYlNYbGY1eF9HNEp3SDI0U3JKVHdWRW5tbmFmNzJfeTUyNHRVZVlfaTNLSTdpU3hrU0lFclFHVHlPMmdwa2ZvQ3NKallWbThiS2d5d2RKUzhLdG5ZTnZB?oc=5"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
