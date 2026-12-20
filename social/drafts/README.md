@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-20 15:07 · news reel · published · [open](https://www.instagram.com/reel/DhKmUr2B9hC/)
+
+![](202612201503-news_reel.jpg)
+
+```
+J&K news you should know 👇
+
+Qazi Touqeer: The mirror Kashmir doesn’t want to look into
+
+Qazi Touqeer’s journey from national sensation to local punchline and back to Kashmir’s pride exposes a society that rarely stands behind its own talent until success is celebrated by others Qazi Tauqeer and I went to the same higher secondary school, a year before his reality TV debut.
+
+Reported by Free Press Kashmir, not yet confirmed by others.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 14:06 · region reel · published · [open](https://www.instagram.com/reel/DhKfUfBu8tl/)
 
 ![](202612201403-region_reel.jpg)
@@ -417,34 +435,6 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 Three medicos associated with Government Medical College (GMC) Kathua lost their lives while two others sustained injuries in a road accident, Union Minister Jitendra Singh said on Friday.
 
 Source: Kashmir Observer, Kashmir Life and 3 more. Checked against 5 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-18 12:05 · imd reel · published · [open](https://www.instagram.com/reel/DhFH4s2gUuE/)
-
-![](202612181203-imd_reel.jpg)
-
-```
-📊 J&K weather in numbers · 18 December
-
-Gulmarg coldest at −11.2°C, Srinagar −1.7°C; rain or snow likely on 19 Dec
-
-Last night's lowest temperatures:
-Gulmarg −11.2°C (−6.2 vs normal)
-Pahalgam −10.4°C (−5.9 vs normal)
-Kupwara −4.2°C (−1.5 vs normal)
-Bhaderwah −2.7°C (−3.5 vs normal)
-Srinagar −1.7°C (+0.3 vs normal)
-Kukernag −0.9°C (+1.2 vs normal)
-Qazigund −0.1°C (+2.2 vs normal)
-Konibal 0.0°C
-
-Next 24 hours: Mainly dry weather over Jammu division and isolated light rain/snow over Kashmir division. Warnings: Kashmir: cold day; Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: heavy rain; Jammu: thunderstorms.
-
-Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 18 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
