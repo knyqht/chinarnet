@@ -1460,6 +1460,21 @@
    "held": [
     "already posted: \"Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather\""
    ]
+  },
+  {
+   "id": "202612202224-news_reel-yt0",
+   "type": "news_reel",
+   "time": "2026-12-20T17:02:32.097Z",
+   "title": "15 Injured as tourist bus skids off road at Shutkadi Sonamarg",
+   "caption": "Note this one for your exam prep 📝\n\n15 Injured as tourist bus skids off road at Shutkadi Sonamarg\n\nAt least 15 persons, including tourists from Kerala and Tamil Nadu, sustained injuries after the vehicle in which they were travelling skidded off the road in Sonamarg in Jammu and Kashmir’s Ganderbal district on Sunday.\n\nSource: Free Press Kashmir, State Times and 5 more. Checked against 7 reports.\n\n🎥 Video: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "WbjHZmL3BBM",
+    "url": "https://youtube.com/shorts/WbjHZmL3BBM",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -1542,7 +1557,8 @@
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/grievance-redressal-camps-held-across-baramulla-12929607",
    "https://risingkashmir.com/city/srinagar-launches-prashasan-gaon-ki-ore-campaign-in-tribal-area-12929593",
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/docs-perform-life-saving-emergency-surgery-at-dh-pulwama-12929587",
-   "https://kashmirlife.net/unidentified-body-found-inside-swift-car-in-rajouri-466134/"
+   "https://kashmirlife.net/unidentified-body-found-inside-swift-car-in-rajouri-466134/",
+   "https://freepresskashmir.news/2026/12/20/15-injured-as-tourist-bus-skids-off-road-at-shutkadi-sonamarg/"
   ]
  },
  "token": {

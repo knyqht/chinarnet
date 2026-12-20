@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-20 22:32 · news reel · draft
+
+![](202612202224-news_reel-yt0.jpg)
+
+```
+Note this one for your exam prep 📝
+
+15 Injured as tourist bus skids off road at Shutkadi Sonamarg
+
+At least 15 persons, including tourists from Kerala and Tamil Nadu, sustained injuries after the vehicle in which they were travelling skidded off the road in Sonamarg in Jammu and Kashmir’s Ganderbal district on Sunday.
+
+Source: Free Press Kashmir, State Times and 5 more. Checked against 7 reports.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 22:12 · news reel · held
 
 ![](202612202203-news_reel.jpg)
@@ -403,26 +423,6 @@ Kulgam: 1°/7° 🌧️6.4mm · 3°/8° 🌧️19.9mm · 1°/5° 🌧️8.2mm
 Anantnag: −1°/4° 🌧️3.6mm · 0°/9° 🌧️13.7mm · −3°/1° ❄️1.5cm
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (19 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 09:42 · news reel · published · [open](https://www.instagram.com/reel/DhKBB9SPVDX/)
-
-![](202612200933-news_reel.jpg)
-
-```
-Today in J&K 👇
-
-Vande Bharat Express trains between Jammu Tawi and Srinagar set new records
-
-From the official notice, issued Sunday, 20 December at 9:19 am.
-
-Source: News On AIR. Official.
-
-🎥 Video: xat-ch on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
