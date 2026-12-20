@@ -51,7 +51,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ explainer_reel: 'Explainer reel', intro_reel: 'Introduction reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
+const KIND = t => ({ explainer_reel: 'Explainer reel', intro_reel: 'Introduction reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', alert_reel: 'Weather alert reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -531,7 +531,7 @@ async function addPictures(it) {
       log('town temperatures for', it.district.name + ':', it.townPins.length);
     } catch (e) { log('town temperatures', e.message) }
   }
-  if (it.type === 'weather_reel') {
+  if (it.type === 'weather_reel' || it.type === 'alert_reel') {
     const bbox = [29.0, 72.7, 36.8, 78.0];   // south, west, north, east
     const wms = (layer, fmt, date) => `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&CRS=EPSG:4326&BBOX=${bbox.join(',')}&WIDTH=1100&HEIGHT=1950&FORMAT=${fmt}&TRANSPARENT=TRUE&TIME=${date}`;
     for (const back of [1, 2, 3]) {   // the newest clear-ish day NASA has
@@ -744,7 +744,11 @@ async function main() {
       problem(`${it.type} held back, not posted: ${issues.join('; ')}`);
     } else {
       // Instagram, on its own: a failure here changes nothing for YouTube
-      if (doIG && igOn()) {
+      // Instagram's own daily cap (social/config.json pacing.igMaxPerDay): past it, a reel goes to YouTube only
+      const igToday = state.posts.filter(p => p !== rec && p.status === 'published' && p.permalink && L.istDate(p.time) === L.istDate(now)).length;
+      const igFull = !retryRec && cfg.pacing && cfg.pacing.igMaxPerDay && igToday >= cfg.pacing.igMaxPerDay;
+      if (doIG && igOn() && igFull) lines.push(`Instagram: daily limit of ${cfg.pacing.igMaxPerDay} reached, kept as a draft`);
+      else if (doIG && igOn()) {
         try {
           const acc = await igAccount(); rec.followersAtPost = acc.followers || 0;
           const hosted = it.type.endsWith('_reel') ? null : await hostImages(it);

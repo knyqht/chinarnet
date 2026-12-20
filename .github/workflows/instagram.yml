@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       type:
-        description: 'Make one now (optional): explainer_reel, news_reel, weather_reel, imd_reel, morning_brief, brief_reel, agromet_reel, jobs_card, roads_card, startup_card, tomorrow_card, ca_carousel, idea_card, exam_alert or weekly_roundup'
+        description: 'Make one now (optional): alert_reel, explainer_reel, news_reel, weather_reel, imd_reel, morning_brief, brief_reel, agromet_reel, jobs_card, roads_card, startup_card, tomorrow_card, ca_carousel, idea_card, exam_alert or weekly_roundup'
         default: ''
 
 permissions:
