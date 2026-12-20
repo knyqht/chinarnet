@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-20 19:08 · news reel · published · [open](https://www.instagram.com/reel/DhLB4lrTxAp/)
+
+![](202612201903-news_reel.jpg)
+
+```
+Note this one for your exam prep 📝
+
+Real Kashmir Beat Rajasthan United 3-0 in Srinagar
+
+Real Kashmir FC produced a clinical performance to beat Rajasthan United FC 3-0 and hand the visitors their first away defeat of the season in the Indian Football League here on Sunday.
+
+Reported by Kashmir Observer and Rediff.com, not yet confirmed by others. Checked against 2 reports.
+
+📷 Photo: Fulvio Spada from Torino,, CC BY-SA 2.0, via Wikimedia Commons
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 18:06 · region reel · published · [open](https://www.instagram.com/reel/DhK6zR5uXTQ/)
 
 ![](202612201803-region_reel.jpg)
@@ -415,24 +435,6 @@ Kulgam: 1°/9° · 3°/9° 🌧️4.4mm · 4°/9° 🌧️19.5mm
 Anantnag: −2°/8° · −1°/5° 🌧️1.8mm · 1°/10° 🌧️10.6mm
 
 Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (18 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-18 18:47 · news reel · published · [open](https://www.instagram.com/reel/DhF6YO9h5k3/)
-
-```
-Today in J&K 👇
-
-Rare markhor rescued near LoC in JK’s Uri
-
-A rare and endangered Markhor, a wild goat species, was rescued near the Line of Control (LoC) in Silikote area of Uri in Baramulla district. Reports reaching GNS said that the rescue was carried out by a joint team of Jammu and Kashmir Police and the Wildlife Department, with the assistance of local residents.
-
-Source: Free Press Kashmir, Greater Kashmir and 1 more. Checked against 3 reports.
-
-📷 Photo: Rufus46, CC BY-SA 3.0, via Wikimedia Commons
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
