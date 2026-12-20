@@ -2,7 +2,30 @@
 
 Posting is ON.
 
-## 2026-12-20 15:07 · news reel · published · [open](https://www.instagram.com/reel/DhKmUr2B9hC/)
+## 2026-12-20 16:06 · region reel · published · [open](https://www.instagram.com/reel/DhKs-dsytLj/)
+
+![](202612201601-region_reel.jpg)
+
+```
+🌦️ South Kashmir forecast: snow in Shopian and Anantnag, up to 17 cm in 3 days
+
+Tomorrow: Anantnag −0.6°C to 8.3°C, Pulwama −0.1°C to 6.4°C, Shopian 1.9°C to 7.1°C, Kulgam 3°C to 7.7°C, Pahalgam 0.1°C to 7.4°C. Snow (3 days): Shopian 16.7 cm, Anantnag 12 cm, Pahalgam 7.7 cm, Pulwama 2 cm. Rain (3 days): Shopian 91.4 mm, Pahalgam 31.5 mm, Anantnag 30.7 mm, Kulgam 25.4 mm.
+
+3-day forecast, lowest / highest (Mon, Tue, Wed):
+Anantnag: −1°/8° ❄️1.5cm · −4°/0° ❄️10.4cm · −5°/3°
+Pulwama: 0°/6° 🌧️11.4mm · −1°/4° ❄️2cm · −3°/7°
+Shopian: 2°/7° ❄️4.5cm · −1°/5° ❄️12cm · −4°/6°
+Kulgam: 3°/8° 🌧️17.1mm · 0°/4° 🌧️8.3mm · −1°/7°
+Pahalgam: 0°/7° 🌧️9.2mm · −5°/3° ❄️7.4cm · −9°/5°
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-20 15:07 · news reel · deleted · [open](https://www.instagram.com/reel/DhKmUr2B9hC/)
 
 ![](202612201503-news_reel.jpg)
 
@@ -419,24 +442,6 @@ The shake test in the video is an illustration of typical behaviour, not an engi
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #DhajjiDewari #EarthquakeSafety #KashmirArchitecture
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-18 13:32 · news reel · published · [open](https://www.instagram.com/reel/DhFRxe5KC3-/)
-
-![](202612181330-news_reel.jpg)
-
-```
-⚠️ Developing in J&K
-
-3 GMC Kathua Students Killed, Two Injured in Road Accident
-
-Three medicos associated with Government Medical College (GMC) Kathua lost their lives while two others sustained injuries in a road accident, Union Minister Jitendra Singh said on Friday.
-
-Source: Kashmir Observer, Kashmir Life and 3 more. Checked against 5 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```

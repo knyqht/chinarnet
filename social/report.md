@@ -16,7 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-20 | 15:07 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKmUr2B9hC/) |
+| 2026-12-20 | 16:06 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKs-dsytLj/) |
 | 2026-12-20 | 14:06 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKfUfBu8tl/) |
 | 2026-12-20 | 13:08 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKYq3zBoYX/) |
 | 2026-12-20 | 12:07 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKRp6uCPht/) |
@@ -66,7 +66,7 @@ Not enough posts yet.
 | 2026-12-18 | news reel | public | 154 | 0 | 0 | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 | 2026-12-18 | weather reel | public | 164 | 0 | 0 | [open](https://youtube.com/shorts/EeoD0_Cdi7k) |
 | 2026-12-17 | weather reel | public | 453 | 0 | 0 | [open](https://youtube.com/shorts/Mm-Ca2E2XQ8) |
-| 2026-12-17 | news reel | public | 119 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
+| 2026-12-17 | news reel | public | 120 | 1 | 0 | [open](https://youtube.com/shorts/xKoHL_-esUs) |
 | 2026-12-17 | imd reel | public | 51 | 1 | 0 | [open](https://youtube.com/shorts/ZxvIxn-t3Bc) |
 
 ## Held back by the checks (not posted)
