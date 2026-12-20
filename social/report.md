@@ -52,16 +52,16 @@ Not enough posts yet.
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
 | 2026-12-20 | news reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/WbjHZmL3BBM) |
-| 2026-12-20 | news reel | public | 32 | 0 | 0 | [open](https://youtube.com/shorts/jL__TjUW91I) |
-| 2026-12-20 | news reel | public | 15 | 0 | 0 | [open](https://youtube.com/shorts/NJ3FqbeOMQU) |
-| 2026-12-20 | news reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/Jo-wppqPdZ4) |
-| 2026-12-20 | news reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/9ejc1yJeSmE) |
-| 2026-12-20 | news reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/zu0jQm33060) |
-| 2026-12-20 | news reel | public | 31 | 0 | 0 | [open](https://youtube.com/shorts/vZPz02MPGQs) |
-| 2026-12-20 | alert reel | public | 84 | 1 | 0 | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
+| 2026-12-20 | news reel | public | 30 | 0 | 0 | [open](https://youtube.com/shorts/jL__TjUW91I) |
+| 2026-12-20 | news reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/NJ3FqbeOMQU) |
+| 2026-12-20 | news reel | public | 22 | 0 | 0 | [open](https://youtube.com/shorts/Jo-wppqPdZ4) |
+| 2026-12-20 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/9ejc1yJeSmE) |
+| 2026-12-20 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/zu0jQm33060) |
+| 2026-12-20 | news reel | public | 55 | 0 | 0 | [open](https://youtube.com/shorts/vZPz02MPGQs) |
+| 2026-12-20 | alert reel | public | 69 | 1 | 0 | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
 | 2026-12-20 | news reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/rMAI1DVttvo) |
 | 2026-12-20 | weather reel | public | 28 | 1 | 0 | [open](https://youtube.com/shorts/gqtId8hH9gE) |
-| 2026-12-19 | news reel | public | 161 | 2 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
+| 2026-12-19 | news reel | public | 192 | 2 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
 | 2026-12-19 | weather reel | public | 65 | 0 | 0 | [open](https://youtube.com/shorts/sQOFtMr6_Hs) |
 | 2026-12-18 | news reel | public | 230 | 0 | 0 | [open](https://youtube.com/shorts/6MoZiDBwfjI) |
 | 2026-12-18 | explainer reel | public | 24 | 0 | 0 | [open](https://youtube.com/shorts/NCHK2X3D6bc) |
