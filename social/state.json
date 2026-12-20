@@ -85,7 +85,7 @@
     "views": 115,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-20T06:04:11.470Z"
+    "metricsAt": "2026-12-20T12:34:14.928Z"
    },
    "deletedSeen": "2026-12-14T17:32:51.241Z"
   },
@@ -128,7 +128,7 @@
     "views": 96,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-20T06:04:11.470Z"
+    "metricsAt": "2026-12-20T12:34:14.928Z"
    }
   },
   {
@@ -778,7 +778,7 @@
     "views": 51,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-20T06:04:11.470Z"
+    "metricsAt": "2026-12-20T12:34:14.928Z"
    }
   },
   {
@@ -942,7 +942,7 @@
     "views": 164,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-20T06:04:11.470Z"
+    "metricsAt": "2026-12-20T12:34:14.928Z"
    }
   },
   {
@@ -979,10 +979,10 @@
     "id": "J016Q-yFLyU",
     "url": "https://youtube.com/shorts/J016Q-yFLyU",
     "privacy": "public",
-    "views": 16,
+    "views": 17,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-20T06:04:11.470Z"
+    "metricsAt": "2026-12-20T12:34:14.928Z"
    }
   },
   {
@@ -1093,10 +1093,10 @@
     "id": "sQOFtMr6_Hs",
     "url": "https://youtube.com/shorts/sQOFtMr6_Hs",
     "privacy": "public",
-    "views": 64,
+    "views": 65,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-20T06:04:11.470Z"
+    "metricsAt": "2026-12-20T12:34:14.928Z"
    }
   },
   {
@@ -1395,6 +1395,19 @@
    "permalink": "https://www.instagram.com/reel/DhK0EZ7uvnY/",
    "mediaType": "VIDEO",
    "deletedSeen": "2026-12-20T12:01:41.301Z"
+  },
+  {
+   "id": "202612201803-region_reel",
+   "type": "region_reel",
+   "time": "2026-12-20T12:36:51.886Z",
+   "title": "Jammu forecast: rain in Poonch and Rajouri; Poonch down to 5.9°C",
+   "caption": "🌦️ Jammu forecast: rain in Poonch and Rajouri; Poonch down to 5.9°C\n\nTomorrow: Jammu 10.7°C to 19.5°C, Samba 10.6°C to 19.5°C, Kathua 12.3°C to 19.2°C, Udhampur 10.7°C to 19.1°C, Reasi 11.2°C to 19.6°C, Rajouri 9.4°C to 16.5°C, Poonch 5.9°C to 10.9°C. Rain (3 days): Poonch 33.2 mm, Rajouri 19 mm, Udhampur 4.9 mm, Jammu 4.1 mm.\n\n3-day forecast, lowest / highest (Mon, Tue, Wed):\nJammu: 11°/20° 🌧️2.3mm · 10°/21° 🌧️1.8mm · 8°/19°\nSamba: 11°/20° 🌧️1.1mm · 11°/21° 🌧️1.9mm · 13°/20°\nKathua: 12°/19° · 10°/20° 🌧️3.9mm · 9°/19°\nUdhampur: 11°/19° 🌧️1.9mm · 8°/19° 🌧️3mm · 6°/20°\nReasi: 11°/20° 🌧️1.5mm · 10°/20° 🌧️2.4mm · 8°/20°\nRajouri: 9°/17° 🌧️13mm · 6°/18° 🌧️6mm · 4°/18°\nPoonch: 6°/11° 🌧️28.8mm · 3°/15° 🌧️4.3mm · 1°/17°\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18130513406298628",
+   "permalink": "https://www.instagram.com/reel/DhK6zR5uXTQ/",
+   "mediaType": "VIDEO"
   }
  ],
  "used": {
@@ -1463,7 +1476,8 @@
    "region-2026-12-20-north",
    "imd-2026-12-20",
    "region-2026-12-20-central",
-   "region-2026-12-20-south"
+   "region-2026-12-20-south",
+   "region-2026-12-20-jammu"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",

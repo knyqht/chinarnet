@@ -2,6 +2,31 @@
 
 Posting is ON.
 
+## 2026-12-20 18:06 · region reel · published · [open](https://www.instagram.com/reel/DhK6zR5uXTQ/)
+
+![](202612201803-region_reel.jpg)
+
+```
+🌦️ Jammu forecast: rain in Poonch and Rajouri; Poonch down to 5.9°C
+
+Tomorrow: Jammu 10.7°C to 19.5°C, Samba 10.6°C to 19.5°C, Kathua 12.3°C to 19.2°C, Udhampur 10.7°C to 19.1°C, Reasi 11.2°C to 19.6°C, Rajouri 9.4°C to 16.5°C, Poonch 5.9°C to 10.9°C. Rain (3 days): Poonch 33.2 mm, Rajouri 19 mm, Udhampur 4.9 mm, Jammu 4.1 mm.
+
+3-day forecast, lowest / highest (Mon, Tue, Wed):
+Jammu: 11°/20° 🌧️2.3mm · 10°/21° 🌧️1.8mm · 8°/19°
+Samba: 11°/20° 🌧️1.1mm · 11°/21° 🌧️1.9mm · 13°/20°
+Kathua: 12°/19° · 10°/20° 🌧️3.9mm · 9°/19°
+Udhampur: 11°/19° 🌧️1.9mm · 8°/19° 🌧️3mm · 6°/20°
+Reasi: 11°/20° 🌧️1.5mm · 10°/20° 🌧️2.4mm · 8°/20°
+Rajouri: 9°/17° 🌧️13mm · 6°/18° 🌧️6mm · 4°/18°
+Poonch: 6°/11° 🌧️28.8mm · 3°/15° 🌧️4.3mm · 1°/17°
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 17:07 · news reel · deleted · [open](https://www.instagram.com/reel/DhK0EZ7uvnY/)
 
 ![](202612201703-news_reel.jpg)
@@ -408,24 +433,6 @@ A rare and endangered Markhor, a wild goat species, was rescued near the Line of
 Source: Free Press Kashmir, Greater Kashmir and 1 more. Checked against 3 reports.
 
 📷 Photo: Rufus46, CC BY-SA 3.0, via Wikimedia Commons
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-18 17:57 · news reel · deleted · [open](https://www.instagram.com/reel/DhFwJbyiOvK/)
-
-![](202612181753-news_reel.jpg)
-
-```
-Today in J&K 👇
-
-Rare Markhor Saved Near LoC In North Kashmir After Timely Rescue Operation
-
-A rare and endangered Markhor, a wild goat species, was rescued near the Line of Control (LoC) in Silikote area of Uri in Baramulla district. Reports said that the rescue was carried out by a joint team of Jammu and Kashmir Police and the Wildlife Department, with the assistance of local residents.
-
-Source: Kashmir Life and Kashmir Observer. Checked against 2 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
