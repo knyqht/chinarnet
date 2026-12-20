@@ -418,7 +418,8 @@ function reelScene(t){
     else{emblem(t,SX,SY+py,ea);if(ea>0){g.globalAlpha=ea;g.font='600 24px Poppins';g.fillStyle=GOLD;spaced(RS.place.name.toUpperCase(),SX,SY+py+200,6,'center');g.globalAlpha=1}
       // two frosted-glass figures over the map: how many reports confirm it, and when it was first reported
       if(RS.stats){const a=ss(2.3,2.9,t)*(1-ss(15.3,15.8,t)),lift=(1-eo(clamp((t-2.3)/.7)))*24;
-        statCard(78,338+lift,440,140,'#2fbf71','✓',RS.stats.official?'Official source':'Confirmed by',RS.stats.official?'1':String(RS.stats.reports),a);
+        if(RS.stats.single)statCard(78,338+lift,440,140,'#e8a23a','!','Not yet confirmed','1 report',a);   // one outlet only: said plainly
+        else statCard(78,338+lift,440,140,'#2fbf71','✓',RS.stats.official?'Official source':'Confirmed by',RS.stats.official?'1':String(RS.stats.reports),a);
         if(RS.stats.first)statCard(562,338+lift,440,140,GOLD,'◷','First reported',RS.stats.first,a*ss(2.5,3.1,t))}}}
   brand(1,W);
   // red tag: a white bar grows, then red sweeps across it

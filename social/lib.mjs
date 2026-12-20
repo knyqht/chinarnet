@@ -206,11 +206,12 @@ const fmtT = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10) + '°
 // Good new articles: confirmed (official, or 2+ outlets), high score, first seen recently, not a repeat.
 // youtube: the YouTube-only news step (every new story from config.youtube.newsMinScore): its own list of stories used, and
 // it sees every post; the main plan ignores YouTube-only posts, so a story there can still go to Instagram later
-export function storyCandidates(data, state, now, { hours = 8, minScore = 85, again = false, youtube = false } = {}) {
+// single: also stories from one outlet (YouTube only, owner 20 Dec 2026), never sensitive ones or crime, arrest, accident and the like
+export function storyCandidates(data, state, now, { hours = 8, minScore = 85, again = false, youtube = false, single = false } = {}) {
   const used = new Set([...(state.used.stories || []), ...(youtube ? state.used.ytStories || [] : [])]);
   const recent = (state.posts || []).filter(p => (youtube || !p.ytOnly) && now - Date.parse(p.time) < 3 * 864e5 && p.title).map(p => p.title);
   const cut = now - hours * 3600e3;
-  return (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && s.score >= minScore &&
+  return (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated' || single && s.label === 'reported' && (s.sources || []).length && !s.sensitive && !SAD.test(s.title + ' ' + lede(s))) && s.score >= minScore &&
     new Date(s.first).getTime() > cut && cleanTitle(s.title).split(' ').length >= 6 &&
     !NOT_NEWS.test(s.title) && matters(s) && (again || !used.has(s.link) && !recent.some(t => overlap(t, s.title) >= 0.5)))
     .sort((a, b) => Date.parse(b.first) - Date.parse(a.first) || b.score - a.score);   // newest first (owner, 19 Dec 2026)
@@ -450,7 +451,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     // the ChinarNet introduction reel (all four seasons): made only when the owner asks for it (social/request.json)
     intro_reel: () => (again || !state.used.weather.includes('intro-seasons')) && { type: 'intro_reel', key: 'intro-seasons', title: 'ChinarNet: Kashmir news, weather and exam updates in every season', facts: introFacts(data, ca, now) },
     // a quiet day (no post for pacing.pushAfterMinutes, 3 h by default) takes a news story from pacing.pushScore (70) up, so reels keep coming
-    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : gapMin >= (P.pushAfterMinutes ?? 180) ? (P.pushScore ?? 70) : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8 }), m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && Object.assign({ type: 'news_reel', story: s, key: s.link, title: s.title }, storyMatch && again ? { again: true } : {}) },
+    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : gapMin >= (P.pushAfterMinutes ?? 180) ? (P.pushScore ?? 70) : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8, single: P.newsSingle !== false }) /* single-outlet stories on Instagram too (owner, 20 Dec 2026) */, m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && Object.assign({ type: 'news_reel', story: s, key: s.link, title: s.title }, storyMatch && again ? { again: true } : {}) },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
     // startup ideas from social/ideas.json: each once before any repeats; a card post most days, an animated reel on Wednesdays and Sundays
     idea_card: () => { const i = nextIdea(ideas, state); return i && { type: 'idea_card', startup: i, key: i.id, title: i.name } },
@@ -489,7 +490,7 @@ export function ytNews(data, state, now, config) {
   const Y = config.youtube || {};
   if (!Y.newsAll) return [];
   state.used = state.used || {}; ['stories', 'ytStories'].forEach(k => state.used[k] = state.used[k] || []);
-  return storyCandidates(data, state, now, { minScore: Y.newsMinScore ?? 15, hours: Y.newsHours ?? 8, youtube: true }).slice(0, Y.newsPerRun ?? 6)
+  return storyCandidates(data, state, now, { minScore: Y.newsMinScore ?? 15, hours: Y.newsHours ?? 8, youtube: true, single: Y.newsSingle !== false }).slice(0, Y.newsPerRun ?? 6)
     .map(s => ({ type: 'news_reel', story: s, key: s.link, title: s.title, only: 'youtube', ytOnly: true, date: istDate(now) }));
 }
 /** Mark a planned item as done so it is not made again. */
@@ -542,10 +543,10 @@ export function spec(item) {
     return {
       kind: 'reel', place, intro: s.sensitive ? 'ALERT' : 'TODAY', tag: s.sensitive ? 'BREAKING · J&K' : 'TODAY IN J&K', title: t, hi: highlightIndex(t),
       label: 'WHAT HAPPENED: ', body: words(summary(s), 34),
-      foot: (s.label === 'official' ? 'OFFICIAL SOURCE' : `CONFIRMED BY ${n} REPORTS`) + ' · ' + shortDay(istDate(s.first)).toUpperCase(),
+      foot: (s.label === 'official' ? 'OFFICIAL SOURCE' : s.label === 'reported' ? `REPORTED BY ${sourcesLine(s).toUpperCase()} · NOT YET CONFIRMED` : `CONFIRMED BY ${n} REPORTS`) + ' · ' + shortDay(istDate(s.first)).toUpperCase(),
       photo: item.photo || null, video: item.video || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news',
       // shown on glass cards over the map: how many reports confirm it, and when (IST) it was first reported
-      stats: { reports: n, official: s.label === 'official', first: s.first ? new Date(Date.parse(s.first) + 5.5 * 3600e3).toISOString().slice(11, 16) : '' }
+      stats: { reports: n, official: s.label === 'official', single: s.label === 'reported', first: s.first ? new Date(Date.parse(s.first) + 5.5 * 3600e3).toISOString().slice(11, 16) : '' }
     };
   }
   // a district reel: the map zoomed onto the district with its towns' temperatures, two figures, and its top stories
@@ -640,7 +641,7 @@ export function caption(item, config) {
   if (item.type === 'news_reel') {
     const s = item.story, n = (s.sources || []).length, l = summary(s);
     const hook = s.sensitive ? pickOne(['⚠️ Developing in J&K', 'Breaking from J&K']) : pickOne(['Today in J&K 👇', 'J&K news you should know 👇', 'Note this one for your exam prep 📝']);
-    c = `${hook}\n\n${cleanTitle(s.title)}\n\n${l ? words(l, 90) + '\n\n' : ''}Source: ${sourcesLine(s)}.${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
+    c = `${hook}\n\n${cleanTitle(s.title)}\n\n${l ? words(l, 90) + '\n\n' : ''}${s.label === 'reported' ? `Reported by ${sourcesLine(s)}, not yet confirmed by others.` : `Source: ${sourcesLine(s)}.`}${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
   } else if (item.type === 'district_reel') {
     const d = item.district, t = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10) + '°C';
     const towns = (item.townPins || []).filter(p => p.min != null).map(p => `${p.name} ${t(p.min)} to ${t(p.max)}`).join(', ');
