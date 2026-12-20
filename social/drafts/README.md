@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-20 20:07 · region reel · published · [open](https://www.instagram.com/reel/DhLImJox6c2/)
+
+![](202612202003-region_reel.jpg)
+
+```
+🌦️ Chenab Valley forecast: rain in Banihal and Kishtwar; Banihal down to 3.2°C
+
+Tomorrow: Doda 5.6°C to 12.7°C, Kishtwar 5.4°C to 11.8°C, Ramban 6.3°C to 13.5°C, Banihal 3.2°C to 7.1°C. Rain (3 days): Banihal 73.2 mm, Kishtwar 40.3 mm, Ramban 21.3 mm, Doda 8.4 mm.
+
+3-day forecast, lowest / highest (Mon, Tue, Wed):
+Doda: 6°/13° 🌧️5.2mm · 4°/15° 🌧️3.2mm · 3°/15°
+Kishtwar: 5°/12° 🌧️4.9mm · −1°/12° 🌧️35.3mm · −7°/13°
+Ramban: 6°/14° 🌧️11.2mm · 6°/16° 🌧️10.1mm · 5°/18°
+Banihal: 3°/7° 🌧️44.6mm · 0°/9° 🌧️28.5mm · −2°/10°
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-20 19:08 · news reel · deleted · [open](https://www.instagram.com/reel/DhLB4lrTxAp/)
 
 ![](202612201903-news_reel.jpg)
@@ -407,34 +429,6 @@ BANIHAL/JAMMU: In a significant boost to road connectivity and passenger safety 
 Source: News On AIR, Kashmir Life and 3 more. Official.
 
 🎥 Video: blackmarketmusic on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-19 07:08 · weather reel · published · [open](https://www.instagram.com/reel/DhHKq63BFVU/)
-
-![](202612190703-weather_reel.jpg)
-
-```
-❄️ Snow falling now in Kargil
-
-At 07:00, snow was light in Kargil. Coldest tonight: Leh −12.4°C, Kargil −10.8°C, Gurez −10.2°C. Srinagar −4.2°C to 7.4°C, Jammu 7.6°C to 17.1°C. Snow expected: Gulmarg 7.5 cm, Sonamarg 3.6 cm, Kargil 2.9 cm. Srinagar-Leh road (Zojila): latest report says closed or disrupted.
-
-District forecast, lowest / highest (Sat, Sun, Mon):
-Kupwara: −3°/11° · −1°/9° 🌧️29mm · −1°/8° 🌧️53.5mm
-Bandipora: −4°/8° · −4°/7° 🌧️9.5mm · 1°/7° 🌧️24.1mm
-Baramulla: 1°/12° · 1°/7° 🌧️9.5mm · 3°/9° ❄️4.8cm
-Ganderbal: −3°/9° · −2°/7° 🌧️10.9mm · 1°/6° 🌧️52.8mm
-Srinagar: −4°/7° · −4°/4° 🌧️2.3mm · 0°/7° ❄️0.6cm
-Budgam: −1°/9° · −2°/6° 🌧️4.5mm · 1°/7° 🌧️19.3mm
-Pulwama: −1°/8° · 0°/6° 🌧️2.9mm · 1°/6° 🌧️10.4mm
-Shopian: 0°/8° · 0°/8° 🌧️8.3mm · 2°/7° ❄️4.1cm
-Kulgam: 1°/9° · 3°/9° 🌧️4.4mm · 4°/9° 🌧️19.5mm
-Anantnag: −2°/8° · −1°/5° 🌧️1.8mm · 1°/10° 🌧️10.6mm
-
-Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (18 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
