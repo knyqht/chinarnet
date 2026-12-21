@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | 20:38 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhNw_4FMYAk/) |
 | 2026-12-21 | 18:29 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhNiSWru1e1/) |
 | 2026-12-21 | 17:27 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhNbDwGIN-c/) |
 | 2026-12-21 | 16:24 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhNT5ungLnF/) |
@@ -55,7 +56,6 @@ Not enough posts yet.
 | 2026-12-15 | 11:13 | brief reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9TiMmK7HB/) |
 | 2026-12-15 | 10:07 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg9L_rFB9eD/) |
 | 2026-12-15 | 07:34 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg86f1nOUPQ/) |
-| 2026-12-14 | 16:38 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg7T94FpA8d/) |
 
 ## YouTube Shorts
 
