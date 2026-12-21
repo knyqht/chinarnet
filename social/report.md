@@ -62,7 +62,7 @@ Not enough posts yet.
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
 | 2026-12-21 | region reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/Y7nTFoZX9ZE) |
-| 2026-12-21 | news reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/Ddq-TR7t4s0) |
+| 2026-12-21 | news reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/Ddq-TR7t4s0) |
 | 2026-12-21 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/0q3edXQOONw) |
 | 2026-12-21 | news reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/Cr2eMsYvxTE) |
 | 2026-12-21 | region reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/CGDH7RS2kNs) |
