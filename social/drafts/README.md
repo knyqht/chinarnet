@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-22 01:07 · news reel · draft
+
+![](202612220103-news_reel-yt0.jpg)
+
+```
+Note this one for your exam prep 📝
+
+LG Sinha approves 2027 holiday calendar for J&K
+
+Lieutenant Governor Manoj Sinha on Monday announced the official holiday calendar for 2027, notifying 28 holidays to be observed across Jammu and Kashmir in government offices and educational institutions.
+
+Source: Greater Kashmir, Kashmir Observer and 1 more. Checked against 3 reports.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 20:38 · news reel · published · [open](https://www.instagram.com/reel/DhNw_4FMYAk/)
 
 ![](202612212033-news_reel.jpg)
@@ -419,26 +437,6 @@ Ramban: 6°/14° 🌧️11.2mm · 6°/16° 🌧️10.1mm · 5°/18°
 Banihal: 3°/7° 🌧️44.6mm · 0°/9° 🌧️28.5mm · −2°/10°
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 19:08 · news reel · deleted · [open](https://www.instagram.com/reel/DhLB4lrTxAp/)
-
-![](202612201903-news_reel.jpg)
-
-```
-Note this one for your exam prep 📝
-
-Real Kashmir Beat Rajasthan United 3-0 in Srinagar
-
-Real Kashmir FC produced a clinical performance to beat Rajasthan United FC 3-0 and hand the visitors their first away defeat of the season in the Indian Football League here on Sunday.
-
-Reported by Kashmir Observer and Rediff.com, not yet confirmed by others. Checked against 2 reports.
-
-📷 Photo: Fulvio Spada from Torino,, CC BY-SA 2.0, via Wikimedia Commons
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

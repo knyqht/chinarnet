@@ -1747,6 +1747,21 @@
    "mediaId": "17992659564093066",
    "permalink": "https://www.instagram.com/reel/DhNw_4FMYAk/",
    "mediaType": "VIDEO"
+  },
+  {
+   "id": "202612220103-news_reel-yt0",
+   "type": "news_reel",
+   "time": "2026-12-21T19:37:52.006Z",
+   "title": "LG Sinha approves 2027 holiday calendar for J&K",
+   "caption": "Note this one for your exam prep 📝\n\nLG Sinha approves 2027 holiday calendar for J&K\n\nLieutenant Governor Manoj Sinha on Monday announced the official holiday calendar for 2027, notifying 28 holidays to be observed across Jammu and Kashmir in government offices and educational institutions.\n\nSource: Greater Kashmir, Kashmir Observer and 1 more. Checked against 3 reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "OENzL2ABinI",
+    "url": "https://youtube.com/shorts/OENzL2ABinI",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -1846,7 +1861,8 @@
    "https://freepresskashmir.news/2026/12/20/15-injured-as-tourist-bus-skids-off-road-at-shutkadi-sonamarg/",
    "https://www.greaterkashmir.com/health/gmc-handwara-constitutes-inquiry-committee-into-patients-death-viral-cpr-video-12932184",
    "https://www.greaterkashmir.com/education/govt-announces-winter-break-for-degree-colleges-in-jk-12932603",
-   "https://freepresskashmir.news/2026/12/21/avalanche-near-sonamargs-sarbal-amid-heavy-snowfall/"
+   "https://freepresskashmir.news/2026/12/21/avalanche-near-sonamargs-sarbal-amid-heavy-snowfall/",
+   "https://www.greaterkashmir.com/governance/lg-sinha-approves-2027-holiday-calendar-for-jk-12934507"
   ]
  },
  "token": {

@@ -61,6 +61,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | news reel | public |  |  |  | [open](https://youtube.com/shorts/OENzL2ABinI) |
 | 2026-12-21 | region reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/Y7nTFoZX9ZE) |
 | 2026-12-21 | news reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/Ddq-TR7t4s0) |
 | 2026-12-21 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/0q3edXQOONw) |
@@ -80,7 +81,6 @@ Not enough posts yet.
 | 2026-12-20 | alert reel | public | 80 | 1 | 0 | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
 | 2026-12-20 | news reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/rMAI1DVttvo) |
 | 2026-12-20 | weather reel | public | 45 | 1 | 0 | [open](https://youtube.com/shorts/gqtId8hH9gE) |
-| 2026-12-19 | news reel | public | 208 | 2 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
 
 ## Held back by the checks (not posted)
 
@@ -94,6 +94,7 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-22 01:07 · news reel: LG Sinha approves 2027 holiday calendar for J&K
 - 2026-12-21 14:26 · news reel: Avalanche near Sonamarg’s Sarbal amid heavy snowfall
 - 2026-12-21 14:18 · news reel: Govt announces winter break for degree colleges in J&K
 - 2026-12-21 12:14 · news reel: GMC Handwara constitutes inquiry committee into patient’s death, viral CPR video
@@ -103,7 +104,6 @@ Not enough posts yet.
 - 2026-12-20 11:04 · news reel: Srinagar launches ‘Prashasan Gaon Ki Ore’ campaign in tribal area
 - 2026-12-20 11:01 · news reel: Grievance redressal camps held across Baramulla
 - 2026-12-20 10:58 · news reel: ADC Handwara hands over residential building at NTPHC Nutnussa
-- 2026-12-20 10:51 · news reel: Cold Tightens Grip on Kashmir as MeT Predicts Wet Spell
 
 ## Recent problems
 
