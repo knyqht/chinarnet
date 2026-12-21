@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-21 11:35 · region reel · published · [open](https://www.instagram.com/reel/DhMy2F9B732/)
+
+![](202612211132-region_reel.jpg)
+
+```
+🌦️ Central Kashmir forecast: snow in Sonamarg and Ganderbal, up to 23 cm in 3 days
+
+Today: Srinagar −2.9°C to 7.5°C, Budgam −1.1°C to 8.5°C, Ganderbal 0.6°C to 6.3°C, Sonamarg −3.5°C to 2.6°C. Snow (3 days): Sonamarg 23.1 cm, Ganderbal 17.9 cm, Srinagar 5.3 cm. Rain (3 days): Ganderbal 100.1 mm, Sonamarg 51.3 mm, Srinagar 20 mm, Budgam 17.1 mm.
+
+3-day forecast, lowest / highest (Mon, Tue, Wed):
+Srinagar: −3°/8° ❄️3.6cm · −3°/4° ❄️1.6cm · −6°/6°
+Budgam: −1°/9° 🌧️17.1mm · −2°/6° · −3°/8°
+Ganderbal: 1°/6° 🌧️54.4mm · −2°/6° ❄️2.7cm · −7°/7° ❄️15.3cm
+Sonamarg: −3°/3° ❄️13.7cm · −6°/2° ❄️6.5cm · −14°/2° ❄️2.9cm
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 10:08 · weather reel · published · [open](https://www.instagram.com/reel/DhMo24uATzr/)
 
 ![](202612211003-weather_reel.jpg)
@@ -426,24 +448,6 @@ In an effort to strengthen grassroots governance and improve access to public se
 Reported by Rising Kashmir, not yet confirmed by others.
 
 📷 Photo: Fulvio Spada from Torino,, CC BY-SA 2.0, via Wikimedia Commons
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 11:01 · news reel · draft
-
-![](202612201034-news_reel-yt4.jpg)
-
-```
-Today in J&K 👇
-
-Grievance redressal camps held across Baramulla
-
-As part of the ongoing Good Governance Week under Prashasan Gaon Ki Ore campaign, a series of programmes, public consultations and grievance redressal camps were organised at Sub-Division, Block and Panchayat levels across Baramulla district to discuss the preparation of District Vision Document and Five-Year Action…
-
-Reported by Rising Kashmir, not yet confirmed by others.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

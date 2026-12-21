@@ -1546,6 +1546,24 @@
     "url": "https://youtube.com/shorts/RTYFeJ3CbMY",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612211132-region_reel",
+   "type": "region_reel",
+   "time": "2026-12-21T06:05:50.322Z",
+   "title": "Central Kashmir forecast: snow in Sonamarg and Ganderbal, up to 23 cm in 3 days",
+   "caption": "🌦️ Central Kashmir forecast: snow in Sonamarg and Ganderbal, up to 23 cm in 3 days\n\nToday: Srinagar −2.9°C to 7.5°C, Budgam −1.1°C to 8.5°C, Ganderbal 0.6°C to 6.3°C, Sonamarg −3.5°C to 2.6°C. Snow (3 days): Sonamarg 23.1 cm, Ganderbal 17.9 cm, Srinagar 5.3 cm. Rain (3 days): Ganderbal 100.1 mm, Sonamarg 51.3 mm, Srinagar 20 mm, Budgam 17.1 mm.\n\n3-day forecast, lowest / highest (Mon, Tue, Wed):\nSrinagar: −3°/8° ❄️3.6cm · −3°/4° ❄️1.6cm · −6°/6°\nBudgam: −1°/9° 🌧️17.1mm · −2°/6° · −3°/8°\nGanderbal: 1°/6° 🌧️54.4mm · −2°/6° ❄️2.7cm · −7°/7° ❄️15.3cm\nSonamarg: −3°/3° ❄️13.7cm · −6°/2° ❄️6.5cm · −14°/2° ❄️2.9cm\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18154329838489323",
+   "permalink": "https://www.instagram.com/reel/DhMy2F9B732/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "wWkKOk6S_8I",
+    "url": "https://youtube.com/shorts/wWkKOk6S_8I",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -1623,7 +1641,8 @@
    "alert-2026-12-21:snow",
    "alert-2026-12-21:cold",
    "region-2026-12-21-north",
-   "2026-12-21:am"
+   "2026-12-21:am",
+   "region-2026-12-21-central"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
