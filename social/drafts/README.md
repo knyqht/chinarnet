@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-21 17:27 · news reel · published · [open](https://www.instagram.com/reel/DhNbDwGIN-c/)
+
+![](202612211716-news_reel.jpg)
+
+```
+Today in J&K 👇
+
+Avalanche near Sonamarg’s Sarbal amid heavy snowfall
+
+The Economic Times: “J&K Police shares video of avalanche in Sonamarg as heavy snowfall continues; more details awaited.” Telegraph India: “Jammu and Kashmir: Avalanche hits Sonamarg amid heavy snowfall, police team rushes to spot.”
+
+Source: Free Press Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 16:24 · region reel · published · [open](https://www.instagram.com/reel/DhNT5ungLnF/)
 
 ![](202612211621-region_reel.jpg)
@@ -420,29 +440,6 @@ Police attach properties belonging to four terrorists from Bandipora
 Jammu and Kashmir DGP Nalin Prabhat on Sunday ordered the attachment of land measuring five kanals (0.25 ha) belonging to four alleged terrorists, operating from across the border, in Jammu and Kashmir's Bandipora district.
 
 Source: Greater Kashmir and Daily Excelsior. Checked against 2 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 16:06 · region reel · published · [open](https://www.instagram.com/reel/DhKs-dsytLj/)
-
-![](202612201601-region_reel.jpg)
-
-```
-🌦️ South Kashmir forecast: snow in Shopian and Anantnag, up to 17 cm in 3 days
-
-Tomorrow: Anantnag −0.6°C to 8.3°C, Pulwama −0.1°C to 6.4°C, Shopian 1.9°C to 7.1°C, Kulgam 3°C to 7.7°C, Pahalgam 0.1°C to 7.4°C. Snow (3 days): Shopian 16.7 cm, Anantnag 12 cm, Pahalgam 7.7 cm, Pulwama 2 cm. Rain (3 days): Shopian 91.4 mm, Pahalgam 31.5 mm, Anantnag 30.7 mm, Kulgam 25.4 mm.
-
-3-day forecast, lowest / highest (Mon, Tue, Wed):
-Anantnag: −1°/8° ❄️1.5cm · −4°/0° ❄️10.4cm · −5°/3°
-Pulwama: 0°/6° 🌧️11.4mm · −1°/4° ❄️2cm · −3°/7°
-Shopian: 2°/7° ❄️4.5cm · −1°/5° ❄️12cm · −4°/6°
-Kulgam: 3°/8° 🌧️17.1mm · 0°/4° 🌧️8.3mm · −1°/7°
-Pahalgam: 0°/7° 🌧️9.2mm · −5°/3° ❄️7.4cm · −9°/5°
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
