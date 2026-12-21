@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-21 18:29 · region reel · published · [open](https://www.instagram.com/reel/DhNiSWru1e1/)
+
+![](202612211826-region_reel.jpg)
+
+```
+🌦️ Chenab Valley forecast: rain in Banihal and Kishtwar; Kishtwar down to −0.2°C
+
+Tomorrow: Doda 3°C to 12.4°C, Kishtwar −0.2°C to 12.6°C, Ramban 5.7°C to 14.2°C, Banihal 0.9°C to 7.9°C. Rain (3 days): Banihal 26.1 mm, Kishtwar 24.6 mm, Ramban 15 mm, Doda 4.5 mm.
+
+3-day forecast, lowest / highest (Tue, Wed, Thu):
+Doda: 3°/12° 🌧️4.5mm · 2°/15° · 3°/18°
+Kishtwar: 0°/13° 🌧️24.5mm · −5°/13° · −5°/14°
+Ramban: 6°/14° 🌧️14.6mm · 5°/17° · 6°/19°
+Banihal: 1°/8° 🌧️26mm · 0°/10° · 0°/11°
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 17:27 · news reel · published · [open](https://www.instagram.com/reel/DhNbDwGIN-c/)
 
 ![](202612211716-news_reel.jpg)
@@ -422,24 +444,6 @@ Rajouri: 9°/17° 🌧️13mm · 6°/18° 🌧️6mm · 4°/18°
 Poonch: 6°/11° 🌧️28.8mm · 3°/15° 🌧️4.3mm · 1°/17°
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 17:07 · news reel · deleted · [open](https://www.instagram.com/reel/DhK0EZ7uvnY/)
-
-![](202612201703-news_reel.jpg)
-
-```
-Breaking from J&K
-
-Police attach properties belonging to four terrorists from Bandipora
-
-Jammu and Kashmir DGP Nalin Prabhat on Sunday ordered the attachment of land measuring five kanals (0.25 ha) belonging to four alleged terrorists, operating from across the border, in Jammu and Kashmir's Bandipora district.
-
-Source: Greater Kashmir and Daily Excelsior. Checked against 2 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
