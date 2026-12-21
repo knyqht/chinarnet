@@ -2,6 +2,44 @@
 
 Posting is ON.
 
+## 2026-12-21 14:26 · news reel · draft
+
+![](202612211413-news_reel-yt1.jpg)
+
+```
+J&K news you should know 👇
+
+Avalanche near Sonamarg’s Sarbal amid heavy snowfall
+
+A snow avalanche struck the Sarbal area of Sonamarg in central Kashmir’s Ganderbal district on Monday amid heavy snowfall, with no loss of life or property reported in the initial assessment.
+
+Source: Free Press Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-21 14:18 · news reel · draft
+
+![](202612211413-news_reel-yt0.jpg)
+
+```
+Note this one for your exam prep 📝
+
+Govt announces winter break for degree colleges in J&K
+
+The Jammu and Kashmir Government on Monday announced winter vacations for Government Degree Colleges across Jammu and Kashmir divisions.
+
+Source: Greater Kashmir, Daily Excelsior and 2 more. Checked against 4 reports.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 14:10 · region reel · published · [open](https://www.instagram.com/reel/DhNEg1azcax/)
 
 ![](202612211405-region_reel.jpg)
@@ -402,52 +440,6 @@ Ganderbal: −3°/6° 🌧️16mm · 2°/5° 🌧️75.6mm · −4°/5° 🌧️
 Sonamarg: −8°/2° ❄️1cm · −4°/3° ❄️15.7cm · −7°/2° ❄️11.1cm
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 13:08 · imd reel · published · [open](https://www.instagram.com/reel/DhKYq3zBoYX/)
-
-![](202612201303-imd_reel.jpg)
-
-```
-📊 J&K weather in numbers · 20 December
-
-Gulmarg coldest at −5.8°C, Srinagar −2.5°C; rain or snow likely on 21 Dec
-
-Last night's lowest temperatures:
-Gulmarg −5.8°C (−0.8 vs normal)
-Pahalgam −4.0°C (+0.5 vs normal)
-Kupwara −3.4°C (−0.7 vs normal)
-Konibal −3.4°C
-Kukernag −2.8°C (−0.7 vs normal)
-Srinagar −2.5°C (−0.5 vs normal)
-Qazigund −2.5°C (−0.2 vs normal)
-Bhaderwah 0.8°C (±0.0 vs normal)
-
-Next 24 hours: Fairly widespread light to moderate rain/snow/ts over J&K. Then: Widespread light to moderate rain/snow. Warnings: Kashmir: heavy rain; Kashmir: thunderstorms; Jammu: thunderstorms.
-
-Source: India Meteorological Department, Meteorological Centre Srinagar (daily bulletin of 20 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 12:11 · news reel · draft
-
-![](202612201203-news_reel-yt1.jpg)
-
-```
-Breaking from J&K
-
-Unidentified Body Found Inside Swift Car in Rajouri
-
-A body was found inside a Swift car in the Rajal area of Nowshera in Rajouri district on Sunday. Officials said the body was found inside a vehicle bearing registration number JK11D 5448.
-
-Source: Kashmir Life and Kashmir Observer. Checked against 2 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

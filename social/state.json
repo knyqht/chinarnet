@@ -1618,6 +1618,36 @@
     "url": "https://youtube.com/shorts/CGDH7RS2kNs",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612211413-news_reel-yt0",
+   "type": "news_reel",
+   "time": "2026-12-21T08:48:49.428Z",
+   "title": "Govt announces winter break for degree colleges in J&K",
+   "caption": "Note this one for your exam prep 📝\n\nGovt announces winter break for degree colleges in J&K\n\nThe Jammu and Kashmir Government on Monday announced winter vacations for Government Degree Colleges across Jammu and Kashmir divisions.\n\nSource: Greater Kashmir, Daily Excelsior and 2 more. Checked against 4 reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "Cr2eMsYvxTE",
+    "url": "https://youtube.com/shorts/Cr2eMsYvxTE",
+    "privacy": "public"
+   }
+  },
+  {
+   "id": "202612211413-news_reel-yt1",
+   "type": "news_reel",
+   "time": "2026-12-21T08:56:39.869Z",
+   "title": "Avalanche near Sonamarg’s Sarbal amid heavy snowfall",
+   "caption": "J&K news you should know 👇\n\nAvalanche near Sonamarg’s Sarbal amid heavy snowfall\n\nA snow avalanche struck the Sarbal area of Sonamarg in central Kashmir’s Ganderbal district on Monday amid heavy snowfall, with no loss of life or property reported in the initial assessment.\n\nSource: Free Press Kashmir, Kashmir Life and 2 more. Checked against 4 reports.\n\n🎥 Video: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "0q3edXQOONw",
+    "url": "https://youtube.com/shorts/0q3edXQOONw",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -1709,7 +1739,9 @@
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/docs-perform-life-saving-emergency-surgery-at-dh-pulwama-12929587",
    "https://kashmirlife.net/unidentified-body-found-inside-swift-car-in-rajouri-466134/",
    "https://freepresskashmir.news/2026/12/20/15-injured-as-tourist-bus-skids-off-road-at-shutkadi-sonamarg/",
-   "https://www.greaterkashmir.com/health/gmc-handwara-constitutes-inquiry-committee-into-patients-death-viral-cpr-video-12932184"
+   "https://www.greaterkashmir.com/health/gmc-handwara-constitutes-inquiry-committee-into-patients-death-viral-cpr-video-12932184",
+   "https://www.greaterkashmir.com/education/govt-announces-winter-break-for-degree-colleges-in-jk-12932603",
+   "https://freepresskashmir.news/2026/12/21/avalanche-near-sonamargs-sarbal-amid-heavy-snowfall/"
   ]
  },
  "token": {

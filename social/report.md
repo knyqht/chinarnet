@@ -57,6 +57,8 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | news reel | public |  |  |  | [open](https://youtube.com/shorts/0q3edXQOONw) |
+| 2026-12-21 | news reel | public |  |  |  | [open](https://youtube.com/shorts/Cr2eMsYvxTE) |
 | 2026-12-21 | region reel | public |  |  |  | [open](https://youtube.com/shorts/CGDH7RS2kNs) |
 | 2026-12-21 | news reel | public |  |  |  | [open](https://youtube.com/shorts/7HZqbIpKwGM) |
 | 2026-12-21 | region reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/wWkKOk6S_8I) |
@@ -75,8 +77,6 @@ Not enough posts yet.
 | 2026-12-19 | news reel | public | 198 | 2 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
 | 2026-12-19 | weather reel | public | 65 | 0 | 0 | [open](https://youtube.com/shorts/sQOFtMr6_Hs) |
 | 2026-12-18 | news reel | public | 231 | 0 | 0 | [open](https://youtube.com/shorts/6MoZiDBwfjI) |
-| 2026-12-18 | explainer reel | public | 24 | 0 | 0 | [open](https://youtube.com/shorts/NCHK2X3D6bc) |
-| 2026-12-18 | news reel | public | 50 | 0 | 0 | [open](https://youtube.com/shorts/nN5R2jNPVTU) |
 
 ## Held back by the checks (not posted)
 
@@ -90,6 +90,8 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-21 14:26 · news reel: Avalanche near Sonamarg’s Sarbal amid heavy snowfall
+- 2026-12-21 14:18 · news reel: Govt announces winter break for degree colleges in J&K
 - 2026-12-21 12:14 · news reel: GMC Handwara constitutes inquiry committee into patient’s death, viral CPR video
 - 2026-12-20 22:32 · news reel: 15 Injured as tourist bus skids off road at Shutkadi Sonamarg
 - 2026-12-20 12:11 · news reel: Unidentified Body Found Inside Swift Car in Rajouri
@@ -98,8 +100,6 @@ Not enough posts yet.
 - 2026-12-20 11:01 · news reel: Grievance redressal camps held across Baramulla
 - 2026-12-20 10:58 · news reel: ADC Handwara hands over residential building at NTPHC Nutnussa
 - 2026-12-20 10:51 · news reel: Cold Tightens Grip on Kashmir as MeT Predicts Wet Spell
-- 2026-12-20 10:45 · news reel: Kashmir braces for 40 harsh days as Chillai Kalan begins tomorrow
-- 2026-12-18 10:22 · news reel: Kashmir Freezes As Gulmarg Records Season’s Coldest Night At Minus 11.2°C; Sonmarg Shivers At Minus 12.2°C
 
 ## Recent problems
 
