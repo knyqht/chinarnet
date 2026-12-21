@@ -1732,7 +1732,8 @@
    "region-2026-12-21-north",
    "2026-12-21:am",
    "region-2026-12-21-central",
-   "region-2026-12-21-south"
+   "region-2026-12-21-south",
+   "imd-2026-12-21"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -1787,10 +1788,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-19T09:04:39.628Z",
-   "msg": "season suite came out silent"
-  },
   {
    "time": "2026-12-19T09:34:55.528Z",
    "msg": "season suite came out silent"
@@ -1866,6 +1863,10 @@
   {
    "time": "2026-12-20T16:42:17.422Z",
    "msg": "news_reel held back, not posted: already posted: \"Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather\""
+  },
+  {
+   "time": "2026-12-21T09:37:41.649Z",
+   "msg": "IMD reel skipped today: fetch failed"
   }
  ],
  "live": true,

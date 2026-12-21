@@ -103,6 +103,7 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-21T09:37: IMD reel skipped today: fetch failed
 - 2026-12-20T16:42: news_reel held back, not posted: already posted: "Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather"
 - 2026-12-20T06:37: youtube region_reel: YouTube upload start 400: {
   "error": {
@@ -113,4 +114,3 @@ Not enough posts yet.
         "message": "The user has exceeded the number of videos the
 - 2026-12-19T16:03: season suite came out silent
 - 2026-12-19T15:34: season suite came out silent
-- 2026-12-19T15:05: season suite came out silent
