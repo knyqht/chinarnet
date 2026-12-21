@@ -2,6 +2,31 @@
 
 Posting is ON.
 
+## 2026-12-21 16:24 · region reel · published · [open](https://www.instagram.com/reel/DhNT5ungLnF/)
+
+![](202612211621-region_reel.jpg)
+
+```
+🌦️ Jammu forecast: rain in Kathua and Udhampur; Poonch down to 0.3°C
+
+Tomorrow: Jammu 8.3°C to 21°C, Samba 12.1°C to 21.1°C, Kathua 11.6°C to 19.3°C, Udhampur 9.2°C to 18.7°C, Reasi 10.2°C to 19.6°C, Rajouri 5.4°C to 16.7°C, Poonch 0.3°C to 15.5°C. Rain (3 days): Kathua 1.6 mm, Udhampur 1.5 mm, Poonch 1.5 mm, Rajouri 1.1 mm.
+
+3-day forecast, lowest / highest (Tue, Wed, Thu):
+Jammu: 8°/21° · 8°/20° · 9°/19°
+Samba: 12°/21° · 12°/20° · 12°/20°
+Kathua: 12°/19° 🌧️1.6mm · 8°/19° · 8°/20°
+Udhampur: 9°/19° 🌧️1.5mm · 7°/20° · 7°/19°
+Reasi: 10°/20° · 8°/20° · 7°/19°
+Rajouri: 5°/17° · 3°/17° · 4°/16°
+Poonch: 0°/16° 🌧️1.3mm · 1°/17° · 1°/16°
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 15:36 · news reel · published · [open](https://www.instagram.com/reel/DhNOYbksa6z/)
 
 ![](202612211528-news_reel.jpg)
@@ -418,24 +443,6 @@ Kulgam: 3°/8° 🌧️17.1mm · 0°/4° 🌧️8.3mm · −1°/7°
 Pahalgam: 0°/7° 🌧️9.2mm · −5°/3° ❄️7.4cm · −9°/5°
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 15:07 · news reel · deleted · [open](https://www.instagram.com/reel/DhKmUr2B9hC/)
-
-![](202612201503-news_reel.jpg)
-
-```
-J&K news you should know 👇
-
-Qazi Touqeer: The mirror Kashmir doesn’t want to look into
-
-Qazi Touqeer’s journey from national sensation to local punchline and back to Kashmir’s pride exposes a society that rarely stands behind its own talent until success is celebrated by others Qazi Tauqeer and I went to the same higher secondary school, a year before his reality TV debut.
-
-Reported by Free Press Kashmir, not yet confirmed by others.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

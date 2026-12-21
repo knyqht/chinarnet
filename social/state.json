@@ -1620,7 +1620,11 @@
    "youtube": {
     "id": "CGDH7RS2kNs",
     "url": "https://youtube.com/shorts/CGDH7RS2kNs",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-21T10:52:26.194Z"
    }
   },
   {
@@ -1635,7 +1639,11 @@
    "youtube": {
     "id": "Cr2eMsYvxTE",
     "url": "https://youtube.com/shorts/Cr2eMsYvxTE",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 5,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-21T10:52:26.194Z"
    }
   },
   {
@@ -1668,6 +1676,24 @@
    "youtube": {
     "id": "Ddq-TR7t4s0",
     "url": "https://youtube.com/shorts/Ddq-TR7t4s0",
+    "privacy": "public"
+   }
+  },
+  {
+   "id": "202612211621-region_reel",
+   "type": "region_reel",
+   "time": "2026-12-21T10:54:40.762Z",
+   "title": "Jammu forecast: rain in Kathua and Udhampur; Poonch down to 0.3°C",
+   "caption": "🌦️ Jammu forecast: rain in Kathua and Udhampur; Poonch down to 0.3°C\n\nTomorrow: Jammu 8.3°C to 21°C, Samba 12.1°C to 21.1°C, Kathua 11.6°C to 19.3°C, Udhampur 9.2°C to 18.7°C, Reasi 10.2°C to 19.6°C, Rajouri 5.4°C to 16.7°C, Poonch 0.3°C to 15.5°C. Rain (3 days): Kathua 1.6 mm, Udhampur 1.5 mm, Poonch 1.5 mm, Rajouri 1.1 mm.\n\n3-day forecast, lowest / highest (Tue, Wed, Thu):\nJammu: 8°/21° · 8°/20° · 9°/19°\nSamba: 12°/21° · 12°/20° · 12°/20°\nKathua: 12°/19° 🌧️1.6mm · 8°/19° · 8°/20°\nUdhampur: 9°/19° 🌧️1.5mm · 7°/20° · 7°/19°\nReasi: 10°/20° · 8°/20° · 7°/19°\nRajouri: 5°/17° · 3°/17° · 4°/16°\nPoonch: 0°/16° 🌧️1.3mm · 1°/17° · 1°/16°\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "17898890037434509",
+   "permalink": "https://www.instagram.com/reel/DhNT5ungLnF/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "Y7nTFoZX9ZE",
+    "url": "https://youtube.com/shorts/Y7nTFoZX9ZE",
     "privacy": "public"
    }
   }
@@ -1752,7 +1778,8 @@
    "2026-12-21:am",
    "region-2026-12-21-central",
    "region-2026-12-21-south",
-   "imd-2026-12-21"
+   "imd-2026-12-21",
+   "region-2026-12-21-jammu"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
