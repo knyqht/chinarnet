@@ -1566,7 +1566,11 @@
    "youtube": {
     "id": "wWkKOk6S_8I",
     "url": "https://youtube.com/shorts/wWkKOk6S_8I",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-21T08:08:24.618Z"
    }
   },
   {
