@@ -307,7 +307,8 @@ const ICE='#9fdcff',WARM='#ff8a4c',COVER={DRY:0,ISOL:.25,SCT:.5,FWS:.75,WS:1};
 function chartTitle(txt,sub,y,a){g.globalAlpha=a;g.font='700 26px Poppins';g.fillStyle=GOLD;spaced(txt,78,y,4,'left');if(sub){g.font='400 22px Poppins';g.fillStyle='rgba(230,233,238,.75)';g.fillText(sub,78,y+36)}g.globalAlpha=1}
 // weather reel, second half: the forecast for the valley's districts (north to south) over the next 3 days, on glass over the map
 function districtPanel(D,t,bottom,a){
-  const top=275;bottom=Math.min(bottom,top+150+D.length*58);   // a short list (a region reel) gets a short panelglass(44,top,992,bottom-top+34,36,a);
+  const top=275;bottom=Math.min(bottom,top+150+D.length*58);   // a short list (a region reel) gets a short panel
+  glass(44,top,992,bottom-top+34,36,a);
   chartTitle(RS.weather.panelTitle||'DISTRICT FORECAST','Lowest / highest °C, next 3 days',top+50,a);
   const y0=top+140,rh=Math.min(58,(bottom-y0)/D.length),fs=Math.min(25,Math.round(rh*.55)),x0=330,cw=(1002-x0)/3,DN=['SUN','MON','TUE','WED','THU','FRI','SAT'];
   const dg=v=>{v=Math.round(v);return(v<0?'−':'')+Math.abs(v)+'°'};
