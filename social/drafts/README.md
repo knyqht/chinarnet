@@ -2,6 +2,29 @@
 
 Posting is ON.
 
+## 2026-12-21 09:07 · region reel · published · [open](https://www.instagram.com/reel/DhMh4vjg7fE/)
+
+![](202612210903-region_reel.jpg)
+
+```
+🌦️ North Kashmir forecast: snow in Gulmarg and Baramulla, up to 17 cm in 3 days
+
+Today: Kupwara 1.1°C to 7.4°C, Bandipora 1.6°C to 6.3°C, Baramulla 0.9°C to 7.1°C, Gulmarg −4.3°C to 1°C, Gurez −1.6°C to 3.9°C. Snow (3 days): Gulmarg 16.9 cm, Baramulla 5.3 cm, Gurez 5.2 cm. Rain (3 days): Kupwara 48 mm, Gurez 31.6 mm, Baramulla 31.1 mm, Bandipora 24.7 mm.
+
+3-day forecast, lowest / highest (Mon, Tue, Wed):
+Kupwara: 1°/7° 🌧️42.9mm · −2°/8° 🌧️4.7mm · −4°/10°
+Bandipora: 2°/6° 🌧️21mm · −1°/7° 🌧️2.6mm · −7°/7° 🌧️1.1mm
+Baramulla: 1°/7° ❄️5.3cm · −2°/7° · −2°/9°
+Gulmarg: −4°/1° ❄️16.7cm · −9°/2° · −10°/2°
+Gurez: −2°/4° ❄️2cm · −6°/4° ❄️3.1cm · −13°/3°
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 08:09 · alert reel · published · [open](https://www.instagram.com/reel/DhMbMdyS4wP/)
 
 ![](202612210803-alert_reel.jpg)
@@ -413,26 +436,6 @@ Additional Deputy Commissioner, (ADC), Handwara, Javed Naseem Masoodi, on Saturd
 Reported by Rising Kashmir, not yet confirmed by others.
 
 🎥 Video: AlexKopeykin on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 10:51 · news reel · draft
-
-![](202612201034-news_reel-yt2.jpg)
-
-```
-Note this one for your exam prep 📝
-
-Cold Tightens Grip on Kashmir as MeT Predicts Wet Spell
-
-Minimum temperatures dropped sharply across most parts of Kashmir after a brief respite, as the Meteorological Centre Srinagar forecast two spells of widespread rain and snowfall across Jammu and Kashmir between December 20 and 26, with moderate to heavy snowfall likely over higher reaches.
-
-Reported by Kashmir Life, not yet confirmed by others.
-
-🎥 Video: NickyPe on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
