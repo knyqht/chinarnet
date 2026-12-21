@@ -60,7 +60,7 @@ Not enough posts yet.
 | 2026-12-21 | news reel | public |  |  |  | [open](https://youtube.com/shorts/0q3edXQOONw) |
 | 2026-12-21 | news reel | public |  |  |  | [open](https://youtube.com/shorts/Cr2eMsYvxTE) |
 | 2026-12-21 | region reel | public |  |  |  | [open](https://youtube.com/shorts/CGDH7RS2kNs) |
-| 2026-12-21 | news reel | public |  |  |  | [open](https://youtube.com/shorts/7HZqbIpKwGM) |
+| 2026-12-21 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/7HZqbIpKwGM) |
 | 2026-12-21 | region reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/wWkKOk6S_8I) |
 | 2026-12-21 | weather reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
 | 2026-12-21 | alert reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
