@@ -2,7 +2,7 @@
 
 Posting is ON.
 
-## 2026-12-21 09:07 · region reel · published · [open](https://www.instagram.com/reel/DhMh4vjg7fE/)
+## 2026-12-21 09:07 · region reel · deleted · [open](https://www.instagram.com/reel/DhMh4vjg7fE/)
 
 ![](202612210903-region_reel.jpg)
 
