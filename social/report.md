@@ -71,16 +71,16 @@ Not enough posts yet.
 | 2026-12-21 | weather reel | public | 8 | 0 | 0 | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
 | 2026-12-21 | alert reel | public | 34 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
 | 2026-12-20 | news reel | public | 49 | 0 | 1 | [open](https://youtube.com/shorts/WbjHZmL3BBM) |
-| 2026-12-20 | news reel | public | 35 | 0 | 0 | [open](https://youtube.com/shorts/jL__TjUW91I) |
-| 2026-12-20 | news reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/NJ3FqbeOMQU) |
-| 2026-12-20 | news reel | public | 27 | 0 | 0 | [open](https://youtube.com/shorts/Jo-wppqPdZ4) |
-| 2026-12-20 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/9ejc1yJeSmE) |
+| 2026-12-20 | news reel | public | 38 | 0 | 0 | [open](https://youtube.com/shorts/jL__TjUW91I) |
+| 2026-12-20 | news reel | public | 21 | 0 | 0 | [open](https://youtube.com/shorts/NJ3FqbeOMQU) |
+| 2026-12-20 | news reel | public | 28 | 0 | 0 | [open](https://youtube.com/shorts/Jo-wppqPdZ4) |
+| 2026-12-20 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/9ejc1yJeSmE) |
 | 2026-12-20 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/zu0jQm33060) |
-| 2026-12-20 | news reel | public | 59 | 0 | 0 | [open](https://youtube.com/shorts/vZPz02MPGQs) |
-| 2026-12-20 | alert reel | public | 78 | 1 | 0 | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
+| 2026-12-20 | news reel | public | 60 | 0 | 0 | [open](https://youtube.com/shorts/vZPz02MPGQs) |
+| 2026-12-20 | alert reel | public | 80 | 1 | 0 | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
 | 2026-12-20 | news reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/rMAI1DVttvo) |
 | 2026-12-20 | weather reel | public | 45 | 1 | 0 | [open](https://youtube.com/shorts/gqtId8hH9gE) |
-| 2026-12-19 | news reel | public | 198 | 2 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
+| 2026-12-19 | news reel | public | 208 | 2 | 0 | [open](https://youtube.com/shorts/60GWjwwXk_4) |
 
 ## Held back by the checks (not posted)
 
