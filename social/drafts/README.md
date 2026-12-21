@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-21 13:00 · news reel · published · [open](https://www.instagram.com/reel/DhM8fQXsPDF/)
+
+![](202612211254-news_reel.jpg)
+
+```
+J&K news you should know 👇
+
+GMC Handwara constitutes inquiry committee into patient’s death, viral CPR video
+
+A five-member committee has been constituted by Government Medical College (GMC) Handwara to investigate the circumstances surrounding the death of a 42-year-old man at Associated District Hospital GMC Handwara and the subsequent circulation of a video purportedly showing the CPR procedure on social media.
+
+Source: Greater Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
+
+🎥 Video: blackmarketmusic on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 12:14 · news reel · draft
 
 ![](202612211205-news_reel-yt0.jpg)
@@ -428,26 +448,6 @@ Gulmarg: −6°/1° ❄️7.6cm · −2°/1° ❄️15.1cm · −10°/2° ❄️
 Gurez: −8°/2° 🌧️16.8mm · −4°/4° ❄️4.5cm · −8°/3° ❄️2.3cm
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 11:11 · news reel · draft
-
-![](202612201034-news_reel-yt6.jpg)
-
-```
-Note this one for your exam prep 📝
-
-Docs perform life-saving emergency surgery at DH Pulwama
-
-Doctors at District Hospital Pulwama successfully performed an emergency surgery on a 22-year-old patient from Droosu, Pulwama. The patient had a perforated peptic ulcer, which means a hole had formed in the stomach or intestine wall.
-
-Reported by Rising Kashmir, not yet confirmed by others.
-
-🎥 Video: AlexKopeykin on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
