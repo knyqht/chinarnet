@@ -2,6 +2,29 @@
 
 Posting is ON.
 
+## 2026-12-21 14:10 · region reel · published · [open](https://www.instagram.com/reel/DhNEg1azcax/)
+
+![](202612211405-region_reel.jpg)
+
+```
+🌦️ South Kashmir forecast: snow in Shopian and Pahalgam, up to 7 cm in 3 days
+
+Today: Anantnag −0.7°C to 7.5°C, Pulwama −0.3°C to 6.3°C, Shopian 2°C to 7.1°C, Kulgam 2.3°C to 7.4°C, Pahalgam 0.1°C to 7°C. Snow (3 days): Shopian 7.1 cm, Pahalgam 4.3 cm, Anantnag 2.8 cm, Pulwama 0.8 cm. Rain (3 days): Shopian 70.5 mm, Pahalgam 28.1 mm, Kulgam 25.9 mm, Anantnag 19.9 mm.
+
+3-day forecast, lowest / highest (Mon, Tue, Wed):
+Anantnag: −1°/8° 🌧️14mm · −3°/2° ❄️2.8cm · −3°/6°
+Pulwama: 0°/6° 🌧️12.4mm · −1°/5° 🌧️1.3mm · −2°/8°
+Shopian: 2°/7° ❄️4.5cm · 0°/5° ❄️2.3cm · −2°/8° 🌧️1mm
+Kulgam: 2°/7° 🌧️21.2mm · 1°/5° 🌧️4.7mm · 0°/9°
+Pahalgam: 0°/7° 🌧️9.3mm · −5°/3° ❄️4.3cm · −7°/5°
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 13:00 · news reel · published · [open](https://www.instagram.com/reel/DhM8fQXsPDF/)
 
 ![](202612211254-news_reel.jpg)
@@ -425,29 +448,6 @@ Unidentified Body Found Inside Swift Car in Rajouri
 A body was found inside a Swift car in the Rajal area of Nowshera in Rajouri district on Sunday. Officials said the body was found inside a vehicle bearing registration number JK11D 5448.
 
 Source: Kashmir Life and Kashmir Observer. Checked against 2 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 12:07 · region reel · published · [open](https://www.instagram.com/reel/DhKRp6uCPht/)
-
-![](202612201203-region_reel.jpg)
-
-```
-🌦️ North Kashmir forecast: snow in Gulmarg and Baramulla, up to 24 cm in 3 days
-
-Today: Kupwara 1.1°C to 6.3°C, Bandipora −2.4°C to 5.5°C, Baramulla 0.8°C to 5.9°C, Gulmarg −6.1°C to 1.3°C, Gurez −8.5°C to 1.8°C. Snow (3 days): Gulmarg 24.2 cm, Baramulla 8.5 cm, Gurez 7.1 cm. Rain (3 days): Kupwara 97.3 mm, Gurez 53.3 mm, Baramulla 46.3 mm, Bandipora 38 mm.
-
-3-day forecast, lowest / highest (Sun, Mon, Tue):
-Kupwara: 1°/6° 🌧️24.6mm · −1°/6° 🌧️72.2mm · −2°/7°
-Bandipora: −2°/6° 🌧️8.2mm · 2°/6° 🌧️28.1mm · −2°/6° 🌧️1.7mm
-Baramulla: 1°/6° 🌧️9.2mm · 1°/6° ❄️8.3cm · −1°/6° 🌧️2mm
-Gulmarg: −6°/1° ❄️7.6cm · −2°/1° ❄️15.1cm · −10°/2° ❄️1.5cm
-Gurez: −8°/2° 🌧️16.8mm · −4°/4° ❄️4.5cm · −8°/3° ❄️2.3cm
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
