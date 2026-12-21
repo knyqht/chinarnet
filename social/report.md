@@ -55,6 +55,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | news reel | public |  |  |  | [open](https://youtube.com/shorts/7HZqbIpKwGM) |
 | 2026-12-21 | region reel | public |  |  |  | [open](https://youtube.com/shorts/wWkKOk6S_8I) |
 | 2026-12-21 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
 | 2026-12-21 | alert reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
@@ -74,7 +75,6 @@ Not enough posts yet.
 | 2026-12-18 | explainer reel | public | 24 | 0 | 0 | [open](https://youtube.com/shorts/NCHK2X3D6bc) |
 | 2026-12-18 | news reel | public | 50 | 0 | 0 | [open](https://youtube.com/shorts/nN5R2jNPVTU) |
 | 2026-12-18 | imd reel | public | 18 | 2 | 0 | [open](https://youtube.com/shorts/J016Q-yFLyU) |
-| 2026-12-18 | news reel | public | 155 | 0 | 0 | [open](https://youtube.com/shorts/rqLH_L-Btww) |
 
 ## Held back by the checks (not posted)
 
@@ -88,6 +88,7 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-21 12:14 · news reel: GMC Handwara constitutes inquiry committee into patient’s death, viral CPR video
 - 2026-12-20 22:32 · news reel: 15 Injured as tourist bus skids off road at Shutkadi Sonamarg
 - 2026-12-20 12:11 · news reel: Unidentified Body Found Inside Swift Car in Rajouri
 - 2026-12-20 11:11 · news reel: Docs perform life-saving emergency surgery at DH Pulwama
@@ -97,7 +98,6 @@ Not enough posts yet.
 - 2026-12-20 10:51 · news reel: Cold Tightens Grip on Kashmir as MeT Predicts Wet Spell
 - 2026-12-20 10:45 · news reel: Kashmir braces for 40 harsh days as Chillai Kalan begins tomorrow
 - 2026-12-18 10:22 · news reel: Kashmir Freezes As Gulmarg Records Season’s Coldest Night At Minus 11.2°C; Sonmarg Shivers At Minus 12.2°C
-- 2026-12-18 07:04 · weather reel: Snow likely in Kargil, Leh and Sonamarg in the next 48 hours
 
 ## Recent problems
 

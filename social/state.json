@@ -1564,6 +1564,21 @@
     "url": "https://youtube.com/shorts/wWkKOk6S_8I",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612211205-news_reel-yt0",
+   "type": "news_reel",
+   "time": "2026-12-21T06:44:55.471Z",
+   "title": "GMC Handwara constitutes inquiry committee into patient’s death, viral CPR video",
+   "caption": "J&K news you should know 👇\n\nGMC Handwara constitutes inquiry committee into patient’s death, viral CPR video\n\nA five-member committee has been constituted by Government Medical College (GMC) Handwara to investigate the circumstances surrounding the death of a 42-year-old man at Associated District Hospital GMC Handwara and the subsequent circulation of a video purportedly showing the CPR procedure on social media.\n\nSource: Greater Kashmir, Kashmir Life and 2 more. Checked against 4 reports.\n\n🎥 Video: blackmarketmusic on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "7HZqbIpKwGM",
+    "url": "https://youtube.com/shorts/7HZqbIpKwGM",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -1652,7 +1667,8 @@
    "https://risingkashmir.com/city/srinagar-launches-prashasan-gaon-ki-ore-campaign-in-tribal-area-12929593",
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/docs-perform-life-saving-emergency-surgery-at-dh-pulwama-12929587",
    "https://kashmirlife.net/unidentified-body-found-inside-swift-car-in-rajouri-466134/",
-   "https://freepresskashmir.news/2026/12/20/15-injured-as-tourist-bus-skids-off-road-at-shutkadi-sonamarg/"
+   "https://freepresskashmir.news/2026/12/20/15-injured-as-tourist-bus-skids-off-road-at-shutkadi-sonamarg/",
+   "https://www.greaterkashmir.com/health/gmc-handwara-constitutes-inquiry-committee-into-patients-death-viral-cpr-video-12932184"
   ]
  },
  "token": {

@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-21 12:14 · news reel · draft
+
+![](202612211205-news_reel-yt0.jpg)
+
+```
+J&K news you should know 👇
+
+GMC Handwara constitutes inquiry committee into patient’s death, viral CPR video
+
+A five-member committee has been constituted by Government Medical College (GMC) Handwara to investigate the circumstances surrounding the death of a 42-year-old man at Associated District Hospital GMC Handwara and the subsequent circulation of a video purportedly showing the CPR procedure on social media.
+
+Source: Greater Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
+
+🎥 Video: blackmarketmusic on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 11:35 · region reel · published · [open](https://www.instagram.com/reel/DhMy2F9B732/)
 
 ![](202612211132-region_reel.jpg)
@@ -428,26 +448,6 @@ Doctors at District Hospital Pulwama successfully performed an emergency surgery
 Reported by Rising Kashmir, not yet confirmed by others.
 
 🎥 Video: AlexKopeykin on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 11:04 · news reel · draft
-
-![](202612201034-news_reel-yt5.jpg)
-
-```
-Note this one for your exam prep 📝
-
-Srinagar launches ‘Prashasan Gaon Ki Ore’ campaign in tribal area
-
-In an effort to strengthen grassroots governance and improve access to public services, the Srinagar district administration launched the district-level ‘Prashasan Gaon Ki Ore’ campaign at Sangri in Khonmoh block on Saturday, with a special focus on tribal communities.
-
-Reported by Rising Kashmir, not yet confirmed by others.
-
-📷 Photo: Fulvio Spada from Torino,, CC BY-SA 2.0, via Wikimedia Commons
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
