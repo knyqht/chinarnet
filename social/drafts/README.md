@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-21 15:36 · news reel · published · [open](https://www.instagram.com/reel/DhNOYbksa6z/)
+
+![](202612211528-news_reel.jpg)
+
+```
+Note this one for your exam prep 📝
+
+J&K degree colleges to observe winter break from Dec 28
+
+The Jammu and Kashmir Government on Monday announced the winter vacation schedule for Government Degree Colleges across the Union Territory for the academic session 2026-27.
+
+Source: Rising Kashmir, Free Press Kashmir and 4 more. Checked against 6 reports.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-21 14:26 · news reel · draft
 
 ![](202612211413-news_reel-yt1.jpg)
@@ -418,28 +436,6 @@ Qazi Touqeer: The mirror Kashmir doesn’t want to look into
 Qazi Touqeer’s journey from national sensation to local punchline and back to Kashmir’s pride exposes a society that rarely stands behind its own talent until success is celebrated by others Qazi Tauqeer and I went to the same higher secondary school, a year before his reality TV debut.
 
 Reported by Free Press Kashmir, not yet confirmed by others.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 14:06 · region reel · published · [open](https://www.instagram.com/reel/DhKfUfBu8tl/)
-
-![](202612201403-region_reel.jpg)
-
-```
-🌦️ Central Kashmir forecast: snow in Sonamarg and Srinagar, up to 28 cm in 3 days
-
-Today: Srinagar −3.8°C to 4.1°C, Budgam −1.3°C to 6°C, Ganderbal −3°C to 5.9°C, Sonamarg −8.4°C to 2.3°C. Snow (3 days): Sonamarg 27.8 cm, Srinagar 11.9 cm. Rain (3 days): Ganderbal 110.1 mm, Sonamarg 71 mm, Srinagar 31 mm, Budgam 18.8 mm.
-
-3-day forecast, lowest / highest (Sun, Mon, Tue):
-Srinagar: −4°/4° 🌧️2.7mm · 0°/6° 🌧️5.6mm · −5°/4° ❄️11.9cm
-Budgam: −1°/6° 🌧️5.4mm · 1°/7° 🌧️11.8mm · −2°/6° 🌧️1.6mm
-Ganderbal: −3°/6° 🌧️16mm · 2°/5° 🌧️75.6mm · −4°/5° 🌧️18.5mm
-Sonamarg: −8°/2° ❄️1cm · −4°/3° ❄️15.7cm · −7°/2° ❄️11.1cm
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
