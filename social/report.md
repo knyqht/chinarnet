@@ -73,8 +73,8 @@ Not enough posts yet.
 | 2026-12-21 | weather reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
 | 2026-12-21 | alert reel | public | 39 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
 | 2026-12-20 | news reel | public | 46 | 0 | 1 | [open](https://youtube.com/shorts/WbjHZmL3BBM) |
-| 2026-12-20 | news reel | public | 45 | 0 | 0 | [open](https://youtube.com/shorts/jL__TjUW91I) |
-| 2026-12-20 | news reel | public | 25 | 0 | 0 | [open](https://youtube.com/shorts/NJ3FqbeOMQU) |
+| 2026-12-20 | news reel | public | 46 | 0 | 0 | [open](https://youtube.com/shorts/jL__TjUW91I) |
+| 2026-12-20 | news reel | public | 26 | 0 | 0 | [open](https://youtube.com/shorts/NJ3FqbeOMQU) |
 | 2026-12-20 | news reel | public | 29 | 0 | 0 | [open](https://youtube.com/shorts/Jo-wppqPdZ4) |
 | 2026-12-20 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/9ejc1yJeSmE) |
 | 2026-12-20 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/zu0jQm33060) |
