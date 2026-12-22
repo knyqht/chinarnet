@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-22 11:07 · region reel · published · [open](https://www.instagram.com/reel/DhPUY7ZKe7N/)
+
+![](202612221103-region_reel.jpg)
+
+```
+🌦️ Central Kashmir forecast: snow in Sonamarg and Ganderbal, up to 14 cm in 3 days
+
+Today: Srinagar −3.4°C to 4.4°C, Budgam −0.8°C to 5.7°C, Ganderbal −2.6°C to 5.5°C, Sonamarg −5.3°C to 1.6°C. Snow (3 days): Sonamarg 13.9 cm, Ganderbal 5.1 cm, Srinagar 2.9 cm. Rain (3 days): Ganderbal 29.4 mm, Sonamarg 27.3 mm, Srinagar 5.3 mm, Budgam 1.1 mm.
+
+3-day forecast, lowest / highest (Tue, Wed, Thu):
+Srinagar: −3°/4° ❄️2.9cm · −5°/7° · −5°/8°
+Budgam: −1°/6° 🌧️1.1mm · −2°/8° · −3°/9°
+Ganderbal: −3°/6° ❄️1.1cm · −6°/7° ❄️4.1cm · −6°/7°
+Sonamarg: −5°/2° ❄️13cm · −12°/2° ❄️0.9cm · −14°/4°
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 10:07 · weather reel · published · [open](https://www.instagram.com/reel/DhPNlbMtFHs/)
 
 ![](202612221003-weather_reel.jpg)
@@ -432,36 +454,6 @@ Pulwama: −2°/7° 🌧️10.2mm · −2°/5° 🌧️1.5mm · −2°/7°
 Shopian: 2°/7° ❄️6.7cm · 1°/5° ❄️3.9cm · −2°/6° ❄️3.1cm
 Kulgam: 2°/8° 🌧️19.7mm · 1°/5° 🌧️6.4mm · 0°/8°
 Anantnag: −1°/8° 🌧️12.6mm · −3°/2° ❄️10.5cm · −3°/3° ❄️1.4cm
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (20 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 07:07 · alert reel · published · [open](https://www.instagram.com/reel/DhMUJ-UKMj4/)
-
-![](202612210703-alert_reel.jpg)
-
-```
-⚠️ Weather alert: Heavy snow forecast in 48 hours: Shopian 11 cm, Gulmarg 14 cm
-
-Heavy snow forecast in the next two days: Shopian (11 cm), Gulmarg (14 cm), Sonamarg (22 cm), Kargil (12 cm).
-
-At 07:00, snow was heavy in Sonamarg, moderate in Gulmarg and light in Leh and Kargil. Coldest tonight: Kargil −9.4°C, Leh −9.1°C, Gulmarg −4°C. Srinagar −1.6°C to 8°C, Jammu 10.5°C to 20.5°C. Snow expected: Sonamarg 22.5 cm, Gulmarg 14.4 cm, Kargil 12 cm, Shopian 10.6 cm.
-
-District forecast, lowest / highest (Mon, Tue, Wed):
-Kupwara: 0°/8° 🌧️55.2mm · −4°/8° ❄️0.9cm · −3°/10° 🌧️1.1mm
-Bandipora: 2°/6° 🌧️24mm · −1°/6° 🌧️1.3mm · −6°/7°
-Baramulla: 1°/8° ❄️0.6cm · −1°/8° · −1°/10°
-Ganderbal: 1°/6° 🌧️59mm · −3°/6° 🌧️7.4mm · −6°/7° ❄️22.2cm
-Srinagar: −2°/8° 🌧️8.7mm · −3°/5° ❄️0.5cm · −5°/8°
-Budgam: 0°/9° 🌧️16.5mm · −1°/6° · −3°/8°
-Pulwama: −1°/7° 🌧️9.9mm · −2°/5° ❄️0.8cm · −2°/7°
-Shopian: 1°/7° ❄️6.7cm · 0°/5° ❄️4cm · −2°/7°
-Kulgam: 2°/7° 🌧️22.3mm · 1°/4° 🌧️6.8mm · 0°/7°
-Anantnag: −1°/7° 🌧️15.8mm · −3°/0° ❄️5.6cm · −4°/3° ❄️1.1cm
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (20 December).
 
