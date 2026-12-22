@@ -64,13 +64,13 @@ Not enough posts yet.
 | 2026-12-22 | news reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/OENzL2ABinI) |
 | 2026-12-21 | region reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/Y7nTFoZX9ZE) |
 | 2026-12-21 | news reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/Ddq-TR7t4s0) |
-| 2026-12-21 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/0q3edXQOONw) |
+| 2026-12-21 | news reel | public | 13 | 0 | 0 | [open](https://youtube.com/shorts/0q3edXQOONw) |
 | 2026-12-21 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/Cr2eMsYvxTE) |
 | 2026-12-21 | region reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/CGDH7RS2kNs) |
 | 2026-12-21 | news reel | public | 70 | 0 | 0 | [open](https://youtube.com/shorts/7HZqbIpKwGM) |
 | 2026-12-21 | region reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/wWkKOk6S_8I) |
 | 2026-12-21 | weather reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
-| 2026-12-21 | alert reel | public | 36 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
+| 2026-12-21 | alert reel | public | 39 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
 | 2026-12-20 | news reel | public | 46 | 0 | 1 | [open](https://youtube.com/shorts/WbjHZmL3BBM) |
 | 2026-12-20 | news reel | public | 45 | 0 | 0 | [open](https://youtube.com/shorts/jL__TjUW91I) |
 | 2026-12-20 | news reel | public | 25 | 0 | 0 | [open](https://youtube.com/shorts/NJ3FqbeOMQU) |
