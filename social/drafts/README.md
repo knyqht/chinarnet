@@ -2,6 +2,31 @@
 
 Posting is ON.
 
+## 2026-12-22 16:50 · region reel · published · [open](https://www.instagram.com/reel/DhP7nRYqMeH/)
+
+![](202612221646-region_reel.jpg)
+
+```
+🌦️ Jammu forecast: rain in Reasi and Udhampur; Poonch down to 0.7°C
+
+Tomorrow: Jammu 7.9°C to 19.5°C, Samba 12.6°C to 19.7°C, Kathua 9.5°C to 18.7°C, Udhampur 6.6°C to 19.6°C, Reasi 8.1°C to 20.2°C, Rajouri 3.4°C to 17.2°C, Poonch 0.7°C to 16.9°C. Rain (3 days): Reasi 26.7 mm, Udhampur 21.8 mm, Jammu 13.5 mm, Poonch 10.5 mm.
+
+3-day forecast, lowest / highest (Wed, Thu, Fri):
+Jammu: 8°/20° · 9°/19° · 10°/18° 🌧️13.5mm
+Samba: 13°/20° · 12°/19° · 10°/19° 🌧️5.9mm
+Kathua: 10°/19° · 9°/19° · 10°/19° 🌧️9.9mm
+Udhampur: 7°/20° · 7°/19° · 8°/17° 🌧️21.8mm
+Reasi: 8°/20° · 8°/19° · 8°/15° 🌧️26.7mm
+Rajouri: 3°/17° 🌧️1.7mm · 4°/17° · 5°/17° 🌧️5mm
+Poonch: 1°/17° · 0°/17° · 2°/16° 🌧️9.6mm
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 15:57 · news reel · published · [open](https://www.instagram.com/reel/DhP1ibZzD5S/)
 
 ![](202612221552-news_reel.jpg)
@@ -415,24 +440,6 @@ A snow avalanche struck the Sarbal area of Sonamarg in central Kashmir’s Gande
 Source: Free Press Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
 
 🎥 Video: Kanenori on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 14:18 · news reel · draft
-
-![](202612211413-news_reel-yt0.jpg)
-
-```
-Note this one for your exam prep 📝
-
-Govt announces winter break for degree colleges in J&K
-
-The Jammu and Kashmir Government on Monday announced winter vacations for Government Degree Colleges across Jammu and Kashmir divisions.
-
-Source: Greater Kashmir, Daily Excelsior and 2 more. Checked against 4 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

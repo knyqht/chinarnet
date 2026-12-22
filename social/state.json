@@ -1962,6 +1962,24 @@
    "mediaId": "17968650807255799",
    "permalink": "https://www.instagram.com/reel/DhP1ibZzD5S/",
    "mediaType": "VIDEO"
+  },
+  {
+   "id": "202612221646-region_reel",
+   "type": "region_reel",
+   "time": "2026-12-22T11:20:08.298Z",
+   "title": "Jammu forecast: rain in Reasi and Udhampur; Poonch down to 0.7°C",
+   "caption": "🌦️ Jammu forecast: rain in Reasi and Udhampur; Poonch down to 0.7°C\n\nTomorrow: Jammu 7.9°C to 19.5°C, Samba 12.6°C to 19.7°C, Kathua 9.5°C to 18.7°C, Udhampur 6.6°C to 19.6°C, Reasi 8.1°C to 20.2°C, Rajouri 3.4°C to 17.2°C, Poonch 0.7°C to 16.9°C. Rain (3 days): Reasi 26.7 mm, Udhampur 21.8 mm, Jammu 13.5 mm, Poonch 10.5 mm.\n\n3-day forecast, lowest / highest (Wed, Thu, Fri):\nJammu: 8°/20° · 9°/19° · 10°/18° 🌧️13.5mm\nSamba: 13°/20° · 12°/19° · 10°/19° 🌧️5.9mm\nKathua: 10°/19° · 9°/19° · 10°/19° 🌧️9.9mm\nUdhampur: 7°/20° · 7°/19° · 8°/17° 🌧️21.8mm\nReasi: 8°/20° · 8°/19° · 8°/15° 🌧️26.7mm\nRajouri: 3°/17° 🌧️1.7mm · 4°/17° · 5°/17° 🌧️5mm\nPoonch: 1°/17° · 0°/17° · 2°/16° 🌧️9.6mm\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18104121341434206",
+   "permalink": "https://www.instagram.com/reel/DhP7nRYqMeH/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "NjjTdbJQjBM",
+    "url": "https://youtube.com/shorts/NjjTdbJQjBM",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2057,7 +2075,8 @@
    "2026-12-22:am",
    "region-2026-12-22-central",
    "imd-2026-12-22",
-   "region-2026-12-22-south"
+   "region-2026-12-22-south",
+   "region-2026-12-22-jammu"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
