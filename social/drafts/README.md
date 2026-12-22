@@ -22,7 +22,7 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
 
-## 2026-12-22 16:50 · region reel · published · [open](https://www.instagram.com/reel/DhP7nRYqMeH/)
+## 2026-12-22 16:50 · region reel · deleted · [open](https://www.instagram.com/reel/DhP7nRYqMeH/)
 
 ![](202612221646-region_reel.jpg)
 
