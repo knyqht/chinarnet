@@ -107,7 +107,7 @@
     "views": 178,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-22T00:05:52.796Z"
+    "metricsAt": "2026-12-22T06:35:49.560Z"
    }
   },
   {
@@ -753,7 +753,7 @@
     "views": 26,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T00:05:52.796Z"
+    "metricsAt": "2026-12-22T06:35:49.560Z"
    }
   },
   {
@@ -832,10 +832,10 @@
     "id": "xKoHL_-esUs",
     "url": "https://youtube.com/shorts/xKoHL_-esUs",
     "privacy": "public",
-    "views": 120,
+    "views": 121,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-22T00:05:52.796Z"
+    "metricsAt": "2026-12-22T06:35:49.560Z"
    }
   },
   {
@@ -1140,7 +1140,7 @@
     "views": 45,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-22T00:05:52.796Z"
+    "metricsAt": "2026-12-22T06:35:49.560Z"
    }
   },
   {
@@ -1512,7 +1512,7 @@
     "views": 39,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T00:05:52.796Z"
+    "metricsAt": "2026-12-22T06:35:49.560Z"
    }
   },
   {
@@ -1662,7 +1662,7 @@
     "views": 13,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T00:05:52.796Z"
+    "metricsAt": "2026-12-22T06:35:49.560Z"
    }
   },
   {
@@ -2086,5 +2086,5 @@
   "n": 10,
   "at": "2026-12-20T06:37:56.415Z"
  },
- "imdWait": "2026-12-21T08:04:31.449Z"
+ "imdWait": "2026-12-22T07:31:11.981Z"
 }
