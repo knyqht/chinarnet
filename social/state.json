@@ -1878,6 +1878,21 @@
    "mediaId": "17900200761459311",
    "permalink": "https://www.instagram.com/reel/DhPmVBFS9pt/",
    "mediaType": "VIDEO"
+  },
+  {
+   "id": "202612221403-news_reel-yt0",
+   "type": "news_reel",
+   "time": "2026-12-22T08:42:33.028Z",
+   "title": "Snowfall, rain disrupt Kashmir; several roads shut, train services curtailed",
+   "caption": "Today in J&K 👇\n\nSnowfall, rain disrupt Kashmir; several roads shut, train services curtailed\n\nFresh snow covers upper reaches, rain sweeps Kashmir plains; several roads closed, rail services curtailed Srinagar: Kashmir witnessed another spell of wintry weather on Tuesday, the second day of the 40-day harshest winter period, Chillai Kalan, as snowfall hit the upper reaches while rainfall affected the plains…\n\nSource: Free Press Kashmir, Brighter Kashmir and 1 more. Checked against 3 reports.\n\n🎥 Video: xat-ch on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "cHXtLB_NWWw",
+    "url": "https://youtube.com/shorts/cHXtLB_NWWw",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -1985,7 +2000,8 @@
    "https://www.greaterkashmir.com/education/govt-announces-winter-break-for-degree-colleges-in-jk-12932603",
    "https://freepresskashmir.news/2026/12/21/avalanche-near-sonamargs-sarbal-amid-heavy-snowfall/",
    "https://www.greaterkashmir.com/governance/lg-sinha-approves-2027-holiday-calendar-for-jk-12934507",
-   "https://kashmirlife.net/army-man-killed-another-injured-as-avalanche-hits-forward-post-in-kupwara-466429/"
+   "https://kashmirlife.net/army-man-killed-another-injured-as-avalanche-hits-forward-post-in-kupwara-466429/",
+   "https://freepresskashmir.news/2026/12/22/snowfall-rain-disrupt-kashmir-several-roads-shut-train-services-curtailed/"
   ]
  },
  "token": {

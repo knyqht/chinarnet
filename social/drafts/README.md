@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-22 14:12 · news reel · draft
+
+![](202612221403-news_reel-yt0.jpg)
+
+```
+Today in J&K 👇
+
+Snowfall, rain disrupt Kashmir; several roads shut, train services curtailed
+
+Fresh snow covers upper reaches, rain sweeps Kashmir plains; several roads closed, rail services curtailed Srinagar: Kashmir witnessed another spell of wintry weather on Tuesday, the second day of the 40-day harshest winter period, Chillai Kalan, as snowfall hit the upper reaches while rainfall affected the plains…
+
+Source: Free Press Kashmir, Brighter Kashmir and 1 more. Checked against 3 reports.
+
+🎥 Video: xat-ch on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 13:44 · news reel · published · [open](https://www.instagram.com/reel/DhPmVBFS9pt/)
 
 ![](202612221334-news_reel.jpg)
@@ -415,34 +435,6 @@ Ganderbal: 1°/6° 🌧️54.4mm · −2°/6° ❄️2.7cm · −7°/7° ❄️1
 Sonamarg: −3°/3° ❄️13.7cm · −6°/2° ❄️6.5cm · −14°/2° ❄️2.9cm
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 10:08 · weather reel · published · [open](https://www.instagram.com/reel/DhMo24uATzr/)
-
-![](202612211003-weather_reel.jpg)
-
-```
-❄️ Snow falling now in Gulmarg, Leh and Kargil
-
-At 10:00, snow was moderate in Gulmarg and light in Leh and Kargil. Coldest tonight: Kargil −9.2°C, Leh −8°C, Gulmarg −4.3°C. Srinagar −2.9°C to 7.5°C, Jammu 10.5°C to 20.3°C. Snow expected: Sonamarg 20.2 cm, Gulmarg 16.9 cm, Kargil 11.6 cm, Shopian 10.6 cm. Mughal Road: latest report says closed or disrupted.
-
-District forecast, lowest / highest (Mon, Tue, Wed):
-Kupwara: 1°/7° 🌧️42.9mm · −2°/8° 🌧️4.7mm · −4°/10°
-Bandipora: 2°/6° 🌧️21mm · −1°/7° 🌧️2.6mm · −7°/7° 🌧️1.1mm
-Baramulla: 1°/7° ❄️5.3cm · −2°/7° · −2°/9°
-Ganderbal: 1°/6° 🌧️54.4mm · −2°/6° ❄️2.7cm · −7°/7° ❄️15.3cm
-Srinagar: −3°/8° ❄️3.6cm · −3°/4° ❄️1.6cm · −6°/6°
-Budgam: −1°/9° 🌧️17.1mm · −2°/6° · −3°/8°
-Pulwama: −2°/7° 🌧️10.2mm · −2°/5° 🌧️1.5mm · −2°/7°
-Shopian: 2°/7° ❄️6.7cm · 1°/5° ❄️3.9cm · −2°/6° ❄️3.1cm
-Kulgam: 2°/8° 🌧️19.7mm · 1°/5° 🌧️6.4mm · 0°/8°
-Anantnag: −1°/8° 🌧️12.6mm · −3°/2° ❄️10.5cm · −3°/3° ❄️1.4cm
-
-Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (20 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
