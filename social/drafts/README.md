@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-22 15:57 · news reel · published · [open](https://www.instagram.com/reel/DhP1ibZzD5S/)
+
+![](202612221552-news_reel.jpg)
+
+```
+Note this one for your exam prep 📝
+
+Skiing Suspended on Kongdoori-Gulmarg Route Amid Adverse Weather
+
+Skiing activities from Kongdoori towards Gulmarg were suspended on Tuesday after authorities declared the prevailing weather conditions unsafe for skiing and other winter sports, citing safety concerns.
+
+Source: Rising Kashmir, Kashmir Life and 1 more. Checked against 3 reports.
+
+📷 Photo: Mr. Debapriya Hore, CC0, via Wikimedia Commons
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 15:42 · news reel · draft
 
 ![](202612221533-news_reel-yt0.jpg)
@@ -413,29 +433,6 @@ Govt announces winter break for degree colleges in J&K
 The Jammu and Kashmir Government on Monday announced winter vacations for Government Degree Colleges across Jammu and Kashmir divisions.
 
 Source: Greater Kashmir, Daily Excelsior and 2 more. Checked against 4 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 14:10 · region reel · published · [open](https://www.instagram.com/reel/DhNEg1azcax/)
-
-![](202612211405-region_reel.jpg)
-
-```
-🌦️ South Kashmir forecast: snow in Shopian and Pahalgam, up to 7 cm in 3 days
-
-Today: Anantnag −0.7°C to 7.5°C, Pulwama −0.3°C to 6.3°C, Shopian 2°C to 7.1°C, Kulgam 2.3°C to 7.4°C, Pahalgam 0.1°C to 7°C. Snow (3 days): Shopian 7.1 cm, Pahalgam 4.3 cm, Anantnag 2.8 cm, Pulwama 0.8 cm. Rain (3 days): Shopian 70.5 mm, Pahalgam 28.1 mm, Kulgam 25.9 mm, Anantnag 19.9 mm.
-
-3-day forecast, lowest / highest (Mon, Tue, Wed):
-Anantnag: −1°/8° 🌧️14mm · −3°/2° ❄️2.8cm · −3°/6°
-Pulwama: 0°/6° 🌧️12.4mm · −1°/5° 🌧️1.3mm · −2°/8°
-Shopian: 2°/7° ❄️4.5cm · 0°/5° ❄️2.3cm · −2°/8° 🌧️1mm
-Kulgam: 2°/7° 🌧️21.2mm · 1°/5° 🌧️4.7mm · 0°/9°
-Pahalgam: 0°/7° 🌧️9.3mm · −5°/3° ❄️4.3cm · −7°/5°
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
