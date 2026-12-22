@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-22 13:44 · news reel · published · [open](https://www.instagram.com/reel/DhPmVBFS9pt/)
+
+![](202612221334-news_reel.jpg)
+
+```
+Breaking from J&K
+
+Army Man Killed, Another Injured as Avalanche Hits Forward Post in Kupwara
+
+An Army soldier of the 11 Raj Rif was killed and another critically injured after an avalanche struck the Tongwali Gali area of Nowgam sector in north Kashmir’s Kupwara district on Tuesday amid fresh snowfall in the region.
+
+Source: Kashmir Life, Greater Kashmir and 7 more. Checked against 9 reports.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 13:10 · news reel · draft
 
 ![](202612221303-news_reel-yt1.jpg)
@@ -423,29 +443,6 @@ Kulgam: 2°/8° 🌧️19.7mm · 1°/5° 🌧️6.4mm · 0°/8°
 Anantnag: −1°/8° 🌧️12.6mm · −3°/2° ❄️10.5cm · −3°/3° ❄️1.4cm
 
 Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (20 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 09:07 · region reel · deleted · [open](https://www.instagram.com/reel/DhMh4vjg7fE/)
-
-![](202612210903-region_reel.jpg)
-
-```
-🌦️ North Kashmir forecast: snow in Gulmarg and Baramulla, up to 17 cm in 3 days
-
-Today: Kupwara 1.1°C to 7.4°C, Bandipora 1.6°C to 6.3°C, Baramulla 0.9°C to 7.1°C, Gulmarg −4.3°C to 1°C, Gurez −1.6°C to 3.9°C. Snow (3 days): Gulmarg 16.9 cm, Baramulla 5.3 cm, Gurez 5.2 cm. Rain (3 days): Kupwara 48 mm, Gurez 31.6 mm, Baramulla 31.1 mm, Bandipora 24.7 mm.
-
-3-day forecast, lowest / highest (Mon, Tue, Wed):
-Kupwara: 1°/7° 🌧️42.9mm · −2°/8° 🌧️4.7mm · −4°/10°
-Bandipora: 2°/6° 🌧️21mm · −1°/7° 🌧️2.6mm · −7°/7° 🌧️1.1mm
-Baramulla: 1°/7° ❄️5.3cm · −2°/7° · −2°/9°
-Gulmarg: −4°/1° ❄️16.7cm · −9°/2° · −10°/2°
-Gurez: −2°/4° ❄️2cm · −6°/4° ❄️3.1cm · −13°/3°
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

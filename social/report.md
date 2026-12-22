@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | 13:44 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhPmVBFS9pt/) |
 | 2026-12-22 | 10:07 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhPNlbMtFHs/) |
 | 2026-12-22 | 09:07 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhPGovfvk16/) |
 | 2026-12-22 | 08:08 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhO_7BAOAII/) |
@@ -55,7 +56,6 @@ Not enough posts yet.
 | 2026-12-16 | 13:39 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAJB-INOFr/) |
 | 2026-12-16 | 12:58 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhAESZDBfJ7/) |
 | 2026-12-16 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg_-UZMsh3J/) |
-| 2026-12-15 | 17:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dg98Jv2TyAX/) |
 
 ## YouTube Shorts
 
@@ -65,14 +65,14 @@ Not enough posts yet.
 | 2026-12-22 | weather reel | public | 2 | 0 | 0 | [open](https://youtube.com/shorts/p6KzpTtAjZk) |
 | 2026-12-22 | alert reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/RlyzDPT7quI) |
 | 2026-12-22 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/OENzL2ABinI) |
-| 2026-12-21 | region reel | public | 8 | 0 | 0 | [open](https://youtube.com/shorts/Y7nTFoZX9ZE) |
+| 2026-12-21 | region reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/Y7nTFoZX9ZE) |
 | 2026-12-21 | news reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/Ddq-TR7t4s0) |
 | 2026-12-21 | news reel | public | 13 | 0 | 0 | [open](https://youtube.com/shorts/0q3edXQOONw) |
 | 2026-12-21 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/Cr2eMsYvxTE) |
 | 2026-12-21 | region reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/CGDH7RS2kNs) |
 | 2026-12-21 | news reel | public | 80 | 0 | 0 | [open](https://youtube.com/shorts/7HZqbIpKwGM) |
 | 2026-12-21 | region reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/wWkKOk6S_8I) |
-| 2026-12-21 | weather reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
+| 2026-12-21 | weather reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
 | 2026-12-21 | alert reel | public | 39 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
 | 2026-12-20 | news reel | public | 46 | 0 | 1 | [open](https://youtube.com/shorts/WbjHZmL3BBM) |
 | 2026-12-20 | news reel | public | 46 | 0 | 0 | [open](https://youtube.com/shorts/jL__TjUW91I) |
