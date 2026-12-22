@@ -61,6 +61,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | news reel | public |  |  |  | [open](https://youtube.com/shorts/Mmm6mdqWx3g) |
 | 2026-12-22 | weather reel | public | 2 | 0 | 0 | [open](https://youtube.com/shorts/p6KzpTtAjZk) |
 | 2026-12-22 | alert reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/RlyzDPT7quI) |
 | 2026-12-22 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/OENzL2ABinI) |
@@ -80,7 +81,6 @@ Not enough posts yet.
 | 2026-12-20 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/9ejc1yJeSmE) |
 | 2026-12-20 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/zu0jQm33060) |
 | 2026-12-20 | news reel | public | 69 | 0 | 0 | [open](https://youtube.com/shorts/vZPz02MPGQs) |
-| 2026-12-20 | alert reel | public | 80 | 1 | 0 | [open](https://youtube.com/shorts/bo3_DDsBIJQ) |
 
 ## Held back by the checks (not posted)
 
@@ -94,6 +94,7 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-22 13:10 · news reel: Army Man Killed, Another Injured as Avalanche Hits Forward Post in Kupwara
 - 2026-12-22 01:07 · news reel: LG Sinha approves 2027 holiday calendar for J&K
 - 2026-12-21 14:26 · news reel: Avalanche near Sonamarg’s Sarbal amid heavy snowfall
 - 2026-12-21 14:18 · news reel: Govt announces winter break for degree colleges in J&K
@@ -103,7 +104,6 @@ Not enough posts yet.
 - 2026-12-20 11:11 · news reel: Docs perform life-saving emergency surgery at DH Pulwama
 - 2026-12-20 11:04 · news reel: Srinagar launches ‘Prashasan Gaon Ki Ore’ campaign in tribal area
 - 2026-12-20 11:01 · news reel: Grievance redressal camps held across Baramulla
-- 2026-12-20 10:58 · news reel: ADC Handwara hands over residential building at NTPHC Nutnussa
 
 ## Recent problems
 

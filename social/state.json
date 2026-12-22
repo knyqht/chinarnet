@@ -1850,6 +1850,21 @@
    "permalink": "https://www.instagram.com/reel/DhPUY7ZKe7N/",
    "mediaType": "VIDEO",
    "deletedSeen": "2026-12-22T06:03:31.123Z"
+  },
+  {
+   "id": "202612221303-news_reel-yt1",
+   "type": "news_reel",
+   "time": "2026-12-22T07:40:28.000Z",
+   "title": "Army Man Killed, Another Injured as Avalanche Hits Forward Post in Kupwara",
+   "caption": "Breaking from J&K\n\nArmy Man Killed, Another Injured as Avalanche Hits Forward Post in Kupwara\n\nAn Army soldier of the 11 Raj Rif was killed and another critically injured after an avalanche struck the Tongwali Gali area of Nowgam sector in north Kashmir’s Kupwara district on Tuesday amid fresh snowfall in the region.\n\nSource: Kashmir Life, Greater Kashmir and 3 more. Checked against 5 reports.\n\n🎥 Video: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "Mmm6mdqWx3g",
+    "url": "https://youtube.com/shorts/Mmm6mdqWx3g",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -1955,7 +1970,8 @@
    "https://www.greaterkashmir.com/health/gmc-handwara-constitutes-inquiry-committee-into-patients-death-viral-cpr-video-12932184",
    "https://www.greaterkashmir.com/education/govt-announces-winter-break-for-degree-colleges-in-jk-12932603",
    "https://freepresskashmir.news/2026/12/21/avalanche-near-sonamargs-sarbal-amid-heavy-snowfall/",
-   "https://www.greaterkashmir.com/governance/lg-sinha-approves-2027-holiday-calendar-for-jk-12934507"
+   "https://www.greaterkashmir.com/governance/lg-sinha-approves-2027-holiday-calendar-for-jk-12934507",
+   "https://kashmirlife.net/army-man-killed-another-injured-as-avalanche-hits-forward-post-in-kupwara-466429/"
   ]
  },
  "token": {
@@ -2090,5 +2106,5 @@
   "n": 10,
   "at": "2026-12-20T06:37:56.415Z"
  },
- "imdWait": "2026-12-22T07:31:11.981Z"
+ "imdWait": "2026-12-22T08:29:40.394Z"
 }
