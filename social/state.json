@@ -561,7 +561,7 @@
     "views": 199,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-22T03:49:49.299Z"
+    "metricsAt": "2026-12-22T10:06:09.419Z"
    }
   },
   {
@@ -960,7 +960,7 @@
     "views": 155,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T03:49:49.300Z"
+    "metricsAt": "2026-12-22T10:06:09.420Z"
    }
   },
   {
@@ -1586,10 +1586,10 @@
     "id": "7HZqbIpKwGM",
     "url": "https://youtube.com/shorts/7HZqbIpKwGM",
     "privacy": "public",
-    "views": 80,
+    "views": 88,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T03:49:49.300Z"
+    "metricsAt": "2026-12-22T10:06:09.420Z"
    }
   },
   {
@@ -1761,10 +1761,10 @@
     "id": "OENzL2ABinI",
     "url": "https://youtube.com/shorts/OENzL2ABinI",
     "privacy": "public",
-    "views": 9,
+    "views": 22,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T03:49:49.300Z"
+    "metricsAt": "2026-12-22T10:06:09.420Z"
    }
   },
   {
@@ -1863,7 +1863,11 @@
    "youtube": {
     "id": "Mmm6mdqWx3g",
     "url": "https://youtube.com/shorts/Mmm6mdqWx3g",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 48,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-22T10:06:09.420Z"
    }
   },
   {
@@ -1924,6 +1928,21 @@
    "youtube": {
     "id": "Jmum_qRNjDM",
     "url": "https://youtube.com/shorts/Jmum_qRNjDM",
+    "privacy": "public"
+   }
+  },
+  {
+   "id": "202612221533-news_reel-yt0",
+   "type": "news_reel",
+   "time": "2026-12-22T10:12:58.380Z",
+   "title": "Major Snowfall Expected Across J&K From December 25 To 27, Plains Of Kashmir May Receive Season’s First Snowfall",
+   "caption": "J&K news you should know 👇\n\nMajor Snowfall Expected Across J&K From December 25 To 27, Plains Of Kashmir May Receive Season’s First Snowfall\n\nMeT Issues Advisory, Warns Of Traffic Disruption, Gusty Winds Up To 60…\n\nSource: Brighter Kashmir, Kashmir Observer and 1 more. Checked against 3 reports.\n\n🎥 Video: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "4PxvkAWzeRw",
+    "url": "https://youtube.com/shorts/4PxvkAWzeRw",
     "privacy": "public"
    }
   }
@@ -2037,7 +2056,8 @@
    "https://www.greaterkashmir.com/governance/lg-sinha-approves-2027-holiday-calendar-for-jk-12934507",
    "https://kashmirlife.net/army-man-killed-another-injured-as-avalanche-hits-forward-post-in-kupwara-466429/",
    "https://freepresskashmir.news/2026/12/22/snowfall-rain-disrupt-kashmir-several-roads-shut-train-services-curtailed/",
-   "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/skiingkongdoorigulmarg-12936468"
+   "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/skiingkongdoorigulmarg-12936468",
+   "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNc3BueGJjNW5STEl2N3J4RGR5ZVpZOTdCVzJicWhPczFQcVRhdGQzMjlaOWkzV1FPdDBUR3JPdVZ0cFVHanFiSFFRTERfUTRRNFpsdlFOLUxST3pvR2oyNDBLS3FXeEduekxPaUNHckZqa1ptSy1uUVVSUnNLenM0RFhHcENYR3BHaE1XRFVIUmQ1aHU1V2xUVDVtb2h0N185SHVWdGF2QWNxSEFCb0ZCcTJaOW1yT243bkpRVFZLbS1taDRTbk9DTFQ0OUJSaV84TndJ?oc=5"
   ]
  },
  "token": {

@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-22 15:42 · news reel · draft
+
+![](202612221533-news_reel-yt0.jpg)
+
+```
+J&K news you should know 👇
+
+Major Snowfall Expected Across J&K From December 25 To 27, Plains Of Kashmir May Receive Season’s First Snowfall
+
+MeT Issues Advisory, Warns Of Traffic Disruption, Gusty Winds Up To 60…
+
+Source: Brighter Kashmir, Kashmir Observer and 1 more. Checked against 3 reports.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 14:59 · news reel · draft
 
 ![](202612221451-news_reel-yt1.jpg)
@@ -416,26 +436,6 @@ Kulgam: 2°/7° 🌧️21.2mm · 1°/5° 🌧️4.7mm · 0°/9°
 Pahalgam: 0°/7° 🌧️9.3mm · −5°/3° ❄️4.3cm · −7°/5°
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 13:00 · news reel · published · [open](https://www.instagram.com/reel/DhM8fQXsPDF/)
-
-![](202612211254-news_reel.jpg)
-
-```
-J&K news you should know 👇
-
-GMC Handwara constitutes inquiry committee into patient’s death, viral CPR video
-
-A five-member committee has been constituted by Government Medical College (GMC) Handwara to investigate the circumstances surrounding the death of a 42-year-old man at Associated District Hospital GMC Handwara and the subsequent circulation of a video purportedly showing the CPR procedure on social media.
-
-Source: Greater Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
-
-🎥 Video: blackmarketmusic on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
