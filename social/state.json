@@ -558,10 +558,10 @@
     "id": "ghAlHJmVc8c",
     "url": "https://youtube.com/shorts/ghAlHJmVc8c",
     "privacy": "public",
-    "views": 199,
+    "views": 200,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-22T10:06:09.419Z"
+    "metricsAt": "2026-12-22T16:35:06.819Z"
    }
   },
   {
@@ -960,7 +960,7 @@
     "views": 155,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T10:06:09.420Z"
+    "metricsAt": "2026-12-22T16:35:06.819Z"
    }
   },
   {
@@ -1586,10 +1586,10 @@
     "id": "7HZqbIpKwGM",
     "url": "https://youtube.com/shorts/7HZqbIpKwGM",
     "privacy": "public",
-    "views": 88,
+    "views": 92,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T10:06:09.420Z"
+    "metricsAt": "2026-12-22T16:35:06.819Z"
    }
   },
   {
@@ -1761,10 +1761,10 @@
     "id": "OENzL2ABinI",
     "url": "https://youtube.com/shorts/OENzL2ABinI",
     "privacy": "public",
-    "views": 22,
+    "views": 30,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T10:06:09.420Z"
+    "metricsAt": "2026-12-22T16:35:06.819Z"
    }
   },
   {
@@ -1864,10 +1864,10 @@
     "id": "Mmm6mdqWx3g",
     "url": "https://youtube.com/shorts/Mmm6mdqWx3g",
     "privacy": "public",
-    "views": 48,
+    "views": 109,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T10:06:09.420Z"
+    "metricsAt": "2026-12-22T16:35:06.819Z"
    }
   },
   {
@@ -2032,6 +2032,19 @@
    "mediaId": "17936734449165798",
    "permalink": "https://www.instagram.com/reel/DhQLegEsec2/",
    "mediaType": "VIDEO"
+  },
+  {
+   "id": "202612222203-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-22T16:42:59.422Z",
+   "title": "Timely snowfall boosts tourism in JK’s Bhaderwah; Guldanda witnesses tourist rush",
+   "caption": "Today in J&K 👇\n\nTimely snowfall boosts tourism in JK’s Bhaderwah; Guldanda witnesses tourist rush\n\nFrom the official notice, issued Tuesday, 22 December at 8:11 pm.\n\nSource: DD News. Official.\n\n🎥 Video: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18164524648508904",
+   "permalink": "https://www.instagram.com/reel/DhQgjthhO8y/",
+   "mediaType": "VIDEO"
   }
  ],
  "used": {
@@ -2064,7 +2077,8 @@
    "https://kashmirobserver.net/2026/12/21/jk-okays-new-nuclear-medicine-radiation-oncology-dept-at-gmc-srinagar/",
    "https://kashmirlife.net/army-man-killed-another-injured-as-avalanche-hits-forward-post-in-kupwara-466429/",
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/skiingkongdoorigulmarg-12936468",
-   "https://kashmirlife.net/kashmir-plains-may-receive-seasons-first-snowfall-as-met-predicts-major-wet-spell-466452/"
+   "https://kashmirlife.net/kashmir-plains-may-receive-seasons-first-snowfall-as-met-predicts-major-wet-spell-466452/",
+   "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZE1iQkxRWU1xLW1oejdkXzhSV0NEbm15NThHOVBoR2dGZWlTVDV3TEU3Ykd0cTI5elcwOU02a2F4dEEyVEJaRTBvLTdQaW0yRWJ6b0psUnlGRDAxcXNGOXFwRlZoSzBwYVptZEc1d0VXM1BadkFscEx5dXNGMlhCUWFNSi1mM01HSDFLZjFNOERISkMxYTRhRmFBbGktYW9LYUVWWmdhcTA?oc=5"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",

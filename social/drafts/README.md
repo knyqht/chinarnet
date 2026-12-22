@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-22 22:12 · news reel · published · [open](https://www.instagram.com/reel/DhQgjthhO8y/)
+
+![](202612222203-news_reel.jpg)
+
+```
+Today in J&K 👇
+
+Timely snowfall boosts tourism in JK’s Bhaderwah; Guldanda witnesses tourist rush
+
+From the official notice, issued Tuesday, 22 December at 8:11 pm.
+
+Source: DD News. Official.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 19:08 · region reel · published · [open](https://www.instagram.com/reel/DhQLegEsec2/)
 
 ![](202612221903-region_reel.jpg)
@@ -419,31 +439,6 @@ The Economic Times: “J&K Police shares video of avalanche in Sonamarg as heavy
 Source: Free Press Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
 
 🎥 Video: Kanenori on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 16:24 · region reel · published · [open](https://www.instagram.com/reel/DhNT5ungLnF/)
-
-![](202612211621-region_reel.jpg)
-
-```
-🌦️ Jammu forecast: rain in Kathua and Udhampur; Poonch down to 0.3°C
-
-Tomorrow: Jammu 8.3°C to 21°C, Samba 12.1°C to 21.1°C, Kathua 11.6°C to 19.3°C, Udhampur 9.2°C to 18.7°C, Reasi 10.2°C to 19.6°C, Rajouri 5.4°C to 16.7°C, Poonch 0.3°C to 15.5°C. Rain (3 days): Kathua 1.6 mm, Udhampur 1.5 mm, Poonch 1.5 mm, Rajouri 1.1 mm.
-
-3-day forecast, lowest / highest (Tue, Wed, Thu):
-Jammu: 8°/21° · 8°/20° · 9°/19°
-Samba: 12°/21° · 12°/20° · 12°/20°
-Kathua: 12°/19° 🌧️1.6mm · 8°/19° · 8°/20°
-Udhampur: 9°/19° 🌧️1.5mm · 7°/20° · 7°/19°
-Reasi: 10°/20° · 8°/20° · 7°/19°
-Rajouri: 5°/17° · 3°/17° · 4°/16°
-Poonch: 0°/16° 🌧️1.3mm · 1°/17° · 1°/16°
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
