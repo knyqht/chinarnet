@@ -1917,7 +1917,11 @@
    "youtube": {
     "id": "qq5eICbaN0g",
     "url": "https://youtube.com/shorts/qq5eICbaN0g",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-22T11:35:35.008Z"
    }
   },
   {
@@ -1932,7 +1936,11 @@
    "youtube": {
     "id": "Jmum_qRNjDM",
     "url": "https://youtube.com/shorts/Jmum_qRNjDM",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-22T11:35:35.008Z"
    }
   },
   {
