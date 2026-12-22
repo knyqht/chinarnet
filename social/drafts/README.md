@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-22 19:08 · region reel · published · [open](https://www.instagram.com/reel/DhQLegEsec2/)
+
+![](202612221903-region_reel.jpg)
+
+```
+🌦️ Chenab Valley forecast: snow in Kishtwar, up to 2 cm in 3 days
+
+Tomorrow: Doda 3.8°C to 15.1°C, Kishtwar −4.9°C to 13.1°C, Ramban 6°C to 16.7°C, Banihal −0.2°C to 9.4°C. Snow (3 days): Kishtwar 1.5 cm. Rain (3 days): Kishtwar 44.8 mm, Ramban 41.1 mm, Doda 33.2 mm, Banihal 26.4 mm.
+
+3-day forecast, lowest / highest (Wed, Thu, Fri):
+Doda: 4°/15° · 4°/18° · 3°/8° 🌧️33.2mm
+Kishtwar: −5°/13° 🌧️4.1mm · −5°/14° · −1°/8° ❄️1.4cm
+Ramban: 6°/17° · 6°/19° · 6°/13° 🌧️41.1mm
+Banihal: 0°/9° · 0°/11° · 0°/7° 🌧️26.4mm
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 17:54 · news reel · published · [open](https://www.instagram.com/reel/DhQC9zBKXpo/)
 
 ![](202612221745-news_reel.jpg)
@@ -422,24 +444,6 @@ Rajouri: 5°/17° · 3°/17° · 4°/16°
 Poonch: 0°/16° 🌧️1.3mm · 1°/17° · 1°/16°
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 15:36 · news reel · published · [open](https://www.instagram.com/reel/DhNOYbksa6z/)
-
-![](202612211528-news_reel.jpg)
-
-```
-Note this one for your exam prep 📝
-
-J&K degree colleges to observe winter break from Dec 28
-
-The Jammu and Kashmir Government on Monday announced the winter vacation schedule for Government Degree Colleges across the Union Territory for the academic session 2026-27.
-
-Source: Rising Kashmir, Free Press Kashmir and 4 more. Checked against 6 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

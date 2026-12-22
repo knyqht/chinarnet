@@ -1990,7 +1990,11 @@
    "youtube": {
     "id": "NjjTdbJQjBM",
     "url": "https://youtube.com/shorts/NjjTdbJQjBM",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 1,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-22T13:36:10.274Z"
    },
    "deletedSeen": "2026-12-22T13:04:02.990Z"
   },
@@ -2011,6 +2015,19 @@
     "url": "https://youtube.com/shorts/3Ya2COXH57s",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612221903-region_reel",
+   "type": "region_reel",
+   "time": "2026-12-22T13:38:47.491Z",
+   "title": "Chenab Valley forecast: snow in Kishtwar, up to 2 cm in 3 days",
+   "caption": "🌦️ Chenab Valley forecast: snow in Kishtwar, up to 2 cm in 3 days\n\nTomorrow: Doda 3.8°C to 15.1°C, Kishtwar −4.9°C to 13.1°C, Ramban 6°C to 16.7°C, Banihal −0.2°C to 9.4°C. Snow (3 days): Kishtwar 1.5 cm. Rain (3 days): Kishtwar 44.8 mm, Ramban 41.1 mm, Doda 33.2 mm, Banihal 26.4 mm.\n\n3-day forecast, lowest / highest (Wed, Thu, Fri):\nDoda: 4°/15° · 4°/18° · 3°/8° 🌧️33.2mm\nKishtwar: −5°/13° 🌧️4.1mm · −5°/14° · −1°/8° ❄️1.4cm\nRamban: 6°/17° · 6°/19° · 6°/13° 🌧️41.1mm\nBanihal: 0°/9° · 0°/11° · 0°/7° 🌧️26.4mm\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "17936734449165798",
+   "permalink": "https://www.instagram.com/reel/DhQLegEsec2/",
+   "mediaType": "VIDEO"
   }
  ],
  "used": {
@@ -2108,7 +2125,8 @@
    "region-2026-12-22-central",
    "imd-2026-12-22",
    "region-2026-12-22-south",
-   "region-2026-12-22-jammu"
+   "region-2026-12-22-jammu",
+   "region-2026-12-22-chenab"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
