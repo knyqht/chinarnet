@@ -1955,7 +1955,11 @@
    "youtube": {
     "id": "4PxvkAWzeRw",
     "url": "https://youtube.com/shorts/4PxvkAWzeRw",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 1,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-22T12:17:14.958Z"
    }
   },
   {
@@ -1986,6 +1990,24 @@
    "youtube": {
     "id": "NjjTdbJQjBM",
     "url": "https://youtube.com/shorts/NjjTdbJQjBM",
+    "privacy": "public"
+   }
+  },
+  {
+   "id": "202612221745-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-22T12:24:24.047Z",
+   "title": "Kashmir Plains May Receive Season’s First Snowfall as MeT Predicts Major Wet Spell",
+   "caption": "J&K news you should know 👇\n\nKashmir Plains May Receive Season’s First Snowfall as MeT Predicts Major Wet Spell\n\nJammu and Kashmir is bracing for another spell of intense winter weather, with a fresh Western Disturbance likely to trigger the season’s major wet spell from December 25, bringing heavy to very heavy snowfall in several higher reaches and snowfall in the plains, Director Meteorological Centre Srinagar, Mukhtar Ahmad, said on Tuesday.\n\nSource: Kashmir Life, Brighter Kashmir and 3 more. Checked against 5 reports.\n\n🎥 Video: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18135097477891709",
+   "permalink": "https://www.instagram.com/reel/DhQC9zBKXpo/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "3Ya2COXH57s",
+    "url": "https://youtube.com/shorts/3Ya2COXH57s",
     "privacy": "public"
    }
   }
@@ -2019,7 +2041,8 @@
    "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVVZ4R05HcTlTZkhPRUQ3S2hrNjNsVGs0Y09WaWVrYTctQkUzZ2NYX1prQTFxWFZNU3ctbG9wUVEwb1RxN2FTb1NaU3hPMlJvSTBrZ2N2SWppRjA5U3ZobnMxSjFfSHEwUTRwRWhRS1FhSWhrNlRzYjBOZENXYnhzbDR3NExZV0VILUMtTDludnpWbGFPTHJraNIBngFBVV95cUxOOV9OTGxFc2dGVkktQmZvcDVIdDJFVW9CTlVrLWVtdk16TF80N3Y4YmNvQzg4aUZ2TlFvYVh0NF8xR0xJYnNaYlV1M05PVGdZQkxJcUtRU1FLblhGZDZtMTJaNjB2NEFYc052dG1mODJ3ajJTZjJPNG9PbThpel9LSnFfVVRYM1VZTVBqV1V2TjhxTl9TQmIzYng3Y2stQQ?oc=5",
    "https://kashmirobserver.net/2026/12/21/jk-okays-new-nuclear-medicine-radiation-oncology-dept-at-gmc-srinagar/",
    "https://kashmirlife.net/army-man-killed-another-injured-as-avalanche-hits-forward-post-in-kupwara-466429/",
-   "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/skiingkongdoorigulmarg-12936468"
+   "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/skiingkongdoorigulmarg-12936468",
+   "https://kashmirlife.net/kashmir-plains-may-receive-seasons-first-snowfall-as-met-predicts-major-wet-spell-466452/"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",

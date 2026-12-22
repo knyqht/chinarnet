@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-22 17:54 · news reel · published · [open](https://www.instagram.com/reel/DhQC9zBKXpo/)
+
+![](202612221745-news_reel.jpg)
+
+```
+J&K news you should know 👇
+
+Kashmir Plains May Receive Season’s First Snowfall as MeT Predicts Major Wet Spell
+
+Jammu and Kashmir is bracing for another spell of intense winter weather, with a fresh Western Disturbance likely to trigger the season’s major wet spell from December 25, bringing heavy to very heavy snowfall in several higher reaches and snowfall in the plains, Director Meteorological Centre Srinagar, Mukhtar Ahmad, said on Tuesday.
+
+Source: Kashmir Life, Brighter Kashmir and 3 more. Checked against 5 reports.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 16:50 · region reel · published · [open](https://www.instagram.com/reel/DhP7nRYqMeH/)
 
 ![](202612221646-region_reel.jpg)
@@ -420,26 +440,6 @@ J&K degree colleges to observe winter break from Dec 28
 The Jammu and Kashmir Government on Monday announced the winter vacation schedule for Government Degree Colleges across the Union Territory for the academic session 2026-27.
 
 Source: Rising Kashmir, Free Press Kashmir and 4 more. Checked against 6 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 14:26 · news reel · draft
-
-![](202612211413-news_reel-yt1.jpg)
-
-```
-J&K news you should know 👇
-
-Avalanche near Sonamarg’s Sarbal amid heavy snowfall
-
-A snow avalanche struck the Sarbal area of Sonamarg in central Kashmir’s Ganderbal district on Monday amid heavy snowfall, with no loss of life or property reported in the initial assessment.
-
-Source: Free Press Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
-
-🎥 Video: Kanenori on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
