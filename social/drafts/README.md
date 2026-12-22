@@ -2,6 +2,29 @@
 
 Posting is ON.
 
+## 2026-12-22 09:07 · region reel · published · [open](https://www.instagram.com/reel/DhPGovfvk16/)
+
+![](202612220903-region_reel.jpg)
+
+```
+🌦️ North Kashmir forecast: snow in Gurez and Gulmarg, up to 6 cm in 3 days
+
+Today: Kupwara −0.3°C to 9.2°C, Bandipora 0.6°C to 5.9°C, Baramulla −1.6°C to 4.8°C, Gulmarg −10.1°C to 1.5°C, Gurez −6.1°C to 3.6°C. Snow (3 days): Gurez 5.7 cm, Gulmarg 2.7 cm. Rain (3 days): Gurez 11.2 mm, Bandipora 3.8 mm, Gulmarg 3.8 mm, Baramulla 2 mm.
+
+3-day forecast, lowest / highest (Tue, Wed, Thu):
+Kupwara: 0°/9° 🌧️1.6mm · −3°/11° · −3°/13°
+Bandipora: 1°/6° 🌧️2.9mm · −6°/7° · −7°/7°
+Baramulla: −2°/5° 🌧️2mm · −3°/6° · −2°/7°
+Gulmarg: −10°/2° ❄️2.5cm · −10°/2° · −9°/3°
+Gurez: −6°/4° ❄️5.7cm · −13°/3° · −15°/3°
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 08:08 · alert reel · published · [open](https://www.instagram.com/reel/DhO_7BAOAII/)
 
 ![](202612220803-alert_reel.jpg)
@@ -433,30 +456,6 @@ At least 15 persons, including tourists from Kerala and Tamil Nadu, sustained in
 Source: Free Press Kashmir, State Times and 5 more. Checked against 7 reports.
 
 🎥 Video: Kanenori on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 22:12 · news reel · held
-
-![](202612202203-news_reel.jpg)
-
-**Held back, not posted:**
-
-- already posted: "Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather"
-
-```
-J&K news you should know 👇
-
-Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather
-
-From the official notice, issued Sunday, 20 December at 8:31 pm.
-
-Source: DD India. Official.
-
-🎥 Video: RoyBuri on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
