@@ -72,7 +72,7 @@ Not enough posts yet.
 | 2026-12-21 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/Cr2eMsYvxTE) |
 | 2026-12-21 | region reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/CGDH7RS2kNs) |
 | 2026-12-21 | news reel | public | 80 | 0 | 0 | [open](https://youtube.com/shorts/7HZqbIpKwGM) |
-| 2026-12-21 | region reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/wWkKOk6S_8I) |
+| 2026-12-21 | region reel | public | 23 | 0 | 0 | [open](https://youtube.com/shorts/wWkKOk6S_8I) |
 | 2026-12-21 | weather reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
 | 2026-12-21 | alert reel | public | 39 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
 | 2026-12-20 | news reel | public | 46 | 0 | 1 | [open](https://youtube.com/shorts/WbjHZmL3BBM) |
@@ -107,6 +107,7 @@ Not enough posts yet.
 
 ## Recent problems
 
+- 2026-12-22T09:05: IMD reel skipped today: IMD daily bulletin is dated 2026-09-09, not today
 - 2026-12-21T09:37: IMD reel skipped today: fetch failed
 - 2026-12-20T16:42: news_reel held back, not posted: already posted: "Operations resume after 9 flights cancelled at Srinagar airport due to adverse weather"
 - 2026-12-20T06:37: youtube region_reel: YouTube upload start 400: {
@@ -117,4 +118,3 @@ Not enough posts yet.
       {
         "message": "The user has exceeded the number of videos the
 - 2026-12-19T16:03: season suite came out silent
-- 2026-12-19T15:34: season suite came out silent

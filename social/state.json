@@ -1567,10 +1567,10 @@
     "id": "wWkKOk6S_8I",
     "url": "https://youtube.com/shorts/wWkKOk6S_8I",
     "privacy": "public",
-    "views": 16,
+    "views": 23,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T02:55:07.795Z"
+    "metricsAt": "2026-12-22T09:05:35.138Z"
    }
   },
   {
@@ -1985,7 +1985,8 @@
    "alert-2026-12-22:cold",
    "region-2026-12-22-north",
    "2026-12-22:am",
-   "region-2026-12-22-central"
+   "region-2026-12-22-central",
+   "imd-2026-12-22"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -2047,10 +2048,6 @@
   }
  ],
  "errors": [
-  {
-   "time": "2026-12-19T09:34:55.528Z",
-   "msg": "season suite came out silent"
-  },
   {
    "time": "2026-12-19T09:37:16.714Z",
    "msg": "season suite came out silent"
@@ -2126,6 +2123,10 @@
   {
    "time": "2026-12-21T09:37:41.649Z",
    "msg": "IMD reel skipped today: fetch failed"
+  },
+  {
+   "time": "2026-12-22T09:05:57.706Z",
+   "msg": "IMD reel skipped today: IMD daily bulletin is dated 2026-09-09, not today"
   }
  ],
  "live": true,
