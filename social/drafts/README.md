@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-22 10:07 · weather reel · published · [open](https://www.instagram.com/reel/DhPNlbMtFHs/)
+
+![](202612221003-weather_reel.jpg)
+
+```
+❄️ Snow falling now in Anantnag and Srinagar
+
+At 10:00, snow was moderate in Anantnag and light in Srinagar and Kargil. Coldest tonight: Leh −14.4°C, Kargil −14.1°C, Gulmarg −10.1°C. Srinagar −3.4°C to 4.4°C, Jammu 10.5°C to 20.3°C. Snow expected: Anantnag 16 cm, Shopian 15.4 cm, Pahalgam 15.2 cm, Sonamarg 13.9 cm. Mughal Road: latest report says closed or disrupted.
+
+District forecast, lowest / highest (Tue, Wed, Thu):
+Kupwara: 0°/9° 🌧️1.6mm · −3°/11° · −3°/13°
+Bandipora: 1°/6° 🌧️2.9mm · −6°/7° · −7°/7°
+Baramulla: −2°/5° 🌧️2mm · −3°/6° · −2°/7°
+Ganderbal: −3°/6° ❄️1.1cm · −6°/7° ❄️4.1cm · −6°/7°
+Srinagar: −3°/4° ❄️2.9cm · −5°/7° · −5°/8°
+Budgam: −1°/6° 🌧️1.1mm · −2°/8° · −3°/9°
+Pulwama: −2°/3° ❄️3.3cm · −1°/6° · −3°/8°
+Shopian: 0°/4° ❄️15.4cm · −2°/6° · −3°/7°
+Kulgam: 0°/3° 🌧️9.8mm · 0°/5° · −1°/6°
+Anantnag: −7°/0° ❄️15.5cm · −5°/1° · −6°/1°
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (21 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 09:07 · region reel · published · [open](https://www.instagram.com/reel/DhPGovfvk16/)
 
 ![](202612220903-region_reel.jpg)
@@ -436,26 +464,6 @@ Kulgam: 2°/7° 🌧️22.3mm · 1°/4° 🌧️6.8mm · 0°/7°
 Anantnag: −1°/7° 🌧️15.8mm · −3°/0° ❄️5.6cm · −4°/3° ❄️1.1cm
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (20 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 22:32 · news reel · draft
-
-![](202612202224-news_reel-yt0.jpg)
-
-```
-Note this one for your exam prep 📝
-
-15 Injured as tourist bus skids off road at Shutkadi Sonamarg
-
-At least 15 persons, including tourists from Kerala and Tamil Nadu, sustained injuries after the vehicle in which they were travelling skidded off the road in Sonamarg in Jammu and Kashmir’s Ganderbal district on Sunday.
-
-Source: Free Press Kashmir, State Times and 5 more. Checked against 7 reports.
-
-🎥 Video: Kanenori on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
