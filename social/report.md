@@ -61,7 +61,7 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-22 | news reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
+| 2026-12-22 | news reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
 | 2026-12-22 | region reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/NjjTdbJQjBM) |
 | 2026-12-22 | news reel | public | 8 | 0 | 0 | [open](https://youtube.com/shorts/4PxvkAWzeRw) |
 | 2026-12-22 | news reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/Jmum_qRNjDM) |
@@ -80,7 +80,7 @@ Not enough posts yet.
 | 2026-12-21 | region reel | public | 30 | 0 | 0 | [open](https://youtube.com/shorts/wWkKOk6S_8I) |
 | 2026-12-21 | weather reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
 | 2026-12-21 | alert reel | public | 39 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
-| 2026-12-20 | news reel | public | 46 | 0 | 1 | [open](https://youtube.com/shorts/WbjHZmL3BBM) |
+| 2026-12-20 | news reel | public | 47 | 0 | 1 | [open](https://youtube.com/shorts/WbjHZmL3BBM) |
 
 ## Held back by the checks (not posted)
 
