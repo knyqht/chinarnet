@@ -2,6 +2,36 @@
 
 Posting is ON.
 
+## 2026-12-22 08:08 · alert reel · published · [open](https://www.instagram.com/reel/DhO_7BAOAII/)
+
+![](202612220803-alert_reel.jpg)
+
+```
+⚠️ Weather alert: Severe cold at night: Kargil -20°C, Leh -17°C
+
+Severe cold at night: Kargil -20°C, Leh -17°C, Gurez -13°C, Sonamarg -12°C, Gulmarg -10°C, Pahalgam -8°C. Protect water pipes and take care with heaters.
+
+At 08:00, snow was heavy in Anantnag, Pahalgam and Sonamarg, moderate in Kargil and light in Srinagar, Pulwama, Shopian and Gurez. Coldest tonight: Leh −14.4°C, Kargil −14.1°C, Gulmarg −10.1°C. Srinagar −3.4°C to 4.4°C, Jammu 10.5°C to 20.3°C. Snow expected: Anantnag 16 cm, Shopian 15.4 cm, Pahalgam 15.2 cm, Sonamarg 13.9 cm.
+
+District forecast, lowest / highest (Tue, Wed, Thu):
+Kupwara: 0°/9° 🌧️1.6mm · −3°/11° · −3°/13°
+Bandipora: 1°/6° 🌧️2.9mm · −6°/7° · −7°/7°
+Baramulla: −2°/5° 🌧️2mm · −3°/6° · −2°/7°
+Ganderbal: −3°/6° ❄️1.1cm · −6°/7° ❄️4.1cm · −6°/7°
+Srinagar: −3°/4° ❄️2.9cm · −5°/7° · −5°/8°
+Budgam: −1°/6° 🌧️1.1mm · −2°/8° · −3°/9°
+Pulwama: −2°/3° ❄️3.3cm · −1°/6° · −3°/8°
+Shopian: 0°/4° ❄️15.4cm · −2°/6° · −3°/7°
+Kulgam: 0°/3° 🌧️9.8mm · 0°/5° · −1°/6°
+Anantnag: −7°/0° ❄️15.5cm · −5°/1° · −6°/1°
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (21 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhO5TFVKJsB/)
 
 ![](202612220703-alert_reel.jpg)
@@ -427,24 +457,6 @@ From the official notice, issued Sunday, 20 December at 8:31 pm.
 Source: DD India. Official.
 
 🎥 Video: RoyBuri on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 21:08 · news reel · published · [open](https://www.instagram.com/reel/DhLPjESCxnj/)
-
-![](202612202103-news_reel.jpg)
-
-```
-Note this one for your exam prep 📝
-
-A Dermatologist’s Warning on Kashmir’s Skincare Boom
-
-The Srinagar-based dermatologist discusses social media beauty standards, dangerous fairness creams, steroid misuse, winter skin damage, hair loss and the growing risks of unregulated aesthetic treatments.
-
-Reported by Kashmir Observer, not yet confirmed by others.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
