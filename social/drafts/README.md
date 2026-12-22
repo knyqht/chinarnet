@@ -2,6 +2,36 @@
 
 Posting is ON.
 
+## 2026-12-22 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhO5TFVKJsB/)
+
+![](202612220703-alert_reel.jpg)
+
+```
+⚠️ Weather alert: Heavy snow forecast in 48 hours: Shopian 16 cm, Anantnag 13 cm
+
+Heavy snow forecast in the next two days: Shopian (16 cm), Anantnag (13 cm), Sonamarg (15 cm).
+
+At 07:00, snow was heavy in Shopian and Pahalgam, moderate in Pulwama and Anantnag and light in Srinagar, Budgam, Sonamarg, Gurez and Kargil. Coldest tonight: Leh −14.4°C, Kargil −14.2°C, Gulmarg −10.7°C. Srinagar −3.8°C to 4.4°C, Jammu 10.5°C to 20.6°C. Snow expected: Shopian 15.8 cm, Sonamarg 15.2 cm, Anantnag 13.1 cm, Pahalgam 9.3 cm.
+
+District forecast, lowest / highest (Tue, Wed, Thu):
+Kupwara: −1°/9° 🌧️2.7mm · −3°/11° · −4°/12°
+Bandipora: −1°/6° 🌧️4.3mm · −7°/7° · −7°/7°
+Baramulla: −2°/5° ❄️1cm · −3°/6° · −2°/7°
+Ganderbal: −3°/6° 🌧️19mm · −6°/7° ❄️8.7cm · −6°/7°
+Srinagar: −4°/4° ❄️3.4cm · −6°/7° · −5°/7°
+Budgam: −1°/6° ❄️0.6cm · −3°/8° · −3°/8°
+Pulwama: −2°/3° ❄️3.2cm · −2°/6° · −3°/8°
+Shopian: 0°/5° ❄️15.8cm · −2°/6° · −4°/7°
+Kulgam: 0°/4° 🌧️7.5mm · 0°/5° · −1°/7°
+Anantnag: −4°/−1° ❄️7.9cm · −4°/1° ❄️5.2cm · −5°/2°
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (21 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 01:07 · news reel · draft
 
 ![](202612220103-news_reel-yt0.jpg)
@@ -415,28 +445,6 @@ A Dermatologist’s Warning on Kashmir’s Skincare Boom
 The Srinagar-based dermatologist discusses social media beauty standards, dangerous fairness creams, steroid misuse, winter skin damage, hair loss and the growing risks of unregulated aesthetic treatments.
 
 Reported by Kashmir Observer, not yet confirmed by others.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-20 20:07 · region reel · published · [open](https://www.instagram.com/reel/DhLImJox6c2/)
-
-![](202612202003-region_reel.jpg)
-
-```
-🌦️ Chenab Valley forecast: rain in Banihal and Kishtwar; Banihal down to 3.2°C
-
-Tomorrow: Doda 5.6°C to 12.7°C, Kishtwar 5.4°C to 11.8°C, Ramban 6.3°C to 13.5°C, Banihal 3.2°C to 7.1°C. Rain (3 days): Banihal 73.2 mm, Kishtwar 40.3 mm, Ramban 21.3 mm, Doda 8.4 mm.
-
-3-day forecast, lowest / highest (Mon, Tue, Wed):
-Doda: 6°/13° 🌧️5.2mm · 4°/15° 🌧️3.2mm · 3°/15°
-Kishtwar: 5°/12° 🌧️4.9mm · −1°/12° 🌧️35.3mm · −7°/13°
-Ramban: 6°/14° 🌧️11.2mm · 6°/16° 🌧️10.1mm · 5°/18°
-Banihal: 3°/7° 🌧️44.6mm · 0°/9° 🌧️28.5mm · −2°/10°
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

@@ -1703,10 +1703,10 @@
     "id": "Y7nTFoZX9ZE",
     "url": "https://youtube.com/shorts/Y7nTFoZX9ZE",
     "privacy": "public",
-    "views": 7,
+    "views": 8,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-21T19:05:55.498Z"
+    "metricsAt": "2026-12-22T01:36:20.338Z"
    }
   },
   {
@@ -1766,6 +1766,19 @@
     "comments": 0,
     "metricsAt": "2026-12-21T21:40:47.028Z"
    }
+  },
+  {
+   "id": "202612220703-alert_reel",
+   "type": "alert_reel",
+   "time": "2026-12-22T01:40:40.218Z",
+   "title": "Heavy snow forecast in 48 hours: Shopian 16 cm, Anantnag 13 cm",
+   "caption": "⚠️ Weather alert: Heavy snow forecast in 48 hours: Shopian 16 cm, Anantnag 13 cm\n\nHeavy snow forecast in the next two days: Shopian (16 cm), Anantnag (13 cm), Sonamarg (15 cm).\n\nAt 07:00, snow was heavy in Shopian and Pahalgam, moderate in Pulwama and Anantnag and light in Srinagar, Budgam, Sonamarg, Gurez and Kargil. Coldest tonight: Leh −14.4°C, Kargil −14.2°C, Gulmarg −10.7°C. Srinagar −3.8°C to 4.4°C, Jammu 10.5°C to 20.6°C. Snow expected: Shopian 15.8 cm, Sonamarg 15.2 cm, Anantnag 13.1 cm, Pahalgam 9.3 cm.\n\nDistrict forecast, lowest / highest (Tue, Wed, Thu):\nKupwara: −1°/9° 🌧️2.7mm · −3°/11° · −4°/12°\nBandipora: −1°/6° 🌧️4.3mm · −7°/7° · −7°/7°\nBaramulla: −2°/5° ❄️1cm · −3°/6° · −2°/7°\nGanderbal: −3°/6° 🌧️19mm · −6°/7° ❄️8.7cm · −6°/7°\nSrinagar: −4°/4° ❄️3.4cm · −6°/7° · −5°/7°\nBudgam: −1°/6° ❄️0.6cm · −3°/8° · −3°/8°\nPulwama: −2°/3° ❄️3.2cm · −2°/6° · −3°/8°\nShopian: 0°/5° ❄️15.8cm · −2°/6° · −4°/7°\nKulgam: 0°/4° 🌧️7.5mm · 0°/5° · −1°/7°\nAnantnag: −4°/−1° ❄️7.9cm · −4°/1° ❄️5.2cm · −5°/2°\n\nForecast: Open-Meteo. Snow cover from NASA satellite imagery (21 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "17939560248147380",
+   "permalink": "https://www.instagram.com/reel/DhO5TFVKJsB/",
+   "mediaType": "VIDEO"
   }
  ],
  "used": {
@@ -1852,7 +1865,8 @@
    "region-2026-12-21-south",
    "imd-2026-12-21",
    "region-2026-12-21-jammu",
-   "region-2026-12-21-chenab"
+   "region-2026-12-21-chenab",
+   "alert-2026-12-22:snow"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
