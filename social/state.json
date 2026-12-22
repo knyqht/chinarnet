@@ -1025,7 +1025,7 @@
     "views": 24,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T00:34:44.586Z"
+    "metricsAt": "2026-12-22T07:00:41.773Z"
    }
   },
   {
@@ -1047,7 +1047,7 @@
     "views": 235,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T00:34:44.586Z"
+    "metricsAt": "2026-12-22T07:00:41.773Z"
    },
    "deletedSeen": "2026-12-18T12:49:18.810Z"
   },
@@ -1681,10 +1681,10 @@
     "id": "Ddq-TR7t4s0",
     "url": "https://youtube.com/shorts/Ddq-TR7t4s0",
     "privacy": "public",
-    "views": 3,
+    "views": 4,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-22T00:56:14.859Z"
+    "metricsAt": "2026-12-22T07:00:41.774Z"
    }
   },
   {
@@ -1830,7 +1830,11 @@
    "youtube": {
     "id": "p6KzpTtAjZk",
     "url": "https://youtube.com/shorts/p6KzpTtAjZk",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 2,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-22T07:00:41.774Z"
    }
   },
   {
