@@ -68,7 +68,7 @@ Not enough posts yet.
 | 2026-12-23 | news reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/l37l_qo83t4) |
 | 2026-12-23 | region reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
 | 2026-12-23 | region reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
-| 2026-12-23 | region reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
+| 2026-12-23 | region reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
 | 2026-12-23 | alert reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
 | 2026-12-22 | news reel | public | 8 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
 | 2026-12-22 | region reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/NjjTdbJQjBM) |
@@ -76,10 +76,10 @@ Not enough posts yet.
 | 2026-12-22 | news reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/Jmum_qRNjDM) |
 | 2026-12-22 | region reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/qq5eICbaN0g) |
 | 2026-12-22 | news reel | public | 28 | 0 | 0 | [open](https://youtube.com/shorts/cHXtLB_NWWw) |
-| 2026-12-22 | news reel | public | 211 | 0 | 0 | [open](https://youtube.com/shorts/Mmm6mdqWx3g) |
+| 2026-12-22 | news reel | public | 243 | 0 | 0 | [open](https://youtube.com/shorts/Mmm6mdqWx3g) |
 | 2026-12-22 | weather reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/p6KzpTtAjZk) |
 | 2026-12-22 | alert reel | public | 32 | 1 | 0 | [open](https://youtube.com/shorts/RlyzDPT7quI) |
-| 2026-12-22 | news reel | public | 40 | 0 | 0 | [open](https://youtube.com/shorts/OENzL2ABinI) |
+| 2026-12-22 | news reel | public | 41 | 0 | 0 | [open](https://youtube.com/shorts/OENzL2ABinI) |
 | 2026-12-21 | region reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/Y7nTFoZX9ZE) |
 
 ## Held back by the checks (not posted)
