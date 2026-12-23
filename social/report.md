@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | 08:08 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhRkrXINe2v/) |
 | 2026-12-23 | 07:09 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhReAnih2YY/) |
 | 2026-12-22 | 22:12 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhQgjthhO8y/) |
 | 2026-12-22 | 19:08 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhQLegEsec2/) |
@@ -55,12 +56,12 @@ Not enough posts yet.
 | 2026-12-18 | 12:05 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhFH4s2gUuE/) |
 | 2026-12-17 | 19:05 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhDTFnpzZ1w/) |
 | 2026-12-17 | 16:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhC-4UgRytv/) |
-| 2026-12-17 | 13:28 | idea card |  |  |  |  |  |  |  | story (5 frames) |
 
 ## YouTube Shorts
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-23 | region reel | public |  |  |  | [open](https://youtube.com/shorts/77c3sWvzkSA) |
 | 2026-12-23 | alert reel | public |  |  |  | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
 | 2026-12-22 | news reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
 | 2026-12-22 | region reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/NjjTdbJQjBM) |
@@ -80,7 +81,6 @@ Not enough posts yet.
 | 2026-12-21 | news reel | public | 100 | 0 | 0 | [open](https://youtube.com/shorts/7HZqbIpKwGM) |
 | 2026-12-21 | region reel | public | 31 | 0 | 0 | [open](https://youtube.com/shorts/wWkKOk6S_8I) |
 | 2026-12-21 | weather reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/RTYFeJ3CbMY) |
-| 2026-12-21 | alert reel | public | 39 | 0 | 0 | [open](https://youtube.com/shorts/D-FIa5jYwYY) |
 
 ## Held back by the checks (not posted)
 

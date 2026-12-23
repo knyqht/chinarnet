@@ -2,6 +2,29 @@
 
 Posting is ON.
 
+## 2026-12-23 08:08 · region reel · published · [open](https://www.instagram.com/reel/DhRkrXINe2v/)
+
+![](202612230803-region_reel.jpg)
+
+```
+🌦️ North Kashmir forecast: snow in Gulmarg and Gurez, up to 8 cm in 3 days
+
+Today: Kupwara −2.8°C to 11.4°C, Bandipora −6.2°C to 7.1°C, Baramulla −1.6°C to 7.3°C, Gulmarg −10.1°C to 2.3°C, Gurez −13.5°C to 2.9°C. Snow (3 days): Gulmarg 7.7 cm, Gurez 5.8 cm, Baramulla 2.5 cm, Bandipora 0.6 cm. Rain (3 days): Gurez 12.4 mm, Kupwara 11.6 mm, Gulmarg 11 mm, Baramulla 5.2 mm.
+
+3-day forecast, lowest / highest (Wed, Thu, Fri):
+Kupwara: −3°/11° 🌧️2mm · −3°/12° · −3°/12° 🌧️9.6mm
+Bandipora: −6°/7° · −6°/7° · −5°/5° 🌧️3.8mm
+Baramulla: −2°/7° · −1°/8° · −1°/6° ❄️2.5cm
+Gulmarg: −10°/2° · −8°/3° · −6°/3° ❄️7.6cm
+Gurez: −13°/3° · −15°/4° · −10°/5° ❄️5.8cm
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-23 07:09 · alert reel · published · [open](https://www.instagram.com/reel/DhReAnih2YY/)
 
 ![](202612230703-alert_reel.jpg)
@@ -427,28 +450,6 @@ The Jammu and Kashmir government has approved the establishment of a new departm
 Source: Kashmir Observer, Kashmir Life and 2 more. Checked against 4 reports.
 
 📷 Photo: Dashrathgoyal85, CC BY-SA 4.0, via Wikimedia Commons
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 18:29 · region reel · published · [open](https://www.instagram.com/reel/DhNiSWru1e1/)
-
-![](202612211826-region_reel.jpg)
-
-```
-🌦️ Chenab Valley forecast: rain in Banihal and Kishtwar; Kishtwar down to −0.2°C
-
-Tomorrow: Doda 3°C to 12.4°C, Kishtwar −0.2°C to 12.6°C, Ramban 5.7°C to 14.2°C, Banihal 0.9°C to 7.9°C. Rain (3 days): Banihal 26.1 mm, Kishtwar 24.6 mm, Ramban 15 mm, Doda 4.5 mm.
-
-3-day forecast, lowest / highest (Tue, Wed, Thu):
-Doda: 3°/12° 🌧️4.5mm · 2°/15° · 3°/18°
-Kishtwar: 0°/13° 🌧️24.5mm · −5°/13° · −5°/14°
-Ramban: 6°/14° 🌧️14.6mm · 5°/17° · 6°/19°
-Banihal: 1°/8° 🌧️26mm · 0°/10° · 0°/11°
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

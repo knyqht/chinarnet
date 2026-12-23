@@ -2063,6 +2063,24 @@
     "url": "https://youtube.com/shorts/GLm0LXhcXuU",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612230803-region_reel",
+   "type": "region_reel",
+   "time": "2026-12-23T02:38:14.961Z",
+   "title": "North Kashmir forecast: snow in Gulmarg and Gurez, up to 8 cm in 3 days",
+   "caption": "🌦️ North Kashmir forecast: snow in Gulmarg and Gurez, up to 8 cm in 3 days\n\nToday: Kupwara −2.8°C to 11.4°C, Bandipora −6.2°C to 7.1°C, Baramulla −1.6°C to 7.3°C, Gulmarg −10.1°C to 2.3°C, Gurez −13.5°C to 2.9°C. Snow (3 days): Gulmarg 7.7 cm, Gurez 5.8 cm, Baramulla 2.5 cm, Bandipora 0.6 cm. Rain (3 days): Gurez 12.4 mm, Kupwara 11.6 mm, Gulmarg 11 mm, Baramulla 5.2 mm.\n\n3-day forecast, lowest / highest (Wed, Thu, Fri):\nKupwara: −3°/11° 🌧️2mm · −3°/12° · −3°/12° 🌧️9.6mm\nBandipora: −6°/7° · −6°/7° · −5°/5° 🌧️3.8mm\nBaramulla: −2°/7° · −1°/8° · −1°/6° ❄️2.5cm\nGulmarg: −10°/2° · −8°/3° · −6°/3° ❄️7.6cm\nGurez: −13°/3° · −15°/4° · −10°/5° ❄️5.8cm\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18381083971242115",
+   "permalink": "https://www.instagram.com/reel/DhRkrXINe2v/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "77c3sWvzkSA",
+    "url": "https://youtube.com/shorts/77c3sWvzkSA",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2163,7 +2181,8 @@
    "region-2026-12-22-south",
    "region-2026-12-22-jammu",
    "region-2026-12-22-chenab",
-   "alert-2026-12-23:cold"
+   "alert-2026-12-23:cold",
+   "region-2026-12-23-north"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
