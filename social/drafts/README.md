@@ -2,6 +2,31 @@
 
 Posting is ON.
 
+## 2026-12-23 14:37 · region reel · published · [open](https://www.instagram.com/reel/DhSRP4kgMJ9/)
+
+![](202612231433-region_reel.jpg)
+
+```
+🌦️ Jammu forecast: rain in Reasi and Udhampur; Poonch down to 0.7°C
+
+Today: Jammu 9.8°C to 19.6°C, Samba 11.6°C to 19.8°C, Kathua 9°C to 19.1°C, Udhampur 6.6°C to 19°C, Reasi 8.2°C to 19.1°C, Rajouri 3.9°C to 16.5°C, Poonch 0.7°C to 16.7°C. Rain (3 days): Reasi 48.8 mm, Udhampur 28.2 mm, Poonch 26 mm, Kathua 23.9 mm.
+
+3-day forecast, lowest / highest (Wed, Thu, Fri):
+Jammu: 10°/20° · 10°/19° · 10°/17° 🌧️17.7mm
+Samba: 12°/20° · 12°/19° · 11°/19° 🌧️18.4mm
+Kathua: 9°/19° · 10°/20° · 12°/19° 🌧️23.9mm
+Udhampur: 7°/19° · 7°/19° · 8°/16° 🌧️28.2mm
+Reasi: 8°/19° · 8°/19° · 9°/15° 🌧️48.5mm
+Rajouri: 4°/17° · 4°/17° · 5°/15° 🌧️10.2mm
+Poonch: 1°/17° · 1°/17° · 2°/15° 🌧️25.3mm
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-23 13:38 · idea reel · published · [open](https://www.instagram.com/reel/DhSKhj9Bh_0/)
 
 ![](202612231333-idea_reel.jpg)
@@ -431,26 +456,6 @@ Army Man Killed, Another Injured as Avalanche Hits Forward Post in Kupwara
 An Army soldier of the 11 Raj Rif was killed and another critically injured after an avalanche struck the Tongwali Gali area of Nowgam sector in north Kashmir’s Kupwara district on Tuesday amid fresh snowfall in the region.
 
 Source: Kashmir Life, Greater Kashmir and 7 more. Checked against 9 reports.
-
-🎥 Video: Kanenori on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 13:10 · news reel · draft
-
-![](202612221303-news_reel-yt1.jpg)
-
-```
-Breaking from J&K
-
-Army Man Killed, Another Injured as Avalanche Hits Forward Post in Kupwara
-
-An Army soldier of the 11 Raj Rif was killed and another critically injured after an avalanche struck the Tongwali Gali area of Nowgam sector in north Kashmir’s Kupwara district on Tuesday amid fresh snowfall in the region.
-
-Source: Kashmir Life, Greater Kashmir and 3 more. Checked against 5 reports.
 
 🎥 Video: Kanenori on Pixabay
 

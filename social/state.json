@@ -85,7 +85,7 @@
     "views": 115,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    },
    "deletedSeen": "2026-12-14T17:32:51.241Z"
   },
@@ -128,7 +128,7 @@
     "views": 96,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -179,7 +179,7 @@
     "views": 113,
     "likes": 3,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -299,7 +299,7 @@
     "views": 5,
     "likes": 3,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -517,7 +517,7 @@
     "views": 86,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -670,7 +670,7 @@
     "views": 24,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -778,7 +778,7 @@
     "views": 53,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -872,7 +872,7 @@
     "views": 455,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -942,7 +942,7 @@
     "views": 180,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -982,7 +982,7 @@
     "views": 19,
     "likes": 2,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -1004,7 +1004,7 @@
     "views": 54,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -1096,7 +1096,7 @@
     "views": 68,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -1162,7 +1162,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -1477,7 +1477,7 @@
     "views": 47,
     "likes": 0,
     "comments": 1,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -1548,7 +1548,7 @@
     "views": 20,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -1706,7 +1706,7 @@
     "views": 10,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -2014,10 +2014,10 @@
     "id": "3Ya2COXH57s",
     "url": "https://youtube.com/shorts/3Ya2COXH57s",
     "privacy": "public",
-    "views": 7,
+    "views": 8,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T02:52:37.414Z"
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -2153,7 +2153,11 @@
    "youtube": {
     "id": "X6Aby1Me1ac",
     "url": "https://youtube.com/shorts/X6Aby1Me1ac",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 5,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-23T09:05:21.769Z"
    }
   },
   {
@@ -2203,6 +2207,19 @@
     "url": "https://youtube.com/shorts/vKZ6ahOl_ik",
     "privacy": "public"
    }
+  },
+  {
+   "id": "202612231433-region_reel",
+   "type": "region_reel",
+   "time": "2026-12-23T09:07:42.032Z",
+   "title": "Jammu forecast: rain in Reasi and Udhampur; Poonch down to 0.7°C",
+   "caption": "🌦️ Jammu forecast: rain in Reasi and Udhampur; Poonch down to 0.7°C\n\nToday: Jammu 9.8°C to 19.6°C, Samba 11.6°C to 19.8°C, Kathua 9°C to 19.1°C, Udhampur 6.6°C to 19°C, Reasi 8.2°C to 19.1°C, Rajouri 3.9°C to 16.5°C, Poonch 0.7°C to 16.7°C. Rain (3 days): Reasi 48.8 mm, Udhampur 28.2 mm, Poonch 26 mm, Kathua 23.9 mm.\n\n3-day forecast, lowest / highest (Wed, Thu, Fri):\nJammu: 10°/20° · 10°/19° · 10°/17° 🌧️17.7mm\nSamba: 12°/20° · 12°/19° · 11°/19° 🌧️18.4mm\nKathua: 9°/19° · 10°/20° · 12°/19° 🌧️23.9mm\nUdhampur: 7°/19° · 7°/19° · 8°/16° 🌧️28.2mm\nReasi: 8°/19° · 8°/19° · 9°/15° 🌧️48.5mm\nRajouri: 4°/17° · 4°/17° · 5°/15° 🌧️10.2mm\nPoonch: 1°/17° · 1°/17° · 2°/15° 🌧️25.3mm\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "17918810544285789",
+   "permalink": "https://www.instagram.com/reel/DhSRP4kgMJ9/",
+   "mediaType": "VIDEO"
   }
  ],
  "used": {
@@ -2309,7 +2326,8 @@
    "region-2026-12-23-north",
    "2026-12-23:am",
    "region-2026-12-23-central",
-   "region-2026-12-23-south"
+   "region-2026-12-23-south",
+   "region-2026-12-23-jammu"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
