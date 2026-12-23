@@ -69,7 +69,7 @@ Not enough posts yet.
 | 2026-12-23 | region reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
 | 2026-12-23 | region reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
 | 2026-12-23 | region reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
-| 2026-12-23 | alert reel | public | 13 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
+| 2026-12-23 | alert reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
 | 2026-12-22 | news reel | public | 8 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
 | 2026-12-22 | region reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/NjjTdbJQjBM) |
 | 2026-12-22 | news reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/4PxvkAWzeRw) |
