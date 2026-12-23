@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-23 10:08 · region reel · published · [open](https://www.instagram.com/reel/DhRyZFKK2on/)
+
+![](202612231003-region_reel.jpg)
+
+```
+🌦️ Central Kashmir forecast: snow in Sonamarg and Ganderbal, up to 8 cm in 3 days
+
+Today: Srinagar −6.7°C to 5.5°C, Budgam −3.1°C to 8.1°C, Ganderbal −5.1°C to 7.3°C, Sonamarg −12.5°C to 2°C. Snow (3 days): Sonamarg 7.6 cm, Ganderbal 4.3 cm, Srinagar 2.2 cm, Budgam 0.5 cm. Rain (3 days): Sonamarg 24.6 mm, Ganderbal 13.8 mm, Srinagar 6.5 mm, Budgam 5 mm.
+
+3-day forecast, lowest / highest (Wed, Thu, Fri):
+Srinagar: −7°/6° · −7°/6° · −5°/3° ❄️2.2cm
+Budgam: −3°/8° · −3°/8° · 0°/5° ❄️0.5cm
+Ganderbal: −5°/7° ❄️2.8cm · −4°/7° · −2°/4° ❄️1.5cm
+Sonamarg: −12°/2° · −16°/3° · −7°/3° ❄️7.2cm
+
+Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-23 09:09 · weather reel · published · [open](https://www.instagram.com/reel/DhRroo8hBhu/)
 
 ![](202612230903-weather_reel.jpg)
@@ -440,24 +462,6 @@ Kulgam: 0°/4° 🌧️7.5mm · 0°/5° · −1°/7°
 Anantnag: −4°/−1° ❄️7.9cm · −4°/1° ❄️5.2cm · −5°/2°
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (21 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 01:07 · news reel · draft
-
-![](202612220103-news_reel-yt0.jpg)
-
-```
-Note this one for your exam prep 📝
-
-LG Sinha approves 2027 holiday calendar for J&K
-
-Lieutenant Governor Manoj Sinha on Monday announced the official holiday calendar for 2027, notifying 28 holidays to be observed across Jammu and Kashmir in government offices and educational institutions.
-
-Source: Greater Kashmir, Kashmir Observer and 1 more. Checked against 3 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
