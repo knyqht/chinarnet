@@ -2,6 +2,53 @@
 
 Posting is ON.
 
+## 2026-12-23 13:38 · idea reel · published · [open](https://www.instagram.com/reel/DhSKhj9Bh_0/)
+
+![](202612231333-idea_reel.jpg)
+
+```
+💡 Startup idea for Kashmir: Trout farm with a fresh-fish point
+
+Raise rainbow trout in cold spring-fed water and sell fresh fish, or cook it at a small roadside trout point.
+
+🧭 What it is
+Trout need cold, clean, flowing water, which many Kashmir valleys have. Fish are raised in concrete raceways and reach table size in about a year. A farm near a tourist road can sell grilled trout on the spot, which earns far more than selling raw fish.
+
+🛒 Who buys
+• Tourists and day visitors
+• Hotels and restaurants
+• Local fish buyers
+
+🪜 How to start
+1. Check your water source with the Fisheries Department
+2. Train at a government trout farm
+3. Build raceways and buy seed from the department's hatcheries
+4. Add a small kitchen to sell cooked trout
+
+🧰 What you need
+• Land beside a cold, clean, year-round water source
+• Raceways, feed and nets
+• A licence from the Fisheries Department
+Rough starting budget: about ₹2–10 lakh.
+
+💰 How it earns
+Fish sales by weight, and much higher earnings per fish if cooked and served.
+
+🤝 Help available
+• J&K Fisheries Department schemes for trout units
+• HADP support for fisheries
+
+⚠️ Watch out
+• Water quality and temperature decide everything
+• Floods and disease can wipe out stock: insure it
+
+Budgets are rough starting ranges. Scheme terms change: confirm the latest with the office named before you apply.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-23 12:39 · news reel · draft
 
 ![](202612231228-news_reel-yt1.jpg)
@@ -406,28 +453,6 @@ An Army soldier of the 11 Raj Rif was killed and another critically injured afte
 Source: Kashmir Life, Greater Kashmir and 3 more. Checked against 5 reports.
 
 🎥 Video: Kanenori on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 11:07 · region reel · deleted · [open](https://www.instagram.com/reel/DhPUY7ZKe7N/)
-
-![](202612221103-region_reel.jpg)
-
-```
-🌦️ Central Kashmir forecast: snow in Sonamarg and Ganderbal, up to 14 cm in 3 days
-
-Today: Srinagar −3.4°C to 4.4°C, Budgam −0.8°C to 5.7°C, Ganderbal −2.6°C to 5.5°C, Sonamarg −5.3°C to 1.6°C. Snow (3 days): Sonamarg 13.9 cm, Ganderbal 5.1 cm, Srinagar 2.9 cm. Rain (3 days): Ganderbal 29.4 mm, Sonamarg 27.3 mm, Srinagar 5.3 mm, Budgam 1.1 mm.
-
-3-day forecast, lowest / highest (Tue, Wed, Thu):
-Srinagar: −3°/4° ❄️2.9cm · −5°/7° · −5°/8°
-Budgam: −1°/6° 🌧️1.1mm · −2°/8° · −3°/9°
-Ganderbal: −3°/6° ❄️1.1cm · −6°/7° ❄️4.1cm · −6°/7°
-Sonamarg: −5°/2° ❄️13cm · −12°/2° ❄️0.9cm · −14°/4°
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
