@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-23 09:09 · weather reel · published · [open](https://www.instagram.com/reel/DhRroo8hBhu/)
+
+![](202612230903-weather_reel.jpg)
+
+```
+❄️ Snow likely in Ganderbal, Kishtwar and Pahalgam in the next 48 hours
+
+Coldest tonight: Kargil −20.4°C, Leh −16.1°C, Gurez −13.5°C. Srinagar −6.7°C to 5.5°C, Jammu 9.5°C to 19.8°C. Snow expected: Ganderbal 2.8 cm, Kishtwar 1.3 cm, Pahalgam 0.8 cm, Shopian 0.8 cm. Mughal Road: latest report says closed or disrupted.
+
+District forecast, lowest / highest (Wed, Thu, Fri):
+Kupwara: −3°/11° 🌧️2mm · −3°/12° · −3°/12° 🌧️9.6mm
+Bandipora: −6°/7° · −6°/7° · −5°/5° 🌧️3.8mm
+Baramulla: −2°/7° · −1°/8° · −1°/6° ❄️2.5cm
+Ganderbal: −5°/7° ❄️2.8cm · −4°/7° · −2°/4° ❄️1.5cm
+Srinagar: −7°/6° · −7°/6° · −5°/3° ❄️2.2cm
+Budgam: −3°/8° · −3°/8° · 0°/5° ❄️0.5cm
+Pulwama: −2°/7° · −3°/8° · −2°/3° ❄️3.7cm
+Shopian: −4°/7° ❄️0.8cm · −4°/7° · 1°/5° ❄️16.9cm
+Kulgam: −1°/7° · −2°/7° · 1°/3° 🌧️44.8mm
+Anantnag: −4°/2° · −4°/3° · −2°/0° ❄️9.9cm
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (22 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-23 08:08 · region reel · published · [open](https://www.instagram.com/reel/DhRkrXINe2v/)
 
 ![](202612230803-region_reel.jpg)
@@ -430,26 +458,6 @@ LG Sinha approves 2027 holiday calendar for J&K
 Lieutenant Governor Manoj Sinha on Monday announced the official holiday calendar for 2027, notifying 28 holidays to be observed across Jammu and Kashmir in government offices and educational institutions.
 
 Source: Greater Kashmir, Kashmir Observer and 1 more. Checked against 3 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 20:38 · news reel · published · [open](https://www.instagram.com/reel/DhNw_4FMYAk/)
-
-![](202612212033-news_reel.jpg)
-
-```
-J&K news you should know 👇
-
-J&K Okays New Nuclear Medicine, Radiation Oncology Dept at GMC Srinagar
-
-The Jammu and Kashmir government has approved the establishment of a new department of nuclear medicine and radiation oncology at the government medical college (GMC) in Srinagar.
-
-Source: Kashmir Observer, Kashmir Life and 2 more. Checked against 4 reports.
-
-📷 Photo: Dashrathgoyal85, CC BY-SA 4.0, via Wikimedia Commons
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
