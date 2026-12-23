@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-23 11:09 · news reel · published · [open](https://www.instagram.com/reel/DhR5ZDHJY1C/)
+
+![](202612231103-news_reel.jpg)
+
+```
+Note this one for your exam prep 📝
+
+UIDAI Launches Mega Aadhaar Update Drive 2.0 in J&K Schools
+
+From the official notice, issued Wednesday, 23 December at 6:24 am.
+
+Source: News On AIR. Official.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-23 10:08 · region reel · published · [open](https://www.instagram.com/reel/DhRyZFKK2on/)
 
 ![](202612231003-region_reel.jpg)
@@ -430,36 +448,6 @@ Pulwama: −2°/3° ❄️3.3cm · −1°/6° · −3°/8°
 Shopian: 0°/4° ❄️15.4cm · −2°/6° · −3°/7°
 Kulgam: 0°/3° 🌧️9.8mm · 0°/5° · −1°/6°
 Anantnag: −7°/0° ❄️15.5cm · −5°/1° · −6°/1°
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (21 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhO5TFVKJsB/)
-
-![](202612220703-alert_reel.jpg)
-
-```
-⚠️ Weather alert: Heavy snow forecast in 48 hours: Shopian 16 cm, Anantnag 13 cm
-
-Heavy snow forecast in the next two days: Shopian (16 cm), Anantnag (13 cm), Sonamarg (15 cm).
-
-At 07:00, snow was heavy in Shopian and Pahalgam, moderate in Pulwama and Anantnag and light in Srinagar, Budgam, Sonamarg, Gurez and Kargil. Coldest tonight: Leh −14.4°C, Kargil −14.2°C, Gulmarg −10.7°C. Srinagar −3.8°C to 4.4°C, Jammu 10.5°C to 20.6°C. Snow expected: Shopian 15.8 cm, Sonamarg 15.2 cm, Anantnag 13.1 cm, Pahalgam 9.3 cm.
-
-District forecast, lowest / highest (Tue, Wed, Thu):
-Kupwara: −1°/9° 🌧️2.7mm · −3°/11° · −4°/12°
-Bandipora: −1°/6° 🌧️4.3mm · −7°/7° · −7°/7°
-Baramulla: −2°/5° ❄️1cm · −3°/6° · −2°/7°
-Ganderbal: −3°/6° 🌧️19mm · −6°/7° ❄️8.7cm · −6°/7°
-Srinagar: −4°/4° ❄️3.4cm · −6°/7° · −5°/7°
-Budgam: −1°/6° ❄️0.6cm · −3°/8° · −3°/8°
-Pulwama: −2°/3° ❄️3.2cm · −2°/6° · −3°/8°
-Shopian: 0°/5° ❄️15.8cm · −2°/6° · −4°/7°
-Kulgam: 0°/4° 🌧️7.5mm · 0°/5° · −1°/7°
-Anantnag: −4°/−1° ❄️7.9cm · −4°/1° ❄️5.2cm · −5°/2°
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (21 December).
 
