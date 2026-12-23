@@ -2245,7 +2245,11 @@
    "youtube": {
     "id": "46G6PpRa-qs",
     "url": "https://youtube.com/shorts/46G6PpRa-qs",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-23T11:35:18.723Z"
    }
   },
   {
@@ -2260,7 +2264,11 @@
    "youtube": {
     "id": "XU8f8p6hYjI",
     "url": "https://youtube.com/shorts/XU8f8p6hYjI",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 8,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-23T11:35:18.723Z"
    }
   }
  ],
