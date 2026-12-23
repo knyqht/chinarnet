@@ -61,13 +61,15 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-23 | news reel | public |  |  |  | [open](https://youtube.com/shorts/-66gQHQysDY) |
+| 2026-12-23 | news reel | public |  |  |  | [open](https://youtube.com/shorts/l37l_qo83t4) |
 | 2026-12-23 | region reel | public |  |  |  | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
-| 2026-12-23 | region reel | public |  |  |  | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
+| 2026-12-23 | region reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
 | 2026-12-23 | region reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
 | 2026-12-23 | alert reel | public | 13 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
 | 2026-12-22 | news reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
 | 2026-12-22 | region reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/NjjTdbJQjBM) |
-| 2026-12-22 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/4PxvkAWzeRw) |
+| 2026-12-22 | news reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/4PxvkAWzeRw) |
 | 2026-12-22 | news reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/Jmum_qRNjDM) |
 | 2026-12-22 | region reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/qq5eICbaN0g) |
 | 2026-12-22 | news reel | public | 28 | 0 | 0 | [open](https://youtube.com/shorts/cHXtLB_NWWw) |
@@ -79,8 +81,6 @@ Not enough posts yet.
 | 2026-12-21 | news reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/Ddq-TR7t4s0) |
 | 2026-12-21 | news reel | public | 13 | 0 | 0 | [open](https://youtube.com/shorts/0q3edXQOONw) |
 | 2026-12-21 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/Cr2eMsYvxTE) |
-| 2026-12-21 | region reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/CGDH7RS2kNs) |
-| 2026-12-21 | news reel | public | 102 | 0 | 0 | [open](https://youtube.com/shorts/7HZqbIpKwGM) |
 
 ## Held back by the checks (not posted)
 
@@ -94,6 +94,8 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-23 12:39 · news reel: Blaze Guts Anantnag DC Complex; 6 Firefighters Injured
+- 2026-12-23 12:34 · news reel: Search operation launched following suspicious movement in J-K's Kathua
 - 2026-12-22 15:42 · news reel: Major Snowfall Expected Across J&K From December 25 To 27, Plains Of Kashmir May Receive Season’s First Snowfall
 - 2026-12-22 14:59 · news reel: Skiing Suspended on Kongdoori-Gulmarg Route Amid Adverse Weather
 - 2026-12-22 14:12 · news reel: Snowfall, rain disrupt Kashmir; several roads shut, train services curtailed
@@ -102,8 +104,6 @@ Not enough posts yet.
 - 2026-12-21 14:26 · news reel: Avalanche near Sonamarg’s Sarbal amid heavy snowfall
 - 2026-12-21 14:18 · news reel: Govt announces winter break for degree colleges in J&K
 - 2026-12-21 12:14 · news reel: GMC Handwara constitutes inquiry committee into patient’s death, viral CPR video
-- 2026-12-20 22:32 · news reel: 15 Injured as tourist bus skids off road at Shutkadi Sonamarg
-- 2026-12-20 12:11 · news reel: Unidentified Body Found Inside Swift Car in Rajouri
 
 ## Recent problems
 

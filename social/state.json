@@ -1624,7 +1624,7 @@
     "views": 18,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T00:57:26.232Z"
+    "metricsAt": "2026-12-23T07:00:12.680Z"
    }
   },
   {
@@ -1643,7 +1643,7 @@
     "views": 9,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T00:57:26.232Z"
+    "metricsAt": "2026-12-23T07:00:12.680Z"
    }
   },
   {
@@ -1956,10 +1956,10 @@
     "id": "4PxvkAWzeRw",
     "url": "https://youtube.com/shorts/4PxvkAWzeRw",
     "privacy": "public",
-    "views": 9,
+    "views": 12,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T00:57:26.232Z"
+    "metricsAt": "2026-12-23T07:00:12.680Z"
    }
   },
   {
@@ -2118,7 +2118,11 @@
    "youtube": {
     "id": "RmpHgtZi4zU",
     "url": "https://youtube.com/shorts/RmpHgtZi4zU",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-23T07:00:12.680Z"
    }
   },
   {
@@ -2149,6 +2153,36 @@
    "youtube": {
     "id": "X6Aby1Me1ac",
     "url": "https://youtube.com/shorts/X6Aby1Me1ac",
+    "privacy": "public"
+   }
+  },
+  {
+   "id": "202612231228-news_reel-yt0",
+   "type": "news_reel",
+   "time": "2026-12-23T07:04:47.312Z",
+   "title": "Search operation launched following suspicious movement in J-K's Kathua",
+   "caption": "J&K news you should know 👇\n\nSearch operation launched following suspicious movement in J-K's Kathua\n\nSecurity forces on Wednesday launched a cordon and search operation (CASO) in Kathua district following reports of suspicious movement, with joint forces stepping up vigilance to secure the area.\n\nSource: Greater Kashmir, Kashmir Life and 1 more. Checked against 3 reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "l37l_qo83t4",
+    "url": "https://youtube.com/shorts/l37l_qo83t4",
+    "privacy": "public"
+   }
+  },
+  {
+   "id": "202612231228-news_reel-yt1",
+   "type": "news_reel",
+   "time": "2026-12-23T07:09:06.339Z",
+   "title": "Blaze Guts Anantnag DC Complex; 6 Firefighters Injured",
+   "caption": "Note this one for your exam prep 📝\n\nBlaze Guts Anantnag DC Complex; 6 Firefighters Injured\n\nA massive fire ripped through the Deputy Commissioner's office complex in South Kashmir's Anantnag district, gutting around 15 government offices, destroying vital official records and leaving six firefighters injured, two of them critically.\n\nSource: Kashmir Observer, Greater Kashmir and 1 more. Checked against 3 reports.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "-66gQHQysDY",
+    "url": "https://youtube.com/shorts/-66gQHQysDY",
     "privacy": "public"
    }
   }
@@ -2274,7 +2308,9 @@
    "https://kashmirlife.net/army-man-killed-another-injured-as-avalanche-hits-forward-post-in-kupwara-466429/",
    "https://freepresskashmir.news/2026/12/22/snowfall-rain-disrupt-kashmir-several-roads-shut-train-services-curtailed/",
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/skiingkongdoorigulmarg-12936468",
-   "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNc3BueGJjNW5STEl2N3J4RGR5ZVpZOTdCVzJicWhPczFQcVRhdGQzMjlaOWkzV1FPdDBUR3JPdVZ0cFVHanFiSFFRTERfUTRRNFpsdlFOLUxST3pvR2oyNDBLS3FXeEduekxPaUNHckZqa1ptSy1uUVVSUnNLenM0RFhHcENYR3BHaE1XRFVIUmQ1aHU1V2xUVDVtb2h0N185SHVWdGF2QWNxSEFCb0ZCcTJaOW1yT243bkpRVFZLbS1taDRTbk9DTFQ0OUJSaV84TndJ?oc=5"
+   "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNc3BueGJjNW5STEl2N3J4RGR5ZVpZOTdCVzJicWhPczFQcVRhdGQzMjlaOWkzV1FPdDBUR3JPdVZ0cFVHanFiSFFRTERfUTRRNFpsdlFOLUxST3pvR2oyNDBLS3FXeEduekxPaUNHckZqa1ptSy1uUVVSUnNLenM0RFhHcENYR3BHaE1XRFVIUmQ1aHU1V2xUVDVtb2h0N185SHVWdGF2QWNxSEFCb0ZCcTJaOW1yT243bkpRVFZLbS1taDRTbk9DTFQ0OUJSaV84TndJ?oc=5",
+   "https://www.greaterkashmir.com/jammu/search-operation-launched-following-suspicious-movement-in-j-ks-kathua-12938981",
+   "https://kashmirobserver.net/2026/12/23/anantnag-dc-office-damaged-in-fire/"
   ]
  },
  "token": {

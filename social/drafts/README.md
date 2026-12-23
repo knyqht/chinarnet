@@ -2,6 +2,42 @@
 
 Posting is ON.
 
+## 2026-12-23 12:39 · news reel · draft
+
+![](202612231228-news_reel-yt1.jpg)
+
+```
+Note this one for your exam prep 📝
+
+Blaze Guts Anantnag DC Complex; 6 Firefighters Injured
+
+A massive fire ripped through the Deputy Commissioner's office complex in South Kashmir's Anantnag district, gutting around 15 government offices, destroying vital official records and leaving six firefighters injured, two of them critically.
+
+Source: Kashmir Observer, Greater Kashmir and 1 more. Checked against 3 reports.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-23 12:34 · news reel · draft
+
+![](202612231228-news_reel-yt0.jpg)
+
+```
+J&K news you should know 👇
+
+Search operation launched following suspicious movement in J-K's Kathua
+
+Security forces on Wednesday launched a cordon and search operation (CASO) in Kathua district following reports of suspicious movement, with joint forces stepping up vigilance to secure the area.
+
+Source: Greater Kashmir, Kashmir Life and 1 more. Checked against 3 reports.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-23 12:08 · region reel · published · [open](https://www.instagram.com/reel/DhSAMsmOhMg/)
 
 ![](202612231203-region_reel.jpg)
@@ -392,57 +428,6 @@ Ganderbal: −3°/6° ❄️1.1cm · −6°/7° ❄️4.1cm · −6°/7°
 Sonamarg: −5°/2° ❄️13cm · −12°/2° ❄️0.9cm · −14°/4°
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 10:07 · weather reel · published · [open](https://www.instagram.com/reel/DhPNlbMtFHs/)
-
-![](202612221003-weather_reel.jpg)
-
-```
-❄️ Snow falling now in Anantnag and Srinagar
-
-At 10:00, snow was moderate in Anantnag and light in Srinagar and Kargil. Coldest tonight: Leh −14.4°C, Kargil −14.1°C, Gulmarg −10.1°C. Srinagar −3.4°C to 4.4°C, Jammu 10.5°C to 20.3°C. Snow expected: Anantnag 16 cm, Shopian 15.4 cm, Pahalgam 15.2 cm, Sonamarg 13.9 cm. Mughal Road: latest report says closed or disrupted.
-
-District forecast, lowest / highest (Tue, Wed, Thu):
-Kupwara: 0°/9° 🌧️1.6mm · −3°/11° · −3°/13°
-Bandipora: 1°/6° 🌧️2.9mm · −6°/7° · −7°/7°
-Baramulla: −2°/5° 🌧️2mm · −3°/6° · −2°/7°
-Ganderbal: −3°/6° ❄️1.1cm · −6°/7° ❄️4.1cm · −6°/7°
-Srinagar: −3°/4° ❄️2.9cm · −5°/7° · −5°/8°
-Budgam: −1°/6° 🌧️1.1mm · −2°/8° · −3°/9°
-Pulwama: −2°/3° ❄️3.3cm · −1°/6° · −3°/8°
-Shopian: 0°/4° ❄️15.4cm · −2°/6° · −3°/7°
-Kulgam: 0°/3° 🌧️9.8mm · 0°/5° · −1°/6°
-Anantnag: −7°/0° ❄️15.5cm · −5°/1° · −6°/1°
-
-Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (21 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 09:07 · region reel · published · [open](https://www.instagram.com/reel/DhPGovfvk16/)
-
-![](202612220903-region_reel.jpg)
-
-```
-🌦️ North Kashmir forecast: snow in Gurez and Gulmarg, up to 6 cm in 3 days
-
-Today: Kupwara −0.3°C to 9.2°C, Bandipora 0.6°C to 5.9°C, Baramulla −1.6°C to 4.8°C, Gulmarg −10.1°C to 1.5°C, Gurez −6.1°C to 3.6°C. Snow (3 days): Gurez 5.7 cm, Gulmarg 2.7 cm. Rain (3 days): Gurez 11.2 mm, Bandipora 3.8 mm, Gulmarg 3.8 mm, Baramulla 2 mm.
-
-3-day forecast, lowest / highest (Tue, Wed, Thu):
-Kupwara: 0°/9° 🌧️1.6mm · −3°/11° · −3°/13°
-Bandipora: 1°/6° 🌧️2.9mm · −6°/7° · −7°/7°
-Baramulla: −2°/5° 🌧️2mm · −3°/6° · −2°/7°
-Gulmarg: −10°/2° ❄️2.5cm · −10°/2° · −9°/3°
-Gurez: −6°/4° ❄️5.7cm · −13°/3° · −15°/3°
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
