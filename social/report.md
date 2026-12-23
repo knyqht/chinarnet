@@ -1,9 +1,9 @@
 # ChinarNet on Instagram
 
-Updated 2026-12-23. Made automatically by scripts/social.mjs.
+Updated 2026-12-24. Made automatically by scripts/social.mjs.
 
 **Posting:** ON
-**Followers:** 5 (+1 in 7 days)
+**Followers:** 5 (+0 in 7 days)
 **Instagram key valid until:** never
 
 ## What works best
