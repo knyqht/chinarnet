@@ -2172,7 +2172,11 @@
    "youtube": {
     "id": "l37l_qo83t4",
     "url": "https://youtube.com/shorts/l37l_qo83t4",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-23T09:22:57.175Z"
    }
   },
   {
@@ -2187,7 +2191,11 @@
    "youtube": {
     "id": "-66gQHQysDY",
     "url": "https://youtube.com/shorts/-66gQHQysDY",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 10,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-23T09:22:57.175Z"
    }
   },
   {
@@ -2220,6 +2228,36 @@
    "mediaId": "17918810544285789",
    "permalink": "https://www.instagram.com/reel/DhSRP4kgMJ9/",
    "mediaType": "VIDEO"
+  },
+  {
+   "id": "202612231451-news_reel-yt0",
+   "type": "news_reel",
+   "time": "2026-12-23T09:26:23.226Z",
+   "title": "Protected areas in Jammu and Kashmir revised through Immigration and Foreigners (Second Amendment) Order, 2026.",
+   "caption": "Note this one for your exam prep 📝\n\nProtected areas in Jammu and Kashmir revised through Immigration and Foreigners (Second Amendment) Order, 2026.\n\nFrom the official notice, issued Wednesday, 23 December at 2:31 pm.\n\nSource: News On AIR. Official.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "46G6PpRa-qs",
+    "url": "https://youtube.com/shorts/46G6PpRa-qs",
+    "privacy": "public"
+   }
+  },
+  {
+   "id": "202612231451-news_reel-yt1",
+   "type": "news_reel",
+   "time": "2026-12-23T09:32:48.587Z",
+   "title": "Ladakh Administration launches snow clearance operations at Zojila Pass",
+   "caption": "J&K news you should know 👇\n\nLadakh Administration launches snow clearance operations at Zojila Pass\n\nVoice of Ladakh: “UT Ladakh Administration Initiates Snow Clearance at Zojila Pass to Reopen Srinagar-Kargil Highway.” From the official notice, issued Wednesday, 23 December at 1:04 pm.\n\nSource: News On AIR and Voice of Ladakh. Official.\n\n🎥 Video: jlankiewicz on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "draft",
+   "requested": false,
+   "ytOnly": true,
+   "youtube": {
+    "id": "XU8f8p6hYjI",
+    "url": "https://youtube.com/shorts/XU8f8p6hYjI",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2347,7 +2385,9 @@
    "https://risingkashmir.com/jammu-and-kashmir-news/kashmir/skiingkongdoorigulmarg-12936468",
    "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNc3BueGJjNW5STEl2N3J4RGR5ZVpZOTdCVzJicWhPczFQcVRhdGQzMjlaOWkzV1FPdDBUR3JPdVZ0cFVHanFiSFFRTERfUTRRNFpsdlFOLUxST3pvR2oyNDBLS3FXeEduekxPaUNHckZqa1ptSy1uUVVSUnNLenM0RFhHcENYR3BHaE1XRFVIUmQ1aHU1V2xUVDVtb2h0N185SHVWdGF2QWNxSEFCb0ZCcTJaOW1yT243bkpRVFZLbS1taDRTbk9DTFQ0OUJSaV84TndJ?oc=5",
    "https://www.greaterkashmir.com/jammu/search-operation-launched-following-suspicious-movement-in-j-ks-kathua-12938981",
-   "https://kashmirobserver.net/2026/12/23/anantnag-dc-office-damaged-in-fire/"
+   "https://kashmirobserver.net/2026/12/23/anantnag-dc-office-damaged-in-fire/",
+   "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLTdmc3NaUkZKdUsxcXhvbGhKOVhrY0lIcjFMTV9YZUxQRGNqWUwtdmxSTEl3eUVuSXYyOGVxcUhpZ0FFWHZCWjB0V3g4SzktVHZucHFlZ0JlVmhnWmx2NXlxTE5NcmdHbjJLanhEUjlNcE1JN3l0X05VSTJCby1wM212ZzV6bWUzenRyQVAxRWtkem5pMXNBZGZpMlUwWFd6Z1R1ZXBCaWVOMTVjSkZDWUI0dzZTbUxZUHJsb0VlaWhYSXpaN0VqVDk2YXdsQQ?oc=5",
+   "https://news.google.com/rss/articles/CBMingFBVV95cUxOT29QT1c3eEc5WlpyM2J1RTFNSnZPQzduZm82aHRWdjQyV2VLVlMwdkdZdU9MUzJBZ0JWY0tVU3JhOXNOb0tnTWtuR19KbVdubTRqU0llVEtmcm9OZnFlN25WNDV1ZWRVVlRUZ0gyTF9jYUs0d1dKeUx3S0RDc0pod19DMkR2endncEYwNUxLWEd5U2JzRG54ZWRUbVUtdw?oc=5"
   ]
  },
  "token": {

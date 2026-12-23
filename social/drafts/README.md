@@ -2,6 +2,44 @@
 
 Posting is ON.
 
+## 2026-12-23 15:02 · news reel · draft
+
+![](202612231451-news_reel-yt1.jpg)
+
+```
+J&K news you should know 👇
+
+Ladakh Administration launches snow clearance operations at Zojila Pass
+
+Voice of Ladakh: “UT Ladakh Administration Initiates Snow Clearance at Zojila Pass to Reopen Srinagar-Kargil Highway.” From the official notice, issued Wednesday, 23 December at 1:04 pm.
+
+Source: News On AIR and Voice of Ladakh. Official.
+
+🎥 Video: jlankiewicz on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-23 14:56 · news reel · draft
+
+![](202612231451-news_reel-yt0.jpg)
+
+```
+Note this one for your exam prep 📝
+
+Protected areas in Jammu and Kashmir revised through Immigration and Foreigners (Second Amendment) Order, 2026.
+
+From the official notice, issued Wednesday, 23 December at 2:31 pm.
+
+Source: News On AIR. Official.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-23 14:37 · region reel · published · [open](https://www.instagram.com/reel/DhSRP4kgMJ9/)
 
 ![](202612231433-region_reel.jpg)
@@ -418,46 +456,6 @@ Kulgam: 0°/3° 🌧️12.2mm · −1°/7° · −1°/7°
 Pahalgam: −5°/3° ❄️11.2cm · −8°/5° · −11°/6°
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 14:12 · news reel · draft
-
-![](202612221403-news_reel-yt0.jpg)
-
-```
-Today in J&K 👇
-
-Snowfall, rain disrupt Kashmir; several roads shut, train services curtailed
-
-Fresh snow covers upper reaches, rain sweeps Kashmir plains; several roads closed, rail services curtailed Srinagar: Kashmir witnessed another spell of wintry weather on Tuesday, the second day of the 40-day harshest winter period, Chillai Kalan, as snowfall hit the upper reaches while rainfall affected the plains…
-
-Source: Free Press Kashmir, Brighter Kashmir and 1 more. Checked against 3 reports.
-
-🎥 Video: xat-ch on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 13:44 · news reel · published · [open](https://www.instagram.com/reel/DhPmVBFS9pt/)
-
-![](202612221334-news_reel.jpg)
-
-```
-Breaking from J&K
-
-Army Man Killed, Another Injured as Avalanche Hits Forward Post in Kupwara
-
-An Army soldier of the 11 Raj Rif was killed and another critically injured after an avalanche struck the Tongwali Gali area of Nowgam sector in north Kashmir’s Kupwara district on Tuesday amid fresh snowfall in the region.
-
-Source: Kashmir Life, Greater Kashmir and 7 more. Checked against 9 reports.
-
-🎥 Video: Kanenori on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

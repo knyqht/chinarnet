@@ -61,9 +61,11 @@ Not enough posts yet.
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-23 | news reel | public |  |  |  | [open](https://youtube.com/shorts/XU8f8p6hYjI) |
+| 2026-12-23 | news reel | public |  |  |  | [open](https://youtube.com/shorts/46G6PpRa-qs) |
 | 2026-12-23 | idea reel | public |  |  |  | [open](https://youtube.com/shorts/vKZ6ahOl_ik) |
-| 2026-12-23 | news reel | public |  |  |  | [open](https://youtube.com/shorts/-66gQHQysDY) |
-| 2026-12-23 | news reel | public |  |  |  | [open](https://youtube.com/shorts/l37l_qo83t4) |
+| 2026-12-23 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/-66gQHQysDY) |
+| 2026-12-23 | news reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/l37l_qo83t4) |
 | 2026-12-23 | region reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
 | 2026-12-23 | region reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
 | 2026-12-23 | region reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
@@ -79,8 +81,6 @@ Not enough posts yet.
 | 2026-12-22 | alert reel | public | 32 | 1 | 0 | [open](https://youtube.com/shorts/RlyzDPT7quI) |
 | 2026-12-22 | news reel | public | 40 | 0 | 0 | [open](https://youtube.com/shorts/OENzL2ABinI) |
 | 2026-12-21 | region reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/Y7nTFoZX9ZE) |
-| 2026-12-21 | news reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/Ddq-TR7t4s0) |
-| 2026-12-21 | news reel | public | 13 | 0 | 0 | [open](https://youtube.com/shorts/0q3edXQOONw) |
 
 ## Held back by the checks (not posted)
 
@@ -94,6 +94,8 @@ Not enough posts yet.
 
 ## Recent drafts (not posted)
 
+- 2026-12-23 15:02 · news reel: Ladakh Administration launches snow clearance operations at Zojila Pass
+- 2026-12-23 14:56 · news reel: Protected areas in Jammu and Kashmir revised through Immigration and Foreigners (Second Amendment) Order, 2026.
 - 2026-12-23 12:39 · news reel: Blaze Guts Anantnag DC Complex; 6 Firefighters Injured
 - 2026-12-23 12:34 · news reel: Search operation launched following suspicious movement in J-K's Kathua
 - 2026-12-22 15:42 · news reel: Major Snowfall Expected Across J&K From December 25 To 27, Plains Of Kashmir May Receive Season’s First Snowfall
@@ -102,8 +104,6 @@ Not enough posts yet.
 - 2026-12-22 13:10 · news reel: Army Man Killed, Another Injured as Avalanche Hits Forward Post in Kupwara
 - 2026-12-22 01:07 · news reel: LG Sinha approves 2027 holiday calendar for J&K
 - 2026-12-21 14:26 · news reel: Avalanche near Sonamarg’s Sarbal amid heavy snowfall
-- 2026-12-21 14:18 · news reel: Govt announces winter break for degree colleges in J&K
-- 2026-12-21 12:14 · news reel: GMC Handwara constitutes inquiry committee into patient’s death, viral CPR video
 
 ## Recent problems
 
