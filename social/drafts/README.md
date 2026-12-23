@@ -2,6 +2,36 @@
 
 Posting is ON.
 
+## 2026-12-23 07:09 · alert reel · published · [open](https://www.instagram.com/reel/DhReAnih2YY/)
+
+![](202612230703-alert_reel.jpg)
+
+```
+⚠️ Weather alert: Severe cold at night: Kargil -20°C, Sonamarg -16°C
+
+Severe cold at night: Kargil -20°C, Sonamarg -16°C, Leh -16°C, Gurez -15°C, Gulmarg -10°C, Pahalgam -10°C. Protect water pipes and take care with heaters.
+
+Coldest tonight: Kargil −20.4°C, Leh −16.1°C, Gurez −13.5°C. Srinagar −6.7°C to 5.5°C, Jammu 9.5°C to 19.8°C. Snow expected: Ganderbal 2.8 cm, Kishtwar 1.3 cm, Pahalgam 0.8 cm, Shopian 0.8 cm.
+
+District forecast, lowest / highest (Wed, Thu, Fri):
+Kupwara: −3°/11° 🌧️2mm · −3°/12° · −3°/12° 🌧️9.6mm
+Bandipora: −6°/7° · −6°/7° · −5°/5° 🌧️3.8mm
+Baramulla: −2°/7° · −1°/8° · −1°/6° ❄️2.5cm
+Ganderbal: −5°/7° ❄️2.8cm · −4°/7° · −2°/4° ❄️1.5cm
+Srinagar: −7°/6° · −7°/6° · −5°/3° ❄️2.2cm
+Budgam: −3°/8° · −3°/8° · 0°/5° ❄️0.5cm
+Pulwama: −2°/7° · −3°/8° · −2°/3° ❄️3.7cm
+Shopian: −4°/7° ❄️0.8cm · −4°/7° · 1°/5° ❄️16.9cm
+Kulgam: −1°/7° · −2°/7° · 1°/3° 🌧️44.8mm
+Anantnag: −4°/2° · −4°/3° · −2°/0° ❄️9.9cm
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (22 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-22 22:12 · news reel · published · [open](https://www.instagram.com/reel/DhQgjthhO8y/)
 
 ![](202612222203-news_reel.jpg)
@@ -419,26 +449,6 @@ Ramban: 6°/14° 🌧️14.6mm · 5°/17° · 6°/19°
 Banihal: 1°/8° 🌧️26mm · 0°/10° · 0°/11°
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-21 17:27 · news reel · published · [open](https://www.instagram.com/reel/DhNbDwGIN-c/)
-
-![](202612211716-news_reel.jpg)
-
-```
-Today in J&K 👇
-
-Avalanche near Sonamarg’s Sarbal amid heavy snowfall
-
-The Economic Times: “J&K Police shares video of avalanche in Sonamarg as heavy snowfall continues; more details awaited.” Telegraph India: “Jammu and Kashmir: Avalanche hits Sonamarg amid heavy snowfall, police team rushes to spot.”
-
-Source: Free Press Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
-
-🎥 Video: Kanenori on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
