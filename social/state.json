@@ -1796,10 +1796,10 @@
     "id": "RlyzDPT7quI",
     "url": "https://youtube.com/shorts/RlyzDPT7quI",
     "privacy": "public",
-    "views": 31,
+    "views": 32,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-23T00:05:03.784Z"
+    "metricsAt": "2026-12-23T06:35:35.994Z"
    }
   },
   {
@@ -1896,10 +1896,10 @@
     "id": "cHXtLB_NWWw",
     "url": "https://youtube.com/shorts/cHXtLB_NWWw",
     "privacy": "public",
-    "views": 27,
+    "views": 28,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T00:05:03.784Z"
+    "metricsAt": "2026-12-23T06:35:35.994Z"
    }
   },
   {
@@ -1921,7 +1921,7 @@
     "views": 6,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T00:05:03.784Z"
+    "metricsAt": "2026-12-23T06:35:35.994Z"
    }
   },
   {
@@ -1940,7 +1940,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T00:05:03.784Z"
+    "metricsAt": "2026-12-23T06:35:35.994Z"
    }
   },
   {
@@ -2133,6 +2133,24 @@
    "mediaId": "17920941876501307",
    "permalink": "https://www.instagram.com/reel/DhR5ZDHJY1C/",
    "mediaType": "VIDEO"
+  },
+  {
+   "id": "202612231203-region_reel",
+   "type": "region_reel",
+   "time": "2026-12-23T06:38:42.983Z",
+   "title": "South Kashmir forecast: snow in Shopian and Anantnag, up to 18 cm in 3 days",
+   "caption": "🌦️ South Kashmir forecast: snow in Shopian and Anantnag, up to 18 cm in 3 days\n\nToday: Anantnag −3.7°C to 2.4°C, Pulwama −2°C to 6.6°C, Shopian −3.9°C to 6.8°C, Kulgam −0.6°C to 6.5°C, Pahalgam −8.2°C to 5°C. Snow (3 days): Shopian 17.7 cm, Anantnag 10 cm, Pulwama 3.7 cm, Pahalgam 2.5 cm. Rain (3 days): Kulgam 44.9 mm, Shopian 31.9 mm, Anantnag 23.4 mm, Pahalgam 19.4 mm.\n\n3-day forecast, lowest / highest (Wed, Thu, Fri):\nAnantnag: −4°/2° · −4°/3° · −2°/0° ❄️9.9cm\nPulwama: −2°/7° · −3°/8° · −2°/3° ❄️3.7cm\nShopian: −4°/7° ❄️0.8cm · −4°/7° · 1°/5° ❄️16.9cm\nKulgam: −1°/7° · −2°/7° · 1°/3° 🌧️44.8mm\nPahalgam: −8°/5° · −10°/6° ❄️0.8cm · −6°/2° ❄️1.7cm\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18477882178142956",
+   "permalink": "https://www.instagram.com/reel/DhSAMsmOhMg/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "X6Aby1Me1ac",
+    "url": "https://youtube.com/shorts/X6Aby1Me1ac",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2237,7 +2255,8 @@
    "alert-2026-12-23:cold",
    "region-2026-12-23-north",
    "2026-12-23:am",
-   "region-2026-12-23-central"
+   "region-2026-12-23-central",
+   "region-2026-12-23-south"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
