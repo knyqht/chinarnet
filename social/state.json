@@ -2213,7 +2213,11 @@
    "youtube": {
     "id": "vKZ6ahOl_ik",
     "url": "https://youtube.com/shorts/vKZ6ahOl_ik",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-23T10:24:45.672Z"
    }
   },
   {
