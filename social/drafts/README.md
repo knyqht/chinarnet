@@ -2,6 +2,36 @@
 
 Posting is ON.
 
+## 2026-12-24 07:11 · alert reel · published · [open](https://www.instagram.com/reel/DhUC8ChqdRm/)
+
+![](202612240703-alert_reel.jpg)
+
+```
+⚠️ Weather alert: Heavy snow forecast in 48 hours: Shopian 17 cm, Anantnag 16 cm
+
+Heavy snow forecast in the next two days: Shopian (17 cm), Anantnag (16 cm), Leh (12 cm).
+
+Coldest tonight: Kargil −20.6°C, Leh −17.8°C, Sonamarg −17.6°C. Srinagar −6.4°C to 5.6°C, Jammu 9.1°C to 19.4°C. Snow expected: Shopian 16.8 cm, Anantnag 15.7 cm, Leh 12.1 cm, Gulmarg 6.2 cm.
+
+District forecast, lowest / highest (Thu, Fri, Sat):
+Kupwara: −3°/12° · −3°/11° 🌧️7.4mm · 1°/6° 🌧️65.9mm
+Bandipora: −8°/7° · −6°/5° 🌧️3.1mm · 0°/4° 🌧️36.8mm
+Baramulla: −1°/9° · −1°/4° 🌧️1.4mm · 0°/2° ❄️33.1cm
+Ganderbal: −5°/7° · −2°/4° ❄️1.3cm · 0°/4° 🌧️37.7mm
+Srinagar: −6°/6° · −4°/5° ❄️0.6cm · −1°/3° ❄️5.8cm
+Budgam: −3°/8° · −2°/6° 🌧️5.8mm · 0°/2° ❄️10.4cm
+Pulwama: −3°/8° · −2°/3° ❄️4.3cm · −2°/1° ❄️27.9cm
+Shopian: −4°/7° · 0°/5° ❄️16.8cm · 2°/5° ❄️21.2cm
+Kulgam: −1°/8° · 1°/3° 🌧️47.3mm · 2°/5° 🌧️69.4mm
+Anantnag: −4°/3° · −2°/−1° ❄️15.7cm · −2°/5° ❄️0.6cm
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (23 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-23 15:02 · news reel · draft
 
 ![](202612231451-news_reel-yt1.jpg)
@@ -433,29 +463,6 @@ Skiing activities from Kongdoori towards Gulmarg were suspended on Tuesday after
 Source: Rising Kashmir, Kashmir Life and 1 more. Checked against 3 reports.
 
 📷 Photo: Skywayman9, CC BY-SA 3.0, via Wikimedia Commons
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 14:55 · region reel · published · [open](https://www.instagram.com/reel/DhPui1DqpqB/)
-
-![](202612221451-region_reel.jpg)
-
-```
-🌦️ South Kashmir forecast: snow in Shopian and Pahalgam, up to 17 cm in 3 days
-
-Today: Anantnag −3.9°C to −0.2°C, Pulwama −1.4°C to 3°C, Shopian −0.3°C to 4.2°C, Kulgam 0.3°C to 3°C, Pahalgam −4.9°C to 2.5°C. Snow (3 days): Shopian 17.2 cm, Pahalgam 11.2 cm, Anantnag 9.6 cm, Pulwama 3.7 cm. Rain (3 days): Shopian 30 mm, Pahalgam 27.9 mm, Anantnag 16.8 mm, Kulgam 12.2 mm.
-
-3-day forecast, lowest / highest (Tue, Wed, Thu):
-Anantnag: −4°/0° ❄️9.6cm · −3°/3° · −5°/2°
-Pulwama: −1°/3° ❄️3.7cm · −2°/6° · −4°/7°
-Shopian: 0°/4° ❄️17.2cm · −3°/7° · −4°/7°
-Kulgam: 0°/3° 🌧️12.2mm · −1°/7° · −1°/7°
-Pahalgam: −5°/3° ❄️11.2cm · −8°/5° · −11°/6°
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
