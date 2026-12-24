@@ -107,7 +107,7 @@
     "views": 179,
     "likes": 2,
     "comments": 1,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    }
   },
   {
@@ -753,7 +753,7 @@
     "views": 28,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    }
   },
   {
@@ -835,7 +835,7 @@
     "views": 124,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    }
   },
   {
@@ -1025,7 +1025,7 @@
     "views": 26,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    }
   },
   {
@@ -1044,10 +1044,10 @@
     "id": "6MoZiDBwfjI",
     "url": "https://youtube.com/shorts/6MoZiDBwfjI",
     "privacy": "public",
-    "views": 238,
+    "views": 240,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    },
    "deletedSeen": "2026-12-18T12:49:18.810Z"
   },
@@ -1140,7 +1140,7 @@
     "views": 44,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    }
   },
   {
@@ -1512,7 +1512,7 @@
     "views": 39,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    }
   },
   {
@@ -1662,7 +1662,7 @@
     "views": 14,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    }
   },
   {
@@ -1684,7 +1684,7 @@
     "views": 6,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    }
   },
   {
@@ -1834,7 +1834,7 @@
     "views": 20,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    }
   },
   {
@@ -1994,7 +1994,7 @@
     "views": 6,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:54:10.749Z"
+    "metricsAt": "2026-12-24T09:03:42.439Z"
    },
    "deletedSeen": "2026-12-22T13:04:02.990Z"
   },
@@ -2624,7 +2624,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-24T08:33:43.722Z",
+  "at": "2026-12-24T09:03:42.162Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
