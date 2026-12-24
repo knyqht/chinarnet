@@ -16,6 +16,7 @@ Not enough posts yet.
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | 11:42 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhUiC8bAtlJ/) |
 | 2026-12-24 | 08:08 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhUJdX6qm4M/) |
 | 2026-12-24 | 07:11 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhUC8ChqdRm/) |
 | 2026-12-23 | 14:37 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhSRP4kgMJ9/) |
@@ -55,12 +56,12 @@ Not enough posts yet.
 | 2026-12-20 | 13:08 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKYq3zBoYX/) |
 | 2026-12-20 | 12:07 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKRp6uCPht/) |
 | 2026-12-20 | 10:38 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKHgN0ixfC/) |
-| 2026-12-20 | 09:42 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKBB9SPVDX/) |
 
 ## YouTube Shorts
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | news reel | public |  |  |  | [open](https://youtube.com/shorts/vLENSUTOvlo) |
 | 2026-12-24 | weather reel | public | 2 | 0 | 0 | [open](https://youtube.com/shorts/gxqAylxGQyw) |
 | 2026-12-23 | news reel | public | 42 | 0 | 0 | [open](https://youtube.com/shorts/XU8f8p6hYjI) |
 | 2026-12-23 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/46G6PpRa-qs) |
@@ -80,7 +81,6 @@ Not enough posts yet.
 | 2026-12-22 | news reel | public | 365 | 0 | 0 | [open](https://youtube.com/shorts/Mmm6mdqWx3g) |
 | 2026-12-22 | weather reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/p6KzpTtAjZk) |
 | 2026-12-22 | alert reel | public | 33 | 1 | 0 | [open](https://youtube.com/shorts/RlyzDPT7quI) |
-| 2026-12-22 | news reel | public | 45 | 0 | 0 | [open](https://youtube.com/shorts/OENzL2ABinI) |
 
 ## Held back by the checks (not posted)
 

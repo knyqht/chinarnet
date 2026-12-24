@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-24 11:42 · news reel · published · [open](https://www.instagram.com/reel/DhUiC8bAtlJ/)
+
+![](202612241133-news_reel.jpg)
+
+```
+Today in J&K 👇
+
+Chillai Kalan Intensifies As Night Temperatures Drop Across Kashmir, Gulmarg Coldest At -5.8°C
+
+Night temperatures fell in most parts of Kashmir, with Gulmarg recording the lowest minimum at minus 5.8 degrees Celsius, even as the Meteorological Centre Srinagar has forecast widespread rain and snowfall across Jammu and Kashmir from December 25 to 28.
+
+Source: Brighter Kashmir, Rising Kashmir and 1 more. Checked against 3 reports.
+
+🎥 Video: NickyPe on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-24 08:08 · weather reel · published · [open](https://www.instagram.com/reel/DhUJdX6qm4M/)
 
 ![](202612240803-weather_reel.jpg)
@@ -451,26 +471,6 @@ Skiing activities from Kongdoori towards Gulmarg were suspended on Tuesday after
 Source: Rising Kashmir, Kashmir Life and 1 more. Checked against 3 reports.
 
 📷 Photo: Mr. Debapriya Hore, CC0, via Wikimedia Commons
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 15:42 · news reel · draft
-
-![](202612221533-news_reel-yt0.jpg)
-
-```
-J&K news you should know 👇
-
-Major Snowfall Expected Across J&K From December 25 To 27, Plains Of Kashmir May Receive Season’s First Snowfall
-
-MeT Issues Advisory, Warns Of Traffic Disruption, Gusty Winds Up To 60…
-
-Source: Brighter Kashmir, Kashmir Observer and 1 more. Checked against 3 reports.
-
-🎥 Video: Kanenori on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
