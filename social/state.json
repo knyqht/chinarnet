@@ -2065,7 +2065,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T22:41:06.672Z"
+    "metricsAt": "2026-12-24T04:55:26.036Z"
    }
   },
   {
@@ -2217,7 +2217,7 @@
     "views": 4,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-23T22:41:06.672Z"
+    "metricsAt": "2026-12-24T04:55:26.036Z"
    }
   },
   {
@@ -2299,7 +2299,11 @@
    "youtube": {
     "id": "gxqAylxGQyw",
     "url": "https://youtube.com/shorts/gxqAylxGQyw",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 2,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-24T04:55:26.036Z"
    }
   }
  ],
