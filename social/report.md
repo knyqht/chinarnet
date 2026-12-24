@@ -16,8 +16,8 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|
 | brief reel | 1 | 143 |
 | weather reel | 8 | 131 |
-| news reel | 23 | 83.3 |
-| imd reel | 3 | 67 |
+| news reel | 23 | 83.4 |
+| imd reel | 3 | 67.7 |
 | alert reel | 3 | 57.3 |
 | agromet reel | 1 | 35 |
 | idea reel | 1 | 34 |
@@ -28,8 +28,8 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|
 | 0:00–3:00 | 1 | 45 |
 | 6:00–9:00 | 6 | 99.5 |
-| 9:00–12:00 | 15 | 57.6 |
-| 12:00–15:00 | 14 | 79.6 |
+| 9:00–12:00 | 15 | 57.7 |
+| 12:00–15:00 | 14 | 79.9 |
 | 15:00–18:00 | 5 | 43.4 |
 | 18:00–21:00 | 2 | 245 |
 | 21:00–24:00 | 2 | 164.5 |
@@ -89,7 +89,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-23 | news reel | public | 46 | 0 | 0 | [open](https://youtube.com/shorts/XU8f8p6hYjI) |
 | 2026-12-23 | news reel | public | 13 | 0 | 0 | [open](https://youtube.com/shorts/46G6PpRa-qs) |
 | 2026-12-23 | idea reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/vKZ6ahOl_ik) |
-| 2026-12-23 | news reel | public | 58 | 0 | 0 | [open](https://youtube.com/shorts/-66gQHQysDY) |
+| 2026-12-23 | news reel | public | 62 | 0 | 0 | [open](https://youtube.com/shorts/-66gQHQysDY) |
 | 2026-12-23 | news reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/l37l_qo83t4) |
 | 2026-12-23 | region reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
 | 2026-12-23 | region reel | public | 21 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
