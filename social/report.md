@@ -8,9 +8,31 @@ Updated 2026-12-24. Made automatically by scripts/social.mjs.
 
 ## What works best
 
-Score = (reach + 4×(shares + saves) + 2×comments + likes) per 100 followers, counted 48 hours after posting. Types that score under 40% of the average are posted half as often; types over 150% get one more a day.
+Score = (reach + 4×(shares + saves) + 2×comments + likes) per 100 followers, counted 48 hours after posting. Until Instagram gives its figures, YouTube views + 10×(likes + comments) are used. Types that score under 40% of the average are posted half as often.
 
-Not enough posts yet.
+Figures used now: YouTube. Instagram gives no figures: Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action
+
+| Post type | Posts | Average score |
+|---|---|---|
+| brief reel | 1 | 143 |
+| weather reel | 8 | 131 |
+| news reel | 21 | 88.2 |
+| imd reel | 3 | 67 |
+| alert reel | 3 | 57.3 |
+| agromet reel | 1 | 35 |
+| idea reel | 1 | 34 |
+| explainer reel | 1 | 26 |
+| region reel | 3 | 25.3 |
+
+| Time (India) | Posts | Average score |
+|---|---|---|
+| 0:00–3:00 | 1 | 45 |
+| 6:00–9:00 | 6 | 99.5 |
+| 9:00–12:00 | 15 | 57.6 |
+| 12:00–15:00 | 11 | 95.1 |
+| 15:00–18:00 | 5 | 43.4 |
+| 18:00–21:00 | 2 | 245 |
+| 21:00–24:00 | 2 | 164.5 |
 
 ## Recent posts
 
@@ -70,15 +92,15 @@ Not enough posts yet.
 | 2026-12-23 | news reel | public | 58 | 0 | 0 | [open](https://youtube.com/shorts/-66gQHQysDY) |
 | 2026-12-23 | news reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/l37l_qo83t4) |
 | 2026-12-23 | region reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
-| 2026-12-23 | region reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
+| 2026-12-23 | region reel | public | 21 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
 | 2026-12-23 | region reel | public | 23 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
 | 2026-12-23 | alert reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
 | 2026-12-22 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
 | 2026-12-22 | region reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/NjjTdbJQjBM) |
-| 2026-12-22 | news reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/4PxvkAWzeRw) |
-| 2026-12-22 | news reel | public | 21 | 0 | 0 | [open](https://youtube.com/shorts/Jmum_qRNjDM) |
+| 2026-12-22 | news reel | public | 22 | 0 | 0 | [open](https://youtube.com/shorts/4PxvkAWzeRw) |
+| 2026-12-22 | news reel | public | 22 | 0 | 0 | [open](https://youtube.com/shorts/Jmum_qRNjDM) |
 | 2026-12-22 | region reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/qq5eICbaN0g) |
-| 2026-12-22 | news reel | public | 39 | 0 | 0 | [open](https://youtube.com/shorts/cHXtLB_NWWw) |
+| 2026-12-22 | news reel | public | 40 | 0 | 0 | [open](https://youtube.com/shorts/cHXtLB_NWWw) |
 | 2026-12-22 | news reel | public | 365 | 0 | 0 | [open](https://youtube.com/shorts/Mmm6mdqWx3g) |
 | 2026-12-22 | weather reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/p6KzpTtAjZk) |
 

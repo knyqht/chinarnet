@@ -1624,7 +1624,7 @@
     "views": 20,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:01:29.852Z"
+    "metricsAt": "2026-12-24T08:03:52.656Z"
    }
   },
   {
@@ -1643,7 +1643,7 @@
     "views": 9,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:01:29.852Z"
+    "metricsAt": "2026-12-24T08:03:52.656Z"
    }
   },
   {
@@ -1799,7 +1799,7 @@
     "views": 33,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:01:29.852Z"
+    "metricsAt": "2026-12-24T08:03:52.656Z"
    }
   },
   {
@@ -1896,10 +1896,10 @@
     "id": "cHXtLB_NWWw",
     "url": "https://youtube.com/shorts/cHXtLB_NWWw",
     "privacy": "public",
-    "views": 39,
+    "views": 40,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:01:29.852Z"
+    "metricsAt": "2026-12-24T08:03:52.656Z"
    }
   },
   {
@@ -1921,7 +1921,7 @@
     "views": 7,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:01:29.852Z"
+    "metricsAt": "2026-12-24T08:03:52.656Z"
    }
   },
   {
@@ -1937,10 +1937,10 @@
     "id": "Jmum_qRNjDM",
     "url": "https://youtube.com/shorts/Jmum_qRNjDM",
     "privacy": "public",
-    "views": 21,
+    "views": 22,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:01:29.852Z"
+    "metricsAt": "2026-12-24T08:03:52.656Z"
    }
   },
   {
@@ -1956,10 +1956,10 @@
     "id": "4PxvkAWzeRw",
     "url": "https://youtube.com/shorts/4PxvkAWzeRw",
     "privacy": "public",
-    "views": 20,
+    "views": 22,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:01:29.852Z"
+    "metricsAt": "2026-12-24T08:03:52.656Z"
    }
   },
   {
@@ -2119,10 +2119,10 @@
     "id": "RmpHgtZi4zU",
     "url": "https://youtube.com/shorts/RmpHgtZi4zU",
     "privacy": "public",
-    "views": 20,
+    "views": 21,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T02:01:29.852Z"
+    "metricsAt": "2026-12-24T08:03:52.656Z"
    }
   },
   {
@@ -2617,5 +2617,10 @@
   "n": 10,
   "at": "2026-12-20T06:37:56.415Z"
  },
- "imdWait": "2026-12-23T08:31:39.897Z"
+ "imdWait": "2026-12-23T08:31:39.897Z",
+ "insights": {
+  "ok": false,
+  "at": "2026-12-24T08:03:52.313Z",
+  "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
+ }
 }
