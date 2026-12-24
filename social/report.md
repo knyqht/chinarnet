@@ -16,7 +16,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|
 | brief reel | 1 | 143 |
 | weather reel | 8 | 131 |
-| news reel | 23 | 83.4 |
+| news reel | 24 | 80.8 |
 | imd reel | 3 | 67.7 |
 | alert reel | 3 | 57.3 |
 | agromet reel | 1 | 35 |
@@ -30,7 +30,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 6:00–9:00 | 6 | 99.5 |
 | 9:00–12:00 | 15 | 57.7 |
 | 12:00–15:00 | 14 | 79.9 |
-| 15:00–18:00 | 5 | 43.4 |
+| 15:00–18:00 | 6 | 39.8 |
 | 18:00–21:00 | 2 | 245 |
 | 21:00–24:00 | 2 | 164.5 |
 
