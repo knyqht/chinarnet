@@ -418,7 +418,30 @@ export function weatherBrief(data, slot = 'am', { roads = true } = {}) {
 }
 function listNames(a) { return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] }
 
+/* ---------- what people watch and pass on (owner, 24 Dec 2026) ----------
+   Every candidate has already passed the checks and the minimum score; this only decides which of them goes first.
+   From our own Shorts of 14–23 Dec: travel and road news 124 views (median), routine administration 28. Instagram
+   says watch time, likes and sends decide reach, so news that changes someone's day, or is a first or a rarity, leads. */
+const PULL = [
+  [/\b(flights?|airlift(ed|s)?|airport|highway|tunnel|trains?|railway|zojila|mughal road|helicopter|stranded|fares?|reopen(s|ed)?)\b/i, 6],
+  [/\b(first|record|coldest|heaviest|lowest|highest|rare|historic|longest|biggest|largest|season's)\b/i, 5],
+  [/\b(rescued?|saved|markhor|hangul|leopard|bear|snow leopard|wins?|won|medal|tops|topper|unesco)\b/i, 5],
+  [/\b(jkssb|jkpsc|jkbose|neet|jee|recruitment|vacanc(y|ies)|posts|exams?|results?|admit cards?|scholarships?|holidays?|winter vacations?)\b/i, 5],
+  [/\b(snowfall|heavy snow|avalanche|power|electricity|water supply|prices?|ration)\b/i, 3],
+  [/\b(gifts?|greets?|greetings|condoles?|reviews?|chairs?|inaugurates?|flags off|calls on|calls for|felicitat\w+|meeting|delegation|seeks?|urges?|demands?|lauds?|hails?|stresses|directs|workshop|seminar|awareness)\b/i, -7],
+];
+export function pull(s, now) {
+  const t = cleanTitle(s.title);
+  let n = Math.min(s.score || 0, 100) - 90 + Math.min((s.sources || []).length, 5) - Math.max(0, (now - Date.parse(s.first)) / 36e5) * 0.75;
+  for (const [re, w] of PULL) if (re.test(t)) n += w;
+  return Math.round(n * 10) / 10;
+}
+
 /* ---------- learning: which posts do well, and when ---------- */
+// Instagram's figures when it gives them; until then YouTube's views (state.insights says why Instagram's are missing)
+const hasReach = p => p.metrics && p.metrics.reach != null;
+export const signalOf = state => (state.posts || []).filter(hasReach).length >= 8 ? 'instagram' : 'youtube';
+const ytScore = p => { const y = p.youtube || {}; return y.views == null ? null : y.views + 10 * ((y.likes || 0) + (y.comments || 0)) };
 export function scorePost(p) {
   const m = p.metrics || {};
   if (m.reach == null) return null;
@@ -426,25 +449,24 @@ export function scorePost(p) {
   return Math.round(raw / ((p.followersAtPost || 0) + 100) * 1000) / 10;
 }
 export function typeStats(state, now) {
-  const by = {}, hours = {};
+  const by = {}, hours = {}, signal = signalOf(state);
   for (const p of state.posts || []) {
-    if (p.status !== 'published' || now - Date.parse(p.time) < 48 * 3600e3) continue;
-    const s = scorePost(p); if (s == null) continue;
+    if (signal === 'instagram' && p.status !== 'published' || p.status === 'deleted' || now - Date.parse(p.time) < 48 * 3600e3) continue;
+    const s = signal === 'instagram' ? scorePost(p) : ytScore(p); if (s == null) continue;
     (by[p.type] = by[p.type] || []).push(s);
     const h = Math.floor(istHour(p.time) / 3) * 3; (hours[h] = hours[h] || []).push(s);
   }
   const avg = v => Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10;
   const types = {}; for (const k in by) types[k] = { n: by[k].length, mean: avg(by[k]) };
   const hrs = {}; for (const k in hours) hrs[k] = { n: hours[k].length, mean: avg(hours[k]) };
-  const all = Object.values(by).flat(); return { types, hours: hrs, overall: all.length ? avg(all) : null };
+  const all = Object.values(by).flat(); return { types, hours: hrs, overall: all.length ? avg(all) : null, signal };
 }
-/** Daily limit per type, lowered for types that keep doing much worse than average. */
+/** Daily limit per type, lowered for types that keep doing much worse than average; never above the owner's number. */
 export function typeLimit(type, base, stats) {
   if (!(base > 0)) return 0;   // 0 in config: never posted, however well the type did
   const t = stats.types[type];
   if (!t || t.n < 4 || stats.overall == null) return base;
   if (t.mean < stats.overall * 0.4) return Math.max(1, Math.floor(base / 2));
-  if (t.mean > stats.overall * 1.5) return base + 1;
   return base;
 }
 
@@ -488,7 +510,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     // the ChinarNet introduction reel (all four seasons): made only when the owner asks for it (social/request.json)
     intro_reel: () => (again || !state.used.weather.includes('intro-seasons')) && { type: 'intro_reel', key: 'intro-seasons', title: 'ChinarNet: Kashmir news, weather and exam updates in every season', facts: introFacts(data, ca, now) },
     // a quiet day (no post for pacing.pushAfterMinutes, 3 h by default) takes a news story from pacing.pushScore (70) up, so reels keep coming
-    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : gapMin >= (P.pushAfterMinutes ?? 180) ? (P.pushScore ?? 70) : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8, single: P.newsSingle !== false }) /* single-outlet stories on Instagram too (owner, 20 Dec 2026) */, m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = (m ? C.filter(x => m.test(x.title)) : C)[0]; return s && Object.assign({ type: 'news_reel', story: s, key: s.link, title: s.title }, storyMatch && again ? { again: true } : {}) },
+    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : gapMin >= (P.pushAfterMinutes ?? 180) ? (P.pushScore ?? 70) : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8, single: P.newsSingle !== false }) /* single-outlet stories on Instagram too (owner, 20 Dec 2026) */, m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = m ? C.filter(x => m.test(x.title))[0] : C.map(x => [pull(x, now), x]).filter(x => x[0] >= (P.minPull ?? -5)).sort((a, b) => b[0] - a[0])[0]?.[1]; return s && Object.assign({ type: 'news_reel', story: s, key: s.link, title: s.title }, storyMatch && again ? { again: true } : {}) },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
     // startup ideas from social/ideas.json: each once before any repeats; a card post most days, an animated reel on Wednesdays and Sundays
     idea_card: () => { const i = nextIdea(ideas, state); return i && { type: 'idea_card', startup: i, key: i.id, title: i.name } },
@@ -507,17 +529,25 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   };
   if (force) { const it = build[force] ? build[force]() : null; return it ? { items: [Object.assign({ date: today }, it)] } : { items: [], note: 'Nothing to make for ' + force } }
   // posting windows (the schedule in use before and again since 15 Dec): the first post worth making whose time window is open
-  // and whose gap since the last post has passed. Each entry: type, window [from, to) in India hours, minimum gap in minutes.
+  // Each entry: type, window [from, to) in India hours.
   // (The other post types, such as the morning brief, are made only on request: social/request.json.)
-  const WINDOWS = [['exam_alert', 0, 24, 30], ['alert_reel', 7, 21, 30], ['region_reel', 8, 21, 45], ['weather_reel', 7, 11, 45], ['weather_reel', 13, 16, 60], ['weather_reel', 18, 21, 60], ['imd_reel', 12, 16, 45], ['ca_carousel', 18, 22, 60],
-    ['weekly_roundup', 19, 22.5, 60], [dow === 3 || dow === 0 ? 'idea_reel' : 'idea_card', 12, 17, 75], ['news_reel', 0, 24, P.minGapMinutes ?? 75]];
+  // Spacing (owner, 24 Dec 2026): one gap for every kind of post (pacing.minGapMinutes), and the day's places are shared out
+  // (pacing.maxBefore: [hour, posts allowed before it]) so the evening, when most of our readers are free, always has room.
+  // The weather reel goes out in the evening (pacing.weatherHours), for tonight and tomorrow: a morning one repeated the alert reel.
+  const gap = P.minGapMinutes ?? 180;
+  if (gapMin < gap) return { items: [], note: `Waiting: last post ${Math.round(gapMin)} min ago, gap ${gap} min` };
+  const held = (P.maxBefore || []).find(([hour, n]) => h < hour && todays.length >= n);
+  const [wFrom, wTo] = P.weatherHours || [18, 21];
+  const alertLately = posts.some(p => p.type === 'alert_reel' && now - Date.parse(p.time) < 6 * 3600e3);   // it carries the same forecast
+  const WINDOWS = [['exam_alert', 0, 24], ['alert_reel', 7, 21], ['region_reel', 8, 21], ...(alertLately ? [] : [['weather_reel', wFrom, wTo]]), ['imd_reel', 12, 16], ['ca_carousel', 18, 22],
+    ['weekly_roundup', 19, 22.5], [dow === 3 || dow === 0 ? 'idea_reel' : 'idea_card', 12, 17], ['news_reel', 0, 24]];
   // IMD late with its bulletin: the robot waits an hour before trying again (state.imdWait) and posts something else meanwhile
   const imdWait = t => t === 'imd_reel' && state.imdWait && now < Date.parse(state.imdWait);
-  const want = WINDOWS.filter(([t, from, to]) => h >= from && h < to && can(t) && !imdWait(t) && (t !== 'weekly_roundup' || dow === 0))
-    .map(([t, , , gap]) => { const it = build[t](); return it && Object.assign(it, { gap }) }).filter(Boolean);
-  const pick = want.find(w => gapMin >= w.gap);
-  if (!pick) return { items: [], note: want.length ? `Waiting: last post ${Math.round(gapMin)} min ago` : 'Nothing new worth posting' };
-  delete pick.gap;
+  let pick = null;
+  for (const [t, from, to] of WINDOWS) if ((!held || t === 'news_reel') && h >= from && h < to && can(t) && !imdWait(t) && (t !== 'weekly_roundup' || dow === 0) && (pick = build[t]() || null)) break;
+  if (!pick) return { items: [], note: 'Nothing new worth posting' };
+  // the places before this hour are used up: only very big checked news (pacing.breakingScore) may still go out now
+  if (held && !(pick.story.score >= (P.breakingScore ?? 97))) return { items: [], note: `Waiting: the next place opens at ${held[0]}:00` };
   return { items: [Object.assign({ date: today }, pick)] };
 
 }
@@ -682,7 +712,6 @@ function photoCredits(item) {
   return P.length ? `\n\n📷 Photos via Wikimedia Commons (slide: author, licence)\n${P.join('\n')}` : '';
 }
 export function caption(item, config) {
-  const tags = (config.hashtags || []).join(' ');
   const bio = 'Follow ' + (config.handle ? '@' + config.handle.replace(/^@/, '') : 'ChinarNet') + ' for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.';
   const r = seeded('cap' + item.date + item.type + (item.key || ''));
   const pickOne = a => a[Math.floor(r() * a.length)];
@@ -690,8 +719,10 @@ export function caption(item, config) {
   let c = '';
   if (item.type === 'news_reel') {
     const s = item.story, n = (s.sources || []).length, l = summary(s);
-    const hook = s.sensitive ? pickOne(['⚠️ Developing in J&K', 'Breaking from J&K']) : pickOne(['Today in J&K 👇', 'J&K news you should know 👇', 'Note this one for your exam prep 📝']);
-    c = `${hook}\n\n${cleanTitle(s.title)}\n\n${l ? words(l, 90) + '\n\n' : ''}${s.label === 'reported' ? `Reported by ${sourcesLine(s)}, not yet confirmed by others.` : `Source: ${sourcesLine(s)}.`}${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
+    // the headline comes first: only the first line shows under a reel, and its words are what search reads
+    const T = cleanTitle(s.title), send = s.sensitive || SAD.test(s.title + ' ' + lede(s)) ? '' : /flight|airport|highway|\broads?\b|tunnel|train|railway|zojila|helicopter/i.test(T) ? pickOne(['Send this to someone planning a journey 🚗', 'Share this with anyone planning to travel 🚗'])
+      : /snow|cold|rain|weather|freez/i.test(T) ? 'Send this to family and friends back home ❄️' : pickOne(['Save this for current affairs revision 📌', 'Share this with someone preparing for JKSSB or JKPSC 📌']);
+    c = `${T}\n\n${send ? send + '\n\n' : ''}${l ? words(l, 90) + '\n\n' : ''}${s.label === 'reported' ? `Reported by ${sourcesLine(s)}, not yet confirmed by others.` : `Source: ${sourcesLine(s)}.`}${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
   } else if (item.type === 'district_reel') {
     const d = item.district, t = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10) + '°C';
     const towns = (item.townPins || []).filter(p => p.min != null).map(p => `${p.name} ${t(p.min)} to ${t(p.max)}`).join(', ');
@@ -773,7 +804,19 @@ export function caption(item, config) {
       ? `📢 ${e.full || e.org} · ${e.label}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}.${e.last ? ` Last date: ${niceDate(e.last)}.` : ''} Read the full notice for posts, eligibility, fee and how to apply on ${site}.\n\n${bio}`
       : `🚨 ${e.org} · ${e.label || e.kind}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}. Official notice on ${site}.\n\n${bio}`;
   }
-  return (c + '\n\n' + tags).slice(0, 2150);
+  // Instagram takes at most 5 hashtags a post, those in the text included: the story's own place first, then the usual ones
+  const has = (c.match(/#[A-Za-z]\w*/g) || []).map(t => t.toLowerCase());
+  const place = item.type === 'news_reel' && findPlace(cleanTitle(item.story.title), false);
+  const tags = [...(place ? ['#' + place.name.replace(/\W/g, '')] : []), ...(config.hashtags || [])]
+    .filter((t, i, a) => !has.includes(t.toLowerCase()) && a.findIndex(x => x.toLowerCase() === t.toLowerCase()) === i).slice(0, Math.max(0, 5 - has.length)).join(' ');
+  return (c + (tags ? '\n\n' + tags : '')).slice(0, 2150);
+}
+/** YouTube is searched: the title says where the news is from when the headline does not, and the tags fit the story. */
+export function ytMeta(item, title) {
+  const t = cleanTitle(title), place = findPlace(t, false);
+  const named = /kashmir|jammu|j&k|ladakh|srinagar/i.test(t), full = named || t.length > 90 ? t : `${t} | ${/kargil|\bleh\b|drass|zanskar|nubra/i.test(t) ? 'Ladakh' : 'J&K News'}`;
+  const kind = /snow|cold|rain|weather|°/i.test(t) || /weather|alert_|region|imd/.test(item.type) ? ['Kashmir weather', 'Kashmir snowfall', 'weather forecast'] : /highway|tunnel|road|flight|train/i.test(t) ? ['Srinagar Jammu highway', 'Kashmir travel'] : ['JKSSB current affairs', 'JKPSC', 'current affairs'];
+  return { title: full, tags: [...new Set([...(place ? [place.name, place.name + ' news'] : []), 'Kashmir news', 'Jammu Kashmir', 'J&K news', ...kind])] };
 }
 
 /* ---------- checks before posting: any problem found holds the post back ---------- */
@@ -847,9 +890,9 @@ export function check(item, caption, state = {}, now = Date.now()) {
   // photo credits (the licences require them)
   const photos = [item.photo, ...(item.photos || [])].filter(Boolean);
   for (const p of photos) { const who = String(p.credit || '').replace(/^Photo: /, '').split(',')[0].trim(); if (!who || !caption.includes(who)) out.push('a photo is missing its credit in the caption') }
-  // caption size: Instagram allows 2,200 characters and 30 hashtags
+  // caption size: Instagram allows 2,200 characters and 5 hashtags
   if (caption.length >= 2150) out.push('caption was cut short');
-  if ((caption.match(/#\w/g) || []).length > 30) out.push('more than 30 hashtags');
+  if ((caption.match(/#\w/g) || []).length > 5) out.push('more than 5 hashtags');
   // weather numbers that cannot be right
   for (const p of (item.weather && item.weather.pins) || []) if (!(p.min > -45 && p.min < 50)) out.push(`odd temperature for ${p.name}: ${p.min}`);
   // a news story already posted in the last 7 days under a near-identical headline
@@ -923,7 +966,7 @@ export function report(state, now) {
   L.push(`**Posting:** ${state.live ? 'ON' : 'OFF (drafts only)'}`);
   if (last) L.push(`**Followers:** ${last.n}${weekAgo ? ` (${last.n - weekAgo.n >= 0 ? '+' : ''}${last.n - weekAgo.n} in 7 days)` : ''}`);
   if (state.token && state.token.expiresAt) L.push(`**Instagram key valid until:** ${state.token.expiresAt.slice(0, 10)}${state.token.warning ? ' — ' + state.token.warning : ''}`);
-  L.push('', '## What works best', '', 'Score = (reach + 4×(shares + saves) + 2×comments + likes) per 100 followers, counted 48 hours after posting. Types that score under 40% of the average are posted half as often; types over 150% get one more a day.', '');
+  L.push('', '## What works best', '', 'Score = (reach + 4×(shares + saves) + 2×comments + likes) per 100 followers, counted 48 hours after posting. Until Instagram gives its figures, YouTube views + 10×(likes + comments) are used. Types that score under 40% of the average are posted half as often.', '', `Figures used now: ${st.signal === 'instagram' ? 'Instagram' : 'YouTube'}.${state.insights && state.insights.error ? ` Instagram gives no figures: ${state.insights.error}` : ''}`, '');
   const ks = Object.keys(st.types).sort((a, b) => st.types[b].mean - st.types[a].mean);
   if (ks.length) { L.push('| Post type | Posts | Average score |', '|---|---|---|'); ks.forEach(k => L.push(`| ${k.replace('_', ' ')} | ${st.types[k].n} | ${st.types[k].mean} |`)); L.push('', '| Time (India) | Posts | Average score |', '|---|---|---|'); Object.keys(st.hours).sort((a, b) => a - b).forEach(k => L.push(`| ${k}:00–${+k + 3}:00 | ${st.hours[k].n} | ${st.hours[k].mean} |`)) }
   else L.push('Not enough posts yet.');

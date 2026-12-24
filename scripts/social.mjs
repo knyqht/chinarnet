@@ -80,9 +80,9 @@ const ytLeft = () => ytUp() ? Math.max(0, ytCap() - ytDay().length) : 0;
 const istTime = t => new Date(t + 5.5 * 3600e3).toISOString().replace('T', ' ').slice(5, 16) + ' IST';
 async function postShort(it, file) {
   const tok = await ytToken(), buf = fs.readFileSync(file);
-  const title = ytClean(L.cleanTitle(it.title || (it.story && it.story.title) || (it.weather && it.weather.title) || 'J&K news today'), 100);
+  const yt = L.ytMeta(it, it.title || (it.story && it.story.title) || (it.weather && it.weather.title) || 'J&K news today'), title = ytClean(yt.title, 100);
   const description = ytClean(it.caption.replace(/Follow (@\S+|ChinarNet) for/, 'Subscribe to ChinarNet for').replace(/(#\w+)(?![\s\S]*#\w)/, '$1 #Shorts'), 4900);
-  const meta = { snippet: { title, description, categoryId: '25', defaultLanguage: 'en', tags: ['Jammu Kashmir', 'Kashmir news', 'JKSSB', 'JKPSC', 'current affairs'] },
+  const meta = { snippet: { title, description, categoryId: '25', defaultLanguage: 'en', tags: yt.tags },
     status: { privacyStatus: YTC.privacy || 'private', selfDeclaredMadeForKids: false, embeddable: true } };
   const init = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST',
     headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(buf.length) },
@@ -317,17 +317,20 @@ async function collect(acc) {
       p.status = 'deleted'; p.deletedSeen = new Date().toISOString(); log('deleted on Instagram:', p.type, p.permalink || p.mediaId);
     }
   } catch (e) { log('could not list the account\'s posts:', e.message) }
+  let noFigures = 0;
   for (const p of state.posts) {
     if (p.status !== 'published' || !p.mediaId) continue;
     const age = now - Date.parse(p.time);
     if (age < 2 * 3600e3 || age > 45 * 864e5) continue;
     if (p.metricsAt && now - Date.parse(p.metricsAt) < 6 * 3600e3) continue;
     const want = ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'total_interactions'].concat(p.mediaType === 'REELS' || p.type.endsWith('_reel') ? ['ig_reels_avg_watch_time'] : []);
-    const got = {};
+    const got = {}; let why = '';
     const read = j => (j.data || []).forEach(x => { const v = x.total_value ? x.total_value.value : x.values && x.values[0] && x.values[0].value; if (typeof v === 'number') got[x.name] = v });
     try { read(await ig('GET', `/${p.mediaId}/insights`, { metric: want.join(',') })) }
-    catch { for (const m of want) { try { read(await ig('GET', `/${p.mediaId}/insights`, { metric: m })) } catch { } } }
-    if (Object.keys(got).length) { p.metrics = got; p.metricsAt = new Date().toISOString() }
+    catch (e) { why = e.message; for (const m of want) { try { read(await ig('GET', `/${p.mediaId}/insights`, { metric: m })) } catch (e2) { why = e2.message } } }
+    // why Instagram gave no figures is kept for social/report.md (never the key), and after 3 posts in a row without any the rest wait for the next run
+    if (Object.keys(got).length) { p.metrics = got; p.metricsAt = new Date().toISOString(); state.insights = { ok: true, at: p.metricsAt }; noFigures = 0 }
+    else { state.insights = { ok: false, at: new Date().toISOString(), error: (TOKEN ? String(why || 'empty answer').split(TOKEN).join('[key]') : 'no key').slice(0, 200) }; log('no Instagram figures:', state.insights.error); if (++noFigures >= 3) break }
   }
 }
 

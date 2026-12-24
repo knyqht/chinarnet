@@ -69,16 +69,21 @@ const rpc = (fn, body) => fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
 });
 const r = await rpc('list_push_subs', { p_key: PUSH_LIST_KEY });
 if (!r.ok) { console.log('Could not read subscribers:', r.status, await r.text()); process.exit(0); }
-const subs = await r.json();
+// Anyone can register an address (the site has no sign-in for this), so only the browsers' own push services are ever contacted
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|(.+\.)?push\.services\.mozilla\.com|(.+\.)?notify\.windows\.com|(.+\.)?push\.apple\.com)$/;
+const pushOk = e => { try { const u = new URL(e); return u.protocol === 'https:' && !u.port && !u.username && PUSH_HOSTS.test(u.hostname) } catch { return false } };
+const all = await r.json(), subs = all.filter(s => pushOk(s.endpoint));
+if (subs.length < all.length) console.log(`${all.length - subs.length} address(es) skipped: not a browser push service.`);
 
 // 3. Send
 let ok = 0, gone = 0, failed = 0;
 for (const c of toSend) {
   const payload = JSON.stringify({ title: c.title, body: c.body, url: c.url, image: c.image, tag: c.topic });
-  await Promise.all(subs.filter(s => (s.topics || []).includes(c.topic)).map(async s => {
+  const to = subs.filter(s => (s.topics || []).includes(c.topic));
+  for (let i = 0; i < to.length; i += 50) await Promise.all(to.slice(i, i + 50).map(async s => {   // 50 at a time
     try {
       await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload,
-        { TTL: c.urgent ? 3 * 3600 : 12 * 3600, urgency: c.urgent ? 'high' : 'normal', topic: c.topic });
+        { timeout: 15000, TTL: c.urgent ? 3 * 3600 : 12 * 3600, urgency: c.urgent ? 'high' : 'normal', topic: c.topic });
       ok++;
     } catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410) { gone++; await rpc('delete_push_sub', { p_endpoint: s.endpoint }); }
