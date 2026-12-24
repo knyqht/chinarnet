@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-24 08:08 · weather reel · published · [open](https://www.instagram.com/reel/DhUJdX6qm4M/)
+
+![](202612240803-weather_reel.jpg)
+
+```
+❄️ Snow likely in Shopian, Anantnag and Leh in the next 48 hours
+
+Coldest tonight: Kargil −20.6°C, Leh −17.8°C, Sonamarg −17.6°C. Srinagar −6.4°C to 5.6°C, Jammu 9.1°C to 19.4°C. Snow expected: Shopian 16.8 cm, Anantnag 15.7 cm, Leh 12.1 cm, Gulmarg 6.2 cm. Mughal Road: latest report says closed or disrupted.
+
+District forecast, lowest / highest (Thu, Fri, Sat):
+Kupwara: −3°/12° · −3°/11° 🌧️7.4mm · 1°/6° 🌧️65.9mm
+Bandipora: −8°/7° · −6°/5° 🌧️3.1mm · 0°/4° 🌧️36.8mm
+Baramulla: −1°/9° · −1°/4° 🌧️1.4mm · 0°/2° ❄️33.1cm
+Ganderbal: −5°/7° · −2°/4° ❄️1.3cm · 0°/4° 🌧️37.7mm
+Srinagar: −6°/6° · −4°/5° ❄️0.6cm · −1°/3° ❄️5.8cm
+Budgam: −3°/8° · −2°/6° 🌧️5.8mm · 0°/2° ❄️10.4cm
+Pulwama: −3°/8° · −2°/3° ❄️4.3cm · −2°/1° ❄️27.9cm
+Shopian: −4°/7° · 0°/5° ❄️16.8cm · 2°/5° ❄️21.2cm
+Kulgam: −1°/8° · 1°/3° 🌧️47.3mm · 2°/5° 🌧️69.4mm
+Anantnag: −4°/3° · −2°/−1° ❄️15.7cm · −2°/5° ❄️0.6cm
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (23 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-24 07:11 · alert reel · published · [open](https://www.instagram.com/reel/DhUC8ChqdRm/)
 
 ![](202612240703-alert_reel.jpg)
@@ -443,26 +471,6 @@ MeT Issues Advisory, Warns Of Traffic Disruption, Gusty Winds Up To 60…
 Source: Brighter Kashmir, Kashmir Observer and 1 more. Checked against 3 reports.
 
 🎥 Video: Kanenori on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 14:59 · news reel · draft
-
-![](202612221451-news_reel-yt1.jpg)
-
-```
-Note this one for your exam prep 📝
-
-Skiing Suspended on Kongdoori-Gulmarg Route Amid Adverse Weather
-
-Skiing activities from Kongdoori towards Gulmarg were suspended on Tuesday after authorities declared the prevailing weather conditions unsafe for skiing and other winter sports, citing safety concerns.
-
-Source: Rising Kashmir, Kashmir Life and 1 more. Checked against 3 reports.
-
-📷 Photo: Skywayman9, CC BY-SA 3.0, via Wikimedia Commons
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
