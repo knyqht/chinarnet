@@ -15,8 +15,8 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | Post type | Posts | Average score |
 |---|---|---|
 | brief reel | 1 | 143 |
-| weather reel | 8 | 131 |
-| news reel | 24 | 80.8 |
+| weather reel | 8 | 131.1 |
+| news reel | 24 | 82.9 |
 | imd reel | 3 | 67.7 |
 | alert reel | 3 | 57.3 |
 | agromet reel | 1 | 35 |
@@ -26,10 +26,10 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Time (India) | Posts | Average score |
 |---|---|---|
-| 0:00–3:00 | 1 | 45 |
+| 0:00–3:00 | 1 | 48 |
 | 6:00–9:00 | 6 | 99.5 |
-| 9:00–12:00 | 15 | 57.7 |
-| 12:00–15:00 | 14 | 79.9 |
+| 9:00–12:00 | 15 | 58.2 |
+| 12:00–15:00 | 14 | 82.8 |
 | 15:00–18:00 | 6 | 39.8 |
 | 18:00–21:00 | 2 | 245 |
 | 21:00–24:00 | 2 | 164.5 |
@@ -93,7 +93,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-23 | news reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/l37l_qo83t4) |
 | 2026-12-23 | region reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
 | 2026-12-23 | region reel | public | 21 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
-| 2026-12-23 | region reel | public | 23 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
+| 2026-12-23 | region reel | public | 24 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
 | 2026-12-23 | alert reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
 | 2026-12-22 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
 | 2026-12-22 | region reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/NjjTdbJQjBM) |
@@ -101,7 +101,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-22 | news reel | public | 22 | 0 | 0 | [open](https://youtube.com/shorts/Jmum_qRNjDM) |
 | 2026-12-22 | region reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/qq5eICbaN0g) |
 | 2026-12-22 | news reel | public | 40 | 0 | 0 | [open](https://youtube.com/shorts/cHXtLB_NWWw) |
-| 2026-12-22 | news reel | public | 365 | 0 | 0 | [open](https://youtube.com/shorts/Mmm6mdqWx3g) |
+| 2026-12-22 | news reel | public | 396 | 0 | 0 | [open](https://youtube.com/shorts/Mmm6mdqWx3g) |
 | 2026-12-22 | weather reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/p6KzpTtAjZk) |
 
 ## Held back by the checks (not posted)
