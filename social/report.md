@@ -16,7 +16,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|
 | brief reel | 1 | 143 |
 | weather reel | 8 | 131.4 |
-| news reel | 25 | 82 |
+| news reel | 25 | 82.4 |
 | imd reel | 3 | 67.7 |
 | alert reel | 3 | 57.3 |
 | agromet reel | 1 | 36 |
@@ -29,8 +29,8 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 0:00–3:00 | 1 | 48 |
 | 6:00–9:00 | 6 | 99.8 |
 | 9:00–12:00 | 15 | 58.3 |
-| 12:00–15:00 | 14 | 85.9 |
-| 15:00–18:00 | 7 | 36.7 |
+| 12:00–15:00 | 14 | 86.1 |
+| 15:00–18:00 | 7 | 37.7 |
 | 18:00–21:00 | 2 | 245 |
 | 21:00–24:00 | 2 | 166 |
 
@@ -84,7 +84,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
 | 2026-12-24 | news reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/uP3U7UDrMwI) |
-| 2026-12-24 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/vLENSUTOvlo) |
+| 2026-12-24 | news reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/vLENSUTOvlo) |
 | 2026-12-24 | weather reel | public | 14 | 0 | 0 | [open](https://youtube.com/shorts/gxqAylxGQyw) |
 | 2026-12-23 | news reel | public | 55 | 0 | 0 | [open](https://youtube.com/shorts/XU8f8p6hYjI) |
 | 2026-12-23 | news reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/46G6PpRa-qs) |
@@ -97,10 +97,10 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-23 | alert reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
 | 2026-12-22 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
 | 2026-12-22 | region reel | public | 6 | 0 | 0 | [open](https://youtube.com/shorts/NjjTdbJQjBM) |
-| 2026-12-22 | news reel | public | 25 | 0 | 0 | [open](https://youtube.com/shorts/4PxvkAWzeRw) |
+| 2026-12-22 | news reel | public | 32 | 0 | 0 | [open](https://youtube.com/shorts/4PxvkAWzeRw) |
 | 2026-12-22 | news reel | public | 22 | 0 | 0 | [open](https://youtube.com/shorts/Jmum_qRNjDM) |
 | 2026-12-22 | region reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/qq5eICbaN0g) |
-| 2026-12-22 | news reel | public | 41 | 0 | 0 | [open](https://youtube.com/shorts/cHXtLB_NWWw) |
+| 2026-12-22 | news reel | public | 43 | 0 | 0 | [open](https://youtube.com/shorts/cHXtLB_NWWw) |
 | 2026-12-22 | news reel | public | 434 | 0 | 0 | [open](https://youtube.com/shorts/Mmm6mdqWx3g) |
 | 2026-12-22 | weather reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/p6KzpTtAjZk) |
 
