@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-24 12:35 · news reel · published · [open](https://www.instagram.com/reel/DhUoBf7uEEA/)
+
+![](202612241228-news_reel.jpg)
+
+```
+Today in J&K 👇
+
+Ladakh administration slashes subsidised helicopter fares on 39 routes
+
+The Ladakh administration has reduced subsidised helicopter fares on several routes across the Union Territory, with the revised rates coming into force with immediate effect, according to an official order issued by the Department of Civil Aviation.
+
+Source: Free Press Kashmir, Kashmir Reader and 1 more. Checked against 3 reports.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-24 11:42 · news reel · published · [open](https://www.instagram.com/reel/DhUiC8bAtlJ/)
 
 ![](202612241133-news_reel.jpg)
@@ -451,26 +469,6 @@ Rajouri: 3°/17° 🌧️1.7mm · 4°/17° · 5°/17° 🌧️5mm
 Poonch: 1°/17° · 0°/17° · 2°/16° 🌧️9.6mm
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 15:57 · news reel · published · [open](https://www.instagram.com/reel/DhP1ibZzD5S/)
-
-![](202612221552-news_reel.jpg)
-
-```
-Note this one for your exam prep 📝
-
-Skiing Suspended on Kongdoori-Gulmarg Route Amid Adverse Weather
-
-Skiing activities from Kongdoori towards Gulmarg were suspended on Tuesday after authorities declared the prevailing weather conditions unsafe for skiing and other winter sports, citing safety concerns.
-
-Source: Rising Kashmir, Kashmir Life and 1 more. Checked against 3 reports.
-
-📷 Photo: Mr. Debapriya Hore, CC0, via Wikimedia Commons
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
