@@ -2396,7 +2396,11 @@
    "youtube": {
     "id": "KY_FehyZrcg",
     "url": "https://youtube.com/shorts/KY_FehyZrcg",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 109,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-25T07:35:55.637Z"
    }
   }
  ],
@@ -2683,7 +2687,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-25T07:03:01.888Z",
+  "at": "2026-12-25T07:35:55.450Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
