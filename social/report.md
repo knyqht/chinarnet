@@ -22,12 +22,12 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | agromet reel | 1 | 36 |
 | idea reel | 1 | 34 |
 | explainer reel | 1 | 26 |
-| region reel | 4 | 22.3 |
+| region reel | 5 | 22.6 |
 
 | Time (India) | Posts | Average score |
 |---|---|---|
 | 0:00–3:00 | 1 | 49 |
-| 6:00–9:00 | 7 | 88.9 |
+| 6:00–9:00 | 8 | 80.8 |
 | 9:00–12:00 | 15 | 58.7 |
 | 12:00–15:00 | 14 | 88.5 |
 | 15:00–18:00 | 7 | 38.1 |
