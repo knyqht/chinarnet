@@ -1624,7 +1624,7 @@
     "views": 20,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T20:36:13.811Z"
+    "metricsAt": "2026-12-25T02:36:32.032Z"
    }
   },
   {
@@ -1643,7 +1643,7 @@
     "views": 9,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T20:36:13.811Z"
+    "metricsAt": "2026-12-25T02:36:32.032Z"
    }
   },
   {
@@ -1796,10 +1796,10 @@
     "id": "RlyzDPT7quI",
     "url": "https://youtube.com/shorts/RlyzDPT7quI",
     "privacy": "public",
-    "views": 33,
+    "views": 36,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-24T20:36:13.811Z"
+    "metricsAt": "2026-12-25T02:36:32.032Z"
    }
   },
   {
@@ -1899,7 +1899,7 @@
     "views": 43,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T20:36:13.811Z"
+    "metricsAt": "2026-12-25T02:36:32.032Z"
    }
   },
   {
@@ -1921,7 +1921,7 @@
     "views": 7,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T20:36:13.811Z"
+    "metricsAt": "2026-12-25T02:36:32.032Z"
    }
   },
   {
@@ -1940,7 +1940,7 @@
     "views": 22,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T20:36:13.811Z"
+    "metricsAt": "2026-12-25T02:36:32.032Z"
    }
   },
   {
@@ -1956,10 +1956,10 @@
     "id": "4PxvkAWzeRw",
     "url": "https://youtube.com/shorts/4PxvkAWzeRw",
     "privacy": "public",
-    "views": 32,
+    "views": 34,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T20:36:13.811Z"
+    "metricsAt": "2026-12-25T02:36:32.032Z"
    }
   },
   {
@@ -2122,7 +2122,7 @@
     "views": 23,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T20:36:13.811Z"
+    "metricsAt": "2026-12-25T02:36:32.032Z"
    }
   },
   {
@@ -2325,7 +2325,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T20:36:13.811Z"
+    "metricsAt": "2026-12-25T02:36:32.032Z"
    }
   },
   {
@@ -2651,7 +2651,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-25T02:01:38.498Z",
+  "at": "2026-12-25T02:36:31.851Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
