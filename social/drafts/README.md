@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-25 16:55 · news reel · published · [open](https://www.instagram.com/reel/DhXqlPXKWwF/)
+
+![](202612251647-news_reel.jpg)
+
+```
+Heavy Snowfall Disrupts Normal Life Across Kashmir; Flights Cancelled, NH-44 Traffic Slows Down
+
+Send this to someone planning a journey 🚗
+
+The Tribune: “Snowfall disrupts Kashmir connectivity, flights cancelled and highway traffic halted.” Confirmed by 7 reports (Greater Kashmir, Kashmir Life and 5 more), first on Friday, 25 December at 11:07 am.
+
+Source: Greater Kashmir, Kashmir Life and 5 more. Checked against 7 reports.
+
+🎥 Video: slava_film on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-25 13:42 · news reel · deleted · [open](https://www.instagram.com/reel/DhXUh_-vFHV/)
 
 ![](202612251336-news_reel.jpg)
@@ -452,26 +472,6 @@ Kulgam: −1°/7° · −2°/7° · 1°/3° 🌧️44.8mm
 Anantnag: −4°/2° · −4°/3° · −2°/0° ❄️9.9cm
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (22 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 22:12 · news reel · published · [open](https://www.instagram.com/reel/DhQgjthhO8y/)
-
-![](202612222203-news_reel.jpg)
-
-```
-Today in J&K 👇
-
-Timely snowfall boosts tourism in JK’s Bhaderwah; Guldanda witnesses tourist rush
-
-From the official notice, issued Tuesday, 22 December at 8:11 pm.
-
-Source: DD News. Official.
-
-🎥 Video: Kanenori on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

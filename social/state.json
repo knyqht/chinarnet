@@ -2426,6 +2426,24 @@
     "metricsAt": "2026-12-25T10:21:12.551Z"
    },
    "deletedSeen": "2026-12-25T08:35:49.036Z"
+  },
+  {
+   "id": "202612251647-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-25T11:25:13.410Z",
+   "title": "Heavy Snowfall Disrupts Normal Life Across Kashmir; Flights Cancelled, NH-44 Traffic Slows Down",
+   "caption": "Heavy Snowfall Disrupts Normal Life Across Kashmir; Flights Cancelled, NH-44 Traffic Slows Down\n\nSend this to someone planning a journey 🚗\n\nThe Tribune: “Snowfall disrupts Kashmir connectivity, flights cancelled and highway traffic halted.” Confirmed by 7 reports (Greater Kashmir, Kashmir Life and 5 more), first on Friday, 25 December at 11:07 am.\n\nSource: Greater Kashmir, Kashmir Life and 5 more. Checked against 7 reports.\n\n🎥 Video: slava_film on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 7,
+   "mediaId": "18138198508769262",
+   "permalink": "https://www.instagram.com/reel/DhXqlPXKWwF/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "nnbnAsgCeug",
+    "url": "https://youtube.com/shorts/nnbnAsgCeug",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2464,7 +2482,8 @@
    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQmg2ZFlDM2U0VHcxX21yZkVzY0tTdzJoMDE0aEVMMjg1RlpPOHctaVRyUmE0bk5IUWE5ckhSZ2VMNWpZc1dMTUJOX21QU3pUVm00SENwTHpxbVZSOWhyOGVCczNhbXMyRUFJbjNBZWNkRUd5eGRDYTI5cW5aTmZOclFtQ1RSSkxmVU50amxGX1g1Y0JfTk9CVnVLTFRWYnZHNTBPQnpSLXFqMDhvYW15TVlvaWpPLVRQM1pv?oc=5",
    "https://freepresskashmir.news/2026/12/24/ladakh-administration-slashes-subsidised-helicopter-fares-on-39-routes/",
    "https://kashmirreader.com/2026/12/25/heavy-snowfall-grounds-10-flights-at-srinagar-airport-several-services-cancelled/",
-   "https://www.greaterkashmir.com/kashmir/massive-fire-engulfs-houseboats-huts-at-dal-lakes-ghat-no-10-all-tourists-rescued-safely-12946534"
+   "https://www.greaterkashmir.com/kashmir/massive-fire-engulfs-houseboats-huts-at-dal-lakes-ghat-no-10-all-tourists-rescued-safely-12946534",
+   "https://www.greaterkashmir.com/videos/heavy-snowfall-disrupts-normal-life-across-kashmir-flights-cancelled-nh-44-traffic-slows-down-12947817"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -2712,7 +2731,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-25T11:06:02.672Z",
+  "at": "2026-12-25T11:18:01.228Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
