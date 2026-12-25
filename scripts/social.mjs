@@ -13,6 +13,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { spawn, execFileSync } from 'node:child_process';
 import * as L from '../social/lib.mjs';
+import * as W from '../social/wide.mjs';
 
 const ROOT = process.cwd();
 const arg = Object.fromEntries(process.argv.slice(2).map(a => { const m = a.match(/^--([^=]+)(?:=(.*))?$/); return m ? [m[1], m[2] ?? true] : [a, true] }));
@@ -474,6 +475,13 @@ async function analyse(f) {
 const usedMedia = kind => (state.used.media || []).filter(u => kind === 'video' || now - Date.parse(u.d) < 30 * 864e5).map(u => u.p);
 async function addPictures(it) {
   it.mediaUsed = [];
+  // a story from outside J&K: NASA's satellite picture of the place (no borders); without it the reel would show Kashmir, so it is held
+  if (it.type === 'news_reel' && it.story.scope) {
+    const m = W.satelliteUrl(it.story.at);
+    for (let i = 0; i < 3 && !it.geo; i++) try { it.geo = { src: await dataUrl(m.url, 'image/jpeg'), x: m.x, y: m.y } } catch (e) { log('no satellite picture:', e.message); await new Promise(r => setTimeout(r, 4000)) }
+    if (!it.geo) (it.problems = it.problems || []).push('no satellite picture of ' + it.story.at.name);
+    return;
+  }
   // the photographer's video for a news reel: same place or topic, taken in the last 14 days
   if (!(it.clip && it.clip.file) && it.type === 'news_reel' && MC.repo) {
     const text = L.cleanTitle(it.story.title) + ' ' + L.lede(it.story), place = L.findPlace(text, false);
@@ -588,7 +596,7 @@ async function render(it) {
     await page.goto(`http://127.0.0.1:${srv.address().port}/social/render.html?season=${season}`, { waitUntil: 'networkidle0', timeout: 60e3 });
     await page.evaluate(() => window.R.ready);
     const dir = path.join(ROOT, 'out/social', it.id); fs.mkdirSync(dir, { recursive: true });
-    const sp = Object.assign(L.spec(it), { photo: it.photo || null, sat: it.sat || null, forStory: storyOnly(it) });
+    const sp = Object.assign(L.spec(it), { photo: it.photo || null, sat: it.sat || null, geo: it.geo || null, forStory: storyOnly(it) });
     if (sp.kind === 'reel') {
       const info = await page.evaluate(s => window.R.reel(s), sp);
       it.files = [path.join(dir, 'reel.mp4')]; it.cover = path.join(dir, 'cover.jpg');
@@ -606,7 +614,7 @@ async function render(it) {
     const first = it.cover || it.files[0];
     it.thumb = Buffer.from((await page.evaluate((s, w) => window.R.small(s, w), 'data:image/jpeg;base64,' + fs.readFileSync(first).toString('base64'), 360)).split(',')[1], 'base64');
     // what the drawing itself found wrong (text that does not fit, a photo that did not load)
-    it.problems = [...pageErrors, ...(await page.evaluate(() => window.R.problems || []))];
+    it.problems = [...(it.problems || []), ...pageErrors, ...(await page.evaluate(() => window.R.problems || []))];
     log('made', it.type, it.files.length, 'file(s)');
   } finally { await browser.close(); srv.close() }
 }
@@ -684,6 +692,12 @@ async function main() {
       const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
+    // the big stories from the rest of India, the subcontinent and the world (social/wide.mjs), read only when a post could go out now
+    const lastPost = Math.max(0, ...state.posts.filter(p => !p.ytOnly).map(p => Date.parse(p.time))), hr = L.istHour(now);
+    if ((cfg.wide || {}).enabled && (requested || hr >= 7 && hr < 23 && (now - lastPost) / 60e3 >= ((cfg.pacing || {}).minGapMinutes ?? 180))) {
+      try { data.wide = W.unposted(W.wideStories(await W.readFeeds(fetch, log), now, { minOutlets: cfg.wide.minOutlets ?? 3 }), state, now); log('Big stories outside J&K:', data.wide.length, data.wide.slice(0, 3).map(s => s.title).join(' | ')) }
+      catch (e) { log('wider news not read:', e.message) }
+    }
     const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '', again: requested && !!req.again, districtName: requested && force === 'district_reel' ? req.district : null });
     if (requested) items.forEach(i => { i.requested = true; if (req.clip && i.type === 'news_reel') i.clip = req.clip; if (req.photo && i.type === 'news_reel') i.reqPhoto = req.photo; const o = req.only && (typeof req.only === 'string' ? req.only : req.only[i.type]); if (o === 'instagram' || o === 'youtube') i.only = o });
     if (note) log(note);
@@ -714,7 +728,7 @@ async function main() {
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `make=${items.length ? 1 : 0}\n`);
     return save();
   }
-  const items = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
+  const items = JSON.parse(fs.readFileSync(PLAN, 'utf8')), data = readJSON('data.json', {});   // data: the forecast in news captions
   if (LIVE && items.length) await reconcileIG();
   for (const it of items) {
     const orig = JSON.stringify(it);   // the plan as it was, kept for a retry
@@ -745,9 +759,9 @@ async function main() {
     if (it.type === 'startup_card') it.title = 'Startups & jobs in J&K · ' + L.niceDate(it.date);
     if (it.type === 'tomorrow_card') it.title = 'Tomorrow’s weather · ' + L.niceDate(it.fc.date);
     await addPictures(it);
-    it.caption = L.caption(it, cfg);
+    it.caption = L.caption(it, cfg, data, now);
     await render(it);
-    const rec = retryRec || { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft', requested: !!it.requested, ...(it.ytOnly ? { ytOnly: true } : {}) };
+    const rec = retryRec || { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft', requested: !!it.requested, ...(it.ytOnly ? { ytOnly: true } : {}), ...(it.story && it.story.scope ? { scope: it.story.scope } : {}) };
     // preview and caption kept in the repository (social/drafts); full files in the run's download
     const dd = path.join(ROOT, 'social/drafts'); fs.mkdirSync(dd, { recursive: true });
     if (!retryRec) fs.writeFileSync(path.join(dd, it.id + '.jpg'), it.thumb);

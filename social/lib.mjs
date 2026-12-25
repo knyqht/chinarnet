@@ -434,6 +434,7 @@ export function pull(s, now) {
   const t = cleanTitle(s.title);
   let n = Math.min(s.score || 0, 100) - 90 + Math.min((s.sources || []).length, 5) - Math.max(0, (now - Date.parse(s.first)) / 36e5) * 0.75;
   for (const [re, w] of PULL) if (re.test(t)) n += w;
+  if (!hasBriefing(s)) n -= 4;
   return Math.round(n * 10) / 10;
 }
 
@@ -510,7 +511,12 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     // the ChinarNet introduction reel (all four seasons): made only when the owner asks for it (social/request.json)
     intro_reel: () => (again || !state.used.weather.includes('intro-seasons')) && { type: 'intro_reel', key: 'intro-seasons', title: 'ChinarNet: Kashmir news, weather and exam updates in every season', facts: introFacts(data, ca, now) },
     // a quiet day (no post for pacing.pushAfterMinutes, 3 h by default) takes a news story from pacing.pushScore (70) up, so reels keep coming
-    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : gapMin >= (P.pushAfterMinutes ?? 180) ? (P.pushScore ?? 70) : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8, single: P.newsSingle !== false }) /* single-outlet stories on Instagram too (owner, 20 Dec 2026) */, m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = m ? C.filter(x => m.test(x.title))[0] : C.map(x => [pull(x, now), x]).filter(x => x[0] >= (P.minPull ?? -5)).sort((a, b) => b[0] - a[0])[0]?.[1]; return s && Object.assign({ type: 'news_reel', story: s, key: s.link, title: s.title }, storyMatch && again ? { again: true } : {}) },
+    news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : gapMin >= (P.pushAfterMinutes ?? 180) ? (P.pushScore ?? 70) : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8, single: P.newsSingle !== false }) /* single-outlet stories on Instagram too (owner, 20 Dec 2026) */, m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = m ? C.concat(data.wide || []).filter(x => m.test(x.title))[0] : C.map(x => [pull(x, now), x]).filter(x => x[0] >= (P.minPull ?? -5)).sort((a, b) => b[0] - a[0])[0]?.[1]; const reel = x => x && Object.assign({ type: 'news_reel', story: x, key: x.link, title: x.title }, storyMatch && again ? { again: true } : {});
+      // the wider picture (owner, 25 Dec 2026; config "wide"): Kashmir opens the day, then one big story from India, the subcontinent or
+      // the world gets a place; a second one only in the evening, when there is no Kashmir story worth posting
+      const V = config.wide || {}, w = V.enabled && !force && !held && (data.wide || [])[0], nw = todays.filter(p => p.scope).length, home = todays.length - nw;
+      if (w && home >= 1 && (nw < (V.perDay ?? 1) || !s && nw < (V.quietDay ?? 2) && h >= 18)) return reel(w);
+      return reel(s) },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
     // startup ideas from social/ideas.json: each once before any repeats; a card post most days, an animated reel on Wednesdays and Sundays
     idea_card: () => { const i = nextIdea(ideas, state); return i && { type: 'idea_card', startup: i, key: i.id, title: i.name } },
@@ -610,11 +616,12 @@ export function spec(item) {
     return { kind: 'cards', place: PLACES[0], slides: [{ k: 'list', tag: `TOMORROW · ${dayName(f.date).toUpperCase()}`, title: 'Tomorrow’s weather', sub: 'Lowest / highest temperature, and rain or snow expected', rows: f.rows, foot: 'FORECAST: OPEN-METEO' }] };
   }
   if (item.type === 'news_reel') {
-    const s = item.story, t = cleanTitle(s.title), place = findPlace(t + ' ' + lede(s));
+    const s = item.story, t = cleanTitle(s.title), place = s.scope ? { name: s.at.name, lon: s.at.lon, lat: s.at.lat } : findPlace(t + ' ' + lede(s));
+    const where = s.scope && (s.at.name === 'India' ? 'INDIA' : `${s.scope === 'india' ? 'INDIA' : s.scope === 'subcontinent' ? 'SUBCONTINENT' : 'WORLD'} · ${s.at.name.toUpperCase()}`);
     const n = (s.sources || []).length;
     return {
-      kind: 'reel', place, intro: s.sensitive ? 'ALERT' : 'TODAY', tag: s.sensitive ? 'BREAKING · J&K' : 'TODAY IN J&K', title: t, hi: highlightIndex(t),
-      label: 'WHAT HAPPENED: ', body: words(summary(s), 34),
+      kind: 'reel', place, intro: s.sensitive ? 'ALERT' : 'TODAY', tag: where || (s.sensitive ? 'BREAKING · J&K' : 'TODAY IN J&K'), strap: s.scope ? 'Kashmir first, then India and the world' : '', title: t, hi: highlightIndex(t),
+      label: 'WHAT HAPPENED: ', body: dot(words(summary(s), 34)),
       foot: (s.label === 'official' ? 'OFFICIAL SOURCE' : s.label === 'reported' ? `REPORTED BY ${sourcesLine(s).toUpperCase()} · NOT YET CONFIRMED` : `CONFIRMED BY ${n} REPORTS`) + ' · ' + shortDay(istDate(s.first)).toUpperCase(),
       photo: item.photo || null, video: item.video || null, outro: 'ChinarNet', sound: s.sensitive ? 'tense' : 'news',
       // shown on glass cards over the map: how many reports confirm it, and when (IST) it was first reported
@@ -711,18 +718,121 @@ function photoCredits(item) {
   const P = (item.photos || []).map((p, i) => p && `${i + 2}: ${p.credit.replace(/^Photo: /, '').replace(/, via Wikimedia Commons$/, '')}`).filter(Boolean);
   return P.length ? `\n\n📷 Photos via Wikimedia Commons (slide: author, licence)\n${P.join('\n')}` : '';
 }
-export function caption(item, config) {
+/* Background to a news story, in ChinarNet's own words (owner, 25 Dec 2026: "give a context of each piece").
+   Only settled facts that do not go out of date; the first line whose pattern the HEADLINE matches is used, else none. */
+export const BACKGROUND = [
+  [/markhor/i, 'The markhor is the world’s largest wild goat. In J&K it survives mainly in the Kazinag range of north Kashmir and around Hirpora in Shopian.'],
+  [/hangul|kashmir stag/i, 'The hangul, or Kashmir stag, is a critically endangered deer. Its main home is Dachigam National Park near Srinagar.'],
+  [/zoji-?la tunnel/i, 'The Zojila tunnel, about 14 km long, is being built between Baltal and Minamarg to give Kashmir and Ladakh a road link in every season, below the snow-prone Zojila pass.'],
+  [/z-?morh|sonamarg tunnel/i, 'The 6.5 km Sonamarg (Z-Morh) tunnel runs between Gagangir and Sonamarg in Ganderbal district, passing under a stretch exposed to avalanches.'],
+  [/chenab (rail(way)? )?bridge/i, 'The Chenab bridge in Reasi stands about 359 metres above the river and is the world’s highest railway arch bridge. It opened in June 2025.'],
+  [/anji (khad )?bridge/i, 'The Anji bridge in Reasi is India’s first cable-stayed railway bridge. It opened in June 2025 with the Chenab bridge.'],
+  [/\b(rail(way)?|trains?|vande bharat|usbrl)\b/i, 'The 272 km Udhampur–Srinagar–Baramulla railway links the Kashmir valley with the rest of the country. Its last section opened in June 2025.', /^(?!.*(flight|\bair\b|airport))/i],
+  [/mughal road/i, 'The Mughal Road links Shopian in south Kashmir with Poonch and Rajouri over the Pir Panjal mountains. Snow usually shuts it for part of the winter.'],
+  [/zoji-?la|srinagar[- –]leh|leh[- –]srinagar|leh highway/i, 'The Srinagar–Leh highway crosses the Zojila pass at about 3,500 metres. Snow and avalanches there regularly cut the road link between Kashmir and Ladakh in winter.'],
+  [/jammu[- –]srinagar|srinagar[- –]jammu|nh[- ]?44|ramban|banihal/i, 'The Jammu–Srinagar highway (NH-44) is the main road into the Kashmir valley. Its Ramban–Banihal stretch is prone to landslides and falling stones in rain and snow, and a closure there holds up both travellers and supplies.', /highway|\broads?\b|nh[- ]?44|tunnel|traffic|landslide/i],
+  [/flights?\b|airport/i, 'Srinagar airport is the valley’s main air link. In winter, snow on the runway and poor visibility are common reasons for delays and cancellations.', /^(?=.*(srinagar|kashmir))(?=.*(snow|cancel|delay|divert|fog|visib|weather|suspend|resume))/i],
+  [/dal lake|houseboat/i, 'Dal Lake’s houseboats are made of wood and are moored close together, so a fire on one can quickly reach the next.', /fire|blaze|gutted|guts/i],
+  [/dal lake/i, 'Dal Lake in Srinagar is home to houseboats, floating gardens and a large community that earns its living from the water and from tourism.'],
+  [/wular/i, 'Wular in north Kashmir is one of the largest freshwater lakes in Asia, and a wetland protected under the Ramsar Convention.'],
+  [/saffron/i, 'Kashmir’s saffron is grown mainly on the raised fields around Pampore, near Srinagar, and is picked by hand in autumn.'],
+  [/apples?\b|orchard|horticult/i, 'J&K grows more than 70% of India’s apples, so what happens in the orchards affects a large part of the valley’s economy.'],
+  [/chillai/i, 'Chillai Kalan is the harshest 40 days of the Kashmiri winter, from 21 December to 30 January. The milder Chillai Khurd (20 days) and Chillai Bachha (10 days) follow.'],
+  [/avalanche/i, 'Avalanches are most likely during and just after heavy snowfall on steep slopes, when fresh snow has not yet settled.'],
+  [/snow(fall)?\b|wet spell/i, 'Winter snow in Kashmir comes mostly from western disturbances, weather systems that travel in from the Mediterranean region. The snow they leave on the mountains feeds rivers and springs through the summer.'],
+  [/\bspos?\b|special police officers?/i, 'Special Police Officers (SPOs) work alongside the regular J&K Police and are paid a monthly honorarium instead of a regular salary.'],
+  [/jkpsc/i, 'The J&K Public Service Commission (JKPSC) selects candidates for gazetted posts, including the Combined Competitive Examination.'],
+  [/jkssb/i, 'The J&K Services Selection Board (JKSSB) recruits for non-gazetted posts in J&K government departments.'],
+  [/kpdcl|jpdcl/i, 'KPDCL supplies electricity in the Kashmir division and JPDCL in the Jammu division.']
+].map(([re, text, also]) => ({ re, text, also }));
+// the wider stories have their own list: a flight cancelled in the US must not get a line about Srinagar airport
+export const BACKGROUND_WIDE = [
+  [/indus waters?/i, 'The Indus Waters Treaty was signed by India and Pakistan in 1960 with the World Bank’s help. It divides the use of six rivers, among them the Jhelum and the Chenab, which flow through J&K.'],
+  [/repo rate|\brbi\b|reserve bank/i, 'The repo rate is the interest rate at which the Reserve Bank of India lends to banks. It is decided by a six-member Monetary Policy Committee.'],
+  [/\bisro\b/i, 'The Indian Space Research Organisation (ISRO) was set up in 1969 and has its headquarters in Bengaluru.'],
+  [/\bgst\b/i, 'GST rates are recommended by the GST Council, set up under Article 279A of the Constitution and chaired by the Union Finance Minister.'],
+  [/election commission/i, 'The Election Commission of India works under Article 324 of the Constitution and conducts elections to Parliament, the state assemblies and the offices of President and Vice-President.'],
+  [/private members?.? bills?/i, 'A private member’s bill is one brought by an MP who is not a minister. Very few have ever become law.'],
+  [/security council/i, 'The UN Security Council has 15 members. Five are permanent and can veto a resolution: China, France, Russia, the United Kingdom and the United States.'],
+  [/\bsaarc\b/i, 'SAARC, the South Asian Association for Regional Cooperation, was founded in Dhaka in 1985. It has eight members, and its secretariat is in Kathmandu.'],
+  [/\bnato\b/i, 'NATO was founded in 1949 and has its headquarters in Brussels. Under its Article 5, an attack on one member is treated as an attack on all.'],
+  [/\bimf\b|international monetary fund/i, 'The International Monetary Fund grew out of the Bretton Woods conference of 1944 and is based in Washington. It lends to countries that cannot meet their payments to the rest of the world.'],
+  [/international court of justice|\bicj\b/i, 'The International Court of Justice in The Hague is the main court of the United Nations. It has 15 judges and settles disputes between countries.'],
+  [/hormuz/i, 'The Strait of Hormuz is a narrow passage between Iran and Oman that links the Persian Gulf to the open sea. It is one of the world’s most important oil routes.'],
+  [/earthquake/i, 'The Himalayan belt, including Kashmir, is itself a high-risk earthquake zone, because the Indian plate is still pushing north into Asia.', /india|pakistan|nepal|afghan|bhutan|tibet/i],
+  [/hasina/i, 'Sheikh Hasina led Bangladesh from 2009 until August 2024, when student-led protests forced her out of office and she left for India.'],
+  [/russia.*ukrain|ukrain.*russia/i, 'Russia launched its full-scale invasion of Ukraine in February 2022.'],
+  [/chips?\b.*(china|beijing)|(china|beijing).*chips?\b/i, 'Advanced computer chips are needed to build and run artificial intelligence. The US has limited their sale to China since 2022.']
+].map(([re, text, also]) => ({ re, text, also }));
+export const background = (title, wide = false) => { const t = cleanTitle(title), b = wide ? BACKGROUND_WIDE.find(x => x.re.test(t) && (!x.also || x.also.test(t))) : !/\b(baby|child|woman|dies|died|dead|deaths?)\b/i.test(t) && BACKGROUND.find(x => x.re.test(t) && (!x.also || x.also.test(t))); return b ? b.text : '' };
+
+const NUMWORD = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+// "16 houseboats" -> houseboat: 16. Two reports that count the same thing differently must not sit side by side.
+function counts(t) {
+  const m = new Map();
+  for (const x of clean(t).toLowerCase().replace(/(\d),(?=\d)/g, '$1').matchAll(/\b(\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[\s-]+([a-z]{3,})/g)) { const k = x[2].replace(/s$/, ''); if (!m.has(k)) m.set(k, new Set()); m.get(k).add(String(NUMWORD[x[1]] || x[1])) }
+  return m;
+}
+// deaths, however they are worded: "8 killed", "7 feared dead", "kill at least 115"
+const tolls = t => { const s = clean(t).toLowerCase().replace(/(\d),(?=\d)/g, '$1'), N = `(\\d+|${Object.keys(NUMWORD).join('|')})`, out = new Set();
+  for (const re of [new RegExp(`\\b${N}\\s+(?:[a-z]+\\s+){0,3}?(?:killed|dead|die|died|dies)\\b`, 'g'), new RegExp(`\\b(?:kills?|killed|killing|death toll (?:rises|climbs|reaches|crosses)(?: to)?|claims?)\\s+(?:at least |over |more than |nearly |about )?${N}\\b`, 'g')])
+    for (const m of s.matchAll(re)) out.add(String(NUMWORD[m[1]] || m[1])); return out };
+function clash(a, b) { const x = tolls(a), y = tolls(b); if (x.size && y.size && ![...y].every(v => x.has(v))) return true; const A = counts(a), B = counts(b); for (const [k, v] of B) if (A.has(k) && ![...v].some(x => A.get(k).has(x))) return true; return false }
+/** What the other outlets add to the story, each named: at most `max` points, none repeating or contradicting the text so far. */
+export function moreDetails(s, shown, max = 2) {
+  const day = s.first ? WEEKDAYS[new Date(Date.parse(s.first) + IST).getUTCDay()] : '', out = [], seen = new Set();
+  let sofar = cleanTitle(s.title) + ' ' + shown;
+  const ok = t => t.split(' ').length >= 6 && t.split(' ').length <= 45 && !/…|\.\.\.|\?|https?:|www\.|[@#]|read more|click here|subscribe|watch\b|\bexcept\b/i.test(t) &&
+    !/^(he|she|they|it|this|these|that|those|his|her|their|but|and|however|meanwhile|also|according)\b/i.test(t) && !(day && WEEKDAYS.some(w => w !== day && t.includes(w))) &&
+    (t.match(/["“”]/g) || []).length % 2 === 0 && freshWords(t, sofar) >= 4 && overlap(t, s.title) >= 0.2 && !(shown && overlap(t, shown) >= 0.5) && !clash(sofar, t);
+  const add = (x, text) => { out.push(text); seen.add(x.name); sofar += ' ' + text };
+  for (const x of s.sources || []) for (const t of sentences(tidyLede(x.lede))) if (out.length < max && x.name && !seen.has(x.name) && /[.!]["”’]?$/.test(t) && ok(t)) add(x, `${x.name} reports: ${t}`);
+  for (const x of s.sources || []) { const t = cleanTitle(x.title || '').replace(/[.\s]+$/, ''); if (out.length < max && x.name && !seen.has(x.name) && ok(t)) add(x, `${x.name}: “${t}.”`) }
+  return out;
+}
+/** For weather and travel stories: the next days' forecast for the place in the headline (Srinagar when it names none). */
+export function outlook(s, data, now) {
+  const t = cleanTitle(s.title);
+  if (!/snow|\brain|weather|\bcold|freez|chillai|avalanche|landslide|flight|highway|mughal road|zoji-?la/i.test(t)) return '';
+  const p = findPlace(t, false) || findPlace(lede(s)), W = (data && data.weather || []).find(w => p && w.place === p.name), today = istDate(now);
+  const D = (W && W.days || []).filter(d => d.date > today).slice(0, 3);
+  if (D.length < 2) return '';
+  return `Next days in ${W.place}: ${D.map(d => `${WEEKDAYS[new Date(d.date + 'T00:00:00Z').getUTCDay()]} ${fmtT(d.min)} to ${fmtT(d.max)}${d.snow >= 0.5 ? `, snow ${Math.round(d.snow)} cm` : d.rain >= 1 ? `, rain ${Math.round(d.rain)} mm` : ''}`).join('; ')}. Forecast: Open-Meteo.`;
+}
+
+/** The opening of a news caption: what happened, told straight away, without repeating the headline on the video (owner, 25 Dec 2026). */
+export function briefing(s, n = 60) {
+  const T = cleanTitle(s.title), day = s.first ? WEEKDAYS[new Date(Date.parse(s.first) + IST).getUTCDay()] : '';
+  const right = t => !(day && WEEKDAYS.some(w => w !== day && new RegExp('\\b' + w + '\\b').test(t)));
+  const ledes = (s.sources || []).map(x => words(tidyLede(x.lede), n)).filter(t => t && right(t) && !clash(T, t) && !repeatsHeadline(t, T)).sort((a, b) => freshWords(b, T) - freshWords(a, T));
+  // a summary that says what the event is (it shares the headline's main words) can stand alone
+  // (one that starts in the middle, "The measures come as …" or "Several others …", needs the event told first)
+  const alone = t => overlap(t, T) >= 0.4 && !/^(the (measures?|moves?|incident|decision|announcement|development|attack|accident|blast|project|scheme|order|two|three)\b|(several|some|many|both|other|another|all of|most)\b|(he|she|they|it|this|these|that|those|his|her|their|its|but|and|however|meanwhile)\b|asked\b|according)|formal announcement/i.test(t);
+  const whole = ledes.find(t => alone(t) && !t.endsWith('…')) || ledes.find(alone);
+  if (whole) return dot(whole);
+  // else another outlet's wording of the event first, then the summary; the headline itself only when nobody worded it differently
+  const alt = (s.sources || []).map(x => cleanTitle(x.title || '')).filter(t => t !== T && t.split(' ').length >= 6 && !/[?…]|\.\.\.|^(what|why|how|when|who|where|watch|explained|inside)\b/i.test(t) && right(t) && !clash(T, t) && overlap(t, T) >= 0.35).sort((a, b) => freshWords(b, T) - freshWords(a, T))[0];
+  return dot(alt || T) + (ledes[0] ? ' ' + dot(ledes[0]) : '');
+}
+const dot = t => /[.!?…]["”’]?$/.test(t) ? t : t.replace(/[\s,;:]+$/, '') + '.';
+/** False when all we have is the headline: such a story makes a caption with nothing in it, so others go first. */
+export const hasBriefing = s => briefing(s) !== dot(cleanTitle(s.title));
+
+export function caption(item, config, data = null, now = Date.now()) {
   const bio = 'Follow ' + (config.handle ? '@' + config.handle.replace(/^@/, '') : 'ChinarNet') + ' for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.';
   const r = seeded('cap' + item.date + item.type + (item.key || ''));
   const pickOne = a => a[Math.floor(r() * a.length)];
   const credit = (item.video ? `\n\n🎥 ${item.video.credit}` : '') + (item.photo ? `\n\n📷 ${item.photo.credit}` : '');
   let c = '';
   if (item.type === 'news_reel') {
-    const s = item.story, n = (s.sources || []).length, l = summary(s);
-    // the headline comes first: only the first line shows under a reel, and its words are what search reads
-    const T = cleanTitle(s.title), send = s.sensitive || SAD.test(s.title + ' ' + lede(s)) ? '' : /flight|airport|highway|\broads?\b|tunnel|train|railway|zojila|helicopter/i.test(T) ? pickOne(['Send this to someone planning a journey 🚗', 'Share this with anyone planning to travel 🚗'])
-      : /snow|cold|rain|weather|freez/i.test(T) ? 'Send this to family and friends back home ❄️' : pickOne(['Save this for current affairs revision 📌', 'Share this with someone preparing for JKSSB or JKPSC 📌']);
-    c = `${T}\n\n${send ? send + '\n\n' : ''}${l ? words(l, 90) + '\n\n' : ''}${s.label === 'reported' ? `Reported by ${sourcesLine(s)}, not yet confirmed by others.` : `Source: ${sourcesLine(s)}.`}${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}\n\n${bio}`;
+    const s = item.story, n = (s.sources || []).length, wide = !!s.scope;
+    const T = cleanTitle(s.title), send = s.sensitive || SAD.test(s.title + ' ' + lede(s)) ? '' : !wide && /flight|airport|highway|\broads?\b|tunnel|train|railway|zojila|helicopter/i.test(T) ? pickOne(['Send this to someone planning a journey 🚗', 'Share this with anyone planning to travel 🚗'])
+      : !wide && /snow|cold|rain|weather|freez/i.test(T) ? 'Send this to family and friends back home ❄️' : pickOne(['Save this for current affairs revision 📌', 'Share this with someone preparing for JKSSB or JKPSC 📌']);
+    // the date and what happened, then in short paragraphs: what other outlets add, the background, what comes next
+    const lead = briefing(s), d = istDate(s.first || now);
+    const about = [`${niceDate(d)} ${d.slice(0, 4)} | ${lead}`, moreDetails(s, lead, wide ? 3 : 2).join('\n\n'), background(s.title, wide), wide ? '' : outlook(s, data, now)].filter(Boolean);
+    while (about.length > 1 && about.join('\n\n').length > 1350) about.pop();
+    c = `${about.join('\n\n')}\n\n${send ? send + '\n\n' : ''}${s.label === 'reported' ? `Reported by ${sourcesLine(s)}, not yet confirmed by others.` : `Source: ${sourcesLine(s)}.`}${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}${wide ? '\n\n🛰️ Satellite picture: NASA' : ''}\n\n${wide ? bio.replace('J&K news, weather and', 'Kashmir first, then the big stories from India and the world, plus') : bio}`;
   } else if (item.type === 'district_reel') {
     const d = item.district, t = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10) + '°C';
     const towns = (item.townPins || []).filter(p => p.min != null).map(p => `${p.name} ${t(p.min)} to ${t(p.max)}`).join(', ');
@@ -806,14 +916,19 @@ export function caption(item, config) {
   }
   // Instagram takes at most 5 hashtags a post, those in the text included: the story's own place first, then the usual ones
   const has = (c.match(/#[A-Za-z]\w*/g) || []).map(t => t.toLowerCase());
-  const place = item.type === 'news_reel' && findPlace(cleanTitle(item.story.title), false);
+  const wide = item.type === 'news_reel' && item.story.scope;
+  const place = item.type === 'news_reel' && (wide ? item.story.at : findPlace(cleanTitle(item.story.title), false));
+  if (wide) config = { ...config, hashtags: [wide === 'india' ? '#IndiaNews' : wide === 'subcontinent' ? '#SouthAsia' : '#WorldNews', '#CurrentAffairs', '#JKSSB', '#KashmirNews'] };
   const tags = [...(place ? ['#' + place.name.replace(/\W/g, '')] : []), ...(config.hashtags || [])]
     .filter((t, i, a) => !has.includes(t.toLowerCase()) && a.findIndex(x => x.toLowerCase() === t.toLowerCase()) === i).slice(0, Math.max(0, 5 - has.length)).join(' ');
   return (c + (tags ? '\n\n' + tags : '')).slice(0, 2150);
 }
 /** YouTube is searched: the title says where the news is from when the headline does not, and the tags fit the story. */
 export function ytMeta(item, title) {
-  const t = cleanTitle(title), place = findPlace(t, false);
+  const t = cleanTitle(title), S = item.story || {};
+  if (S.scope) return { title: t.length > 80 ? t : `${t} | ${S.scope === 'india' ? 'India News' : S.scope === 'subcontinent' ? 'South Asia News' : 'World News'}`,
+    tags: [...new Set([S.at.name, S.at.name + ' news', S.scope === 'india' ? 'India news' : 'world news', 'current affairs', 'JKSSB current affairs', 'JKPSC', 'Kashmir news'])] };
+  const place = findPlace(t, false);
   const named = /kashmir|jammu|j&k|ladakh|srinagar/i.test(t), full = named || t.length > 90 ? t : `${t} | ${/kargil|\bleh\b|drass|zanskar|nubra/i.test(t) ? 'Ladakh' : 'J&K News'}`;
   const kind = /snow|cold|rain|weather|°/i.test(t) || /weather|alert_|region|imd/.test(item.type) ? ['Kashmir weather', 'Kashmir snowfall', 'weather forecast'] : /highway|tunnel|road|flight|train/i.test(t) ? ['Srinagar Jammu highway', 'Kashmir travel'] : ['JKSSB current affairs', 'JKPSC', 'current affairs'];
   return { title: full, tags: [...new Set([...(place ? [place.name, place.name + ' news'] : []), 'Kashmir news', 'Jammu Kashmir', 'J&K news', ...kind])] };

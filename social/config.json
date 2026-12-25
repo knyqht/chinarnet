@@ -21,6 +21,13 @@
   "newsNote": "Owner, 2026-12-23: at most 4 posts a day in all, so the YouTube-only news step is off (newsAll false) and YouTube gets the same reels as Instagram, news from score 90. maxPerDay 8 counts any 24 hours, not a calendar day, so it is only a safety limit: pacing.maxPerDay keeps it to 4 a day. YouTube upload limit: see state.ytPauseUntil and state.ytCap.",
   "note": "Every reel is also uploaded as a YouTube Short, public (Google said on 2026-12-14 that public uploads need no audit; if YouTube locks one as private, appeal in YouTube Studio). Set enabled to false to stop."
  },
+ "wide": {
+  "enabled": true,
+  "perDay": 1,
+  "quietDay": 2,
+  "minOutlets": 3,
+  "note": "Owner, 2026-12-25: Kashmir stays main; big stories from the rest of India, the subcontinent and the world are added (social/wide.mjs). Of the 4 places a day, Kashmir opens the day and perDay goes to a wider story; up to quietDay in the evening when there is no Kashmir story worth posting. A story counts as big when at least minOutlets of our trusted outlets carry it. Set enabled to false to go back to Kashmir only."
+ },
  "pacing": {
   "note": "At most 4 reels a day on Instagram and YouTube together (the same reels on both; owner, 2026-12-23; was 21), news from score 90 (was 85), also on quiet days. Of the 4: one weather reel, at most one weather alert reel, the rest news. Region forecast, IMD and startup idea reels are off so they do not use up the places. A type at 0 is made only on request (social/request.json).",
   "maxPerDay": 4,
