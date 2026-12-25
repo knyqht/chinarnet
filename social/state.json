@@ -2559,7 +2559,7 @@
   },
   {
    "d": "2026-12-25",
-   "n": 5
+   "n": 6
   }
  ],
  "errors": [
@@ -2655,7 +2655,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-25T04:06:05.444Z",
+  "at": "2026-12-25T04:35:50.869Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
