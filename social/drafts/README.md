@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-25 10:34 · news reel · published · [open](https://www.instagram.com/reel/DhW--15sQp_/)
+
+![](202612251026-news_reel.jpg)
+
+```
+Heavy Snowfall Grounds 10 Flights At Srinagar Airport, Several Services Cancelled
+
+Share this with anyone planning to travel 🚗
+
+All scheduled flights to and from Srinagar International Airport have been cancelled for Friday due to heavy snowfall and adverse weather conditions, airport authorities said.
+
+Source: Kashmir Reader, Kashmir Life and 4 more. Checked against 6 reports.
+
+🎥 Video: RoyBuri on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC
+```
+
 ## 2026-12-25 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhWnoFVgiOl/)
 
 ![](202612250705-alert_reel.jpg)
@@ -32,7 +52,7 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
 
-## 2026-12-24 12:35 · news reel · published · [open](https://www.instagram.com/reel/DhUoBf7uEEA/)
+## 2026-12-24 12:35 · news reel · deleted · [open](https://www.instagram.com/reel/DhUoBf7uEEA/)
 
 ![](202612241228-news_reel.jpg)
 
@@ -50,7 +70,7 @@ Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet w
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
 
-## 2026-12-24 11:42 · news reel · published · [open](https://www.instagram.com/reel/DhUiC8bAtlJ/)
+## 2026-12-24 11:42 · news reel · deleted · [open](https://www.instagram.com/reel/DhUiC8bAtlJ/)
 
 ![](202612241133-news_reel.jpg)
 
@@ -454,26 +474,6 @@ Ramban: 6°/17° · 6°/19° · 6°/13° 🌧️41.1mm
 Banihal: 0°/9° · 0°/11° · 0°/7° 🌧️26.4mm
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 17:54 · news reel · published · [open](https://www.instagram.com/reel/DhQC9zBKXpo/)
-
-![](202612221745-news_reel.jpg)
-
-```
-J&K news you should know 👇
-
-Kashmir Plains May Receive Season’s First Snowfall as MeT Predicts Major Wet Spell
-
-Jammu and Kashmir is bracing for another spell of intense winter weather, with a fresh Western Disturbance likely to trigger the season’s major wet spell from December 25, bringing heavy to very heavy snowfall in several higher reaches and snowfall in the plains, Director Meteorological Centre Srinagar, Mukhtar Ahmad, said on Tuesday.
-
-Source: Kashmir Life, Brighter Kashmir and 3 more. Checked against 5 reports.
-
-🎥 Video: Kanenori on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
