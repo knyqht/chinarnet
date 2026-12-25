@@ -2255,7 +2255,7 @@
     "views": 17,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-25T14:24:48.791Z"
+    "metricsAt": "2026-12-25T20:35:59.539Z"
    }
   },
   {
@@ -2274,7 +2274,7 @@
     "views": 60,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-25T14:24:48.791Z"
+    "metricsAt": "2026-12-25T20:35:59.539Z"
    }
   },
   {
@@ -2740,7 +2740,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-25T20:06:38.484Z",
+  "at": "2026-12-25T20:35:59.341Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
