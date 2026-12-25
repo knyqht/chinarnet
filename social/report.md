@@ -3,7 +3,7 @@
 Updated 2026-12-25. Made automatically by scripts/social.mjs.
 
 **Posting:** ON
-**Followers:** 6 (+1 in 7 days)
+**Followers:** 7 (+2 in 7 days)
 **Instagram key valid until:** never
 
 ## What works best
@@ -40,12 +40,9 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-25 | 10:34 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhW--15sQp_/) |
 | 2026-12-25 | 07:10 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhWnoFVgiOl/) |
-| 2026-12-24 | 08:08 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhUJdX6qm4M/) |
 | 2026-12-24 | 07:11 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhUC8ChqdRm/) |
 | 2026-12-23 | 14:37 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhSRP4kgMJ9/) |
 | 2026-12-23 | 13:38 | idea reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhSKhj9Bh_0/) |
-| 2026-12-23 | 12:08 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhSAMsmOhMg/) |
-| 2026-12-23 | 11:09 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhR5ZDHJY1C/) |
 | 2026-12-23 | 10:08 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhRyZFKK2on/) |
 | 2026-12-23 | 09:09 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhRroo8hBhu/) |
 | 2026-12-23 | 08:08 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhRkrXINe2v/) |
@@ -78,6 +75,9 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-20 | 09:42 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKBB9SPVDX/) |
 | 2026-12-20 | 07:09 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhJvnX6Ma32/) |
 | 2026-12-19 | 22:11 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhIx_scgA69/) |
+| 2026-12-19 | 07:08 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhHKq63BFVU/) |
+| 2026-12-18 | 18:47 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhF6YO9h5k3/) |
+| 2026-12-18 | 13:32 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhFRxe5KC3-/) |
 
 ## YouTube Shorts
 
