@@ -2066,10 +2066,10 @@
     "id": "GLm0LXhcXuU",
     "url": "https://youtube.com/shorts/GLm0LXhcXuU",
     "privacy": "public",
-    "views": 20,
+    "views": 21,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-25T05:55:52.112Z"
+    "metricsAt": "2026-12-25T12:06:07.888Z"
    }
   },
   {
@@ -2223,7 +2223,7 @@
     "views": 5,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-25T05:55:52.112Z"
+    "metricsAt": "2026-12-25T12:06:07.888Z"
    }
   },
   {
@@ -2307,10 +2307,10 @@
     "id": "gxqAylxGQyw",
     "url": "https://youtube.com/shorts/gxqAylxGQyw",
     "privacy": "public",
-    "views": 14,
+    "views": 17,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-25T05:55:52.112Z"
+    "metricsAt": "2026-12-25T12:06:07.888Z"
    },
    "deletedSeen": "2026-12-25T06:35:55.109Z"
   },
@@ -2433,7 +2433,7 @@
    "time": "2026-12-25T11:25:13.410Z",
    "title": "Heavy Snowfall Disrupts Normal Life Across Kashmir; Flights Cancelled, NH-44 Traffic Slows Down",
    "caption": "Heavy Snowfall Disrupts Normal Life Across Kashmir; Flights Cancelled, NH-44 Traffic Slows Down\n\nSend this to someone planning a journey 🚗\n\nThe Tribune: “Snowfall disrupts Kashmir connectivity, flights cancelled and highway traffic halted.” Confirmed by 7 reports (Greater Kashmir, Kashmir Life and 5 more), first on Friday, 25 December at 11:07 am.\n\nSource: Greater Kashmir, Kashmir Life and 5 more. Checked against 7 reports.\n\n🎥 Video: slava_film on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "published",
+   "status": "deleted",
    "requested": false,
    "followersAtPost": 7,
    "mediaId": "18138198508769262",
@@ -2443,7 +2443,8 @@
     "id": "nnbnAsgCeug",
     "url": "https://youtube.com/shorts/nnbnAsgCeug",
     "privacy": "public"
-   }
+   },
+   "deletedSeen": "2026-12-25T12:06:01.561Z"
   }
  ],
  "used": {
@@ -2731,7 +2732,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-25T11:35:48.819Z",
+  "at": "2026-12-25T12:06:07.693Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
