@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-25 13:42 · news reel · published · [open](https://www.instagram.com/reel/DhXUh_-vFHV/)
+
+![](202612251336-news_reel.jpg)
+
+```
+Massive fire engulfs houseboats, huts at Dal Lake’s Ghat No. 10; all tourists rescued safely
+
+Save this for current affairs revision 📌
+
+A massive fire damaged houseboats and adjoining huts at Ghat No. 10 of Dal Lake during the early hours of Friday, triggering an extensive firefighting and rescue operation by the Fire and Emergency Services (F&ES) while all tourists present in the affected houseboats were safely evacuated, officials said.
+
+Source: Greater Kashmir, The Hindu and 4 more. Checked against 6 reports.
+
+🎥 Video: xat-ch on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-25 10:34 · news reel · published · [open](https://www.instagram.com/reel/DhW--15sQp_/)
 
 ![](202612251026-news_reel.jpg)
@@ -452,28 +472,6 @@ From the official notice, issued Tuesday, 22 December at 8:11 pm.
 Source: DD News. Official.
 
 🎥 Video: Kanenori on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 19:08 · region reel · published · [open](https://www.instagram.com/reel/DhQLegEsec2/)
-
-![](202612221903-region_reel.jpg)
-
-```
-🌦️ Chenab Valley forecast: snow in Kishtwar, up to 2 cm in 3 days
-
-Tomorrow: Doda 3.8°C to 15.1°C, Kishtwar −4.9°C to 13.1°C, Ramban 6°C to 16.7°C, Banihal −0.2°C to 9.4°C. Snow (3 days): Kishtwar 1.5 cm. Rain (3 days): Kishtwar 44.8 mm, Ramban 41.1 mm, Doda 33.2 mm, Banihal 26.4 mm.
-
-3-day forecast, lowest / highest (Wed, Thu, Fri):
-Doda: 4°/15° · 4°/18° · 3°/8° 🌧️33.2mm
-Kishtwar: −5°/13° 🌧️4.1mm · −5°/14° · −1°/8° ❄️1.4cm
-Ramban: 6°/17° · 6°/19° · 6°/13° 🌧️41.1mm
-Banihal: 0°/9° · 0°/11° · 0°/7° 🌧️26.4mm
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #ChenabValleyWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

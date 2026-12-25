@@ -2255,7 +2255,7 @@
     "views": 17,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-25T01:35:51.547Z"
+    "metricsAt": "2026-12-25T08:06:28.047Z"
    }
   },
   {
@@ -2271,10 +2271,10 @@
     "id": "XU8f8p6hYjI",
     "url": "https://youtube.com/shorts/XU8f8p6hYjI",
     "privacy": "public",
-    "views": 58,
+    "views": 60,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-25T01:35:51.547Z"
+    "metricsAt": "2026-12-25T08:06:28.047Z"
    }
   },
   {
@@ -2402,6 +2402,24 @@
     "comments": 0,
     "metricsAt": "2026-12-25T07:35:55.637Z"
    }
+  },
+  {
+   "id": "202612251336-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-25T08:12:35.203Z",
+   "title": "Massive fire engulfs houseboats, huts at Dal Lake’s Ghat No. 10; all tourists rescued safely",
+   "caption": "Massive fire engulfs houseboats, huts at Dal Lake’s Ghat No. 10; all tourists rescued safely\n\nSave this for current affairs revision 📌\n\nA massive fire damaged houseboats and adjoining huts at Ghat No. 10 of Dal Lake during the early hours of Friday, triggering an extensive firefighting and rescue operation by the Fire and Emergency Services (F&ES) while all tourists present in the affected houseboats were safely evacuated, officials said.\n\nSource: Greater Kashmir, The Hindu and 4 more. Checked against 6 reports.\n\n🎥 Video: xat-ch on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 7,
+   "mediaId": "18146882857714495",
+   "permalink": "https://www.instagram.com/reel/DhXUh_-vFHV/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "QJFugl8WukU",
+    "url": "https://youtube.com/shorts/QJFugl8WukU",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2439,7 +2457,8 @@
    "https://news.google.com/rss/articles/CBMijAFBVV95cUxORHo1QmxvLXJKTElZemRGUVBrSTR5ZU9LeUZ0bENCeTBXYUY4WEljYW9ybnJqemJuVHJCZHVoTFYzeUx0NkY3VlIxc0R6NnZoU3BzaHNhX3hWX0hBU3laYjhaaFVxMXZhaVJNTmVEVURNTEw2ajdCNDZsLVRTUmdybEF6RkEwaE1mWFIyRA?oc=5",
    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQmg2ZFlDM2U0VHcxX21yZkVzY0tTdzJoMDE0aEVMMjg1RlpPOHctaVRyUmE0bk5IUWE5ckhSZ2VMNWpZc1dMTUJOX21QU3pUVm00SENwTHpxbVZSOWhyOGVCczNhbXMyRUFJbjNBZWNkRUd5eGRDYTI5cW5aTmZOclFtQ1RSSkxmVU50amxGX1g1Y0JfTk9CVnVLTFRWYnZHNTBPQnpSLXFqMDhvYW15TVlvaWpPLVRQM1pv?oc=5",
    "https://freepresskashmir.news/2026/12/24/ladakh-administration-slashes-subsidised-helicopter-fares-on-39-routes/",
-   "https://kashmirreader.com/2026/12/25/heavy-snowfall-grounds-10-flights-at-srinagar-airport-several-services-cancelled/"
+   "https://kashmirreader.com/2026/12/25/heavy-snowfall-grounds-10-flights-at-srinagar-airport-several-services-cancelled/",
+   "https://www.greaterkashmir.com/kashmir/massive-fire-engulfs-houseboats-huts-at-dal-lakes-ghat-no-10-all-tourists-rescued-safely-12946534"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -2687,7 +2706,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-25T07:35:55.450Z",
+  "at": "2026-12-25T08:06:27.804Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
