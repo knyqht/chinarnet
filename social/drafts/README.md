@@ -2,6 +2,36 @@
 
 Posting is ON.
 
+## 2026-12-25 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhWnoFVgiOl/)
+
+![](202612250705-alert_reel.jpg)
+
+```
+⚠️ Weather alert: Heavy snow forecast in 48 hours: Baramulla 34 cm, Pulwama 36 cm
+
+Heavy snow forecast in the next two days: Baramulla (34 cm), Pulwama (36 cm), Shopian (46 cm), Anantnag (23 cm), Gulmarg (37 cm), Sonamarg (12 cm) and 3 more.
+
+At 07:00, snow was heavy in Shopian and Anantnag, moderate in Pahalgam, Sonamarg and Kargil and light in Pulwama. Coldest tonight: Leh −17.8°C, Kargil −17.6°C, Gurez −9.8°C. Srinagar −3.3°C to 5.6°C, Jammu 10.3°C to 16.4°C. Snow expected: Shopian 46.5 cm, Gulmarg 36.5 cm, Pulwama 35.8 cm, Baramulla 34.4 cm.
+
+District forecast, lowest / highest (Fri, Sat, Sun):
+Kupwara: −3°/12° 🌧️3.4mm · 0°/3° 🌧️43.6mm · −7°/5°
+Bandipora: −5°/6° · 1°/3° 🌧️29.9mm · −6°/4° 🌧️11.6mm
+Baramulla: −1°/7° · −1°/1° ❄️34.4cm · −9°/2° ❄️1.1cm
+Ganderbal: −3°/5° ❄️0.6cm · 0°/3° 🌧️56.3mm · −1°/2° 🌧️18.2mm
+Srinagar: −3°/6° ❄️0.9cm · 0°/2° ❄️5cm · −2°/2° ❄️12.1cm
+Budgam: 0°/7° 🌧️3.1mm · 0°/2° ❄️9.6cm · −3°/1° ❄️5.7cm
+Pulwama: −2°/2° ❄️2.9cm · −3°/1° ❄️32.9cm · −5°/−1° ❄️19.1cm
+Shopian: 0°/5° ❄️16.9cm · 1°/3° ❄️29.6cm · 1°/4° ❄️12.5cm
+Kulgam: 0°/3° 🌧️46.7mm · 2°/3° 🌧️82.5mm · 1°/4° 🌧️92.9mm
+Anantnag: −3°/0° ❄️17.8cm · −1°/1° ❄️5cm · −2°/4° ❄️17.7cm
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (24 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-24 12:35 · news reel · published · [open](https://www.instagram.com/reel/DhUoBf7uEEA/)
 
 ![](202612241228-news_reel.jpg)
@@ -444,31 +474,6 @@ Jammu and Kashmir is bracing for another spell of intense winter weather, with a
 Source: Kashmir Life, Brighter Kashmir and 3 more. Checked against 5 reports.
 
 🎥 Video: Kanenori on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-22 16:50 · region reel · deleted · [open](https://www.instagram.com/reel/DhP7nRYqMeH/)
-
-![](202612221646-region_reel.jpg)
-
-```
-🌦️ Jammu forecast: rain in Reasi and Udhampur; Poonch down to 0.7°C
-
-Tomorrow: Jammu 7.9°C to 19.5°C, Samba 12.6°C to 19.7°C, Kathua 9.5°C to 18.7°C, Udhampur 6.6°C to 19.6°C, Reasi 8.1°C to 20.2°C, Rajouri 3.4°C to 17.2°C, Poonch 0.7°C to 16.9°C. Rain (3 days): Reasi 26.7 mm, Udhampur 21.8 mm, Jammu 13.5 mm, Poonch 10.5 mm.
-
-3-day forecast, lowest / highest (Wed, Thu, Fri):
-Jammu: 8°/20° · 9°/19° · 10°/18° 🌧️13.5mm
-Samba: 13°/20° · 12°/19° · 10°/19° 🌧️5.9mm
-Kathua: 10°/19° · 9°/19° · 10°/19° 🌧️9.9mm
-Udhampur: 7°/20° · 7°/19° · 8°/17° 🌧️21.8mm
-Reasi: 8°/20° · 8°/19° · 8°/15° 🌧️26.7mm
-Rajouri: 3°/17° 🌧️1.7mm · 4°/17° · 5°/17° 🌧️5mm
-Poonch: 1°/17° · 0°/17° · 2°/16° 🌧️9.6mm
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

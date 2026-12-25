@@ -2246,10 +2246,10 @@
     "id": "46G6PpRa-qs",
     "url": "https://youtube.com/shorts/46G6PpRa-qs",
     "privacy": "public",
-    "views": 16,
+    "views": 17,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T19:06:12.847Z"
+    "metricsAt": "2026-12-25T01:35:51.547Z"
    }
   },
   {
@@ -2265,10 +2265,10 @@
     "id": "XU8f8p6hYjI",
     "url": "https://youtube.com/shorts/XU8f8p6hYjI",
     "privacy": "public",
-    "views": 55,
+    "views": 58,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-24T19:06:12.847Z"
+    "metricsAt": "2026-12-25T01:35:51.547Z"
    }
   },
   {
@@ -2348,6 +2348,24 @@
     "likes": 0,
     "comments": 0,
     "metricsAt": "2026-12-24T22:05:51.419Z"
+   }
+  },
+  {
+   "id": "202612250705-alert_reel",
+   "type": "alert_reel",
+   "time": "2026-12-25T01:40:13.285Z",
+   "title": "Heavy snow forecast in 48 hours: Baramulla 34 cm, Pulwama 36 cm",
+   "caption": "⚠️ Weather alert: Heavy snow forecast in 48 hours: Baramulla 34 cm, Pulwama 36 cm\n\nHeavy snow forecast in the next two days: Baramulla (34 cm), Pulwama (36 cm), Shopian (46 cm), Anantnag (23 cm), Gulmarg (37 cm), Sonamarg (12 cm) and 3 more.\n\nAt 07:00, snow was heavy in Shopian and Anantnag, moderate in Pahalgam, Sonamarg and Kargil and light in Pulwama. Coldest tonight: Leh −17.8°C, Kargil −17.6°C, Gurez −9.8°C. Srinagar −3.3°C to 5.6°C, Jammu 10.3°C to 16.4°C. Snow expected: Shopian 46.5 cm, Gulmarg 36.5 cm, Pulwama 35.8 cm, Baramulla 34.4 cm.\n\nDistrict forecast, lowest / highest (Fri, Sat, Sun):\nKupwara: −3°/12° 🌧️3.4mm · 0°/3° 🌧️43.6mm · −7°/5°\nBandipora: −5°/6° · 1°/3° 🌧️29.9mm · −6°/4° 🌧️11.6mm\nBaramulla: −1°/7° · −1°/1° ❄️34.4cm · −9°/2° ❄️1.1cm\nGanderbal: −3°/5° ❄️0.6cm · 0°/3° 🌧️56.3mm · −1°/2° 🌧️18.2mm\nSrinagar: −3°/6° ❄️0.9cm · 0°/2° ❄️5cm · −2°/2° ❄️12.1cm\nBudgam: 0°/7° 🌧️3.1mm · 0°/2° ❄️9.6cm · −3°/1° ❄️5.7cm\nPulwama: −2°/2° ❄️2.9cm · −3°/1° ❄️32.9cm · −5°/−1° ❄️19.1cm\nShopian: 0°/5° ❄️16.9cm · 1°/3° ❄️29.6cm · 1°/4° ❄️12.5cm\nKulgam: 0°/3° 🌧️46.7mm · 2°/3° 🌧️82.5mm · 1°/4° 🌧️92.9mm\nAnantnag: −3°/0° ❄️17.8cm · −1°/1° ❄️5cm · −2°/4° ❄️17.7cm\n\nForecast: Open-Meteo. Snow cover from NASA satellite imagery (24 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 5,
+   "mediaId": "18168720526494314",
+   "permalink": "https://www.instagram.com/reel/DhWnoFVgiOl/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "1dEkPXYdf5s",
+    "url": "https://youtube.com/shorts/1dEkPXYdf5s",
+    "privacy": "public"
    }
   }
  ],
@@ -2460,7 +2478,8 @@
    "region-2026-12-23-south",
    "region-2026-12-23-jammu",
    "alert-2026-12-24:snow",
-   "2026-12-24:am"
+   "2026-12-24:am",
+   "alert-2026-12-25:snow"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -2632,7 +2651,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-25T01:06:19.084Z",
+  "at": "2026-12-25T01:35:51.369Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
