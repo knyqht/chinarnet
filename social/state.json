@@ -2398,10 +2398,10 @@
     "id": "KY_FehyZrcg",
     "url": "https://youtube.com/shorts/KY_FehyZrcg",
     "privacy": "public",
-    "views": 108,
+    "views": 109,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-25T20:06:38.791Z"
+    "metricsAt": "2026-12-26T02:35:53.439Z"
    }
   },
   {
@@ -2759,7 +2759,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-26T02:01:15.975Z",
+  "at": "2026-12-26T02:35:53.278Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
