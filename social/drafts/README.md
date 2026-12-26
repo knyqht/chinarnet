@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-26 10:26 · news reel · published · [open](https://www.instagram.com/reel/DhZi540MQ6d/)
+
+![](202612261017-news_reel.jpg)
+
+```
+26 December 2026 | At least four tourists from Odisha were killed and four others, including the local driver, injured after a massive boulder rolled down a hillside and crushed their cab on the Jammu-Srinagar National Highway near Banihal in Ramban district on Saturday morning.
+
+The Jammu–Srinagar highway (NH-44) is the main road into the Kashmir valley. Its Ramban–Banihal stretch is prone to landslides and falling stones in rain and snow, and a closure there holds up both travellers and supplies.
+
+Next days in Jammu: Sunday 9.8°C to 16.9°C, rain 7 mm; Monday 6.3°C to 14.5°C; Tuesday 2.3°C to 14.9°C. Forecast: Open-Meteo.
+
+Source: Kashmir Life, Hindustan Times and 5 more. Checked against 7 reports.
+
+🎥 Video: slava_film on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Jammu #JammuKashmir #KashmirNews #JKSSB #JKPSC
+```
+
 ## 2026-12-26 07:09 · alert reel · published · [open](https://www.instagram.com/reel/DhZMWJ5y0Zj/)
 
 ![](202612260705-alert_reel.jpg)
@@ -449,29 +469,6 @@ Kulgam: −1°/7° · −2°/7° · 1°/3° 🌧️44.8mm
 Anantnag: −4°/2° · −4°/3° · −2°/0° ❄️9.9cm
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (22 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 08:08 · region reel · published · [open](https://www.instagram.com/reel/DhRkrXINe2v/)
-
-![](202612230803-region_reel.jpg)
-
-```
-🌦️ North Kashmir forecast: snow in Gulmarg and Gurez, up to 8 cm in 3 days
-
-Today: Kupwara −2.8°C to 11.4°C, Bandipora −6.2°C to 7.1°C, Baramulla −1.6°C to 7.3°C, Gulmarg −10.1°C to 2.3°C, Gurez −13.5°C to 2.9°C. Snow (3 days): Gulmarg 7.7 cm, Gurez 5.8 cm, Baramulla 2.5 cm, Bandipora 0.6 cm. Rain (3 days): Gurez 12.4 mm, Kupwara 11.6 mm, Gulmarg 11 mm, Baramulla 5.2 mm.
-
-3-day forecast, lowest / highest (Wed, Thu, Fri):
-Kupwara: −3°/11° 🌧️2mm · −3°/12° · −3°/12° 🌧️9.6mm
-Bandipora: −6°/7° · −6°/7° · −5°/5° 🌧️3.8mm
-Baramulla: −2°/7° · −1°/8° · −1°/6° ❄️2.5cm
-Gulmarg: −10°/2° · −8°/3° · −6°/3° ❄️7.6cm
-Gurez: −13°/3° · −15°/4° · −10°/5° ❄️5.8cm
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #NorthKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
