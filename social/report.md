@@ -14,25 +14,25 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Post type | Posts | Average score |
 |---|---|---|
-| weather reel | 7 | 152.1 |
+| weather reel | 7 | 152.3 |
 | brief reel | 1 | 143 |
-| news reel | 29 | 85.1 |
+| news reel | 29 | 86.3 |
 | imd reel | 3 | 67.7 |
-| alert reel | 4 | 56.3 |
+| alert reel | 4 | 56.8 |
+| region reel | 5 | 36.8 |
 | agromet reel | 1 | 36 |
-| region reel | 5 | 36 |
 | explainer reel | 1 | 32 |
 | idea reel | 2 | 20 |
 
 | Time (India) | Posts | Average score |
 |---|---|---|
 | 0:00–3:00 | 1 | 51 |
-| 6:00–9:00 | 8 | 87.5 |
-| 9:00–12:00 | 15 | 61.5 |
-| 12:00–15:00 | 17 | 85.9 |
+| 6:00–9:00 | 8 | 87.6 |
+| 9:00–12:00 | 15 | 62.5 |
+| 12:00–15:00 | 17 | 87.1 |
 | 15:00–18:00 | 8 | 51.6 |
 | 18:00–21:00 | 2 | 247 |
-| 21:00–24:00 | 2 | 176 |
+| 21:00–24:00 | 2 | 179 |
 
 ## Recent posts
 
@@ -101,7 +101,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-23 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/l37l_qo83t4) |
 | 2026-12-23 | region reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
 | 2026-12-23 | region reel | public | 25 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
-| 2026-12-23 | region reel | public | 27 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
+| 2026-12-23 | region reel | public | 28 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
 | 2026-12-23 | alert reel | public | 35 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
 
 ## Held back by the checks (not posted)
