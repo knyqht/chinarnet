@@ -2443,10 +2443,10 @@
     "id": "nnbnAsgCeug",
     "url": "https://youtube.com/shorts/nnbnAsgCeug",
     "privacy": "public",
-    "views": 49,
+    "views": 55,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-26T08:06:09.004Z"
+    "metricsAt": "2026-12-26T14:35:56.436Z"
    },
    "deletedSeen": "2026-12-25T12:06:01.561Z"
   },
@@ -2828,7 +2828,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-26T14:06:01.811Z",
+  "at": "2026-12-26T14:35:56.149Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
