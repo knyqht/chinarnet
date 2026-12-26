@@ -18,7 +18,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | brief reel | 1 | 143 |
 | news reel | 29 | 83.6 |
 | imd reel | 3 | 67.7 |
-| alert reel | 4 | 54.5 |
+| alert reel | 4 | 55.3 |
 | agromet reel | 1 | 36 |
 | region reel | 5 | 32.4 |
 | explainer reel | 1 | 32 |
@@ -27,7 +27,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | Time (India) | Posts | Average score |
 |---|---|---|
 | 0:00–3:00 | 1 | 51 |
-| 6:00–9:00 | 8 | 86.3 |
+| 6:00–9:00 | 8 | 86.6 |
 | 9:00–12:00 | 15 | 61.2 |
 | 12:00–15:00 | 17 | 84.4 |
 | 15:00–18:00 | 8 | 48.9 |
@@ -89,7 +89,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-25 | alert reel | public | 77 | 0 | 0 | [open](https://youtube.com/shorts/1dEkPXYdf5s) |
 | 2026-12-24 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/uP3U7UDrMwI) |
 | 2026-12-24 | news reel | public | 23 | 0 | 0 | [open](https://youtube.com/shorts/vLENSUTOvlo) |
-| 2026-12-24 | weather reel | public | 17 | 0 | 0 | [open](https://youtube.com/shorts/gxqAylxGQyw) |
+| 2026-12-24 | weather reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/gxqAylxGQyw) |
 | 2026-12-23 | news reel | public | 60 | 0 | 0 | [open](https://youtube.com/shorts/XU8f8p6hYjI) |
 | 2026-12-23 | news reel | public | 17 | 0 | 0 | [open](https://youtube.com/shorts/46G6PpRa-qs) |
 | 2026-12-23 | idea reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/vKZ6ahOl_ik) |
@@ -98,7 +98,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-23 | region reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
 | 2026-12-23 | region reel | public | 25 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
 | 2026-12-23 | region reel | public | 27 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
-| 2026-12-23 | alert reel | public | 29 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
+| 2026-12-23 | alert reel | public | 32 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
 | 2026-12-22 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/3Ya2COXH57s) |
 | 2026-12-22 | region reel | public | 22 | 0 | 0 | [open](https://youtube.com/shorts/NjjTdbJQjBM) |
 | 2026-12-22 | news reel | public | 72 | 0 | 0 | [open](https://youtube.com/shorts/4PxvkAWzeRw) |
