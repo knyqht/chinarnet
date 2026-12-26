@@ -84,7 +84,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
 | 2026-12-26 | alert reel | public |  |  |  | [open](https://youtube.com/shorts/qZcCS9Nbl7g) |
-| 2026-12-25 | news reel | public | 29 | 0 | 0 | [open](https://youtube.com/shorts/nnbnAsgCeug) |
+| 2026-12-25 | news reel | public | 35 | 0 | 0 | [open](https://youtube.com/shorts/nnbnAsgCeug) |
 | 2026-12-25 | news reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/QJFugl8WukU) |
 | 2026-12-25 | news reel | public | 108 | 0 | 0 | [open](https://youtube.com/shorts/KY_FehyZrcg) |
 | 2026-12-25 | alert reel | public | 77 | 0 | 0 | [open](https://youtube.com/shorts/1dEkPXYdf5s) |
