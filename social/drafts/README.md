@@ -2,6 +2,22 @@
 
 Posting is ON.
 
+## 2026-12-26 13:33 · news reel · published · [open](https://www.instagram.com/reel/DhZ4VY6C5sM/)
+
+![](202612261326-news_reel.jpg)
+
+```
+26 December 2026 | At least four tourists from Odisha were killed and four others, including a local driver, injured after a massive boulder rolled down a hillside and crushed their Innova cab on the Jammu-Srinagar National Highway near Banihal early Saturday.
+
+Source: Kashmir Observer, The New Indian Express and 6 more. Checked against 8 reports.
+
+🎥 Video: xBriantcx on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-26 10:26 · news reel · published · [open](https://www.instagram.com/reel/DhZi540MQ6d/)
 
 ![](202612261017-news_reel.jpg)
@@ -441,34 +457,6 @@ Ganderbal: −5°/7° ❄️2.8cm · −4°/7° · −2°/4° ❄️1.5cm
 Sonamarg: −12°/2° · −16°/3° · −7°/3° ❄️7.2cm
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #CentralKashmirWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 09:09 · weather reel · published · [open](https://www.instagram.com/reel/DhRroo8hBhu/)
-
-![](202612230903-weather_reel.jpg)
-
-```
-❄️ Snow likely in Ganderbal, Kishtwar and Pahalgam in the next 48 hours
-
-Coldest tonight: Kargil −20.4°C, Leh −16.1°C, Gurez −13.5°C. Srinagar −6.7°C to 5.5°C, Jammu 9.5°C to 19.8°C. Snow expected: Ganderbal 2.8 cm, Kishtwar 1.3 cm, Pahalgam 0.8 cm, Shopian 0.8 cm. Mughal Road: latest report says closed or disrupted.
-
-District forecast, lowest / highest (Wed, Thu, Fri):
-Kupwara: −3°/11° 🌧️2mm · −3°/12° · −3°/12° 🌧️9.6mm
-Bandipora: −6°/7° · −6°/7° · −5°/5° 🌧️3.8mm
-Baramulla: −2°/7° · −1°/8° · −1°/6° ❄️2.5cm
-Ganderbal: −5°/7° ❄️2.8cm · −4°/7° · −2°/4° ❄️1.5cm
-Srinagar: −7°/6° · −7°/6° · −5°/3° ❄️2.2cm
-Budgam: −3°/8° · −3°/8° · 0°/5° ❄️0.5cm
-Pulwama: −2°/7° · −3°/8° · −2°/3° ❄️3.7cm
-Shopian: −4°/7° ❄️0.8cm · −4°/7° · 1°/5° ❄️16.9cm
-Kulgam: −1°/7° · −2°/7° · 1°/3° 🌧️44.8mm
-Anantnag: −4°/2° · −4°/3° · −2°/0° ❄️9.9cm
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (22 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
