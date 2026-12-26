@@ -1,6 +1,6 @@
 # ChinarNet on Instagram
 
-Updated 2026-12-26. Made automatically by scripts/social.mjs.
+Updated 2026-12-27. Made automatically by scripts/social.mjs.
 
 **Posting:** ON
 **Followers:** 7 (+2 in 7 days)
@@ -14,12 +14,12 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Post type | Posts | Average score |
 |---|---|---|
-| weather reel | 7 | 152.3 |
+| weather reel | 7 | 152.7 |
 | brief reel | 1 | 143 |
-| news reel | 29 | 86.6 |
+| news reel | 29 | 86.9 |
 | imd reel | 3 | 67.7 |
 | alert reel | 4 | 57 |
-| region reel | 5 | 37.8 |
+| region reel | 5 | 40.2 |
 | agromet reel | 1 | 36 |
 | explainer reel | 1 | 33 |
 | idea reel | 2 | 20 |
@@ -27,10 +27,10 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | Time (India) | Posts | Average score |
 |---|---|---|
 | 0:00–3:00 | 1 | 51 |
-| 6:00–9:00 | 8 | 87.8 |
+| 6:00–9:00 | 8 | 88.1 |
 | 9:00–12:00 | 15 | 62.7 |
-| 12:00–15:00 | 17 | 87.2 |
-| 15:00–18:00 | 8 | 52.6 |
+| 12:00–15:00 | 17 | 87.8 |
+| 15:00–18:00 | 8 | 54.1 |
 | 18:00–21:00 | 2 | 247 |
 | 21:00–24:00 | 2 | 179 |
 
@@ -88,7 +88,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-26 | news reel | public | 42 | 1 | 0 | [open](https://youtube.com/shorts/NU8Npnh7kiI) |
 | 2026-12-26 | alert reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/qZcCS9Nbl7g) |
 | 2026-12-25 | news reel | public | 55 | 0 | 0 | [open](https://youtube.com/shorts/nnbnAsgCeug) |
-| 2026-12-25 | news reel | public | 29 | 0 | 0 | [open](https://youtube.com/shorts/QJFugl8WukU) |
+| 2026-12-25 | news reel | public | 39 | 0 | 0 | [open](https://youtube.com/shorts/QJFugl8WukU) |
 | 2026-12-25 | news reel | public | 112 | 0 | 0 | [open](https://youtube.com/shorts/KY_FehyZrcg) |
 | 2026-12-25 | alert reel | public | 100 | 0 | 0 | [open](https://youtube.com/shorts/1dEkPXYdf5s) |
 | 2026-12-24 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/uP3U7UDrMwI) |
@@ -97,9 +97,9 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-23 | news reel | public | 60 | 0 | 0 | [open](https://youtube.com/shorts/XU8f8p6hYjI) |
 | 2026-12-23 | news reel | public | 17 | 0 | 0 | [open](https://youtube.com/shorts/46G6PpRa-qs) |
 | 2026-12-23 | idea reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/vKZ6ahOl_ik) |
-| 2026-12-23 | news reel | public | 99 | 0 | 0 | [open](https://youtube.com/shorts/-66gQHQysDY) |
+| 2026-12-23 | news reel | public | 100 | 0 | 0 | [open](https://youtube.com/shorts/-66gQHQysDY) |
 | 2026-12-23 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/l37l_qo83t4) |
-| 2026-12-23 | region reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
+| 2026-12-23 | region reel | public | 13 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
 | 2026-12-23 | region reel | public | 28 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
 | 2026-12-23 | region reel | public | 28 | 0 | 0 | [open](https://youtube.com/shorts/77c3sWvzkSA) |
 | 2026-12-23 | alert reel | public | 35 | 0 | 0 | [open](https://youtube.com/shorts/GLm0LXhcXuU) |
