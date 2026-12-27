@@ -38,6 +38,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-27 | 17:43 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dhc5uvYRC_H/) |
 | 2026-12-27 | 12:09 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhcTexHNnH3/) |
 | 2026-12-27 | 07:10 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhbxPlWCMiN/) |
 | 2026-12-26 | 18:09 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhaX2WxTlpD/) |
@@ -77,12 +78,12 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-20 | 13:08 | imd reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKYq3zBoYX/) |
 | 2026-12-20 | 12:07 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKRp6uCPht/) |
 | 2026-12-20 | 10:38 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKHgN0ixfC/) |
-| 2026-12-20 | 09:42 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKBB9SPVDX/) |
 
 ## YouTube Shorts
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-27 | news reel | public |  |  |  | [open](https://youtube.com/shorts/f4bOY0pSfas) |
 | 2026-12-27 | news reel | public | 128 | 1 | 0 | [open](https://youtube.com/shorts/WIU-0Z-Zp0k) |
 | 2026-12-27 | alert reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/4qn1l9NBDFo) |
 | 2026-12-26 | weather reel | public | 108 | 0 | 0 | [open](https://youtube.com/shorts/x7Sqrn8P_Xk) |
@@ -102,7 +103,6 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-23 | news reel | public | 103 | 0 | 0 | [open](https://youtube.com/shorts/-66gQHQysDY) |
 | 2026-12-23 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/l37l_qo83t4) |
 | 2026-12-23 | region reel | public | 14 | 0 | 0 | [open](https://youtube.com/shorts/X6Aby1Me1ac) |
-| 2026-12-23 | region reel | public | 30 | 0 | 0 | [open](https://youtube.com/shorts/RmpHgtZi4zU) |
 
 ## Held back by the checks (not posted)
 

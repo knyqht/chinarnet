@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-27 17:43 · news reel · published · [open](https://www.instagram.com/reel/Dhc5uvYRC_H/)
+
+![](202612271735-news_reel.jpg)
+
+```
+27 December 2026 | Survey for Two New Railway Lines in Jammu Kashmir Being Sanctioned: Jitendra Singh. The proposed railway lines aim to connect Bilawar, Basohli, Bani and Bhaderwah, addressing a longstanding demand for railway connectivity in the…
+
+The 272 km Udhampur–Srinagar–Baramulla railway links the Kashmir valley with the rest of the country. Its last section opened in June 2025.
+
+Share this with anyone planning to travel 🚗
+
+Source: DD News and Kashmir Life. Official.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-27 12:09 · news reel · published · [open](https://www.instagram.com/reel/DhcTexHNnH3/)
 
 ![](202612271206-news_reel.jpg)
@@ -456,24 +476,6 @@ Blaze Guts Anantnag DC Complex; 6 Firefighters Injured
 A massive fire ripped through the Deputy Commissioner's office complex in South Kashmir's Anantnag district, gutting around 15 government offices, destroying vital official records and leaving six firefighters injured, two of them critically.
 
 Source: Kashmir Observer, Greater Kashmir and 1 more. Checked against 3 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 12:34 · news reel · draft
-
-![](202612231228-news_reel-yt0.jpg)
-
-```
-J&K news you should know 👇
-
-Search operation launched following suspicious movement in J-K's Kathua
-
-Security forces on Wednesday launched a cordon and search operation (CASO) in Kathua district following reports of suspicious movement, with joint forces stepping up vigilance to secure the area.
-
-Source: Greater Kashmir, Kashmir Life and 1 more. Checked against 3 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

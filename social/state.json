@@ -2582,6 +2582,24 @@
     "comments": 0,
     "metricsAt": "2026-12-27T08:45:44.888Z"
    }
+  },
+  {
+   "id": "202612271735-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-27T12:13:50.198Z",
+   "title": "Jitendra Singh takes up two proposed railway lines in Jammu and Kashmir with Ashwini Vaishnaw",
+   "caption": "27 December 2026 | Survey for Two New Railway Lines in Jammu Kashmir Being Sanctioned: Jitendra Singh. The proposed railway lines aim to connect Bilawar, Basohli, Bani and Bhaderwah, addressing a longstanding demand for railway connectivity in the…\n\nThe 272 km Udhampur–Srinagar–Baramulla railway links the Kashmir valley with the rest of the country. Its last section opened in June 2025.\n\nShare this with anyone planning to travel 🚗\n\nSource: DD News and Kashmir Life. Official.\n\n🎥 Video: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 7,
+   "mediaId": "18121716773039075",
+   "permalink": "https://www.instagram.com/reel/Dhc5uvYRC_H/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "f4bOY0pSfas",
+    "url": "https://youtube.com/shorts/f4bOY0pSfas",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2624,7 +2642,8 @@
    "https://www.greaterkashmir.com/videos/heavy-snowfall-disrupts-normal-life-across-kashmir-flights-cancelled-nh-44-traffic-slows-down-12947817",
    "https://kashmirlife.net/four-tourists-killed-four-injured-as-boulder-crushes-cab-on-jammu-srinagar-highway-467115/",
    "https://kashmirobserver.net/2026/12/26/falling-boulder-kills-4-odisha-tourists-on-kashmir-highway/",
-   "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-rdf"
+   "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-rdf",
+   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMW1IVTN1dnhTaFNjZVdDWXVtc1Y1V1Y1X1ZnSjB5LXczZjNScVJxdlpwUXNOWF9oSVpDYjdSdlFPWXAySkIzenF2MlFGYmdaSFdWLXZPU3pRT2lhT0FIUFVhMWRleEtYakotRnpVM1ZDNmNTYjFaV2wyYmxUQk5JSEZ1UWdOcV96Ty1nbGgteGZMdkFQS3l4b01RQWtmSmgtc25HbDdtMGRDMUpES0taTFliYWtzVWI0dW4w?oc=5"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -2883,7 +2902,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-27T11:36:39.644Z",
+  "at": "2026-12-27T12:06:01.406Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
