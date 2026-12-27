@@ -2604,6 +2604,24 @@
     "comments": 0,
     "metricsAt": "2026-12-27T14:35:16.624Z"
    }
+  },
+  {
+   "id": "202612272105-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-27T15:43:45.488Z",
+   "title": "NTA to hold re-exam for Kashmir CSIR-UGC NET candidates stranded by snow",
+   "caption": "27 December 2026 | CSIR-UGC NET: NTA to hold exam on later date for Srinagar, Baramulla candidates affected by bad weather. The National Testing Authority (NTA) will conduct examinations at a later date for those candidates who could not appear in the CSlR-UGC NET paper at Srinagar and Baramulla centres on Sunday due to heavy snowfall.\n\nWinter snow in Kashmir comes mostly from western disturbances, weather systems that travel in from the Mediterranean region. The snow they leave on the mountains feeds rivers and springs through the summer.\n\nNext days in Srinagar: Monday −10.5°C to 2.8°C; Tuesday −15.6°C to −2.9°C; Wednesday −18.7°C to −5.3°C. Forecast: Open-Meteo.\n\nSend this to family and friends back home ❄️\n\nSource: Greater Kashmir, Kashmir Life and 2 more. Checked against 4 reports.\n\n🎥 Video: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 7,
+   "mediaId": "17924175801513547",
+   "permalink": "https://www.instagram.com/reel/DhdRwTZP-IH/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "4uANTtB5g2I",
+    "url": "https://youtube.com/shorts/4uANTtB5g2I",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2647,7 +2665,8 @@
    "https://kashmirlife.net/four-tourists-killed-four-injured-as-boulder-crushes-cab-on-jammu-srinagar-highway-467115/",
    "https://kashmirobserver.net/2026/12/26/falling-boulder-kills-4-odisha-tourists-on-kashmir-highway/",
    "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-rdf",
-   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMW1IVTN1dnhTaFNjZVdDWXVtc1Y1V1Y1X1ZnSjB5LXczZjNScVJxdlpwUXNOWF9oSVpDYjdSdlFPWXAySkIzenF2MlFGYmdaSFdWLXZPU3pRT2lhT0FIUFVhMWRleEtYakotRnpVM1ZDNmNTYjFaV2wyYmxUQk5JSEZ1UWdOcV96Ty1nbGgteGZMdkFQS3l4b01RQWtmSmgtc25HbDdtMGRDMUpES0taTFliYWtzVWI0dW4w?oc=5"
+   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMW1IVTN1dnhTaFNjZVdDWXVtc1Y1V1Y1X1ZnSjB5LXczZjNScVJxdlpwUXNOWF9oSVpDYjdSdlFPWXAySkIzenF2MlFGYmdaSFdWLXZPU3pRT2lhT0FIUFVhMWRleEtYakotRnpVM1ZDNmNTYjFaV2wyYmxUQk5JSEZ1UWdOcV96Ty1nbGgteGZMdkFQS3l4b01RQWtmSmgtc25HbDdtMGRDMUpES0taTFliYWtzVWI0dW4w?oc=5",
+   "https://www.greaterkashmir.com/kashmir/nta-to-hold-re-exam-for-kashmir-csir-ugc-net-candidates-stranded-by-snow-12953762"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -2906,7 +2925,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-27T15:08:55.681Z",
+  "at": "2026-12-27T15:35:55.354Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

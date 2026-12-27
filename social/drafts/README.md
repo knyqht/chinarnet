@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-27 21:13 · news reel · published · [open](https://www.instagram.com/reel/DhdRwTZP-IH/)
+
+![](202612272105-news_reel.jpg)
+
+```
+27 December 2026 | CSIR-UGC NET: NTA to hold exam on later date for Srinagar, Baramulla candidates affected by bad weather. The National Testing Authority (NTA) will conduct examinations at a later date for those candidates who could not appear in the CSlR-UGC NET paper at Srinagar and Baramulla centres on Sunday due to heavy snowfall.
+
+Winter snow in Kashmir comes mostly from western disturbances, weather systems that travel in from the Mediterranean region. The snow they leave on the mountains feeds rivers and springs through the summer.
+
+Next days in Srinagar: Monday −10.5°C to 2.8°C; Tuesday −15.6°C to −2.9°C; Wednesday −18.7°C to −5.3°C. Forecast: Open-Meteo.
+
+Send this to family and friends back home ❄️
+
+Source: Greater Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
+
+🎥 Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-27 17:43 · news reel · published · [open](https://www.instagram.com/reel/Dhc5uvYRC_H/)
 
 ![](202612271735-news_reel.jpg)
@@ -458,24 +480,6 @@ Fish sales by weight, and much higher earnings per fish if cooked and served.
 • Floods and disease can wipe out stock: insure it
 
 Budgets are rough starting ranges. Scheme terms change: confirm the latest with the office named before you apply.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 12:39 · news reel · draft
-
-![](202612231228-news_reel-yt1.jpg)
-
-```
-Note this one for your exam prep 📝
-
-Blaze Guts Anantnag DC Complex; 6 Firefighters Injured
-
-A massive fire ripped through the Deputy Commissioner's office complex in South Kashmir's Anantnag district, gutting around 15 government offices, destroying vital official records and leaving six firefighters injured, two of them critically.
-
-Source: Kashmir Observer, Greater Kashmir and 1 more. Checked against 3 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
