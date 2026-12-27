@@ -2559,6 +2559,25 @@
     "comments": 0,
     "metricsAt": "2026-12-27T03:50:40.799Z"
    }
+  },
+  {
+   "id": "202612271206-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-27T06:39:34.359Z",
+   "title": "Israel kills Hezbollah chief of staff in strike south of Beirut",
+   "caption": "27 December 2026 | In the first such strike under Prime Minister Gadi Eisenkot, Israel struck Hezbollah's Abu Issa in the south of Beirut. Hezbollah confirmed his death early Sunday.\n\nHindustan Times reports: Hezbollah chief of staff Mohammad Ali Sharaf died in “a treacherous Israeli attack”, the group said.\n\nAl Jazeera reports: An Israeli strike targeting Hezbollah commander Bilal Abu Issa threatens to break Lebanon’s fragile truce.\n\nFrance 24 reports: A senior Hezbollah military commander, Mohammad Ali Sharaf also known as 'Hajj Abu Issa', was killed in an Israeli strike south of Beirut, the group confirmed on Sunday.\n\nSource: DW, Hindustan Times and 4 more. Checked against 6 reports.\n\n🛰️ Satellite picture: NASA\n\nFollow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Israel #WorldNews #CurrentAffairs #JKSSB #KashmirNews",
+   "status": "published",
+   "requested": false,
+   "scope": "world",
+   "followersAtPost": 7,
+   "mediaId": "17920768809559694",
+   "permalink": "https://www.instagram.com/reel/DhcTexHNnH3/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "WIU-0Z-Zp0k",
+    "url": "https://youtube.com/shorts/WIU-0Z-Zp0k",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2600,7 +2619,8 @@
    "https://www.greaterkashmir.com/kashmir/massive-fire-engulfs-houseboats-huts-at-dal-lakes-ghat-no-10-all-tourists-rescued-safely-12946534",
    "https://www.greaterkashmir.com/videos/heavy-snowfall-disrupts-normal-life-across-kashmir-flights-cancelled-nh-44-traffic-slows-down-12947817",
    "https://kashmirlife.net/four-tourists-killed-four-injured-as-boulder-crushes-cab-on-jammu-srinagar-highway-467115/",
-   "https://kashmirobserver.net/2026/12/26/falling-boulder-kills-4-odisha-tourists-on-kashmir-highway/"
+   "https://kashmirobserver.net/2026/12/26/falling-boulder-kills-4-odisha-tourists-on-kashmir-highway/",
+   "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-rdf"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -2859,7 +2879,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-27T06:06:59.334Z",
+  "at": "2026-12-27T06:36:35.329Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

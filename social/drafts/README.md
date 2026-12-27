@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-27 12:09 · news reel · published · [open](https://www.instagram.com/reel/DhcTexHNnH3/)
+
+![](202612271206-news_reel.jpg)
+
+```
+27 December 2026 | In the first such strike under Prime Minister Gadi Eisenkot, Israel struck Hezbollah's Abu Issa in the south of Beirut. Hezbollah confirmed his death early Sunday.
+
+Hindustan Times reports: Hezbollah chief of staff Mohammad Ali Sharaf died in “a treacherous Israeli attack”, the group said.
+
+Al Jazeera reports: An Israeli strike targeting Hezbollah commander Bilal Abu Issa threatens to break Lebanon’s fragile truce.
+
+France 24 reports: A senior Hezbollah military commander, Mohammad Ali Sharaf also known as 'Hajj Abu Issa', was killed in an Israeli strike south of Beirut, the group confirmed on Sunday.
+
+Source: DW, Hindustan Times and 4 more. Checked against 6 reports.
+
+🛰️ Satellite picture: NASA
+
+Follow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Israel #WorldNews #CurrentAffairs #JKSSB #KashmirNews
+```
+
 ## 2026-12-27 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhbxPlWCMiN/)
 
 ![](202612270705-alert_reel.jpg)
@@ -452,29 +474,6 @@ Search operation launched following suspicious movement in J-K's Kathua
 Security forces on Wednesday launched a cordon and search operation (CASO) in Kathua district following reports of suspicious movement, with joint forces stepping up vigilance to secure the area.
 
 Source: Greater Kashmir, Kashmir Life and 1 more. Checked against 3 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 12:08 · region reel · deleted · [open](https://www.instagram.com/reel/DhSAMsmOhMg/)
-
-![](202612231203-region_reel.jpg)
-
-```
-🌦️ South Kashmir forecast: snow in Shopian and Anantnag, up to 18 cm in 3 days
-
-Today: Anantnag −3.7°C to 2.4°C, Pulwama −2°C to 6.6°C, Shopian −3.9°C to 6.8°C, Kulgam −0.6°C to 6.5°C, Pahalgam −8.2°C to 5°C. Snow (3 days): Shopian 17.7 cm, Anantnag 10 cm, Pulwama 3.7 cm, Pahalgam 2.5 cm. Rain (3 days): Kulgam 44.9 mm, Shopian 31.9 mm, Anantnag 23.4 mm, Pahalgam 19.4 mm.
-
-3-day forecast, lowest / highest (Wed, Thu, Fri):
-Anantnag: −4°/2° · −4°/3° · −2°/0° ❄️9.9cm
-Pulwama: −2°/7° · −3°/8° · −2°/3° ❄️3.7cm
-Shopian: −4°/7° ❄️0.8cm · −4°/7° · 1°/5° ❄️16.9cm
-Kulgam: −1°/7° · −2°/7° · 1°/3° 🌧️44.8mm
-Pahalgam: −8°/5° · −10°/6° ❄️0.8cm · −6°/2° ❄️1.7cm
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
