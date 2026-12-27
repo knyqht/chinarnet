@@ -2,6 +2,36 @@
 
 Posting is ON.
 
+## 2026-12-27 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhbxPlWCMiN/)
+
+![](202612270705-alert_reel.jpg)
+
+```
+⚠️ Weather alert: Heavy snow forecast in 48 hours: Srinagar 12 cm, Budgam 16 cm
+
+Heavy snow forecast in the next two days: Srinagar (12 cm), Budgam (16 cm), Baramulla (12 cm), Pulwama (30 cm), Shopian (33 cm), Anantnag (28 cm) and 3 more.
+
+At 07:00, snow was heavy in Pulwama, Anantnag and Pahalgam, moderate in Srinagar and Budgam and light in Baramulla, Gulmarg and Kargil. Coldest tonight: Kargil −9.4°C, Leh −7.6°C, Kupwara −5.3°C. Srinagar −1.1°C to 1.1°C, Jammu 9.4°C to 15.3°C. Snow expected: Shopian 33.3 cm, Pulwama 30.2 cm, Anantnag 28 cm, Kargil 19.3 cm.
+
+District forecast, lowest / highest (Sun, Mon, Tue):
+Kupwara: −5°/6° 🌧️14.9mm · −10°/7° · −12°/4°
+Bandipora: 0°/4° 🌧️33.3mm · −11°/4° ❄️0.9cm · −15°/1°
+Baramulla: −4°/2° ❄️11.5cm · −10°/2° · −11°/−1°
+Ganderbal: −1°/3° 🌧️36.2mm · −11°/4° · −12°/0°
+Srinagar: −1°/1° ❄️12cm · −14°/3° · −16°/−4°
+Budgam: −1°/1° ❄️16.2cm · −10°/2° · −12°/−3°
+Pulwama: −4°/−1° ❄️30cm · −11°/−2° · −14°/−3°
+Shopian: 2°/4° ❄️32cm · −10°/4° ❄️1.3cm · −11°/0°
+Kulgam: 2°/3° 🌧️91.8mm · −9°/3° ❄️0.8cm · −10°/−1°
+Anantnag: −2°/1° ❄️27.6cm · −11°/0° · −15°/−2°
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (26 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-26 18:09 · weather reel · published · [open](https://www.instagram.com/reel/DhaX2WxTlpD/)
 
 ![](202612261805-weather_reel.jpg)
@@ -445,24 +475,6 @@ Kulgam: −1°/7° · −2°/7° · 1°/3° 🌧️44.8mm
 Pahalgam: −8°/5° · −10°/6° ❄️0.8cm · −6°/2° ❄️1.7cm
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #SouthKashmirWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 11:09 · news reel · deleted · [open](https://www.instagram.com/reel/DhR5ZDHJY1C/)
-
-![](202612231103-news_reel.jpg)
-
-```
-Note this one for your exam prep 📝
-
-UIDAI Launches Mega Aadhaar Update Drive 2.0 in J&K Schools
-
-From the official notice, issued Wednesday, 23 December at 6:24 am.
-
-Source: News On AIR. Official.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
