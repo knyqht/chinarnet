@@ -14,7 +14,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Post type | Posts | Average score |
 |---|---|---|
-| weather reel | 7 | 152.9 |
+| weather reel | 8 | 146.3 |
 | brief reel | 1 | 143 |
 | news reel | 32 | 103.3 |
 | alert reel | 6 | 68.7 |
@@ -31,7 +31,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 9:00–12:00 | 17 | 81.5 |
 | 12:00–15:00 | 18 | 98.7 |
 | 15:00–18:00 | 8 | 67.8 |
-| 18:00–21:00 | 2 | 247 |
+| 18:00–21:00 | 3 | 198 |
 | 21:00–24:00 | 2 | 182.5 |
 
 ## Recent posts
