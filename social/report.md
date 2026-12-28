@@ -16,10 +16,10 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|
 | weather reel | 7 | 152.9 |
 | brief reel | 1 | 143 |
-| news reel | 30 | 94.6 |
+| news reel | 30 | 95.1 |
 | alert reel | 5 | 76.6 |
 | imd reel | 3 | 67.7 |
-| region reel | 5 | 49.2 |
+| region reel | 5 | 50.2 |
 | agromet reel | 1 | 36 |
 | explainer reel | 1 | 33 |
 | idea reel | 2 | 20 |
@@ -28,9 +28,9 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|
 | 0:00–3:00 | 1 | 52 |
 | 6:00–9:00 | 9 | 95.6 |
-| 9:00–12:00 | 16 | 68 |
+| 9:00–12:00 | 16 | 68.3 |
 | 12:00–15:00 | 17 | 95.1 |
-| 15:00–18:00 | 8 | 64.8 |
+| 15:00–18:00 | 8 | 66.4 |
 | 18:00–21:00 | 2 | 247 |
 | 21:00–24:00 | 2 | 182 |
 
@@ -83,12 +83,12 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-27 | news reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/4uANTtB5g2I) |
+| 2026-12-27 | news reel | public | 14 | 0 | 0 | [open](https://youtube.com/shorts/4uANTtB5g2I) |
 | 2026-12-27 | news reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/f4bOY0pSfas) |
 | 2026-12-27 | news reel | public | 224 | 1 | 0 | [open](https://youtube.com/shorts/WIU-0Z-Zp0k) |
 | 2026-12-27 | alert reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/4qn1l9NBDFo) |
 | 2026-12-26 | weather reel | public | 100 | 0 | 0 | [open](https://youtube.com/shorts/x7Sqrn8P_Xk) |
-| 2026-12-26 | news reel | public | 101 | 0 | 0 | [open](https://youtube.com/shorts/Umr2WVXHJM0) |
+| 2026-12-26 | news reel | public | 108 | 0 | 0 | [open](https://youtube.com/shorts/Umr2WVXHJM0) |
 | 2026-12-26 | news reel | public | 247 | 2 | 0 | [open](https://youtube.com/shorts/NU8Npnh7kiI) |
 | 2026-12-26 | alert reel | public | 22 | 0 | 0 | [open](https://youtube.com/shorts/qZcCS9Nbl7g) |
 | 2026-12-25 | news reel | public | 76 | 0 | 0 | [open](https://youtube.com/shorts/nnbnAsgCeug) |
