@@ -2,6 +2,36 @@
 
 Posting is ON.
 
+## 2026-12-28 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DheWE__yjl1/)
+
+![](202612280706-alert_reel.jpg)
+
+```
+⚠️ Weather alert: Snow likely in 48 hours: Kishtwar 5.2 cm, Sonamarg 7.8 cm
+
+Snow likely in the next two days: Kishtwar (5.2 cm), Sonamarg (7.8 cm), Leh (6.6 cm), Kargil (7.8 cm).
+
+At 07:00, snow was moderate in Bandipora and light in Leh and Kargil. Coldest tonight: Gurez −17.5°C, Gulmarg −16°C, Leh −13.1°C. Srinagar −9°C to 3.1°C, Jammu 6.9°C to 14.8°C. Snow expected: Sonamarg 7.8 cm, Kargil 7.8 cm, Leh 6.7 cm, Kishtwar 5.3 cm.
+
+District forecast, lowest / highest (Mon, Tue, Wed):
+Kupwara: −10°/6° · −12°/3° · −12°/1°
+Bandipora: −10°/4° ❄️1.6cm · −15°/1° · −15°/0°
+Baramulla: −10°/1° · −11°/−1° · −14°/−2°
+Ganderbal: −6°/3° · −11°/0° · −12°/−2°
+Srinagar: −9°/3° · −16°/−3° · −19°/−6°
+Budgam: −10°/3° · −13°/−2° · −16°/−6°
+Pulwama: −9°/−2° · −12°/−2° · −13°/−4°
+Shopian: −10°/4° ❄️0.9cm · −11°/0° · −11°/−1°
+Kulgam: −8°/3° ❄️0.9cm · −9°/−1° · −11°/−2°
+Anantnag: −10°/1° ❄️1.3cm · −14°/−2° · −16°/−3°
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (27 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-27 21:13 · news reel · published · [open](https://www.instagram.com/reel/DhdRwTZP-IH/)
 
 ![](202612272105-news_reel.jpg)
@@ -433,53 +463,6 @@ Rajouri: 4°/17° · 4°/17° · 5°/15° 🌧️10.2mm
 Poonch: 1°/17° · 1°/17° · 2°/15° 🌧️25.3mm
 
 Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 13:38 · idea reel · published · [open](https://www.instagram.com/reel/DhSKhj9Bh_0/)
-
-![](202612231333-idea_reel.jpg)
-
-```
-💡 Startup idea for Kashmir: Trout farm with a fresh-fish point
-
-Raise rainbow trout in cold spring-fed water and sell fresh fish, or cook it at a small roadside trout point.
-
-🧭 What it is
-Trout need cold, clean, flowing water, which many Kashmir valleys have. Fish are raised in concrete raceways and reach table size in about a year. A farm near a tourist road can sell grilled trout on the spot, which earns far more than selling raw fish.
-
-🛒 Who buys
-• Tourists and day visitors
-• Hotels and restaurants
-• Local fish buyers
-
-🪜 How to start
-1. Check your water source with the Fisheries Department
-2. Train at a government trout farm
-3. Build raceways and buy seed from the department's hatcheries
-4. Add a small kitchen to sell cooked trout
-
-🧰 What you need
-• Land beside a cold, clean, year-round water source
-• Raceways, feed and nets
-• A licence from the Fisheries Department
-Rough starting budget: about ₹2–10 lakh.
-
-💰 How it earns
-Fish sales by weight, and much higher earnings per fish if cooked and served.
-
-🤝 Help available
-• J&K Fisheries Department schemes for trout units
-• HADP support for fisheries
-
-⚠️ Watch out
-• Water quality and temperature decide everything
-• Floods and disease can wipe out stock: insure it
-
-Budgets are rough starting ranges. Scheme terms change: confirm the latest with the office named before you apply.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
