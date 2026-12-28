@@ -30,7 +30,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 6:00–9:00 | 10 | 89.9 |
 | 9:00–12:00 | 17 | 82.8 |
 | 12:00–15:00 | 18 | 102.8 |
-| 15:00–18:00 | 8 | 68.6 |
+| 15:00–18:00 | 8 | 68.8 |
 | 18:00–21:00 | 3 | 198.3 |
 | 21:00–24:00 | 2 | 182.5 |
 
@@ -102,7 +102,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-24 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/uP3U7UDrMwI) |
 | 2026-12-24 | news reel | public | 31 | 0 | 0 | [open](https://youtube.com/shorts/vLENSUTOvlo) |
 | 2026-12-24 | weather reel | public | 27 | 0 | 0 | [open](https://youtube.com/shorts/gxqAylxGQyw) |
-| 2026-12-23 | news reel | public | 60 | 0 | 0 | [open](https://youtube.com/shorts/XU8f8p6hYjI) |
+| 2026-12-23 | news reel | public | 61 | 0 | 0 | [open](https://youtube.com/shorts/XU8f8p6hYjI) |
 
 ## Held back by the checks (not posted)
 
