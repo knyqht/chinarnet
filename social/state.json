@@ -2672,6 +2672,24 @@
     "metricsAt": "2026-12-28T08:49:17.823Z"
    },
    "deletedSeen": "2026-12-28T07:05:53.334Z"
+  },
+  {
+   "id": "202612281531-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-28T10:07:37.570Z",
+   "title": "Srinagar Airport resumes flight operations after three-day disruption",
+   "caption": "28 December 2026 | Flight operations resumed at Srinagar International Airport on Monday after three days of weather-related disruption, with the first arrival, IndiGo flight from New Delhi, landing safely.\n\nGreater Kashmir reports: Flight operations at Srinagar International Airport are expected to resume from 4 PM on Monday as weather conditions improve and snow-clearance operations continue across the airport premises.\n\nSrinagar airport is the valley’s main air link. In winter, snow on the runway and poor visibility are common reasons for delays and cancellations.\n\nNext days in Srinagar: Tuesday −15.2°C to −2.5°C; Wednesday −17.8°C to −5.6°C; Thursday −9.9°C to −0.5°C. Forecast: Open-Meteo.\n\nShare this with anyone planning to travel 🚗\n\nSource: Kashmir Reader, Daily Excelsior and 6 more. Checked against 8 reports.\n\n🎥 Video: mariohagen on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 7,
+   "mediaId": "17911363734603108",
+   "permalink": "https://www.instagram.com/reel/DhfQFJbhdHG/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "xBfhi9k3nV4",
+    "url": "https://youtube.com/shorts/xBfhi9k3nV4",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2717,7 +2735,8 @@
    "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-rdf",
    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMW1IVTN1dnhTaFNjZVdDWXVtc1Y1V1Y1X1ZnSjB5LXczZjNScVJxdlpwUXNOWF9oSVpDYjdSdlFPWXAySkIzenF2MlFGYmdaSFdWLXZPU3pRT2lhT0FIUFVhMWRleEtYakotRnpVM1ZDNmNTYjFaV2wyYmxUQk5JSEZ1UWdOcV96Ty1nbGgteGZMdkFQS3l4b01RQWtmSmgtc25HbDdtMGRDMUpES0taTFliYWtzVWI0dW4w?oc=5",
    "https://www.greaterkashmir.com/kashmir/nta-to-hold-re-exam-for-kashmir-csir-ugc-net-candidates-stranded-by-snow-12953762",
-   "https://www.france24.com/en/asia-pacific/20261228-ousted-bangladesh-pm-hasina-arrives-at-india-border-ahead-of-planned-return-home"
+   "https://www.france24.com/en/asia-pacific/20261228-ousted-bangladesh-pm-hasina-arrives-at-india-border-ahead-of-planned-return-home",
+   "https://kashmirreader.com/2026/12/28/srinagar-airport-resumes-flight-operations-after-three-day-disruption/"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -2981,7 +3000,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-28T09:36:46.088Z",
+  "at": "2026-12-28T10:01:10.430Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

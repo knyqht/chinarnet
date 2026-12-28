@@ -2,6 +2,30 @@
 
 Posting is ON.
 
+## 2026-12-28 15:37 · news reel · published · [open](https://www.instagram.com/reel/DhfQFJbhdHG/)
+
+![](202612281531-news_reel.jpg)
+
+```
+28 December 2026 | Flight operations resumed at Srinagar International Airport on Monday after three days of weather-related disruption, with the first arrival, IndiGo flight from New Delhi, landing safely.
+
+Greater Kashmir reports: Flight operations at Srinagar International Airport are expected to resume from 4 PM on Monday as weather conditions improve and snow-clearance operations continue across the airport premises.
+
+Srinagar airport is the valley’s main air link. In winter, snow on the runway and poor visibility are common reasons for delays and cancellations.
+
+Next days in Srinagar: Tuesday −15.2°C to −2.5°C; Wednesday −17.8°C to −5.6°C; Thursday −9.9°C to −0.5°C. Forecast: Open-Meteo.
+
+Share this with anyone planning to travel 🚗
+
+Source: Kashmir Reader, Daily Excelsior and 6 more. Checked against 8 reports.
+
+🎥 Video: mariohagen on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC
+```
+
 ## 2026-12-28 12:11 · news reel · deleted · [open](https://www.instagram.com/reel/Dhe4gLgISEJ/)
 
 ![](202612281205-news_reel.jpg)
@@ -442,24 +466,6 @@ Voice of Ladakh: “UT Ladakh Administration Initiates Snow Clearance at Zojila 
 Source: News On AIR and Voice of Ladakh. Official.
 
 🎥 Video: jlankiewicz on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 14:56 · news reel · draft
-
-![](202612231451-news_reel-yt0.jpg)
-
-```
-Note this one for your exam prep 📝
-
-Protected areas in Jammu and Kashmir revised through Immigration and Foreigners (Second Amendment) Order, 2026.
-
-From the official notice, issued Wednesday, 23 December at 2:31 pm.
-
-Source: News On AIR. Official.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
