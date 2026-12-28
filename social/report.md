@@ -16,8 +16,8 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|
 | weather reel | 8 | 146.3 |
 | brief reel | 1 | 143 |
-| news reel | 32 | 103.6 |
-| alert reel | 6 | 69 |
+| news reel | 32 | 103.7 |
+| alert reel | 6 | 70 |
 | imd reel | 3 | 67.7 |
 | region reel | 5 | 53.8 |
 | agromet reel | 1 | 36 |
@@ -27,10 +27,10 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | Time (India) | Posts | Average score |
 |---|---|---|
 | 0:00–3:00 | 1 | 52 |
-| 6:00–9:00 | 10 | 89.2 |
+| 6:00–9:00 | 10 | 89.8 |
 | 9:00–12:00 | 17 | 81.6 |
-| 12:00–15:00 | 18 | 99.3 |
-| 15:00–18:00 | 8 | 68 |
+| 12:00–15:00 | 18 | 99.4 |
+| 15:00–18:00 | 8 | 68.1 |
 | 18:00–21:00 | 3 | 198 |
 | 21:00–24:00 | 2 | 182.5 |
 
@@ -38,6 +38,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-28 | 19:08 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhfoPidI2F2/) |
 | 2026-12-28 | 15:37 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhfQFJbhdHG/) |
 | 2026-12-28 | 07:10 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DheWE__yjl1/) |
 | 2026-12-27 | 21:13 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhdRwTZP-IH/) |
@@ -77,12 +78,12 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-20 | 20:07 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhLImJox6c2/) |
 | 2026-12-20 | 18:06 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhK6zR5uXTQ/) |
 | 2026-12-20 | 16:06 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKs-dsytLj/) |
-| 2026-12-20 | 14:06 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhKfUfBu8tl/) |
 
 ## YouTube Shorts
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-28 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/Uj8gzvHS0FA) |
 | 2026-12-28 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/xBfhi9k3nV4) |
 | 2026-12-28 | news reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/VkATMGcjfUs) |
 | 2026-12-28 | alert reel | public | 15 | 0 | 0 | [open](https://youtube.com/shorts/KJFj8IrUFhg) |
@@ -97,12 +98,11 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-25 | news reel | public | 76 | 0 | 0 | [open](https://youtube.com/shorts/nnbnAsgCeug) |
 | 2026-12-25 | news reel | public | 47 | 0 | 0 | [open](https://youtube.com/shorts/QJFugl8WukU) |
 | 2026-12-25 | news reel | public | 117 | 0 | 0 | [open](https://youtube.com/shorts/KY_FehyZrcg) |
-| 2026-12-25 | alert reel | public | 134 | 0 | 0 | [open](https://youtube.com/shorts/1dEkPXYdf5s) |
+| 2026-12-25 | alert reel | public | 140 | 0 | 0 | [open](https://youtube.com/shorts/1dEkPXYdf5s) |
 | 2026-12-24 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/uP3U7UDrMwI) |
 | 2026-12-24 | news reel | public | 31 | 0 | 0 | [open](https://youtube.com/shorts/vLENSUTOvlo) |
 | 2026-12-24 | weather reel | public | 27 | 0 | 0 | [open](https://youtube.com/shorts/gxqAylxGQyw) |
 | 2026-12-23 | news reel | public | 60 | 0 | 0 | [open](https://youtube.com/shorts/XU8f8p6hYjI) |
-| 2026-12-23 | news reel | public | 17 | 0 | 0 | [open](https://youtube.com/shorts/46G6PpRa-qs) |
 
 ## Held back by the checks (not posted)
 

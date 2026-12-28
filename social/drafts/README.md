@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-28 19:08 · weather reel · published · [open](https://www.instagram.com/reel/DhfoPidI2F2/)
+
+![](202612281905-weather_reel.jpg)
+
+```
+❄️ Snow continues tonight in Leh and Kargil
+
+At 19:00, snow was heavy in Leh and light in Kargil. Coldest by morning: Gurez −23.3°C, Leh −22.4°C, Kargil −21.9°C. Tomorrow in Srinagar −16.2°C to −1.9°C, Jammu 4.6°C to 13.9°C. Snow tomorrow: Leh 9.5 cm, Kishtwar 6 cm, Kargil 1.9 cm, Kulgam 0.8 cm. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
+
+District forecast, lowest / highest (Tue, Wed, Thu):
+Kupwara: −11°/3° · −11°/2° · −4°/4°
+Bandipora: −14°/2° · −15°/0° · −5°/3°
+Baramulla: −13°/−1° · −13°/−1° · −7°/3°
+Ganderbal: −11°/1° · −12°/−1° · −6°/3°
+Srinagar: −16°/−2° · −19°/−5° · −9°/0°
+Budgam: −12°/−1° · −15°/−5° · −9°/0°
+Pulwama: −12°/−2° · −13°/−3° · −8°/1°
+Shopian: −11°/0° · −10°/−1° · −4°/2°
+Kulgam: −9°/−1° ❄️0.8cm · −11°/−1° · −6°/2°
+Anantnag: −14°/−2° · −15°/−2° · −12°/1°
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (28 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-28 15:37 · news reel · published · [open](https://www.instagram.com/reel/DhfQFJbhdHG/)
 
 ![](202612281531-news_reel.jpg)
@@ -446,26 +474,6 @@ Kulgam: −1°/8° · 1°/3° 🌧️47.3mm · 2°/5° 🌧️69.4mm
 Anantnag: −4°/3° · −2°/−1° ❄️15.7cm · −2°/5° ❄️0.6cm
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (23 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 15:02 · news reel · draft
-
-![](202612231451-news_reel-yt1.jpg)
-
-```
-J&K news you should know 👇
-
-Ladakh Administration launches snow clearance operations at Zojila Pass
-
-Voice of Ladakh: “UT Ladakh Administration Initiates Snow Clearance at Zojila Pass to Reopen Srinagar-Kargil Highway.” From the official notice, issued Wednesday, 23 December at 1:04 pm.
-
-Source: News On AIR and Voice of Ladakh. Official.
-
-🎥 Video: jlankiewicz on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
