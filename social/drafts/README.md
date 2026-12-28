@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-28 12:11 · news reel · published · [open](https://www.instagram.com/reel/Dhe4gLgISEJ/)
+
+![](202612281205-news_reel.jpg)
+
+```
+27 December 2026 | Sheikh Hasina addresses the media at India-Bangladesh border. Sheikh Hasina Return Live Updates: The West Bengal government has assured full security to the 79-year-old Awami League leader up to the zero point on the international border.
+
+DW reports: Former Bangladeshi Prime Minister Sheikh Hasina has arrived at the Petrapole-Benapole border on the Indian side.
+
+Hindustan Times: “Sheikh Hasina demands end to Awami League ban, attacks Bangladesh PM Tarique Rahman: ‘They are beating, killing our men.”
+
+Sheikh Hasina led Bangladesh from 2009 until August 2024, when student-led protests forced her out of office and she left for India.
+
+Source: France 24, Hindustan Times and 5 more. Checked against 7 reports.
+
+🛰️ Satellite picture: NASA
+
+Follow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Bangladesh #SouthAsia #CurrentAffairs #JKSSB #KashmirNews
+```
+
 ## 2026-12-28 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DheWE__yjl1/)
 
 ![](202612280706-alert_reel.jpg)
@@ -438,31 +460,6 @@ Protected areas in Jammu and Kashmir revised through Immigration and Foreigners 
 From the official notice, issued Wednesday, 23 December at 2:31 pm.
 
 Source: News On AIR. Official.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-23 14:37 · region reel · published · [open](https://www.instagram.com/reel/DhSRP4kgMJ9/)
-
-![](202612231433-region_reel.jpg)
-
-```
-🌦️ Jammu forecast: rain in Reasi and Udhampur; Poonch down to 0.7°C
-
-Today: Jammu 9.8°C to 19.6°C, Samba 11.6°C to 19.8°C, Kathua 9°C to 19.1°C, Udhampur 6.6°C to 19°C, Reasi 8.2°C to 19.1°C, Rajouri 3.9°C to 16.5°C, Poonch 0.7°C to 16.7°C. Rain (3 days): Reasi 48.8 mm, Udhampur 28.2 mm, Poonch 26 mm, Kathua 23.9 mm.
-
-3-day forecast, lowest / highest (Wed, Thu, Fri):
-Jammu: 10°/20° · 10°/19° · 10°/17° 🌧️17.7mm
-Samba: 12°/20° · 12°/19° · 11°/19° 🌧️18.4mm
-Kathua: 9°/19° · 10°/20° · 12°/19° 🌧️23.9mm
-Udhampur: 7°/19° · 7°/19° · 8°/16° 🌧️28.2mm
-Reasi: 8°/19° · 8°/19° · 9°/15° 🌧️48.5mm
-Rajouri: 4°/17° · 4°/17° · 5°/15° 🌧️10.2mm
-Poonch: 1°/17° · 1°/17° · 2°/15° 🌧️25.3mm
-
-Forecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. #JammuWeather
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

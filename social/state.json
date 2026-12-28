@@ -2648,6 +2648,25 @@
     "comments": 0,
     "metricsAt": "2026-12-28T04:06:04.916Z"
    }
+  },
+  {
+   "id": "202612281205-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-28T06:41:34.236Z",
+   "title": "Ousted Bangladesh PM Hasina arrives at India border ahead of risky return home",
+   "caption": "27 December 2026 | Sheikh Hasina addresses the media at India-Bangladesh border. Sheikh Hasina Return Live Updates: The West Bengal government has assured full security to the 79-year-old Awami League leader up to the zero point on the international border.\n\nDW reports: Former Bangladeshi Prime Minister Sheikh Hasina has arrived at the Petrapole-Benapole border on the Indian side.\n\nHindustan Times: “Sheikh Hasina demands end to Awami League ban, attacks Bangladesh PM Tarique Rahman: ‘They are beating, killing our men.”\n\nSheikh Hasina led Bangladesh from 2009 until August 2024, when student-led protests forced her out of office and she left for India.\n\nSource: France 24, Hindustan Times and 5 more. Checked against 7 reports.\n\n🛰️ Satellite picture: NASA\n\nFollow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Bangladesh #SouthAsia #CurrentAffairs #JKSSB #KashmirNews",
+   "status": "published",
+   "requested": false,
+   "scope": "subcontinent",
+   "followersAtPost": 7,
+   "mediaId": "18118627379175643",
+   "permalink": "https://www.instagram.com/reel/Dhe4gLgISEJ/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "VkATMGcjfUs",
+    "url": "https://youtube.com/shorts/VkATMGcjfUs",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2692,7 +2711,8 @@
    "https://kashmirobserver.net/2026/12/26/falling-boulder-kills-4-odisha-tourists-on-kashmir-highway/",
    "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-rdf",
    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMW1IVTN1dnhTaFNjZVdDWXVtc1Y1V1Y1X1ZnSjB5LXczZjNScVJxdlpwUXNOWF9oSVpDYjdSdlFPWXAySkIzenF2MlFGYmdaSFdWLXZPU3pRT2lhT0FIUFVhMWRleEtYakotRnpVM1ZDNmNTYjFaV2wyYmxUQk5JSEZ1UWdOcV96Ty1nbGgteGZMdkFQS3l4b01RQWtmSmgtc25HbDdtMGRDMUpES0taTFliYWtzVWI0dW4w?oc=5",
-   "https://www.greaterkashmir.com/kashmir/nta-to-hold-re-exam-for-kashmir-csir-ugc-net-candidates-stranded-by-snow-12953762"
+   "https://www.greaterkashmir.com/kashmir/nta-to-hold-re-exam-for-kashmir-csir-ugc-net-candidates-stranded-by-snow-12953762",
+   "https://www.france24.com/en/asia-pacific/20261228-ousted-bangladesh-pm-hasina-arrives-at-india-border-ahead-of-planned-return-home"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -2956,7 +2976,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-28T06:02:17.503Z",
+  "at": "2026-12-28T06:35:51.401Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
