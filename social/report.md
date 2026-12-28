@@ -16,20 +16,20 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|
 | weather reel | 8 | 146.3 |
 | brief reel | 1 | 143 |
-| news reel | 32 | 104.1 |
+| news reel | 32 | 106.3 |
 | alert reel | 6 | 70.2 |
 | imd reel | 3 | 67.7 |
-| region reel | 5 | 54.6 |
+| region reel | 5 | 54.8 |
 | agromet reel | 1 | 36 |
 | explainer reel | 1 | 33 |
 | idea reel | 2 | 20 |
 
 | Time (India) | Posts | Average score |
 |---|---|---|
-| 0:00–3:00 | 1 | 52 |
+| 0:00–3:00 | 1 | 57 |
 | 6:00–9:00 | 10 | 89.9 |
-| 9:00–12:00 | 17 | 82.3 |
-| 12:00–15:00 | 18 | 99.6 |
+| 9:00–12:00 | 17 | 82.8 |
+| 12:00–15:00 | 18 | 102.8 |
 | 15:00–18:00 | 8 | 68.6 |
 | 18:00–21:00 | 3 | 198 |
 | 21:00–24:00 | 2 | 182.5 |
@@ -83,13 +83,13 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
-| 2026-12-28 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/Uj8gzvHS0FA) |
+| 2026-12-28 | weather reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/Uj8gzvHS0FA) |
 | 2026-12-28 | news reel | public | 9 | 0 | 0 | [open](https://youtube.com/shorts/xBfhi9k3nV4) |
 | 2026-12-28 | news reel | public | 67 | 0 | 0 | [open](https://youtube.com/shorts/VkATMGcjfUs) |
 | 2026-12-28 | alert reel | public | 15 | 0 | 0 | [open](https://youtube.com/shorts/KJFj8IrUFhg) |
 | 2026-12-27 | news reel | public | 24 | 0 | 0 | [open](https://youtube.com/shorts/4uANTtB5g2I) |
 | 2026-12-27 | news reel | public | 38 | 0 | 0 | [open](https://youtube.com/shorts/f4bOY0pSfas) |
-| 2026-12-27 | news reel | public | 231 | 1 | 0 | [open](https://youtube.com/shorts/WIU-0Z-Zp0k) |
+| 2026-12-27 | news reel | public | 239 | 1 | 0 | [open](https://youtube.com/shorts/WIU-0Z-Zp0k) |
 | 2026-12-27 | alert reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/4qn1l9NBDFo) |
 | 2026-12-26 | weather reel | public | 100 | 0 | 0 | [open](https://youtube.com/shorts/x7Sqrn8P_Xk) |
 | 2026-12-26 | news reel | public | 132 | 0 | 0 | [open](https://youtube.com/shorts/Umr2WVXHJM0) |
