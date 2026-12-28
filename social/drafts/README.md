@@ -2,7 +2,7 @@
 
 Posting is ON.
 
-## 2026-12-28 12:11 · news reel · published · [open](https://www.instagram.com/reel/Dhe4gLgISEJ/)
+## 2026-12-28 12:11 · news reel · deleted · [open](https://www.instagram.com/reel/Dhe4gLgISEJ/)
 
 ![](202612281205-news_reel.jpg)
 
