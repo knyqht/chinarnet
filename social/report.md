@@ -1,6 +1,6 @@
 # ChinarNet on Instagram
 
-Updated 2026-12-28. Made automatically by scripts/social.mjs.
+Updated 2026-12-29. Made automatically by scripts/social.mjs.
 
 **Posting:** ON
 **Followers:** 7 (+2 in 7 days)
