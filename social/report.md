@@ -85,12 +85,12 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|---|---|---|---|
 | 2026-12-28 | alert reel | public |  |  |  | [open](https://youtube.com/shorts/KJFj8IrUFhg) |
 | 2026-12-27 | news reel | public | 14 | 0 | 0 | [open](https://youtube.com/shorts/4uANTtB5g2I) |
-| 2026-12-27 | news reel | public | 16 | 0 | 0 | [open](https://youtube.com/shorts/f4bOY0pSfas) |
+| 2026-12-27 | news reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/f4bOY0pSfas) |
 | 2026-12-27 | news reel | public | 224 | 1 | 0 | [open](https://youtube.com/shorts/WIU-0Z-Zp0k) |
 | 2026-12-27 | alert reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/4qn1l9NBDFo) |
 | 2026-12-26 | weather reel | public | 100 | 0 | 0 | [open](https://youtube.com/shorts/x7Sqrn8P_Xk) |
 | 2026-12-26 | news reel | public | 108 | 0 | 0 | [open](https://youtube.com/shorts/Umr2WVXHJM0) |
-| 2026-12-26 | news reel | public | 247 | 2 | 0 | [open](https://youtube.com/shorts/NU8Npnh7kiI) |
+| 2026-12-26 | news reel | public | 262 | 2 | 0 | [open](https://youtube.com/shorts/NU8Npnh7kiI) |
 | 2026-12-26 | alert reel | public | 22 | 0 | 0 | [open](https://youtube.com/shorts/qZcCS9Nbl7g) |
 | 2026-12-25 | news reel | public | 76 | 0 | 0 | [open](https://youtube.com/shorts/nnbnAsgCeug) |
 | 2026-12-25 | news reel | public | 47 | 0 | 0 | [open](https://youtube.com/shorts/QJFugl8WukU) |
