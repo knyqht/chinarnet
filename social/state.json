@@ -2761,6 +2761,24 @@
     "comments": 0,
     "metricsAt": "2026-12-29T09:06:09.688Z"
    }
+  },
+  {
+   "id": "202612291749-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-29T12:26:48.171Z",
+   "title": "Four Days Under Snow: Budgam Driver Rescued Alive in Minamarg",
+   "caption": "29 December 2026 | Miracle in Kashmir: Truck Driver Rescued Alive After 96 Hours Under Avalanche Snow.\n\nWinter snow in Kashmir comes mostly from western disturbances, weather systems that travel in from the Mediterranean region. The snow they leave on the mountains feeds rivers and springs through the summer.\n\nNext days in Budgam: Wednesday −14.2°C to −5.3°C; Thursday −8.8°C to 0°C; Friday −11°C to 0.2°C. Forecast: Open-Meteo.\n\nSend this to family and friends back home ❄️\n\nSource: Kashmir Life, India Today and 4 more. Checked against 6 reports.\n\n🎥 Video: NickyPe on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Budgam #JammuKashmir #KashmirNews #JKSSB #JKPSC",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 8,
+   "mediaId": "18358153654285754",
+   "permalink": "https://www.instagram.com/reel/DhiE-iyyo30/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "WhFAPgYaaTI",
+    "url": "https://youtube.com/shorts/WhFAPgYaaTI",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2808,7 +2826,8 @@
    "https://www.greaterkashmir.com/kashmir/nta-to-hold-re-exam-for-kashmir-csir-ugc-net-candidates-stranded-by-snow-12953762",
    "https://www.france24.com/en/asia-pacific/20261228-ousted-bangladesh-pm-hasina-arrives-at-india-border-ahead-of-planned-return-home",
    "https://kashmirreader.com/2026/12/28/srinagar-airport-resumes-flight-operations-after-three-day-disruption/",
-   "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss"
+   "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
+   "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQ2RnUEtaWVE3TVlEdHd2NGlQUUpYVkJBMG1kdFJzTUNIdjYxM01ZVTh2SXNjbmdwNGV5WU5sT09XSmNfa0VJTDVvcjJLQmJDU1FBR0Z4aF9uVkl4OElqRURBMlFhYVJNcEVHb3NSTUNGa1VLdW5laE5aVE81TlVDamktZ1RqXy1kMTZFcDB2enZkZFJhaVlJ?oc=5"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -3078,7 +3097,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-29T12:05:57.355Z",
+  "at": "2026-12-29T12:19:50.439Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

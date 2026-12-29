@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-29 17:56 · news reel · published · [open](https://www.instagram.com/reel/DhiE-iyyo30/)
+
+![](202612291749-news_reel.jpg)
+
+```
+29 December 2026 | Miracle in Kashmir: Truck Driver Rescued Alive After 96 Hours Under Avalanche Snow.
+
+Winter snow in Kashmir comes mostly from western disturbances, weather systems that travel in from the Mediterranean region. The snow they leave on the mountains feeds rivers and springs through the summer.
+
+Next days in Budgam: Wednesday −14.2°C to −5.3°C; Thursday −8.8°C to 0°C; Friday −11°C to 0.2°C. Forecast: Open-Meteo.
+
+Send this to family and friends back home ❄️
+
+Source: Kashmir Life, India Today and 4 more. Checked against 6 reports.
+
+🎥 Video: NickyPe on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Budgam #JammuKashmir #KashmirNews #JKSSB #JKPSC
+```
+
 ## 2026-12-29 12:11 · news reel · published · [open](https://www.instagram.com/reel/DhhdQuqJ3vV/)
 
 ![](202612291207-news_reel.jpg)
@@ -446,26 +468,6 @@ Ladakh administration slashes subsidised helicopter fares on 39 routes
 The Ladakh administration has reduced subsidised helicopter fares on several routes across the Union Territory, with the revised rates coming into force with immediate effect, according to an official order issued by the Department of Civil Aviation.
 
 Source: Free Press Kashmir, Kashmir Reader and 1 more. Checked against 3 reports.
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-24 11:42 · news reel · deleted · [open](https://www.instagram.com/reel/DhUiC8bAtlJ/)
-
-![](202612241133-news_reel.jpg)
-
-```
-Today in J&K 👇
-
-Chillai Kalan Intensifies As Night Temperatures Drop Across Kashmir, Gulmarg Coldest At -5.8°C
-
-Night temperatures fell in most parts of Kashmir, with Gulmarg recording the lowest minimum at minus 5.8 degrees Celsius, even as the Meteorological Centre Srinagar has forecast widespread rain and snowfall across Jammu and Kashmir from December 25 to 28.
-
-Source: Brighter Kashmir, Rising Kashmir and 1 more. Checked against 3 reports.
-
-🎥 Video: NickyPe on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
