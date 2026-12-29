@@ -1,6 +1,6 @@
 /* ChinarNet offline worker: keeps the app and the last news available without a connection. */
-const CACHE = 'chinarnet-v20';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/logo.svg?v=5', './icons/icon-192.png?v=6', './icons/favicon-32.png'];
+const CACHE = 'chinarnet-v21';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/logo.svg?v=5', './icons/logo-winter.svg?v=5', './icons/logo-spring.svg?v=5', './icons/logo-summer.svg?v=5', './icons/app-icon.svg?v=7', './icons/icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

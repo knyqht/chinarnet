@@ -142,8 +142,10 @@ const Disturb = { make(H) {
     load().then(() => {
       if (!D) { box.innerHTML = ''; return }
       const v = verdict(), n = (N && N.warnings || []).filter(w => !w.to || w.to > Date.now()).length;
-      box.innerHTML = `<h2>Disturbance tracker</h2><a class="dtc" href="#/disturb"><span class="dtc-t"><small>Next weather for Kashmir</small><b>${esc(v.h)}</b><span>${esc(v.p)}</span>${n ? `<em>${n} official warning${n > 1 ? 's' : ''} in force for J&amp;K and Ladakh</em>` : ''}</span>
-        <span class="dtc-s"><small>Chance of rain or snow, Srinagar</small>${strip('valley')}</span><span class="go">Open the live tracker</span></a>`;
+      box.innerHTML = `<h2>Disturbance tracker</h2><div class="dtc"><span class="dtc-t"><small>Next weather for Kashmir</small><b>${esc(v.h)}</b><span>${esc(v.p)}</span>${n ? `<em>${n} official warning${n > 1 ? 's' : ''} in force for J&amp;K and Ladakh</em>` : ''}</span>
+        <span class="dtc-s"><small>Chance of rain or snow, Srinagar</small>${strip('valley')}</span>
+        <details class="dtc-a" open><summary>Analysis report <small>made ${esc(agoLong(new Date(D.at).toISOString()))}, renewed every 6 hours</small></summary>${Date.now() - D.at > 15 * HR ? '<p><b>This analysis is older than usual, so treat it with care.</b></p>' : ''}<div>${analysis(Date.now()).map(([h, p]) => `<section><h3>${esc(h)}</h3><p>${esc(p)}</p></section>`).join('')}</div></details>
+        <a class="go" href="#/disturb">Open the live tracker: satellite, forecast map, day by day</a></div>`;
     }).catch(e => console.error('tracker card', e));
   }
 

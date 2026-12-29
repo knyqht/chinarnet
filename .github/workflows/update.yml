@@ -28,6 +28,20 @@ jobs:
         timeout-minutes: 8
         run: node scripts/disturb.mjs
 
+      # Global lens: big world stories and what touches Kashmir (public news feeds)
+      - name: Global lens
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/lens.mjs
+
+      # Tab icon, app icon and share picture in the season's colours: copied from icons/<season>/ when the season changes
+      - name: Seasonal icons
+        continue-on-error: true
+        run: |
+          s=$(jq -r '.season.name // empty' data.json)
+          case "$s" in autumn|winter|spring|summer) ;; *) exit 0 ;; esac
+          [ -d "icons/$s" ] && cp "icons/$s/"* icons/ && sed -i -E "s/\.png\?v=[a-z0-9]+/.png?v=$s/g" manifest.webmanifest
+
       - name: Notification tools
         continue-on-error: true
         run: npm install --no-save --no-package-lock --ignore-scripts web-push@4.0.0
@@ -45,7 +59,7 @@ jobs:
           git config user.name "chinarnet-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json logos
-          for f in disturb.json disturb-now.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in disturb.json disturb-now.json lens.json icons manifest.webmanifest; do if [ -e "$f" ]; then git add "$f"; fi; done
           if [ -f push-sent.json ]; then git add push-sent.json; fi
           if [ -f ca-archive.json ]; then git add ca-archive.json; fi
           git diff --staged --quiet && exit 0

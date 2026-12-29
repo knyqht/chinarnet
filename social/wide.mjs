@@ -89,16 +89,16 @@ export function parseFeed(xml, source) {
 }
 
 // Not for us even when several outlets carry it: crime, gossip, party quarrels, live pages, opinion and lists
-const SKIP = /\b(murder(ed|s)?|rap(e|ed|ist)|molest\w*|suicide|behead\w*|severed|stabb\w*|sex(ual)?|nude|affair|divorce|dowry|killer|horoscope|live updates?|live:|watch:|video:|in pics|photos?:|opinion|explained|explainer|analysis|podcast|quiz|review|recap|key takeaways|things to know|list of [\w ]*candidates|what we know|what to know|who is|slams?|hits back|jibe|mocks?|taunts?|row over|lashes|trolled|viral|influencer|box office|trailer|ipl auction|bigg boss|celebrit(y|ies)|horror)\b|\?\s*$/i;
+export const SKIP = /\b(murder(ed|s)?|rap(e|ed|ist)|molest\w*|suicide|behead\w*|severed|stabb\w*|sex(ual)?|nude|affair|divorce|dowry|killer|horoscope|live updates?|live:|watch:|video:|in pics|photos?:|opinion|explained|explainer|analysis|podcast|quiz|review|recap|key takeaways|things to know|list of [\w ]*candidates|what we know|what to know|who is|slams?|hits back|jibe|mocks?|taunts?|row over|lashes|trolled|viral|influencer|box office|trailer|ipl auction|bigg boss|celebrit(y|ies)|horror)\b|\?\s*$/i;
 // What makes a story big for a reader preparing for exams, or for daily life
 const BIG = /\b(earthquake|tsunami|cyclone|hurricane|typhoon|floods?|landslides?|eruption|volcano|war|truce|ceasefire|peace (deal|talks)|treaty|summit|sanctions?|missiles?|air ?strikes?|coup|elections?|polls?|president|prime minister|parliament|lok sabha|rajya sabha|bills?|act|supreme court|verdict|budget|gdp|inflation|repo rate|rbi|tariffs?|trade deal|isro|nasa|satellite|launch(es|ed)?|moon|mission|nobel|unesco|census|united nations|un security council|who|pandemic|outbreak|vaccine|record|first|historic|world cup|olympics?|plane|crash|derail\w*|blackout|climate|emergency|resigns?|sworn|dies|visa|exam|neet|upsc)\b/i;
 const SAD = /kill|dead|died|dies|death|toll|casualt|injur|crash|attack|bomb|blast|strike|shoot|massacre|victim|collapse|stampede|earthquake|war\b/i;
 
 const WEAK = new Set('after amid over with from into that this have says said will what when where been were their more than about against first year years day days week new news report reports people government minister today latest following before during under could would another other while state states india indian world'.split(' '));
 const stem = w => w.replace(/(ies)$/, 'y').replace(/(es|s|ed|ing)$/, '');
-const keys = t => new Set((cleanTitle(t).toLowerCase().replace(/[’']s\b/g, '').match(/[a-z]{4,}|\d{2,}|\b(?:un|us|uk|pm|sc|rbi|eu)\b/g) || []).filter(w => !WEAK.has(w)).map(stem));
-const shared = (A, B) => { let n = 0; for (const w of A) if (B.has(w)) n++; return n };
-const same = (A, B) => { const n = shared(A, B); return n >= 3 && n / Math.min(A.size, B.size) >= 0.42 };
+export const keys = t => new Set((cleanTitle(t).toLowerCase().replace(/[’']s\b/g, '').match(/[a-z]{4,}|\d{2,}|\b(?:un|us|uk|pm|sc|rbi|eu)\b/g) || []).filter(w => !WEAK.has(w)).map(stem));
+export const shared = (A, B) => { let n = 0; for (const w of A) if (B.has(w)) n++; return n };
+export const same = (A, B) => { const n = shared(A, B); return n >= 3 && n / Math.min(A.size, B.size) >= 0.42 };
 
 /** The big stories of the last `hours`, biggest first, in the same form as data.stories (so captions and checks work the same). */
 export function wideStories(items, now, { minOutlets = 3, hours = 20 } = {}) {

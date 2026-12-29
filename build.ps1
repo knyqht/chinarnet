@@ -717,7 +717,7 @@ try {
     $jh = $jm.Groups[1].Value.Trim()
     $jt = ([Net.WebUtility]::HtmlDecode(($jm.Groups[2].Value -replace '<[^>]+>', ' ')) -replace '\s+', ' ').Trim()
     if ($jt -notmatch '(?i)advertis|application form|vacanc|recruitment of') { continue }
-    if ($jt -match '(?i)admit card|answer key|selection list|select list|result|shortlist|document verification|medical|instruction|exam centre|interview|provisional|final notice|syllabus|skill test|typing test|merit') { continue }
+    if ($jt -match '(?i)admit card|answer key|selection list|select list|result|shortlist|document verification|medical|waiting list|instruction|exam centre|interview|provisional|final notice|syllabus|skill test|typing test|merit') { continue }
     $ju = 'https://jkssb.nic.in/' + ($jh -replace '^(\.\./|/)+', '')
     if ($jseen.ContainsKey($ju)) { continue }
     $jseen[$ju] = $true
@@ -814,6 +814,10 @@ function Get-ExamKind([string]$t, [string]$org) {
   if ($org -eq 'JKPSC' -and $t -match '(?i)notification|filling up of|advertisement|invit') { return @('new', 'New posts') }
   return $null
 }
+# dates a notice names itself (dd.mm.yyyy), read before a long title is shortened: the site shows the ones still to come
+function Get-NoticeDates([string]$t) {
+  return ,@([regex]::Matches($t, '\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b') | ForEach-Object { '{0}-{1:00}-{2:00}' -f $_.Groups[3].Value, [int]$_.Groups[2].Value, [int]$_.Groups[1].Value } | Select-Object -Unique -First 8)
+}
 function Get-ExamTitle([string]$t) {
   $t = $t -replace '\s+', ' ' -replace '(?i)[\s,.-]*thereof\.?$', '' -replace '(?i)^(notification|notice) regarding (the )?', '' -replace '(?i),?\s*advertised vide.*$', '' -replace '(?i)^filling up of (the )?', ''
   $t = $t.Trim(' ', '.', ',', '-')
@@ -822,6 +826,8 @@ function Get-ExamTitle([string]$t) {
   return $t
 }
 $examOut = New-Object System.Collections.Generic.List[object]
+function Get-ReadTime($v) { if ($v -is [datetime]) { $v.ToUniversalTime().ToString("o") } else { [string]$v } }
+$examRead = [ordered]@{ JKSSB = (Get-ReadTime $pd.examRead.JKSSB); JKPSC = (Get-ReadTime $pd.examRead.JKPSC) }   # when each site last answered
 $examSeen = @{}
 try {
   if (-not $jhtml) { $jhtml = [regex]::Replace((Get-Text 'https://jkssb.nic.in/whatsnew.html'), '<!--.*?-->', '', 'Singleline') }
@@ -839,8 +845,9 @@ try {
     $eu = 'https://jkssb.nic.in/' + ($jh -replace '^(\.\./|/)+', '')
     if ($examSeen.ContainsKey($eu)) { continue }
     $examSeen[$eu] = $true
-    $examOut.Add([pscustomobject]@{ org = 'JKSSB'; kind = $k[0]; label = $k[1]; title = (Get-ExamTitle $jt); date = $ed.ToString('yyyy-MM-dd'); url = $eu })
+    $examOut.Add([pscustomobject]@{ org = 'JKSSB'; kind = $k[0]; label = $k[1]; title = (Get-ExamTitle $jt); date = $ed.ToString('yyyy-MM-dd'); url = $eu; dates = (Get-NoticeDates $jt) })
   }
+  $examRead.JKSSB = $now.ToString('o')
 } catch { $fetchErrors.Add("JKSSB exams: $($_.Exception.Message)") }
 try {
   $phtml = Get-Text 'https://jkpsc.nic.in/'
@@ -856,7 +863,7 @@ try {
     $eu = 'https://jkpsc.nic.in/' + $pm.Groups[1].Value
     if ($examSeen.ContainsKey($eu)) { continue }
     $examSeen[$eu] = $true
-    $examOut.Add([pscustomobject]@{ org = 'JKPSC'; kind = $k[0]; label = $k[1]; title = (Get-ExamTitle $pt); date = $ed.ToString('yyyy-MM-dd'); url = $eu })
+    $examOut.Add([pscustomobject]@{ org = 'JKPSC'; kind = $k[0]; label = $k[1]; title = (Get-ExamTitle $pt); date = $ed.ToString('yyyy-MM-dd'); url = $eu; dates = (Get-NoticeDates $pt) })
   }
   # results, marks cards and question papers are listed as links whose text starts with the date
   foreach ($pm in [regex]::Matches($phtml, "href='([^']+)'[^>]*>\s*(\d\d)/(\d\d)/(\d{4})\s+([^<]+?)\s*</a>", 'Singleline')) {
@@ -870,10 +877,16 @@ try {
     $eu = $eu -replace '^http://', 'https://'
     if ($examSeen.ContainsKey($eu)) { continue }
     $examSeen[$eu] = $true
-    $examOut.Add([pscustomobject]@{ org = 'JKPSC'; kind = $k[0]; label = $k[1]; title = (Get-ExamTitle $pt); date = $ed.ToString('yyyy-MM-dd'); url = $eu })
+    $examOut.Add([pscustomobject]@{ org = 'JKPSC'; kind = $k[0]; label = $k[1]; title = (Get-ExamTitle $pt); date = $ed.ToString('yyyy-MM-dd'); url = $eu; dates = (Get-NoticeDates $pt) })
   }
+  $examRead.JKPSC = $now.ToString('o')
 } catch { $fetchErrors.Add("JKPSC: $($_.Exception.Message)") }
-$examOut = @($examOut | Sort-Object date -Descending | Select-Object -First 50)
+# a site that does not answer keeps the notices it gave last time (JKPSC often refuses the robot), up to 90 days old
+foreach ($org in 'JKSSB', 'JKPSC') {
+  if (@($examOut | Where-Object { $_.org -eq $org }).Count) { continue }
+  foreach ($old in @($pd.exams | Where-Object { $_.org -eq $org -and $_.date -ge $now.AddDays(-90).ToString('yyyy-MM-dd') })) { $examOut.Add($old) }
+}
+$examOut = @($examOut | Sort-Object date -Descending | Select-Object -First 70)
 
 # ---------- 9e. Current affairs archive: the day's most important checked stories, kept for 120 days ----------
 # Feeds the monthly current affairs in Exam prep. Each run adds or updates today's top stories.
@@ -1015,6 +1028,7 @@ $out = [ordered]@{
   jobs = $jobsOut.ToArray()
   instJobs = @($instOut)
   exams = @($examOut)
+  examRead = $examRead
   stats = [ordered]@{
     fetched = $fetched; sources = $allSources.Count; stories = $stories.Count
     duplicates = $exactDuplicates + $merged; lowQuality = $lowQuality; old = $tooOld; held = $held

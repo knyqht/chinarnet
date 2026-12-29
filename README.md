@@ -1,6 +1,8 @@
 # ChinarNet
 
-A free Kashmir news app laid out like a photo feed: news checked against several sources and sorted into sections (news, weather, roads, agri, education, employment, daily life), with stories, a live satellite map, weather for every district, official reports, and a Global lens on self-employment and education.
+**Kashmir Live and checked!**
+
+A free Kashmir news app laid out like a photo feed: news checked against several sources and sorted into sections (news, weather, roads, agri, education, employment, daily life), with stories, a live satellite map, weather for every district, official reports, recruitment and exam notices, and a Global lens on world news and what it means for Kashmir.
 
 ## What each file does
 
@@ -9,17 +11,12 @@ A free Kashmir news app laid out like a photo feed: news checked against several
 | `index.html` | The app people open on their phone |
 | `data.json` | The latest updates. Made automatically, don't edit by hand |
 | `build.ps1` | Gathers news, photos, weather, road reports, official reports, global headlines and World Bank figures, removes duplicates and junk, rates trust, and writes `data.json` |
-| `insights.json` | The Global lens analysis. Edit this one yourself (see below) |
+| `scripts/lens.mjs`, `lens.json` | The Global lens: big world stories, and what happens elsewhere that touches Kashmir. The "why it matters here" lines are in `RULES` in `scripts/lens.mjs` |
+| `icons/<season>/` | The app, tab and share icons for each season. The robot copies the current season's set into `icons/` |
 | `roads.geojson` | The road lines drawn on the map |
 | `icons/` | Logo, app icons and the link-preview image |
 | `img/` | Free Kashmir photos from Wikimedia Commons, used as "representative photos" on stories without their own. `library.json` lists each photo's photographer and licence, which the app shows on the photo. Keep those credits if you add or swap photos |
 | `.github/workflows/update.yml` | Tells GitHub to run `build.ps1` every 30 minutes for free |
-
-## Updating the Global lens analysis
-
-`insights.json` holds two briefs, one for employment and one for education. Each has a title, a summary, Kashmir figures, points and things to watch. Every figure under `kashmir` must have a `source` and a `url` to where it was published. Change the `updated` date when you edit it. Review it about once a month.
-
-The India-versus-world charts and the "around the world" headlines update automatically.
 
 ## Changing sources
 
@@ -28,7 +25,6 @@ Open `build.ps1`. Near the top:
 - `$searches`: what Kashmir news to look for in each section
 - `$feeds`: newspapers whose own feeds supply photos
 - `$globalSearches` and `$globalTrusted`: global headlines and which outlets count
-- `$wbIndicators`: World Bank figures shown in the Global lens
 - `$tiers`: which outlets count as official, trusted Kashmir media or trusted national media
 - `$places`: the places shown in weather
 - `$roads`: the roads watched for closures
