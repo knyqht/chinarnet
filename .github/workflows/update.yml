@@ -35,12 +35,13 @@ jobs:
         run: node scripts/lens.mjs
 
       # Tab icon, app icon and share picture in the season's colours: copied from icons/<season>/ when the season changes
+      # (the 2 after the season = icon design number; raise it when the icons are redrawn, or phones keep the old one)
       - name: Seasonal icons
         continue-on-error: true
         run: |
           s=$(jq -r '.season.name // empty' data.json)
           case "$s" in autumn|winter|spring|summer) ;; *) exit 0 ;; esac
-          [ -d "icons/$s" ] && cp "icons/$s/"* icons/ && sed -i -E "s/\.png\?v=[a-z0-9]+/.png?v=$s/g" manifest.webmanifest
+          [ -d "icons/$s" ] && cp "icons/$s/"* icons/ && sed -i -E "s/\.png\?v=[a-z0-9]+/.png?v=${s}2/g" manifest.webmanifest
 
       - name: Notification tools
         continue-on-error: true
