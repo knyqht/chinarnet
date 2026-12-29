@@ -2255,7 +2255,7 @@
     "views": 17,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T00:35:55.914Z"
+    "metricsAt": "2026-12-29T06:37:50.519Z"
    }
   },
   {
@@ -2274,7 +2274,7 @@
     "views": 61,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T00:35:55.914Z"
+    "metricsAt": "2026-12-29T06:37:50.519Z"
    }
   },
   {
@@ -2738,6 +2738,25 @@
     "comments": 0,
     "metricsAt": "2026-12-29T04:05:20.146Z"
    }
+  },
+  {
+   "id": "202612291207-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-29T06:41:16.417Z",
+   "title": "Asia’s stock markets climb, shrugging off US strikes on Cuba",
+   "caption": "28 December 2026 | Asia’s stock markets climb, shrugging off US strikes on Cuba. Brazil, Canada and Mexico called on the United States on Monday to avoid further military action against Cuba, urging Washington to respect the island's sovereignty and pursue diplomacy after President Donald Trump announced a strike on a Havana naval shipyard.\n\nThe Hindu reports: Before the December 28 strikes, U.S-Cuba relations were already at their lowest point.\n\nThe Times of India: “Steady erosion of India's global stature': Congress questions PM Modi over India's response to Cuba strikes.”\n\nSource: Al Jazeera, Hindustan Times and 6 more. Checked against 8 reports.\n\n🛰️ Satellite picture: NASA\n\nFollow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#UnitedStates #WorldNews #CurrentAffairs #JKSSB #KashmirNews",
+   "status": "published",
+   "requested": false,
+   "scope": "world",
+   "followersAtPost": 8,
+   "mediaId": "18004488735061683",
+   "permalink": "https://www.instagram.com/reel/DhhdQuqJ3vV/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "oxmqai5uZ6U",
+    "url": "https://youtube.com/shorts/oxmqai5uZ6U",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2784,7 +2803,8 @@
    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMW1IVTN1dnhTaFNjZVdDWXVtc1Y1V1Y1X1ZnSjB5LXczZjNScVJxdlpwUXNOWF9oSVpDYjdSdlFPWXAySkIzenF2MlFGYmdaSFdWLXZPU3pRT2lhT0FIUFVhMWRleEtYakotRnpVM1ZDNmNTYjFaV2wyYmxUQk5JSEZ1UWdOcV96Ty1nbGgteGZMdkFQS3l4b01RQWtmSmgtc25HbDdtMGRDMUpES0taTFliYWtzVWI0dW4w?oc=5",
    "https://www.greaterkashmir.com/kashmir/nta-to-hold-re-exam-for-kashmir-csir-ugc-net-candidates-stranded-by-snow-12953762",
    "https://www.france24.com/en/asia-pacific/20261228-ousted-bangladesh-pm-hasina-arrives-at-india-border-ahead-of-planned-return-home",
-   "https://kashmirreader.com/2026/12/28/srinagar-airport-resumes-flight-operations-after-three-day-disruption/"
+   "https://kashmirreader.com/2026/12/28/srinagar-airport-resumes-flight-operations-after-three-day-disruption/",
+   "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -3054,7 +3074,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-29T06:05:58.620Z",
+  "at": "2026-12-29T06:37:50.246Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
