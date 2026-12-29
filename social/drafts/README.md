@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2026-12-29 21:09 · news reel · published · [open](https://www.instagram.com/reel/Dhia12AIUQg/)
+
+![](202612292106-news_reel.jpg)
+
+```
+29 December 2026 | Protests erupt across US against attack on Cuba. The US State Department issued a Level 3 travel advisory for Cuba, asking its citizens to reconsider heading to the island nation.
+
+NPR reports: U.S. strikes against Cuba drew widespread condemnation and the action has divided opinion on Capitol Hill.
+
+Source: Al Jazeera, Hindustan Times and 5 more. Checked against 7 reports.
+
+🛰️ Satellite picture: NASA
+
+Follow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#UnitedStates #WorldNews #CurrentAffairs #JKSSB #KashmirNews
+```
+
 ## 2026-12-29 17:56 · news reel · published · [open](https://www.instagram.com/reel/DhiE-iyyo30/)
 
 ![](202612291749-news_reel.jpg)
@@ -450,24 +468,6 @@ Kulgam: 0°/3° 🌧️46.7mm · 2°/3° 🌧️82.5mm · 1°/4° 🌧️92.9mm
 Anantnag: −3°/0° ❄️17.8cm · −1°/1° ❄️5cm · −2°/4° ❄️17.7cm
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (24 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-24 12:35 · news reel · deleted · [open](https://www.instagram.com/reel/DhUoBf7uEEA/)
-
-![](202612241228-news_reel.jpg)
-
-```
-Today in J&K 👇
-
-Ladakh administration slashes subsidised helicopter fares on 39 routes
-
-The Ladakh administration has reduced subsidised helicopter fares on several routes across the Union Territory, with the revised rates coming into force with immediate effect, according to an official order issued by the Department of Civil Aviation.
-
-Source: Free Press Kashmir, Kashmir Reader and 1 more. Checked against 3 reports.
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

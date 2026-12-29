@@ -2783,6 +2783,25 @@
     "comments": 0,
     "metricsAt": "2026-12-29T14:36:19.302Z"
    }
+  },
+  {
+   "id": "202612292106-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-29T15:39:21.404Z",
+   "title": "Protests erupt across US against attack on Cuba",
+   "caption": "29 December 2026 | Protests erupt across US against attack on Cuba. The US State Department issued a Level 3 travel advisory for Cuba, asking its citizens to reconsider heading to the island nation.\n\nNPR reports: U.S. strikes against Cuba drew widespread condemnation and the action has divided opinion on Capitol Hill.\n\nSource: Al Jazeera, Hindustan Times and 5 more. Checked against 7 reports.\n\n🛰️ Satellite picture: NASA\n\nFollow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#UnitedStates #WorldNews #CurrentAffairs #JKSSB #KashmirNews",
+   "status": "published",
+   "requested": false,
+   "scope": "world",
+   "followersAtPost": 8,
+   "mediaId": "18039643595854967",
+   "permalink": "https://www.instagram.com/reel/Dhia12AIUQg/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "Zmxpm8Lg5xU",
+    "url": "https://youtube.com/shorts/Zmxpm8Lg5xU",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2831,7 +2850,8 @@
    "https://www.france24.com/en/asia-pacific/20261228-ousted-bangladesh-pm-hasina-arrives-at-india-border-ahead-of-planned-return-home",
    "https://kashmirreader.com/2026/12/28/srinagar-airport-resumes-flight-operations-after-three-day-disruption/",
    "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
-   "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQ2RnUEtaWVE3TVlEdHd2NGlQUUpYVkJBMG1kdFJzTUNIdjYxM01ZVTh2SXNjbmdwNGV5WU5sT09XSmNfa0VJTDVvcjJLQmJDU1FBR0Z4aF9uVkl4OElqRURBMlFhYVJNcEVHb3NSTUNGa1VLdW5laE5aVE81TlVDamktZ1RqXy1kMTZFcDB2enZkZFJhaVlJ?oc=5"
+   "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQ2RnUEtaWVE3TVlEdHd2NGlQUUpYVkJBMG1kdFJzTUNIdjYxM01ZVTh2SXNjbmdwNGV5WU5sT09XSmNfa0VJTDVvcjJLQmJDU1FBR0Z4aF9uVkl4OElqRURBMlFhYVJNcEVHb3NSTUNGa1VLdW5laE5aVE81TlVDamktZ1RqXy1kMTZFcDB2enZkZFJhaVlJ?oc=5",
+   "https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -3101,7 +3121,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-29T15:06:51.041Z",
+  "at": "2026-12-29T15:36:17.158Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
