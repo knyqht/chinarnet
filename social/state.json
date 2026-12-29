@@ -2800,7 +2800,11 @@
    "youtube": {
     "id": "Zmxpm8Lg5xU",
     "url": "https://youtube.com/shorts/Zmxpm8Lg5xU",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 4,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-29T17:46:47.151Z"
    },
    "deletedSeen": "2026-12-29T16:06:05.618Z"
   }
@@ -3122,7 +3126,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-29T17:35:59.980Z",
+  "at": "2026-12-29T17:46:46.966Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
