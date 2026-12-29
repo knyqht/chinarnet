@@ -2398,10 +2398,10 @@
     "id": "KY_FehyZrcg",
     "url": "https://youtube.com/shorts/KY_FehyZrcg",
     "privacy": "public",
-    "views": 117,
+    "views": 118,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T05:36:03.252Z"
+    "metricsAt": "2026-12-29T12:05:57.544Z"
    }
   },
   {
@@ -2446,7 +2446,7 @@
     "views": 76,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T05:36:03.252Z"
+    "metricsAt": "2026-12-29T12:05:57.544Z"
    },
    "deletedSeen": "2026-12-25T12:06:01.561Z"
   },
@@ -2532,10 +2532,10 @@
     "id": "x7Sqrn8P_Xk",
     "url": "https://youtube.com/shorts/x7Sqrn8P_Xk",
     "privacy": "public",
-    "views": 101,
+    "views": 102,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T05:36:03.252Z"
+    "metricsAt": "2026-12-29T12:05:57.544Z"
    }
   },
   {
@@ -2557,7 +2557,7 @@
     "views": 18,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T05:36:03.252Z"
+    "metricsAt": "2026-12-29T12:05:57.544Z"
    }
   },
   {
@@ -3078,7 +3078,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-29T11:35:58.583Z",
+  "at": "2026-12-29T12:05:57.355Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

@@ -14,7 +14,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Post type | Posts | Average score |
 |---|---|---|
-| weather reel | 8 | 146.5 |
+| weather reel | 8 | 146.6 |
 | brief reel | 1 | 143 |
 | news reel | 33 | 116.5 |
 | imd reel | 3 | 67.7 |
@@ -31,7 +31,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 9:00–12:00 | 17 | 85.2 |
 | 12:00–15:00 | 19 | 118.3 |
 | 15:00–18:00 | 8 | 70.4 |
-| 18:00–21:00 | 3 | 198.3 |
+| 18:00–21:00 | 3 | 198.7 |
 | 21:00–24:00 | 2 | 183.5 |
 
 ## Recent posts
@@ -93,13 +93,13 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-27 | news reel | public | 47 | 0 | 0 | [open](https://youtube.com/shorts/f4bOY0pSfas) |
 | 2026-12-27 | news reel | public | 239 | 1 | 0 | [open](https://youtube.com/shorts/WIU-0Z-Zp0k) |
 | 2026-12-27 | alert reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/4qn1l9NBDFo) |
-| 2026-12-26 | weather reel | public | 101 | 0 | 0 | [open](https://youtube.com/shorts/x7Sqrn8P_Xk) |
+| 2026-12-26 | weather reel | public | 102 | 0 | 0 | [open](https://youtube.com/shorts/x7Sqrn8P_Xk) |
 | 2026-12-26 | news reel | public | 158 | 0 | 0 | [open](https://youtube.com/shorts/Umr2WVXHJM0) |
 | 2026-12-26 | news reel | public | 305 | 2 | 0 | [open](https://youtube.com/shorts/NU8Npnh7kiI) |
 | 2026-12-26 | alert reel | public | 25 | 0 | 0 | [open](https://youtube.com/shorts/qZcCS9Nbl7g) |
 | 2026-12-25 | news reel | public | 76 | 0 | 0 | [open](https://youtube.com/shorts/nnbnAsgCeug) |
 | 2026-12-25 | news reel | public | 49 | 0 | 0 | [open](https://youtube.com/shorts/QJFugl8WukU) |
-| 2026-12-25 | news reel | public | 117 | 0 | 0 | [open](https://youtube.com/shorts/KY_FehyZrcg) |
+| 2026-12-25 | news reel | public | 118 | 0 | 0 | [open](https://youtube.com/shorts/KY_FehyZrcg) |
 | 2026-12-25 | alert reel | public | 146 | 0 | 0 | [open](https://youtube.com/shorts/1dEkPXYdf5s) |
 | 2026-12-24 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/uP3U7UDrMwI) |
 | 2026-12-24 | news reel | public | 35 | 0 | 0 | [open](https://youtube.com/shorts/vLENSUTOvlo) |
