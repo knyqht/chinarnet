@@ -22,6 +22,12 @@ jobs:
         shell: pwsh
         run: ./build.ps1
 
+      # Free public sources only; the big forecast part renews itself every 6 hours
+      - name: Disturbance tracker
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node scripts/disturb.mjs
+
       - name: Notification tools
         continue-on-error: true
         run: npm install --no-save --no-package-lock --ignore-scripts web-push@4.0.0
@@ -39,6 +45,7 @@ jobs:
           git config user.name "chinarnet-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json logos
+          for f in disturb.json disturb-now.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if [ -f push-sent.json ]; then git add push-sent.json; fi
           if [ -f ca-archive.json ]; then git add ca-archive.json; fi
           git diff --staged --quiet && exit 0

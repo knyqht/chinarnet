@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="sit.css?v=13">
 <link rel="stylesheet" href="quake.css?v=3">
+<link rel="stylesheet" href="disturb.css?v=1">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#000000);--bg2:light-dark(#fafafa,#121212);--el:light-dark(#ffffff,#121212);--ink:light-dark(#0a0a0a,#f5f5f5);--soft:light-dark(#737373,#a8a8a8);
@@ -791,14 +792,19 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
       <div class="eq" id="eqroot"></div>
     </section>
 
+    <section class="view" id="v-disturb" aria-label="Disturbance tracker">
+      <div class="dt" id="dtroot"></div>
+    </section>
+
     <section class="view" id="v-reels" aria-label="Reels"><div class="reels" id="reels"></div></section>
 
     <section class="view" id="v-weather" aria-label="Weather"><div class="page">
       <a class="wxmap" href="#/map"><i class="dotl" aria-hidden="true"></i><span><b>SITUATION ROOM</b><small>Live 3D map: news, weather, snow, roads and quakes across J&amp;K and Ladakh</small></span><span class="go">Open map</span></a><a class="wxmap eqlink" href="#/quakes"><i class="dotl" aria-hidden="true"></i><span><b>EARTHQUAKE WATCH</b><small>Ten years of quakes in the region, the latest ones, and why the ground shakes here</small></span><span class="go">Open</span></a>
       <h1 class="ptitle">Weather &amp; safety</h1>
       <p class="soft" style="margin:0">Alerts, roads, weather, hazards and emergency numbers for Jammu, Kashmir and Ladakh in one place.</p>
-      <nav class="wjump" aria-label="Jump to"><a href="#walerts" data-jump>Alerts</a><a href="#wroads" data-jump>Roads</a><a href="#wwx" data-jump>Weather</a><a href="#whaz" data-jump>Hazards</a><a href="#wsos" data-jump>Emergency</a></nav>
+      <nav class="wjump" aria-label="Jump to"><a href="#walerts" data-jump>Alerts</a><a href="#wdist" data-jump>Tracker</a><a href="#wroads" data-jump>Roads</a><a href="#wwx" data-jump>Weather</a><a href="#whaz" data-jump>Hazards</a><a href="#wsos" data-jump>Emergency</a></nav>
       <section id="walerts" class="wsec"></section>
+      <section id="wdist" class="wsec"></section>
       <section id="wroads" class="wsec"></section>
       <section id="wwx" class="wsec"><h2>Weather</h2><p class="soft" style="margin:0">Every district, next five days. Tap a place to see it on the live map above. Forecast by Open-Meteo.</p>
         <div class="chips" id="wchips" role="group" aria-label="Regions" style="margin-top:12px"></div>
@@ -862,6 +868,7 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 <script src="sit.js?v=12"></script>
 <script src="safebuild.js?v=2"></script>
 <script src="quake.js?v=3"></script>
+<script src="disturb.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1361,6 +1368,7 @@ function renderSafety(){
   $('wsos').innerHTML=`<h2>Emergency numbers</h2><div class="sos">${SOS.map(([n,l,d])=>`<a class="sosn" href="tel:${n}"><b>${n}</b><span>${esc(l)}</span>${d?`<small>${esc(d)}</small>`:''}</a>`).join('')}</div>
     <p class="soft" style="font-size:12.5px;margin:10px 0 0">National helplines that work across Jammu, Kashmir and Ladakh. Tap a number to call. For your district control room's direct line, see your district's official website.</p>
     <div class="card" style="margin-top:12px"><b>Stay safe in winter</b><ul class="tips"><li>Never sleep with a gas heater, bukhari or kangri burning in a closed room. Keep a window open a little: the fumes can kill without warning.</li><li>Avoid avalanche-prone slopes and roads after heavy snow, and follow official warnings.</li><li>Before a journey, check road status and carry water, food, warm clothes and a charged phone.</li><li>Wrap outdoor water pipes and keep a torch and spare batteries at home.</li></ul></div>`;
+  try{DT().card($('wdist'))}catch(e){console.error('tracker card',e)}
   alertDot();
 }
 function alertDot(){}
@@ -1960,11 +1968,12 @@ function modAgency(){
 }
 
 /* ---------- navigation ---------- */
-const NAV=[['home','Home'],['prep','JK Aspirants'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['map','Situation Room'],['quakes','Earthquakes'],['weather','Weather & safety'],['reports','Reports'],['saved','Saved'],['account','Account']];
+const NAV=[['home','Home'],['prep','JK Aspirants'],['explore','Explore'],['insights','Global lens'],['reels','Reels'],['map','Situation Room'],['quakes','Earthquakes'],['disturb','Disturbance tracker',1],['weather','Weather & safety'],['reports','Reports'],['saved','Saved'],['account','Account']];
 $('sidenav').innerHTML=NAV.filter(n=>!n[2]).map(([k,n])=>`<a class="nav-i" href="#/${k}" data-nav="${k}">${ic(k)}<span class="lbl">${esc(n)}</span></a>`).join('');
 $('tabbar').innerHTML=['home','explore','prep','reels','map','weather','account'].map(k=>NAV.find(n=>n[0]===k)).map(([k,n])=>`<a href="#/${k}" data-nav="${k}" aria-label="${esc(n)}" style="flex:1;display:grid;place-items:center">${ic(k)}</a>`).join('');
 /* the live situation map (sit.js), made on first use with this script's helpers */
 const QK=()=>QK.o||(QK.o=Quake.make({get view(){return view},esc,ago,agoLong,toast}));
+const DT=()=>DT.o||(DT.o=Disturb.make({get view(){return view},esc,agoLong}));
 const SIT=()=>SIT.o||(SIT.o=Sit.make({get data(){return data},get view(){return view},esc,safeUrl,ago,agoLong,deg,tCol,wIcon,codeText,ic,clsName,normCat,stInfo,photoOf,HAZ_RE,dayName,clipT,cleanHead,toast,byLink}));
 function route(){
   const parts=(location.hash.replace(/^#\/?/,'')||'home').split('/');
@@ -1978,6 +1987,7 @@ function route(){
   document.body.classList.toggle('mapview',view==='map');
   if(view==='map')try{SIT().mount('map')}catch(e){console.error('situation map',e)}
   if(view==='quakes')try{QK().mount()}catch(e){console.error('earthquakes',e)}
+  if(view==='disturb')try{DT().mount()}catch(e){console.error('disturbance tracker',e)}
   if(!data){if(view==='insights')renderInsights();return}
   if(view==='reels')renderReels();else stopAllReels();
   if(view==='account')renderAccount();
