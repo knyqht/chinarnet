@@ -315,7 +315,7 @@ function weatherLayer(t,z){
 const ICE='#9fdcff',WARM='#ff8a4c',COVER={DRY:0,ISOL:.25,SCT:.5,FWS:.75,WS:1};
 function chartTitle(txt,sub,y,a){g.globalAlpha=a;g.font='700 26px Poppins';g.fillStyle=GOLD;spaced(txt,78,y,4,'left');if(sub){g.font='400 22px Poppins';g.fillStyle='rgba(230,233,238,.75)';g.fillText(sub,78,y+36)}g.globalAlpha=1}
 // weather reel, second half: the forecast for the valley's districts (north to south) over the next 3 days, on glass over the map
-function districtPanel(D,t,bottom,a){
+function districtPanel(D,t,bottom,a,t0=9.3){
   const top=275;bottom=Math.min(bottom,top+150+D.length*58);   // a short list (a region reel) gets a short panel
   glass(44,top,992,bottom-top+34,36,a);
   chartTitle(RS.weather.panelTitle||'DISTRICT FORECAST','Lowest / highest °C, next 3 days',top+50,a);
@@ -323,7 +323,7 @@ function districtPanel(D,t,bottom,a){
   const dg=v=>{v=Math.round(v);return(v<0?'−':'')+Math.abs(v)+'°'};
   g.globalAlpha=a;g.textAlign='center';g.font='700 21px Poppins';
   D[0].days.forEach((d,i)=>{const dt=new Date(d.date+'T00:00:00Z');g.fillStyle=i===0?GOLD:'rgba(240,243,248,.9)';g.fillText(DN[dt.getUTCDay()]+' '+dt.getUTCDate(),x0+cw*i+cw/2,y0-22)});
-  D.forEach((r,j)=>{const ra=a*ss(9.5+j*.1,10+j*.1,t);if(ra<=0)return;const y=y0+j*rh,cy=y+rh/2;g.globalAlpha=ra;
+  D.forEach((r,j)=>{const ra=a*ss(t0+.2+j*.1,t0+.7+j*.1,t);if(ra<=0)return;const y=y0+j*rh,cy=y+rh/2;g.globalAlpha=ra;
     if(j%2===0){g.fillStyle='rgba(255,255,255,.05)';g.beginPath();g.roundRect(66,y+3,948,rh-6,10);g.fill()}
     g.textAlign='left';g.font=`600 ${fs}px Poppins`;g.fillStyle='#fff';g.fillText(r.name,82,cy+fs*.36);
     r.days.forEach((x,i)=>{const cx=x0+cw*i+cw/2,sn=x.snow>=.5,rn=!sn&&x.rain>=1;
@@ -332,6 +332,33 @@ function districtPanel(D,t,bottom,a){
       const w1=g.measureText(lo).width,w2=g.measureText(hi).width,sx=cx-(w1+w2)/2;g.textAlign='left';
       g.fillStyle=x.min<0?ICE:'#fff';g.fillText(lo,sx,cy+fs*.36);g.fillStyle=sn?'#e6f4ff':'rgba(255,255,255,.92)';g.fillText(hi,sx+w1,cy+fs*.36)})});
   g.textAlign='left';g.globalAlpha=1;
+}
+// weather reel, the days ahead (disturbance tracker): chance of rain or snow day by day, the next wet spell, the official warnings
+function aheadPanel(A,t,bottom,a){
+  const top=275,W=A.warnings||[],DN=['SUN','MON','TUE','WED','THU','FRI','SAT'],x0=78,w=924;
+  if(!A.days)bottom=Math.min(bottom,top+70+W.length*104);
+  glass(44,top,992,bottom-top+34,36,a);
+  let y=top+50;
+  if(A.days){
+    chartTitle('CHANCE OF RAIN OR SNOW','Kashmir valley, day by day, from up to '+A.runs+' forecast runs',y,a);
+    const nW=W.length?1:0,foot=(A.spell?46:0)+nW*96,b0=y+100,b1=bottom-foot-40,ch=b1-b0,cw=w/A.days.length;
+    g.textAlign='center';
+    A.days.forEach((d,i)=>{const e=eo(clamp((t-7.1-i*.1)/.6)),cx=x0+cw*i+cw/2,bw=Math.min(84,cw-22),h=Math.max(6,ch*d.p/100)*e,wet=d.p>=50,dt=new Date(d.date+'T00:00:00Z');
+      g.globalAlpha=a;g.fillStyle='rgba(255,255,255,.07)';g.beginPath();g.roundRect(cx-bw/2,b0,bw,ch,10);g.fill();
+      const gr=g.createLinearGradient(0,b1-h,0,b1);gr.addColorStop(0,wet?'rgba(159,220,255,.95)':'rgba(159,220,255,.5)');gr.addColorStop(1,wet?'rgba(47,107,255,.85)':'rgba(47,107,255,.4)');
+      g.fillStyle=gr;g.beginPath();g.roundRect(cx-bw/2,b1-h,bw,h,Math.min(10,h/2));g.fill();
+      g.globalAlpha=a*e;g.font='700 27px "Space Grotesk"';g.fillStyle='#fff';g.fillText(d.p+'%',cx,b0-14);
+      g.globalAlpha=a;g.font='700 21px Poppins';g.fillStyle=wet?GOLD:'rgba(240,243,248,.85)';g.fillText(DN[dt.getUTCDay()]+' '+dt.getUTCDate(),cx,b1+30)});
+    g.textAlign='left';y=b1+76;
+    if(A.spell){const s=A.spell,txt=(s.on?'Wet ':'Next wet spell ')+s.when;let f=27;g.font=`600 ${f}px Poppins`;while(g.measureText(txt).width>w&&f>18)g.font=`600 ${--f}px Poppins`;
+      g.globalAlpha=a*ss(7.9,8.4,t);g.fillStyle='#fff';g.fillText(txt,x0,y);y+=46}
+    g.globalAlpha=1;y-=20;
+  }
+  W.slice(0,A.days?1:3).forEach((o,i)=>{const e=a*ss(8.2+i*.2,8.7+i*.2,t);if(e<=0)return;
+    g.globalAlpha=e;redTag('OFFICIAL · '+o.tag.toUpperCase(),x0,y,1,1);g.globalAlpha=e;
+    let p=o.places,f=22;g.font=`500 ${f}px Poppins`;while(g.measureText(p).width>w&&f>17)g.font=`500 ${--f}px Poppins`;
+    while(g.measureText(p).width>w&&p.includes(', '))p=p.replace(/,[^,]*$/,'').replace(/ and more$/,'')+' and more';
+    g.fillStyle='rgba(235,238,244,.95)';g.fillText(p,x0,y+76);g.globalAlpha=1;y+=104});
 }
 function imdCharts(t,bottom){
   const m=RS.imd,top=330;
@@ -419,9 +446,12 @@ function reelScene(t){
   shade(W,H,420,L.tagY-(wx?200:260),L.tagY+80,.93);
   if(RS.imd||RS.brief){const ga_=ss(1.4,1.9,t)*(1-ss(15.3,15.8,t));glass(44,300,992,L.tagY-70-300+34,36,ga_)}   // the charts sit on one glass panel over the terrain
   if(RS.imd)imdCharts(t,L.tagY-70);else if(RS.brief)briefCharts(t,L.tagY-70);
-  const DS=wx&&(RS.weather.districts||[]).length>=(RS.weather.region?2:5)?RS.weather.districts:null,aD=DS?ss(9.3,9.8,t)*(1-ss(15.3,15.8,t)):0;
-  if(aD>0)districtPanel(DS,t,L.tagY-70,aD);
-  if(wx&&RS.wcards){const a=ss(2.2,2.8,t)*(1-ss(DS?9.1:15.3,DS?9.5:15.8,t)),lift=(1-eo(clamp((t-2.2)/.7)))*24;
+  const DS=wx&&(RS.weather.districts||[]).length>=(RS.weather.region?2:5)?RS.weather.districts:null,AH=wx&&(RS.weather.ahead||null);
+  // with the tracker's data the three pictures share the time: map to 6.8 s, days ahead to 11 s, districts to the end
+  const d0=AH&&DS?11.1:9.3,m1=AH?6.6:DS?9.1:15.3,aD=DS?ss(d0,d0+.5,t)*(1-ss(15.3,15.8,t)):0,aH=AH?ss(6.8,7.3,t)*(1-(DS?ss(10.7,11.1,t):ss(15.3,15.8,t))):0;
+  if(aH>0)aheadPanel(AH,t,L.tagY-70,aH);
+  if(aD>0)districtPanel(DS,t,L.tagY-70,aD,d0);
+  if(wx&&RS.wcards){const a=ss(2.2,2.8,t)*(1-ss(m1,m1+.4,t)),lift=(1-eo(clamp((t-2.2)/.7)))*24;
     RS.wcards.forEach((c,i)=>statCard(78+i*484,338+lift,440,140,c.col,c.icon,c.label,c.value,a*ss(2.2+i*.2,2.8+i*.2,t)))}
   if(!wx&&!RS.imd&&!RS.brief){const ea=eo(clamp((t-1.75)/.6))*(1-ss(15.5,16,t));
     if(RS.vid||RS.ph){const m=RS.vid?RS.video:RS.photo,tg=m.tag!==undefined?m.tag:RS.place.name.toUpperCase();

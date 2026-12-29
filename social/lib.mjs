@@ -417,6 +417,73 @@ export function weatherBrief(data, slot = 'am', { roads = true } = {}) {
   return { title, intro, now: snowNow.length > 0 || live, slot, body: parts.join(' '), pins, districts, snowDate: (data.layers || {}).snow || null, key: istDate(Date.now()) + ':' + hashStr(title) };
 }
 function listNames(a) { return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] }
+/* ---------- the disturbance tracker's data in posts (owner, 29 Dec 2026) ----------
+   disturb.json (every 6 h: chance of rain or snow from about 120 forecast runs, wet spells) and disturb-now.json (official warnings), read by
+   scripts/social.mjs into data.disturb and data.disturbNow. Old or odd data is left out, and the post is made without it. */
+const partOfDay = h => h < 5 ? 'night' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : h < 21 ? 'evening' : 'night';
+// "Saturday evening"; the hours after midnight belong to the night before
+function whenWords(t) { const h = istHour(t), d = istDate(h < 5 ? t - 6 * 3600e3 : t); return { d, txt: `${WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()]} ${partOfDay(h)}` } }
+export function lookAhead(data, now, { eve = false } = {}) {
+  const D = (data && data.disturb) || null, N = (data && data.disturbNow) || null, out = {};
+  if (D && now - D.at < 15 * 3600e3) {
+    const v = (D.places || []).find(p => p.id === 'valley'), from = istDate(now + (eve ? 864e5 : 0));
+    const days = ((v && v.days) || []).filter(d => d.d >= from && d.p1 >= 0 && d.p1 <= 100).slice(0, 7).map(d => ({ date: d.d, p: d.p1 }));
+    if (days.length >= 4) {
+      out.days = days; out.runs = Math.max(...v.days.map(d => d.n || 0));
+      const s = (D.spells || []).find(s => s.to > now + 6 * 3600e3 && s.from < now + 7 * 864e5 && s.chance >= 50 && s.mm > 0 && s.mm < 400);
+      if (s) {
+        const a = whenWords(s.from), b = whenWords(s.to), on = s.from <= now + 3 * 3600e3, amt = (s.totals || []).find(x => x.id === 'valley');
+        const same = a.txt === b.txt && a.d === b.d;
+        out.spell = { on, from: s.from, to: s.to, chance: s.chance, grade: s.grade, mm: s.mm, start: a.txt,
+          when: on ? `until ${b.txt}, ${niceDate(b.d)}` : same ? `on ${a.txt}, ${niceDate(a.d)}` : `from ${a.txt} (${shortDay(a.d)}) to ${b.txt} (${shortDay(b.d)})`,
+          amount: amt && amt.lo != null && amt.hi >= 1 ? `${Math.round(amt.lo)} to ${Math.round(amt.hi)} mm` : '', seas: (s.seas || []).slice(0, 2) };
+      }
+    }
+  }
+  if (N && now - N.at < 4 * 3600e3) {
+    const W = (N.warnings || []).filter(w => (!w.lang || w.lang === 'en') && /^(red|orange)$/i.test(w.colour || '') && w.to > now + 3600e3 && (!w.from || w.from < now + 864e5) && w.text && !/https?:|www\.|\uFFFD/i.test(w.text) && !ROAD_ALERT.test(w.text))
+      .sort((a, b) => /ladakh/i.test(a.by) - /ladakh/i.test(b.by) || /red/i.test(b.colour) - /red/i.test(a.colour));
+    const L = W.map(w => {
+      const by = clean(w.by || 'NDMA'), m = clean(w.text).match(/^Avalanche with (\w+) danger level is likely to occur above (\d+) met(?:re|er)s over (.+?) in next/i);
+      if (!m) return { text: `${clean(w.type)}: ${words(clean(w.text), 28)}`, tag: clean(w.type), places: clean(w.area), by };
+      const names = m[3].split(/,\s*/).filter(Boolean), lv = m[1].toLowerCase();
+      return { text: `Avalanche danger ${lv} above ${(+m[2]).toLocaleString('en-IN')} m in ${listNames(names)}`, tag: `Avalanche danger ${lv}`, places: names.join(', '), by };
+    }).filter((w, i, a) => a.findIndex(x => x.text === w.text) === i).slice(0, 3);
+    if (L.length) out.warnings = L;
+  }
+  return out.days || out.warnings ? out : null;
+}
+const withAhead = (w, A) => w && A ? { ...w, ahead: A } : w;
+/** For a weather or travel story's caption: an official avalanche warning when the story is about one, and the next wet spell in Kashmir. */
+function aheadFor(s, data, now) {
+  const t = cleanTitle(s.title), A = /snow|\brain|weather|avalanche|flight|highway|mughal road|zoji-?la/i.test(t) && lookAhead(data, now);
+  if (!A) return '';
+  const w = /avalanche/i.test(t) && (A.warnings || []).filter(w => /^Avalanche/.test(w.text)).slice(0, 2).map(w => `Official warning: ${w.text} (${w.by}).`).join(' ');
+  return [w, spellLine(A.spell)].filter(Boolean).join(' ');
+}
+/** The same in words, for captions. */
+export const spellLine = s => s ? (s.on ? `Rain or snow at times in Kashmir ${s.when}` : `Next rain or snow likely in Kashmir ${s.when}`) + (s.grade ? `; the spell looks ${s.grade}` : '') + '.' : '';
+const RUNS_BY = 'forecast runs of ECMWF, NOAA and DWD';
+export function aheadText(A) {
+  if (!A) return '';
+  const wd = d => WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()].slice(0, 3), out = [];
+  if (A.warnings) out.push(`⚠️ Official warnings:\n${A.warnings.map(w => `${w.text} (${w.by}).`).join('\n')}`);
+  if (A.days) {
+    const s = A.spell;
+    out.push(`📅 Days ahead: ${s ? `${spellLine(s)}${s.amount ? ` In the valley: about ${s.amount}, counted as water.` : ''}${s.seas.length ? ` Moisture comes from ${listNames(s.seas)}.` : ''}` : 'no clear wet spell in sight for Kashmir.'}\nChance of rain or snow in the valley: ${A.days.map(d => `${wd(d.date)} ${d.p}%`).join(', ')} (up to ${A.runs} ${RUNS_BY}).`);
+  }
+  return out.join('\n\n') + '\n\n';
+}
+// the evening reel leads with a coming wet spell once: likely, not a trace, 12 hours to 4 days away, and no weather reel said so in the last 3 days
+const LEAD = 'Rain or snow likely in Kashmir';
+function leadAhead(w, state, now) {
+  const s = w && w.ahead && w.ahead.spell;
+  if (!s || s.on || w.slot !== 'eve' || w.intro === 'SNOW' || s.chance < 70 || s.mm < 4 || s.from < now + 12 * 3600e3 || s.from > now + 96 * 3600e3) return w;
+  if ((state.posts || []).some(p => now - Date.parse(p.time) < 72 * 3600e3 && String(p.title || '').startsWith(LEAD))) return w;
+  const top = w.ahead.days.slice().sort((a, b) => b.p - a.p)[0];
+  return { ...w, title: `${LEAD} from ${s.start}`, intro: 'COMING UP', body: (top.p >= 50 ? `${WEEKDAYS[new Date(top.date + 'T00:00:00Z').getUTCDay()]} looks wettest: ${top.p}% chance in the valley. ` : '') + w.body };
+}
+
 
 /* ---------- what people watch and pass on (owner, 24 Dec 2026) ----------
    Every candidate has already passed the checks and the minimum score; this only decides which of them goes first.
@@ -492,7 +559,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     if (quiet) return { items: [], note: 'Quiet hours' };
     if (todays.length >= (P.maxPerDay ?? 8)) return { items: [], note: 'Daily limit reached' };
   }
-  const slot = h < 12 ? 'am' : h < 17 ? 'pm' : 'eve', wb = weatherBrief(data, slot), dg = digestStories(data, now), wk = weekItems(ca, now);
+  const slot = h < 12 ? 'am' : h < 17 ? 'pm' : 'eve', ah = lookAhead(data, now, { eve: slot === 'eve' }), wb = leadAhead(withAhead(weatherBrief(data, slot), ah), state, now), dg = digestStories(data, now), wk = weekItems(ca, now);
   // what each kind of post would be right now (null when there is nothing good enough)
   const build = {
     // snow falling now makes a reel of its own, apart from the morning forecast reel
@@ -502,7 +569,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     // never two region reels in a row, so news and other posts come in between
     region_reel: () => { if (posts.length && posts[posts.length - 1].type === 'region_reel' && !force) return null; for (const R of REGIONS) { const k = `region-${today}-${R.id}`; if (state.used.weather.includes(k)) continue; const w = regionBrief(data, R, now); if (w) return { type: 'region_reel', weather: w, key: k, title: w.title } } return null },
     // a weather alert from the website (snow, severe cold, rain; never roads): the weather reel's map with the alert as headline
-    alert_reel: () => { const a = alertCandidates(data, state, today)[0], w = a && weatherBrief(data, 'am', { roads: false }); return w && { type: 'alert_reel', alert: a, key: a.key, weather: alertWeather(w, a) } },
+    alert_reel: () => { const a = alertCandidates(data, state, today)[0], w = a && weatherBrief(data, 'am', { roads: false }); return w && { type: 'alert_reel', alert: a, key: a.key, weather: withAhead(alertWeather(w, a), ah) } },
     agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
     // a one-off explainer, made only when the owner asks for it (social/request.json); each topic once
     explainer_reel: () => (again || !state.used.weather.includes('explain-dhajji')) && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
@@ -666,7 +733,7 @@ export function spec(item) {
     const w = item.weather, al = item.type === 'alert_reel';
     return {
       kind: 'reel', place: PLACES[0], scale: 2.1, weather: w, snowImage: item.snowImage || null, intro: w.intro, tag: `J&K WEATHER${al ? ' ALERT' : ''} · ${shortDay(item.date).toUpperCase()}${al ? '' : w.slot === 'pm' ? ' · AFTERNOON' : w.slot === 'eve' ? ' · EVENING' : ''}`,
-      title: w.title, hi: highlightIndex(w.title), label: al ? 'ALERT: ' : w.slot === 'eve' ? 'TONIGHT & TOMORROW: ' : w.now ? 'RIGHT NOW: ' : 'WHAT TO EXPECT: ', body: words(trimRepeats(w.body, w.title), 42),
+      title: w.title, hi: highlightIndex(w.title), label: al ? 'ALERT: ' : w.intro === 'COMING UP' ? 'WHAT TO EXPECT: ' : w.slot === 'eve' ? 'TONIGHT & TOMORROW: ' : w.now ? 'RIGHT NOW: ' : 'WHAT TO EXPECT: ', body: words(trimRepeats(w.body, w.title), 42),
       foot: `${w.now ? 'LIVE READINGS & FORECAST' : 'FORECAST'}: OPEN-METEO${w.snowDate ? ' · SNOW COVER: NASA ' + shortDay(w.snowDate).toUpperCase() : ''}`, outro: 'ChinarNet', sound: 'weather'
     };
   }
@@ -830,7 +897,7 @@ export function caption(item, config, data = null, now = Date.now()) {
       : !wide && /snow|cold|rain|weather|freez/i.test(T) ? 'Send this to family and friends back home ❄️' : pickOne(['Save this for current affairs revision 📌', 'Share this with someone preparing for JKSSB or JKPSC 📌']);
     // the date and what happened, then in short paragraphs: what other outlets add, the background, what comes next
     const lead = briefing(s), d = istDate(s.first || now);
-    const about = [`${niceDate(d)} ${d.slice(0, 4)} | ${lead}`, moreDetails(s, lead, wide ? 3 : 2).join('\n\n'), background(s.title, wide), wide ? '' : outlook(s, data, now)].filter(Boolean);
+    const about = [`${niceDate(d)} ${d.slice(0, 4)} | ${lead}`, moreDetails(s, lead, wide ? 3 : 2).join('\n\n'), background(s.title, wide), wide ? '' : outlook(s, data, now), wide ? '' : aheadFor(s, data, now)].filter(Boolean);
     while (about.length > 1 && about.join('\n\n').length > 1350) about.pop();
     c = `${about.join('\n\n')}\n\n${send ? send + '\n\n' : ''}${s.label === 'reported' ? `Reported by ${sourcesLine(s)}, not yet confirmed by others.` : `Source: ${sourcesLine(s)}.`}${s.label === 'official' ? ' Official.' : n > 1 ? ` Checked against ${n} reports.` : ''}${credit}${wide ? '\n\n🛰️ Satellite picture: NASA' : ''}\n\n${wide ? bio.replace('J&K news, weather and', 'Kashmir first, then the big stories from India and the world, plus') : bio}`;
   } else if (item.type === 'district_reel') {
@@ -887,11 +954,11 @@ export function caption(item, config, data = null, now = Date.now()) {
     const w = item.weather, dg = v => { v = Math.round(v); return (v < 0 ? '−' : '') + Math.abs(v) + '°' }, wd = d => WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()].slice(0, 3);
     const dl = (w.districts || []).length ? `District forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? ` ❄️${x.snow}cm` : x.rain >= 1 ? ` 🌧️${x.rain}mm` : ''}`).join(' · ')}`).join('\n')}\n\n` : '';
     const rest = trimRepeats(w.body.slice(w.alert.length).trim(), w.alert);
-    c = `⚠️ Weather alert: ${w.title}\n\n${w.alert}${rest ? '\n\n' + rest : ''}\n\n${dl}Forecast: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
+    c = `⚠️ Weather alert: ${w.title}\n\n${w.alert}${rest ? '\n\n' + rest : ''}\n\n${aheadText(w.ahead)}${dl}Forecast: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
   } else if (item.type === 'weather_reel') {
     const w = item.weather, dg = v => { v = Math.round(v); return (v < 0 ? '−' : '') + Math.abs(v) + '°' }, wd = d => WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()].slice(0, 3);
     const dl = (w.districts || []).length ? `District forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? ` ❄️${x.snow}cm` : x.rain >= 1 ? ` 🌧️${x.rain}mm` : ''}`).join(' · ')}`).join('\n')}\n\n` : '';
-    c =`${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : w.intro === 'TONIGHT' ? '🌙' : w.intro === 'NOW' ? '🌡️' : '🌤️'} ${w.title}\n\n${w.body}\n\n${dl}${w.now ? 'Live readings and forecast' : 'Forecast'}: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
+    c =`${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : w.intro === 'TONIGHT' ? '🌙' : w.intro === 'COMING UP' ? '🌨️' : w.intro === 'NOW' ? '🌡️' : '🌤️'} ${w.title}\n\n${w.body}\n\n${aheadText(w.ahead)}${dl}${w.now ? 'Live readings and forecast' : 'Forecast'}: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
   } else if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
     const weekly = item.type === 'weekly_roundup';
     const list = weekly ? item.week.map(x => cleanTitle(x.t)) : item.stories.map(s => cleanTitle(s.title));
@@ -914,6 +981,8 @@ export function caption(item, config, data = null, now = Date.now()) {
       ? `📢 ${e.full || e.org} · ${e.label}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}.${e.last ? ` Last date: ${niceDate(e.last)}.` : ''} Read the full notice for posts, eligibility, fee and how to apply on ${site}.\n\n${bio}`
       : `🚨 ${e.org} · ${e.label || e.kind}\n\n${clean(e.title)}\n\nDated ${niceDate(e.date)}. Official notice on ${site}.\n\n${bio}`;
   }
+  // a caption over Instagram's limit would stop the post: the district list, which the video shows too, goes first
+  if ((item.type === 'weather_reel' || item.type === 'alert_reel') && c.length > 2050) c = c.replace(/District forecast, lowest[\s\S]*?\n\n/, '');
   // Instagram takes at most 5 hashtags a post, those in the text included: the story's own place first, then the usual ones
   const has = (c.match(/#[A-Za-z]\w*/g) || []).map(t => t.toLowerCase());
   const wide = item.type === 'news_reel' && item.story.scope;

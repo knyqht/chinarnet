@@ -18,6 +18,8 @@ import * as W from '../social/wide.mjs';
 const ROOT = process.cwd();
 const arg = Object.fromEntries(process.argv.slice(2).map(a => { const m = a.match(/^--([^=]+)(?:=(.*))?$/); return m ? [m[1], m[2] ?? true] : [a, true] }));
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) } catch { return d } };
+// the site's data, with the disturbance tracker's two files (scripts/disturb.mjs); the reels work without them
+const siteData = () => Object.assign(readJSON('data.json', {}), { disturb: readJSON('disturb.json', null), disturbNow: readJSON('disturb-now.json', null) });
 const writeJSON = (f, o) => fs.writeFileSync(path.join(ROOT, f), JSON.stringify(o, null, 1) + '\n');
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -673,7 +675,7 @@ async function main() {
     if (LIVE) { try { await refreshToken(); const acc = await igAccount(); log('Account @' + acc.username, acc.followers, 'followers'); await collect(acc) } catch (e) { problem(e.message) } }
     log(`YouTube Shorts are ${YT_ON ? 'ON (' + (YTC.privacy || 'private') + ')' : 'OFF'}.`);
     if (YT_ON) { try { await ytCollect() } catch (e) { problem(e.message) } }
-    const data = readJSON('data.json', {}), ca = readJSON('ca-archive.json', {});
+    const data = siteData(), ca = readJSON('ca-archive.json', {});
     // a new season changes every colour: say so once on the phone
     const season = L.seasonOf(data);
     if (state.season && state.season !== season) {
@@ -728,7 +730,7 @@ async function main() {
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `make=${items.length ? 1 : 0}\n`);
     return save();
   }
-  const items = JSON.parse(fs.readFileSync(PLAN, 'utf8')), data = readJSON('data.json', {});   // data: the forecast in news captions
+  const items = JSON.parse(fs.readFileSync(PLAN, 'utf8')), data = siteData();   // data: the forecast in news captions
   if (LIVE && items.length) await reconcileIG();
   for (const it of items) {
     const orig = JSON.stringify(it);   // the plan as it was, kept for a retry
