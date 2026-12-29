@@ -14,11 +14,11 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Post type | Posts | Average score |
 |---|---|---|
-| weather reel | 8 | 146.4 |
+| weather reel | 8 | 146.5 |
 | brief reel | 1 | 143 |
-| news reel | 33 | 113.9 |
+| news reel | 33 | 114.2 |
 | imd reel | 3 | 67.7 |
-| alert reel | 7 | 64.1 |
+| alert reel | 7 | 64.7 |
 | region reel | 5 | 55.6 |
 | agromet reel | 1 | 36 |
 | explainer reel | 1 | 33 |
@@ -27,9 +27,9 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | Time (India) | Posts | Average score |
 |---|---|---|
 | 0:00–3:00 | 1 | 58 |
-| 6:00–9:00 | 11 | 84.3 |
+| 6:00–9:00 | 11 | 84.7 |
 | 9:00–12:00 | 17 | 84.4 |
-| 12:00–15:00 | 19 | 114.4 |
+| 12:00–15:00 | 19 | 114.9 |
 | 15:00–18:00 | 8 | 69.5 |
 | 18:00–21:00 | 3 | 198.3 |
 | 21:00–24:00 | 2 | 183.5 |
@@ -89,20 +89,20 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-28 | news reel | public | 114 | 0 | 0 | [open](https://youtube.com/shorts/xBfhi9k3nV4) |
 | 2026-12-28 | news reel | public | 71 | 0 | 0 | [open](https://youtube.com/shorts/VkATMGcjfUs) |
 | 2026-12-28 | alert reel | public | 29 | 0 | 0 | [open](https://youtube.com/shorts/KJFj8IrUFhg) |
-| 2026-12-27 | news reel | public | 31 | 0 | 0 | [open](https://youtube.com/shorts/4uANTtB5g2I) |
+| 2026-12-27 | news reel | public | 37 | 0 | 0 | [open](https://youtube.com/shorts/4uANTtB5g2I) |
 | 2026-12-27 | news reel | public | 46 | 0 | 0 | [open](https://youtube.com/shorts/f4bOY0pSfas) |
 | 2026-12-27 | news reel | public | 239 | 1 | 0 | [open](https://youtube.com/shorts/WIU-0Z-Zp0k) |
 | 2026-12-27 | alert reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/4qn1l9NBDFo) |
 | 2026-12-26 | weather reel | public | 101 | 0 | 0 | [open](https://youtube.com/shorts/x7Sqrn8P_Xk) |
-| 2026-12-26 | news reel | public | 151 | 0 | 0 | [open](https://youtube.com/shorts/Umr2WVXHJM0) |
+| 2026-12-26 | news reel | public | 158 | 0 | 0 | [open](https://youtube.com/shorts/Umr2WVXHJM0) |
 | 2026-12-26 | news reel | public | 301 | 2 | 0 | [open](https://youtube.com/shorts/NU8Npnh7kiI) |
 | 2026-12-26 | alert reel | public | 25 | 0 | 0 | [open](https://youtube.com/shorts/qZcCS9Nbl7g) |
 | 2026-12-25 | news reel | public | 76 | 0 | 0 | [open](https://youtube.com/shorts/nnbnAsgCeug) |
 | 2026-12-25 | news reel | public | 49 | 0 | 0 | [open](https://youtube.com/shorts/QJFugl8WukU) |
 | 2026-12-25 | news reel | public | 117 | 0 | 0 | [open](https://youtube.com/shorts/KY_FehyZrcg) |
-| 2026-12-25 | alert reel | public | 143 | 0 | 0 | [open](https://youtube.com/shorts/1dEkPXYdf5s) |
+| 2026-12-25 | alert reel | public | 146 | 0 | 0 | [open](https://youtube.com/shorts/1dEkPXYdf5s) |
 | 2026-12-24 | news reel | public | 11 | 0 | 0 | [open](https://youtube.com/shorts/uP3U7UDrMwI) |
-| 2026-12-24 | news reel | public | 34 | 0 | 0 | [open](https://youtube.com/shorts/vLENSUTOvlo) |
+| 2026-12-24 | news reel | public | 35 | 0 | 0 | [open](https://youtube.com/shorts/vLENSUTOvlo) |
 
 ## Held back by the checks (not posted)
 
