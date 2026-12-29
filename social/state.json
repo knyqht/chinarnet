@@ -2778,10 +2778,10 @@
     "id": "WhFAPgYaaTI",
     "url": "https://youtube.com/shorts/WhFAPgYaaTI",
     "privacy": "public",
-    "views": 4,
+    "views": 41,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T14:36:19.302Z"
+    "metricsAt": "2026-12-29T20:45:28.863Z"
    }
   },
   {
@@ -3130,7 +3130,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-29T20:35:54.480Z",
+  "at": "2026-12-29T20:45:28.649Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
