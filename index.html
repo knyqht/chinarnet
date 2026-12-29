@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/ https://unpkg.com/maplibre-gl@4.7.1/ https://unpkg.com/three@0.149.0/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://www.youtube-nocookie.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ChinarNet · Kashmir Live and checked!</title>
-<link rel="icon" href="icons/app-icon.svg?v=8" type="image/svg+xml">
-<link rel="icon" href="icons/favicon-32.png?v=8" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=8">
+<link rel="icon" href="icons/app-icon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png?v=9" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=9">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ChinarNet">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="sit.css?v=13">
 <link rel="stylesheet" href="quake.css?v=3">
@@ -550,7 +550,7 @@ main{min-width:0}
 @media(max-width:767px){.sv{height:100%;width:100%;border-radius:0}}
 .bars{position:absolute;z-index:5;top:10px;left:10px;right:10px;display:flex;gap:4px}
 .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
-.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i b{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;background:#fff}
 .svh{position:absolute;z-index:5;top:22px;left:12px;right:12px;display:flex;align-items:center;gap:10px}
 .svh .ava{width:32px;height:32px}
 .svh b{font-size:14px}.svh small{opacity:.75;font-size:12.5px;margin-left:6px}
@@ -698,7 +698,7 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 @media (max-width:1100px){.lin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lcol.r{grid-column:2}}
 @media (max-width:760px){.live{margin:10px 10px 4px;border-radius:22px}.live .lmap{bottom:auto;height:300px}.lin{grid-template-columns:1fr;padding:16px;padding-top:250px}.lcol.r{grid-column:1}
   .live::after{background:linear-gradient(0deg,rgba(11,12,14,.97) 0%,rgba(11,12,14,.9) 48%,rgba(11,12,14,0) 72%)}.lmap-tall{display:none}}
-/* loading screen: the leaf draws itself on black, once per visit (html.boot is set in the head, bootDone() ends it) */
+/* loading screen: the leaf draws itself on black, only when there is no recent saved news (html.boot is set in the head, bootDone() ends it) */
 #boot{display:none}
 .boot{overflow:hidden}
 .boot #boot{position:fixed;inset:0;z-index:99999;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .35s ease}
@@ -717,12 +717,27 @@ h1,h2,.ptitle{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 @keyframes bPop{from{transform:scale(0)}}
 @keyframes bText{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){#boot *{animation:none!important}}
+/* no blue flash on touch (phones add it by themselves); keyboard users keep the outline */
+html{-webkit-tap-highlight-color:transparent}
+.navz button,.navz button:focus-visible{outline:none;-webkit-touch-callout:none}
+.navz button:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+/* stories follow the finger: sideways to the next one, down to close */
+.ov{overflow:hidden}
+#sov{transition:background-color .2s}
+.sv{will-change:transform}
+.sv.ghost{position:absolute;pointer-events:none}
+.sv.glide{transition:transform .26s cubic-bezier(.2,.75,.25,1),opacity .2s,border-radius .2s}
+.sv .bars,.sv .svh{transition:opacity .18s}
+.sv.held .bars,.sv.held .svh{opacity:0}
+.sv.moving .slide>*{-webkit-backdrop-filter:none;backdrop-filter:none}
+#sov.on #sv.enter{animation:svIn .22s cubic-bezier(.2,.75,.25,1)}
+@keyframes svIn{from{transform:scale(.86);opacity:0}}
 </style>
 <script>/* open in the last season's colours before the data arrives */{let s='';try{s=localStorage.getItem('cn-season')||''}catch(e){}s=s||['winter','winter','spring','spring','spring','summer','summer','summer','summer','autumn','autumn','winter'][new Date().getMonth()];if(s!=='autumn')document.documentElement.dataset.season=s}</script>
-<script>/* loading screen: at least 1.7 s so the drawing finishes, never more than 4 s, a tap skips it */
-try{if(!sessionStorage.getItem('cn-boot')){sessionStorage.setItem('cn-boot','1');document.documentElement.classList.add('boot')}}catch(e){}
+<script>/* loading screen: only when there is no saved news from the last 12 hours to open with. At least 1.5 s so the drawing finishes, never more than 4 s, a tap skips it */
+{let at=0;try{at=+localStorage.getItem('cn-at')||0}catch(e){}if(Date.now()-at>432e5)document.documentElement.classList.add('boot')}
 {const t0=performance.now();let done=false;
-window.bootDone=now=>{if(done||!document.documentElement.classList.contains('boot'))return;const wait=now?0:1700-(performance.now()-t0);if(wait>0){setTimeout(bootDone,wait,true);return}
+window.bootDone=now=>{if(done||!document.documentElement.classList.contains('boot'))return;const wait=now?0:1500-(performance.now()-t0);if(wait>0){setTimeout(bootDone,wait,true);return}
   done=true;const b=document.getElementById('boot');if(b)b.classList.add('out');setTimeout(()=>{document.documentElement.classList.remove('boot');if(b)b.remove()},360)};
 setTimeout(bootDone,4000,true)}</script>
 </head>
@@ -1070,8 +1085,9 @@ function playInline(sl){
 function stopInline(sl){if(!sl)return;const f=sl.querySelector('iframe');if(f)f.remove();sl.classList.remove('playing')}
 
 /* ---------- stories ---------- */
-let SG=[],sg=0,si=0,sT0=0,sEl=0,sPaused=false,sRaf=0;const SDUR=5500;
+let SG=[],sg=0,si=0,sT0=0,sEl=0,sPaused=false,sRaf=0,sMove=0,sGhost=null,sDragY=0;const SDUR=5500;
 function buildStories(){
+  if($("sov").classList.contains("on"))return;   // someone is watching: rebuilt when they close it
   const d=data,G=[];
   if(d.alerts.length)G.push({id:'alerts',name:'Alerts',k:'alerts',slides:d.alerts.map(a=>({bg:a.level==='high'?'linear-gradient(160deg,#5a0d0d,#b3261e)':'linear-gradient(160deg,#4a3200,#b37400)',k:'Alert',h:a.text}))});
   const wp=myPlaces(['Srinagar','Gulmarg','Pahalgam','Sonamarg','Anantnag','Baramulla','Kupwara','Jammu','Leh']);
@@ -1089,30 +1105,61 @@ function buildStories(){
   $('storyrow').hidden=!SG.length;
   $('storyrow').innerHTML=SG.map((g,i)=>`<button class="sto" type="button" data-sg="${i}"><span class="rg"><span class="av" style="--cc:${cc(g.k)}">${ic(g.k)}</span></span><span>${esc(g.name)}</span></button>`).join('');
 }
-function openStory(i){sg=i;si=Math.max(0,SG[i].slides.findIndex(s=>!seenS[s.key]));$('sov').classList.add('on');document.body.style.overflow='hidden';showSlide();$('sclose').focus()}
-function closeStory(){cancelAnimationFrame(sRaf);$('sov').classList.remove('on');document.body.style.overflow='';buildStories()}
-function showSlide(){
-  const g=SG[sg],s=g.slides[si];
-  seenS[s.key]=Date.now();saveSeen();
-  $('sbars').innerHTML=g.slides.map((_,j)=>`<i><b style="width:${j<si?100:0}%"></b></i>`).join('');
-  $('sava').style.setProperty('--cc',cc(g.k));$('sava').innerHTML=ic(g.k);$('sname').textContent=g.name;$('stime').textContent=s.when?ago(s.when):ago(data.updated);
+const firstUnseen=i=>Math.max(0,SG[i].slides.findIndex(s=>!seenS[s.key]));
+function openStory(i){sg=i;si=firstUnseen(i);resetStory();$('sov').classList.add('on');$('sv').classList.add('enter');document.body.style.overflow='hidden';showSlide();$('sclose').focus({preventScroll:true})}
+// put the card back in place, with nothing beside it
+function resetStory(){clearTimeout(sMove);sMove=0;if(sGhost)sGhost.remove();sGhost=null;const v=$('sv');v.classList.remove('glide','moving','held','enter');v.style.transform=v.style.opacity=v.style.borderRadius='';$('sov').style.backgroundColor=''}
+function closeStory(){
+  if(!$('sov').classList.contains('on')||sMove)return;
+  cancelAnimationFrame(sRaf);const v=$('sv'),y=sDragY;sDragY=0;v.classList.remove('enter');v.classList.add('glide');void v.offsetWidth;
+  v.style.transform=`translateY(${y?y+160:40}px) scale(.8)`;v.style.opacity=0;$('sov').style.backgroundColor='rgba(0,0,0,0)';
+  sMove=setTimeout(()=>{resetStory();$('sov').classList.remove('on');document.body.style.overflow='';buildStories()},200);
+}
+function slideHTML(s){
   let inner='';
   if(s.weather){const w=s.weather;inner=`<span class="k">${esc(w.group)}</span><h2>${esc(w.place)}</h2><div class="big">${wIcon(w.code,w.day)}<b style="color:${tCol(w.temp)}">${deg(w.temp)}</b></div><p>${esc(codeText(w.code))} · feels ${w.feels!=null?deg(w.feels):'–'} · wind ${Math.round(w.wind)} km/h</p>
     <div class="row3">${w.days.slice(1,4).map((x,j)=>`<div>${esc(dayName(x.date,j+1))}${wIcon(x.code,1)}${deg(x.min)} / ${deg(x.max)}${x.snow>=.5?`<br>${Math.round(x.snow)} cm snow`:''}</div>`).join('')}</div>`}
   else inner=`<span class="k">${esc(s.k)}</span><h2>${esc(s.h)}</h2>${s.p?`<p>${esc(s.p)}</p>`:''}${s.cr?`<p style="font-size:11.5px;opacity:.7;margin-top:-4px">${esc(s.cr)}</p>`:''}${s.link?`<a class="go" href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">Read the story</a>`:''}`;
   const bg=s.img?`background-image:url('${esc(safeUrl(s.img).replace(/['()\\]/g,encodeURIComponent))}');background-color:#111`:`background:${s.bg}`;
-  $('sslide').innerHTML=`<div class="slide" style="${bg}">${inner}</div>`;
+  return`<div class="slide" style="${bg}">${inner}</div>`;
+}
+const preImg=s=>{if(s&&s.img)new Image().src=safeUrl(s.img)};
+function showSlide(){
+  const g=SG[sg],s=g.slides[si];
+  seenS[s.key]=Date.now();saveSeen();
+  $('sbars').innerHTML=g.slides.map((_,j)=>`<i><b style="transform:scaleX(${j<si?1:0})"></b></i>`).join('');
+  $('sava').style.setProperty('--cc',cc(g.k));$('sava').innerHTML=ic(g.k);$('sname').textContent=g.name;$('stime').textContent=s.when?ago(s.when):ago(data.updated);
+  $('sslide').innerHTML=slideHTML(s);
+  preImg(g.slides[si+1]);if(sg<SG.length-1)preImg(SG[sg+1].slides[firstUnseen(sg+1)]);
   sEl=0;sT0=performance.now();sPaused=false;cancelAnimationFrame(sRaf);sRaf=requestAnimationFrame(tickStory);
+}
+// the neighbouring story, drawn beside the card while it slides
+function makeGhost(dir){
+  if(sGhost&&sGhost.side===dir)return sGhost;if(sGhost)sGhost.remove();sGhost=null;
+  const n=sg+dir;if(n<0||n>=SG.length)return null;
+  const g=SG[n],k=firstUnseen(n),s=g.slides[k],v=$('sv'),el=document.createElement('div');el.className='sv ghost moving';el.setAttribute('aria-hidden','true');
+  el.style.cssText=`left:${v.offsetLeft}px;top:${v.offsetTop}px;width:${v.offsetWidth}px;height:${v.offsetHeight}px;transform:translateX(${dir*(v.offsetWidth+12)}px)`;
+  el.innerHTML=`<div class="bars">${g.slides.map((_,j)=>`<i><b style="transform:scaleX(${j<k?1:0})"></b></i>`).join('')}</div><div class="svh"><span class="ava" style="--cc:${cc(g.k)}">${ic(g.k)}</span><b>${esc(g.name)}</b></div>${slideHTML(s)}`;
+  $("sov").append(el);sGhost=el;sGhost.side=dir;return el;
+}
+function goStory(dir){
+  if(sMove)return;const n=sg+dir;
+  if(n>=SG.length){closeStory();return}
+  if(n<0){showSlide();return}
+  cancelAnimationFrame(sRaf);const v=$('sv'),W=v.offsetWidth+12,gh=makeGhost(dir);
+  v.classList.remove('enter');v.classList.add('glide','moving');gh.classList.add('glide');void gh.offsetWidth;
+  v.style.transform=`translateX(${-dir*W}px)`;gh.style.transform='translateX(0)';
+  sMove=setTimeout(()=>{sg=n;si=firstUnseen(n);showSlide();resetStory()},265);
 }
 function tickStory(t){
   if(!$('sov').classList.contains('on'))return;
   if(!sPaused){sEl+=t-sT0}sT0=t;
-  const bar=$('sbars').children[si];if(bar)bar.firstChild.style.width=Math.min(100,sEl/SDUR*100)+'%';
+  const bar=$('sbars').children[si];if(bar)bar.firstChild.style.transform=`scaleX(${Math.min(1,sEl/SDUR)})`;
   if(sEl>=SDUR){nextSlide();return}
   sRaf=requestAnimationFrame(tickStory);
 }
-function nextSlide(){const g=SG[sg];if(si<g.slides.length-1){si++;showSlide()}else if(sg<SG.length-1){sg++;si=0;showSlide()}else closeStory()}
-function prevSlide(){if(si>0){si--;showSlide()}else if(sg>0){sg--;si=SG[sg].slides.length-1;showSlide()}else showSlide()}
+function nextSlide(){if(sMove)return;if(si<SG[sg].slides.length-1){si++;showSlide()}else goStory(1)}
+function prevSlide(){if(sMove)return;if(si>0){si--;showSlide()}else goStory(-1)}
 
 /* ---------- right column ---------- */
 function renderRight(){
@@ -1931,12 +1978,13 @@ function wxFrame(t){
   });
   if(!titleWx.still)titleWx.raf=requestAnimationFrame(wxFrame);   // reduced motion: one still frame
 }
-function render(d){
+function render(d,keep){
+  const y=scrollY;
   setSeason(d.season&&d.season.name);setEdition();
   try{setTitleWx(d)}catch(e){console.error('title weather',e)}
   d.stories.forEach(s=>s.cat=normCat(s.cat));data=d;attachVideos(d);
   $('upd1').textContent='Updated '+agoLong(d.updated);
-  buildStories();renderBrief();renderFeed(true);renderRight();alertDot();route();
+  buildStories();renderBrief();renderFeed(!keep);renderRight();alertDot();route();if(keep)scrollTo(0,y);
   try{renderLive(d)}catch(e){console.error('live panel',e)}
 }
 
@@ -2000,16 +2048,19 @@ function renderLive(d){
 }
 async function load(){
   document.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=true);
+  // saved news first, so the app opens at once; the newest replaces it as soon as it arrives
+  let shownAt=data&&data.updated;
+  if(!data)try{const c=JSON.parse(localStorage.getItem('vb-data'));if(c&&c.weather&&c.stories){render(c);shownAt=c.updated}}catch(e){console.error('saved news',e)}
   if(!lib)fetch('img/library.json').then(r=>r.ok?r.json():null).then(j=>{if(j){lib=j;if(data){buildStories();renderFeedKeep();if(view==='explore')renderExplore()}}}).catch(()=>{});
   loadAgencyNews();
   fetch('lens.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{lens=j;lensFailed=false;if(data){buildStories();renderFeedKeep()}}).catch(()=>{lensFailed=!lens}).finally(()=>{if(view==='insights')renderInsights()});
   try{
     const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
-    const d=await r.json();try{localStorage.setItem('vb-data',JSON.stringify(d))}catch(e){}
-    $('offline').className='offline';render(d);
+    const d=await r.json();try{localStorage.setItem('vb-data',JSON.stringify(d));localStorage.setItem('cn-at',String(+new Date(d.updated)||0))}catch(e){}
+    $('offline').className='offline';if(d.updated!==shownAt)render(d,!!shownAt);
   }catch(e){
     let c=null;try{c=JSON.parse(localStorage.getItem('vb-data'))}catch(_){}
-    if(c&&c.weather){render(c);$('offline').textContent='No connection. Showing updates saved on this device from '+agoLong(c.updated)+'.';$('offline').className='offline on'}
+    if(c&&c.weather){if(!shownAt)render(c);$('offline').textContent='No connection. Showing updates saved on this device from '+agoLong(c.updated)+'.';$('offline').className='offline on'}
     else $('upd1').textContent='Could not load. Check your connection.';
   }
   document.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=false);
@@ -2072,17 +2123,48 @@ document.addEventListener('scroll',e=>{
 /* infinite feed */
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{if(es[0].isIntersecting&&data&&$('sent').dataset.more&&view==='home'){shown+=10;renderFeedKeep()}},{rootMargin:'600px'}).observe($('sent'));
 function renderFeedKeep(){const y=scrollY;renderFeed(false);scrollTo(0,y)}
-/* story viewer controls */
-let hold=0,held=false;
+/* story touch: tap = next or back, hold = pause, drag sideways = next story, drag down = close. The card follows the finger. */
+let hold=0,held=false,drag=null;
 $('sprev').addEventListener('click',()=>{if(!held)prevSlide()});
 $('snext').addEventListener('click',()=>{if(!held)nextSlide()});
-$('sv').addEventListener('pointerdown',e=>{if(e.target.closest('a,.svh button'))return;held=false;hold=setTimeout(()=>{held=true;sPaused=true},220)});
-$('sv').addEventListener('pointerup',()=>{clearTimeout(hold);if(held){sPaused=false;setTimeout(()=>held=false,50)}});
+$('sv').addEventListener('contextmenu',e=>{if(!e.target.closest('a'))e.preventDefault()});
+$('sv').addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||sMove||e.target.closest('.svh button'))return;
+  held=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),way:'',dx:0,dy:0,touch:e.pointerType!=='mouse',was:sPaused};
+  clearTimeout(hold);if(!e.target.closest('a'))hold=setTimeout(()=>{held=true;sPaused=true;$('sv').classList.add('held')},220);
+});
+addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id||!drag.touch||sMove)return;
+  const v=$('sv'),W=v.offsetWidth+12;drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;
+  if(!drag.way){
+    if(Math.max(Math.abs(drag.dx),Math.abs(drag.dy))<8)return;
+    drag.way=Math.abs(drag.dx)>Math.abs(drag.dy)?'x':'y';clearTimeout(hold);held=true;sPaused=true;v.classList.remove('enter','glide','held');v.classList.add('moving');
+  }
+  if(drag.way==='x'){
+    const dir=drag.dx<0?1:-1,gh=makeGhost(dir),x=gh?drag.dx:drag.dx*.3;
+    v.style.transform=`translateX(${x}px)`;if(gh){gh.classList.remove('glide');gh.style.transform=`translateX(${x+dir*W}px)`}
+  }else{
+    const y=Math.max(0,drag.dy),p=Math.min(1,y/500);
+    v.style.transform=`translateY(${y}px) scale(${1-p*.2})`;v.style.borderRadius=Math.min(24,y/4)+'px';$('sov').style.backgroundColor=`rgba(0,0,0,${.92-p*.6})`;
+  }
+},{passive:true});
+function endDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;clearTimeout(hold);
+  const d=drag,v=$('sv'),ms=performance.now()-d.t;drag=null;v.classList.remove('held');
+  if(held)setTimeout(()=>held=false,50);
+  if(!d.way){if(held)sPaused=d.was;return}
+  const far=(n,part)=>n>part||(n>30&&n/ms>.4),cancel=e.type==='pointercancel';
+  if(!cancel&&d.way==='y'&&far(d.dy,110)){sDragY=d.dy;closeStory();return}
+  if(!cancel&&d.way==='x'&&far(Math.abs(d.dx),v.offsetWidth*.3)){const dir=d.dx<0?1:-1;if(sg+dir>=0){goStory(dir);return}}
+  // not far enough: spring back and carry on
+  v.classList.add('glide');void v.offsetWidth;v.style.transform='';v.style.borderRadius='';$('sov').style.backgroundColor='';
+  if(sGhost){sGhost.classList.add('glide');sGhost.style.transform=`translateX(${sGhost.side*(v.offsetWidth+12)}px)`}
+  sMove=setTimeout(()=>{resetStory();sPaused=d.was},265);
+}
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 $('spause').addEventListener('click',()=>{sPaused=!sPaused;$('spause').setAttribute('aria-label',sPaused?'Play':'Pause')});
 $('sclose').addEventListener('click',closeStory);
 $('sov').addEventListener('click',e=>{if(e.target===$('sov'))closeStory()});
-let sx=0,sy=0;$('sv').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-$('sv').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(dy>90&&Math.abs(dx)<60)closeStory();else if(Math.abs(dx)>70&&Math.abs(dy)<60){if(dx<0&&sg<SG.length-1){sg++;si=0;showSlide()}else if(dx>0&&sg>0){sg--;si=0;showSlide()}}},{passive:true});
 document.addEventListener('keydown',e=>{
   if($('sov').classList.contains('on')){if(e.key==='Escape')closeStory();if(e.key==='ArrowRight')nextSlide();if(e.key==='ArrowLeft')prevSlide();if(e.key===' '){e.preventDefault();sPaused=!sPaused}return}
   if($('pov').classList.contains('on')&&e.key==='Escape')closePost();
