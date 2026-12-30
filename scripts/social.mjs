@@ -708,7 +708,7 @@ async function main() {
     state.season = season;
     // social/request.json {"date": "YYYY-MM-DD", "types": [...]}: posts asked for by the owner that day, made one per run, each once
     const lastPost = Math.max(0, ...state.posts.filter(p => !p.ytOnly).map(p => Date.parse(p.time)));
-    const tooSoon = t => t === 'ready_reel' && now - lastPost < ((cfg.pacing || {}).minGapMinutes ?? 180) * 60e3;   // a ready reel keeps the usual gap
+    const tooSoon = t => t === 'ready_reel' && !req.now && now - lastPost < ((cfg.pacing || {}).minGapMinutes ?? 180) * 60e3;   // a ready reel keeps the usual gap, unless the owner said "now"
     let force = arg.type && arg.type !== true ? arg.type : '', requested = false;
     const req = readJSON('social/request.json', {});
     if (!force && req.date === L.istDate(now) && Array.isArray(req.types) && L.istHour(now) < (req.until ?? 22)) {
