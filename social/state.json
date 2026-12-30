@@ -3252,30 +3252,7 @@
  ],
  "live": true,
  "season": "winter",
- "retry": [
-  {
-   "platform": "instagram",
-   "id": "202612302024-ready_reel",
-   "item": {
-    "date": "2026-12-30",
-    "type": "ready_reel",
-    "key": "ready-4aed3b44080bcc47",
-    "title": "One exam notice, forty minutes of scrolling: a better feed for JK aspirants",
-    "ready": {
-     "note": "A finished video for the robot to post when social/request.json asks for \"ready_reel\". The video is a GitHub release file of this repository; sha256 is its fingerprint, and each video is posted once.",
-     "title": "One exam notice, forty minutes of scrolling: a better feed for JK aspirants",
-     "video": "https://github.com/knyqht/chinarnet/releases/download/reel-aspirants/chinarnet-aspirants-v2-reel.mp4",
-     "sha256": "4aed3b44080bcc473757c44d4d314e3a18200c2691db4861f411ae8b22f3ad57",
-     "coverMs": 1700,
-     "caption": "You opened your phone for one exam notice. Forty minutes later, you were still scrolling.\n\nChinarNet is built for every JK aspirant who wants the news without the junk.\n\nOne feed: 85 sources read in one update, repeats merged, junk and off-topic headlines left out\nEasy to use: stories to tap, posts to swipe, nothing new to learn\nAnalysis: see what each outlet says about the same story, and why world news matters to Kashmir\nRecruitment, exams, answer keys, results and interviews, sorted: JKSSB, JKPSC and university notices, with official links for J&K Police, JKBOSE, UPSC, SSC and bank exams\nDisturbance Tracker: live satellite clouds and the next rain or snow for Kashmir\nSituation Room: news, highways and temperatures across J&K on one live map\nFollow a post, such as Constable or Patwari, and see its notices together\n\nAlways confirm dates, eligibility and fees in the official notice.\n\nWebsite and app launching soon.\nSave this and share it with someone preparing for an exam\n\nScreens and figures: ChinarNet, 30 December 2026. ChinarNet is independent and not connected with any recruitment board or government body.\nPhotos in the app, from Wikimedia Commons: SerCrappucino (CC BY-SA 4.0), Paul La Porte (CC BY-SA 3.0).\nSatellite pictures: EUMETSAT and NASA. Map: © OpenStreetMap contributors, OpenFreeMap.\n\n#ChinarNet #JKAspirants #JKSSB #JKPSC #Kashmir"
-    },
-    "requested": true,
-    "id": "202612302024-ready_reel"
-   },
-   "at": "2026-12-30T14:56:29.711Z",
-   "after": "2026-12-30T15:21:29.711Z"
-  }
- ],
+ "retry": [],
  "ytPauseUntil": "2026-12-20T16:41:26.514Z",
  "ytCap": {
   "n": 10,
@@ -3284,7 +3261,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-30T14:54:36.922Z",
+  "at": "2026-12-30T15:06:17.985Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
