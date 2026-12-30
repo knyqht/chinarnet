@@ -485,6 +485,57 @@ function leadAhead(w, state, now) {
 }
 
 
+/* ---------- the forecast map reel (owner, 30 Dec 2026): a disturbance's way to Kashmir on the map, the chances, and how often such
+   forecasts came true. Made on request (social/request.json "track_reel"); drawn by social/track.js. Null when nothing likely is coming. ---------- */
+const AREAS = [['the western Mediterranean', 21, 36], ['Greece', 23, 39], ['the eastern Mediterranean', 30, 34], ['Türkiye', 34, 39], ['the Black Sea', 35, 43.5], ['Egypt', 29, 27], ['the Red Sea', 37, 22], ['Syria and Iraq', 41, 34], ['Saudi Arabia', 44, 25], ['the Caucasus', 45, 42], ['the Caspian Sea', 51, 41], ['western Iran', 49, 33], ['the Persian Gulf', 51, 27.5], ['eastern Iran', 58, 32.5], ['Oman and the Arabian Sea', 60, 22], ['Turkmenistan', 59, 39], ['Kazakhstan', 66, 46], ['Uzbekistan', 65, 41], ['Afghanistan', 66, 34], ['Balochistan', 65, 28.5]];
+const kmApart = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[1] - a[1]) * r / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin((b[0] - a[0]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)) };
+export function trackBrief(data, now) {
+  const D = data && data.disturb, H6 = 6 * 3600e3; if (!D || !D.grid || !D.tracks || now - D.at > 15 * 3600e3) return null;
+  const G = D.grid, end = G.t0 + (G.n - 1) * H6;
+  const s = (D.spells || []).find(s => s.from > now + 6 * 3600e3 && s.peak < end && s.chance >= 55 && s.mm >= 2 && s.mm < 400 && s.track != null && D.tracks[s.track]);
+  if (!s) return null;
+  const line = i => (D.tracks[i] ? D.tracks[i].pts : []).map(([k, lo, la, v]) => [G.t0 + k * H6, lo, la, v]);
+  const main = line(s.track); if (main[main.length - 1][0] < now + 12 * 3600e3 || main[0][0] > now + 24 * 3600e3) return null;
+  const areaOf = (lo, la) => kmApart([lo, la], [74.8, 34.1]) < 620 ? 'at Kashmir’s door' : 'over ' + AREAS.reduce((b, a) => { const d = kmApart([lo, la], [a[1], a[2]]); return d < b[1] ? [a[0], d] : b }, ['', 1e9])[0];
+  // where it is, step by step; a place it only touches for one step is left out
+  const st = []; for (const p of main) { if (p[0] < now - H6) continue; const a = areaOf(p[1], p[2]); if (st.length && st[st.length - 1].a === a) st[st.length - 1].n++; else st.push({ t: p[0], a, n: 1 }) }
+  const stages = st.filter((x, i) => !i || x.n > 1 || /Kashmir/.test(x.a)).filter((x, i, A) => !i || A[i - 1].a !== x.a).map(x => ({ t: x.t, a: x.a }));
+  // the forecast centres: 2 mm or more for Srinagar during the spell; a centre counts only if it looks as far as the peak
+  const M = D.models, ia = istDate(s.from), ib = istDate(s.to), pd = istDate(s.peak); let centres = [];
+  if (M) { const ix = M.days.map((d, i) => d >= ia && d <= ib ? i : -1).filter(i => i >= 0), pk = M.days.indexOf(pd);
+    centres = pk < 0 ? [] : M.rows.filter(r => r.mm[pk] != null).map(r => { const mm = ix.reduce((a, i) => a + (r.mm[i] || 0), 0); return { n: r.n, c: r.c, mm: Math.round(mm * 10) / 10, yes: mm >= 2 } }) }
+  // the record for this many days ahead: how many of the wet days it forecast came true
+  const lead = Math.max(1, Math.min(5, Math.round((Date.parse(pd) - Date.parse(istDate(now))) / 864e5)));
+  const record = (D.record || []).filter(r => r.said >= 5 && r.hit <= r.said).map(r => ({ lead: r.lead, days: r.days, said: r.said, hit: r.hit, wet: r.wet }));
+  const places = (D.places || []).map(p => { const d = p.days.find(d => d.d === pd); return d && { name: p.name, p1: d.p1, p10: d.p10, lo: d.lo, hi: d.hi } }).filter(Boolean);
+  if (centres.length < 4 || record.length < 3 || !record.some(r => r.lead === lead) || places.length < 5 || !(D.members >= 40)) return null;
+  const fz = (D.freezing || []).filter(([t]) => t >= s.from && t <= s.to).map(x => x[1]), r50 = v => Math.max(0, Math.round(v / 50) * 50);
+  const line2 = fz.length ? { lo: r50(Math.min(...fz) - 300), hi: r50(Math.max(...fz) - 300) } : null, V = (s.totals || []).find(x => x.id === 'valley') || {}, mt = (s.totals || []).find(x => x.id === 'gulmarg') || {};
+  const nx = (D.spells || []).find(x => x.from > s.to && x.chance >= 45), a = whenWords(s.from), b = whenWords(s.to), k = whenWords(s.peak);
+  const m = +pd.slice(5, 7), west = (m >= 10 || m <= 5) && main[0][1] < 62;
+  return {
+    now, at: D.at, title: `Rain or snow ${s.chance >= 70 ? 'likely' : 'possible'} in Kashmir from ${a.txt}`, name: west ? 'western disturbance' : 'disturbance',
+    from: s.from, to: s.to, peak: s.peak, chance: s.chance, grade: s.grade, runs: D.members, seas: (s.seas || []).slice(0, 2), path: s.path || [],
+    main, also: (s.also || []).map(line).filter(L => L.length), stages, prob: D.prob, day: pd, days: Math.round((Date.parse(ia) - Date.parse(istDate(now))) / 864e5),
+    fromTxt: `${a.txt} (${shortDay(a.d)})`, toTxt: `${b.txt} (${shortDay(b.d)})`, peakTxt: `${k.txt}, ${niceDate(k.d)}`,
+    amount: V.lo != null && V.hi >= 1 ? [Math.round(V.lo), Math.round(V.hi)] : null, hills: mt.lo != null && mt.hi >= 1 ? [Math.round(mt.lo), Math.round(mt.hi)] : null, snow: line2,
+    centres, lead, record, places, next: nx ? { chance: nx.chance, txt: (w => `${w.txt.split(' ')[0]}, ${shortDay(w.d)}`)(whenWords(nx.peak)) } : null
+  };
+}
+/** Rain or snow, in words, from the snow line during the spell (metres). */
+export const snowWords = L => !L ? '' : L.hi <= 1500 ? 'Cold enough for snow down to the valley floor.' : L.lo >= 3600 ? 'Rain for most; snow only on the highest passes.' : L.lo <= 1600 ? `Snow above about ${L.hi.toLocaleString('en-IN')} m. Lower down, Srinagar included, it can be rain or snow.` : `Snow above about ${L.hi.toLocaleString('en-IN')} m, rain lower down.`;
+const cameTrue = r => `${r.hit} of ${r.said}`;
+function trackCaption(T, item, bio) {
+  const yes = T.centres.filter(c => c.yes).length, r = T.record.find(r => r.lead === T.lead), no = T.centres.filter(c => !c.yes).map(c => c.n), mm = a => `${a[0]} to ${a[1]} mm`;
+  return [`🛰️ ${niceDate(item.date)} ${item.date.slice(0, 4)} | A ${T.name} ${T.stages[0] ? `now ${T.stages[0].a}` : 'far to the west'} is on its way to Kashmir. Rain or snow is ${T.chance >= 70 ? 'likely' : 'possible'} from ${T.fromTxt} to ${T.toTxt}, with the peak around ${T.peakTxt}.`,
+    `📊 The chances\n${T.chance}% chance of rain or snow in Kashmir at the peak, from ${T.runs} forecast runs.\nFor ${niceDate(T.day)} (1 mm or more): ${T.places.map(p => `${p.name} ${p.p1}%`).join(', ')}.`,
+    [T.amount && `❄️ How much: about ${mm(T.amount)} in the valley${T.hills ? ` and ${mm(T.hills)} at Gulmarg` : ''} over the whole spell, counted as water (1 mm is roughly 1 cm of fresh snow).`, snowWords(T.snow)].filter(Boolean).join(' '),
+    `✅ How sure is it\n${yes} of ${T.centres.length} forecast centres agree${no.length ? ` (${listNames(no)} ${no.length > 1 ? 'stay' : 'stays'} mostly dry)` : ''}. Over the last ${r.days} days, when the ECMWF forecast called a wet day in Srinagar ${T.lead} day${T.lead > 1 ? 's' : ''} ahead, it came true ${cameTrue(r)} times, checked against its own later runs, not rain gauges. Timing and amounts can still change.`,
+    T.next && `🔭 After that: another wet spell is possible around ${T.next.txt} (${T.next.chance}%).`,
+    'Planning a journey? Save this, and follow IMD and the traffic police for official warnings.',
+    'Forecast: ECMWF, NOAA, DWD and other centres, through Open-Meteo. Map picture: NASA.', bio].filter(Boolean).join('\n\n');
+}
+
 /* ---------- what people watch and pass on (owner, 24 Dec 2026) ----------
    Every candidate has already passed the checks and the minimum score; this only decides which of them goes first.
    From our own Shorts of 14–23 Dec: travel and road news 124 views (median), routine administration 28. Instagram
@@ -539,7 +590,7 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel', 'intro_reel', 'alert_reel', 'region_reel'];
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel', 'intro_reel', 'alert_reel', 'region_reel', 'track_reel'];
 export function plan({ data, ca, state, config, now, force, storyMatch, again = false, ideas = [], districtName = null }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
@@ -551,7 +602,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ explainer_reel: 0, intro_reel: 0, alert_reel: 2, region_reel: 6, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
+  const limits = Object.assign({ track_reel: 0, explainer_reel: 0, intro_reel: 0, alert_reel: 2, region_reel: 6, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -571,6 +622,8 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     // a weather alert from the website (snow, severe cold, rain; never roads): the weather reel's map with the alert as headline
     alert_reel: () => { const a = alertCandidates(data, state, today)[0], w = a && weatherBrief(data, 'am', { roads: false }); return w && { type: 'alert_reel', alert: a, key: a.key, weather: withAhead(alertWeather(w, a), ah) } },
     agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
+    // the forecast map reel, on request: only the headline is planned, the figures are read again when it is made (scripts/social.mjs)
+    track_reel: () => { const T = (again || !state.used.weather.includes('track-' + today)) && trackBrief(data, now); return T && { type: 'track_reel', key: 'track-' + today, title: T.title } },
     // a one-off explainer, made only when the owner asks for it (social/request.json); each topic once
     explainer_reel: () => (again || !state.used.weather.includes('explain-dhajji')) && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
     // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
@@ -640,7 +693,7 @@ export function ytNews(data, state, now, config) {
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = it.ytOnly ? 'ytStories' : { explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', region_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = it.ytOnly ? 'ytStories' : { track_reel: 'weather', explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', region_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather', 'ytStories'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
@@ -763,6 +816,7 @@ export function spec(item) {
       { k: 'itext', tag: 'HELP AVAILABLE', title: 'Where help comes from', items: [...i.help, ...i.watch], warnFrom: i.help.length, sub: null,
         foot: 'CONFIRM CURRENT TERMS WITH THE OFFICE NAMED' }] };
   }
+  if (item.type === 'track_reel') return { kind: 'reel', place: PLACES[0], intro: 'COMING UP', title: item.title, hi: highlightIndex(item.title || ''), track: item.track, sound: 'weather' };
   // a 3D explainer (social/render.html with social/explain.js): old Kashmiri building and the same idea in new houses
   if (item.type === 'explainer_reel') return { kind: 'reel', place: PLACES[0], explain: item.topic || 'dhajji', intro: 'DHAJJI DEWARI', title: item.title, hi: 4, sound: 'news' };
   // the introduction reel: Kashmir through spring, summer, autumn and winter, each season with what ChinarNet gives (social/render.html, introSetup)
@@ -919,6 +973,8 @@ export function caption(item, config, data = null, now = Date.now()) {
     c = `☀️ Morning brief · J&K · ${niceDate(b.date)}\n\nToday's weather (lowest / highest):\n${wx}${imd}${b.top.length ? '\n\nIn the news:\n' + b.top.map((t, i) => `${i + 1}. ${t}`).join('\n') : ''}${b.jobs.length ? '\n\nExams & jobs:\n' + b.jobs.map(j => `• ${j.org} ${j.label}: ${j.text}`).join('\n') : ''}\n\nSources: Open-Meteo forecast${m ? ', IMD Meteorological Centre Srinagar' : ''}, official notices and news reports.\n\n${bio}`;
   } else if (item.type === 'jobs_card') {
     c = `📝 Exams & jobs · ${niceDate(item.date)}\n\n${item.jobs.slice(0, 5).map(j => `• ${j.org} ${j.label} (${shortDay(j.date)}): ${j.text}`).join('\n')}\n\nFull notices on each organisation's official website.\n\nSave this and share it with someone preparing 📌\n\n${bio}`;
+  } else if (item.type === 'track_reel') {
+    c = trackCaption(item.track, item, bio);
   } else if (item.type === 'intro_reel') {
     c = ['🍁 This is ChinarNet: Kashmir, in every season',
       'Free J&K news, weather and exam updates for JKSSB and JKPSC aspirants, all year round, in one place.',
@@ -1049,6 +1105,16 @@ export function check(item, caption, state = {}, now = Date.now()) {
       if ((m.stations || []).length < 4) out.push('fewer than 4 IMD stations read');
       if (m.date !== istDate(now)) out.push(`IMD bulletin is not today's (${m.date})`);
       for (const s of m.stations || []) if (s.min < -35 || s.min > 35 || (s.minN != null && Math.abs(s.min - s.minN) > 15)) out.push(`odd IMD reading: ${s.name} ${s.min}°C`);
+    }
+  }
+  // forecast map reel: the tracker's figures must be there, fresh and possible, and the spell still ahead
+  if (item.type === 'track_reel') {
+    const T = item.track;
+    if (!T) out.push('no disturbance likely to reach Kashmir in the tracker');
+    else {
+      if (now - T.at > 15 * 3600e3) out.push('the tracker is more than 15 hours old');
+      if (!(T.from > now)) out.push('the wet spell has already begun');
+      if ([T.chance, ...T.places.flatMap(p => [p.p1, p.p10])].some(v => !(v >= 0 && v <= 100))) out.push('a chance is not between 0 and 100');
     }
   }
   // farm advisory reel: needs the bulletin, and a forecast that has not run out

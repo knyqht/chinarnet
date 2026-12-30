@@ -210,7 +210,7 @@ async function geoMap(G,place){const c=document.createElement('canvas');c.width=
 function geoPin(t,x,y,a){if(a<=0)return;g.save();for(const k of [0,.5]){const p=(t*.55+k)%1;g.globalAlpha=a*(1-p)*.8;g.strokeStyle=GOLD;g.lineWidth=3;g.beginPath();g.arc(x,y,12+p*70,0,7);g.stroke()}
   g.globalAlpha=a;g.fillStyle=GOLD;g.beginPath();g.arc(x,y,11,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x,y,4.5,0,7);g.fill();
   g.shadowColor='rgba(0,0,0,.9)';g.shadowBlur=14;g.font='600 30px Poppins';g.fillStyle='#fff';spaced(RS.place.name.toUpperCase(),x,y-34,5,'center');g.restore()}
-R.reel=async spec=>{if(spec.seasons)return introSetup(spec);if(spec.agro)return agroSetup(spec);if(spec.idea)return ideaSetup(spec);if(spec.explain)return exSetup(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
+R.reel=async spec=>{if(spec.track)return trackSetup(spec);if(spec.seasons)return introSetup(spec);if(spec.agro)return agroSetup(spec);if(spec.idea)return ideaSetup(spec);if(spec.explain)return exSetup(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   // a district reel (spec.mapAt) zooms the weather map onto its district
   RM=spec.mapAt?makeMap(RW,RH,1,spec.mapAt,SX,spec.mapAt.cy||WY,spec.mapAt.pk):wx||spec.imd||spec.brief?makeMap(RW,RH,1,JK,SX,WY,WPK):spec.geo?await geoMap(spec.geo,spec.place):makeMap(RW,RH,1.25,spec.place,SX,SY);
   if(spec.imd&&!(spec.imd.stations||[]).length)R.issue('no IMD stations to draw');
@@ -279,7 +279,7 @@ function reelFrame(t){
   const W=RW,H=RH;g.fillStyle='#000';g.fillRect(0,0,W,H);
   if(RS.seasons){introScene(t);return}   // the introduction reel opens with its own ring, not the wipe
   let bx;if(t<.15)bx=-40;else if(t<.72)bx=lerp(-40,W*.86,eio((t-.15)/.57));else if(t<1.12)bx=lerp(W*.86,W*.05,eio((t-.72)/.4));else bx=lerp(W*.05,W+40,eio(clamp((t-1.12)/.45)));
-  const scene=RS.agro?agroScene:RS.idea?ideaScene:RS.explain?exScene:reelScene;if(t>=1.6){scene(t);return}
+  const scene=RS.track?TRK.scene:RS.agro?agroScene:RS.idea?ideaScene:RS.explain?exScene:reelScene;if(t>=1.6){scene(t);return}
   g.save();g.globalAlpha=.32*ss(.1,.5,t);g.drawImage(RS.satL?RS.satL.tc:RM.canvas,0,0,RM.canvas.width,RM.canvas.height,0,0,W,H);g.restore();
   g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H);
   const cl=t<.72?[0,bx]:[bx,W];g.save();g.beginPath();g.rect(cl[0],0,Math.max(0,cl[1]-cl[0]),H);g.clip();
@@ -1129,6 +1129,9 @@ function introScene(t){
   if(t>=INOUT)inOutro(t);
   useSeason(null);
 }
+/* ---------- forecast map reel (social/track.js): a disturbance's way to Kashmir, the chances, how often forecasts came true ---------- */
+async function trackSetup(spec){if(!window.TRK)await loadJS('track.js?v=1');return TRK.setup(spec)}
+
 /* ---------- explainer reel (about 52 s): 3D houses drawn by social/explain.js, the words drawn here ----------
    Dhajji dewari and taq (old Srinagar houses), a shake test beside a plain brick house, why it works, and the same idea in a new brick house. */
 const T3='https://unpkg.com/three@0.149.0/build/three.min.js',T3_SRI='sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R';

@@ -54,7 +54,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ explainer_reel: 'Explainer reel', intro_reel: 'Introduction reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', alert_reel: 'Weather alert reel', region_reel: 'Region forecast reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
+const KIND = t => ({ track_reel: 'Forecast map reel', explainer_reel: 'Explainer reel', intro_reel: 'Introduction reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', alert_reel: 'Weather alert reel', region_reel: 'Region forecast reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -484,6 +484,12 @@ async function addPictures(it) {
     if (!it.geo) (it.problems = it.problems || []).push('no satellite picture of ' + it.story.at.name);
     return;
   }
+  // the forecast map reel: NASA's Blue Marble from the Mediterranean to Tibet (no borders); without it the reel is held
+  if (it.type === 'track_reel') {
+    for (let i = 0; i < 3 && !it.base; i++) try { it.base = await dataUrl(W.BASE_URL, 'image/jpeg') } catch (e) { log('no satellite picture:', e.message); await sleep(4000) }
+    if (!it.base) (it.problems = it.problems || []).push('no satellite picture for the map');
+    return;
+  }
   // the photographer's video for a news reel: same place or topic, taken in the last 14 days
   if (!(it.clip && it.clip.file) && it.type === 'news_reel' && MC.repo) {
     const text = L.cleanTitle(it.story.title) + ' ' + L.lede(it.story), place = L.findPlace(text, false);
@@ -598,7 +604,7 @@ async function render(it) {
     await page.goto(`http://127.0.0.1:${srv.address().port}/social/render.html?season=${season}`, { waitUntil: 'networkidle0', timeout: 60e3 });
     await page.evaluate(() => window.R.ready);
     const dir = path.join(ROOT, 'out/social', it.id); fs.mkdirSync(dir, { recursive: true });
-    const sp = Object.assign(L.spec(it), { photo: it.photo || null, sat: it.sat || null, geo: it.geo || null, forStory: storyOnly(it) });
+    const sp = Object.assign(L.spec(it), { photo: it.photo || null, sat: it.sat || null, geo: it.geo || null, forStory: storyOnly(it), ...(it.type === 'track_reel' ? { base: it.base, grid: it.grid } : {}) });
     if (sp.kind === 'reel') {
       const info = await page.evaluate(s => window.R.reel(s), sp);
       it.files = [path.join(dir, 'reel.mp4')]; it.cover = path.join(dir, 'cover.jpg');
@@ -756,6 +762,8 @@ async function main() {
       it.title = 'Morning brief · ' + L.niceDate(it.brief.date);
     }
     if (it.type === 'agromet_reel') { it.agro = readJSON('social/agromet.json', {}); it.title = it.agro.title || 'Agromet advisory for J&K farmers' }
+    // the forecast map reel: the tracker's figures as they are now, and its forecast grid for the drawing (kept out of the plan and state files)
+    if (it.type === 'track_reel') { it.track = L.trackBrief(data, now); if (it.track) { it.title = it.track.title; it.grid = data.disturb.grid } else { log('forecast map reel: nothing likely on its way'); continue } }
     if (it.type === 'jobs_card') it.title = 'Exams & jobs · ' + L.niceDate(it.date);
     if (it.type === 'roads_card') it.title = 'Highway status · ' + L.niceDate(it.date);
     if (it.type === 'startup_card') it.title = 'Startups & jobs in J&K · ' + L.niceDate(it.date);

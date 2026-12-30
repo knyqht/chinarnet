@@ -161,3 +161,5 @@ export function satelliteUrl(at) {
   return { url: `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=BlueMarble_ShadedRelief_Bathymetry&CRS=EPSG:4326&BBOX=${[south, west, south + dLat, west + w].map(v => v.toFixed(3)).join(',')}&WIDTH=1080&HEIGHT=1920&FORMAT=image/jpeg`,
     x: Math.round((at.lon - west) / w * 1080), y: Math.round((south + dLat - at.lat) / dLat * 1920) };
 }
+/* the forecast map reel's background (social/track.js): longitude 8 to 98, latitude -12 to 66, no borders */
+export const BASE_URL = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=BlueMarble_ShadedRelief_Bathymetry&CRS=EPSG:4326&BBOX=-12,8,66,98&WIDTH=3000&HEIGHT=2600&FORMAT=image/jpeg';
