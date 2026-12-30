@@ -180,3 +180,5 @@ html[data-theme=light] .eq-svg line[stroke^="#2"],html[data-theme=light] .eq-svg
 @media (max-width:1260px) and (min-width:768px){.side-sun{position:static;align-self:center;margin:-14px 0 12px}}
 body.mapview .side-sun{position:static;align-self:center;margin:-14px 0 12px}
 [data-refresh]:disabled svg{animation:spin .8s linear infinite}
+/* the cards inside a post sit on a dark box, so they need a solid white behind them, or they turn grey */
+html[data-theme=light] .sl .inner{background:#fff}
