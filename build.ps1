@@ -674,7 +674,20 @@ foreach ($ch in $channels) {
           views = $views; score = [Math]::Round(($views + 20) / [Math]::Pow($hrs + 3, 0.8), 2)
         })
       }
-    } catch { $fetchErrors.Add("video $($ch.name): $($_.Exception.Message)") }
+    } catch {
+      $fetchErrors.Add("video $($ch.name): $($_.Exception.Message)")
+      # YouTube did not answer: keep this channel's videos from the last update (up to 14 days old) instead of emptying Reels
+      foreach ($ov in @($(if ($vf.shorts) { $pd.videos } else { $pd.longvideos }) | Where-Object { $_ -and $_.channel -eq $ch.name })) {
+        if ($seenVideo.ContainsKey([string]$ov.id)) { continue }
+        try { $vp = if ($ov.when -is [datetime]) { [DateTimeOffset]$ov.when.ToUniversalTime() } else { [DateTimeOffset]::Parse([string]$ov.when) } } catch { continue }
+        if (($now - $vp).TotalHours -gt 336) { continue }
+        $seenVideo[[string]$ov.id] = 1
+        $videoCandidates.Add([pscustomobject]@{
+          id = [string]$ov.id; title = $ov.title; channel = $ch.name; when = $vp.ToUniversalTime().ToString('o'); short = $vf.shorts
+          views = $ov.views; score = $ov.score
+        })
+      }
+    }
   }
 }
 # Shorts go to Reels, newest first (up to 60, at most 12 from one channel); long videos are matched to related stories in the app.
