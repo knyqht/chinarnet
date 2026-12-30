@@ -1,5 +1,5 @@
 /* ChinarNet offline worker: keeps the app and the last news available without a connection. */
-const CACHE = 'chinarnet-v25';
+const CACHE = 'chinarnet-v26';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/logo.svg?v=5', './icons/logo-winter.svg?v=5', './icons/logo-spring.svg?v=5', './icons/logo-summer.svg?v=5', './icons/app-icon.svg?v=9', './icons/icon-192.png'];
 
 self.addEventListener('install', e => {

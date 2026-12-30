@@ -733,7 +733,7 @@ html{-webkit-tap-highlight-color:transparent}
 #sov.on #sv.enter{animation:svIn .22s cubic-bezier(.2,.75,.25,1)}
 @keyframes svIn{from{transform:scale(.86);opacity:0}}
 </style>
-<link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="theme.css?v=3">
 <script>/* the white theme, if chosen, before anything is drawn */try{if(localStorage.getItem("cn-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelectorAll("meta[name=theme-color]").forEach(m=>m.content="#f3f5f8")}}catch(e){}</script>
 <script>/* open in the last season's colours before the data arrives */{let s='';try{s=localStorage.getItem('cn-season')||''}catch(e){}s=s||['winter','winter','spring','spring','spring','summer','summer','summer','summer','autumn','autumn','winter'][new Date().getMonth()];if(s!=='autumn')document.documentElement.dataset.season=s}</script>
 <script>/* loading screen: only when there is no saved news from the last 12 hours to open with. At least 1.5 s so the drawing finishes, never more than 4 s, a tap skips it */
@@ -875,7 +875,7 @@ setTimeout(bootDone,4000,true)}</script>
 <script src="sit.js?v=12"></script>
 <script src="safebuild.js?v=2"></script>
 <script src="quake.js?v=3"></script>
-<script src="disturb.js?v=3"></script>
+<script src="disturb.js?v=4"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -2290,10 +2290,11 @@ function showUp(head,o={}){
   const hide=()=>{const b=$('upop');if(b&&b.matches(':hover,:focus-within'))upHide=setTimeout(hide,3000);else closeUp()};
   upHide=setTimeout(hide,o.ms||9000);
 }
-// after a refresh: is this the newest, and when does the next one come
+// after a refresh: is this the newest, and when does the next one come. Shown once for each update, however often the reader refreshes
+function tellOnce(head){if(!data||lsGet('cn-told','')===data.updated)return;lsSet('cn-told',data.updated);showUp(head)}
 async function refreshAll(){
   const was=data&&data.updated;await load();
-  if(load.ok)showUp(was&&data.updated!==was?'New update loaded':'You have the latest');
+  if(load.ok)tellOnce(was&&data.updated!==was?'New update loaded':'You have the latest');
   else showUp('No connection',{plain:true,msg:'Showing the news saved on this device.'});
 }
 // "Notify me": this page watches for the update while it is open; if the reader allows notifications, the updater also tells the phone once
@@ -2371,7 +2372,8 @@ document.addEventListener('click',e=>{
 
 const firstVisit=localStorage.getItem('cn-guide')!=='done'&&(+localStorage.getItem('cn-visits')||0)<=1;
 const reloaded=(performance.getEntriesByType('navigation')[0]||{}).type==='reload';
-route();load().finally(()=>{bootDone();if(firstVisit)setTimeout(showGuide,document.documentElement.classList.contains('boot')?1900:500);else if(reloaded&&load.ok)showUp('You have the latest')});
+if(reloaded&&!/^#?(\/home)?$/.test(location.hash)){history.scrollRestoration='manual';history.replaceState(null,'','#/home')}      // refreshing the page always starts at Home; links to a page still open that page
+route();load().finally(()=>{bootDone();if(firstVisit)setTimeout(showGuide,document.documentElement.classList.contains('boot')?1900:500);else if(reloaded&&load.ok)tellOnce('You have the latest')});
 setInterval(()=>{if(data)$('upd1').textContent='Updated '+agoLong(data.updated)},60000);
 }
 </script>

@@ -186,8 +186,8 @@ const Disturb = { make(H) {
   const live = () => !!SAT.find(s => s[0] === sat)[2];
   const times = () => mode === 'sat' ? (live() ? satTimes() : [Date.now()]) : fcTimes();
 
-  /* Every section folds. Folded, it shows the first quarter of itself (a warning is never cut in half); the map starts open. */
-  const unfolded = new Set(['map']);
+  /* Every section folds. On a computer all start open; on a phone only the map does. Folded, a section shows its first quarter (a warning is never cut in half). */
+  const unfolded = new Set(innerWidth > 767 ? ['map', 'warn', 'analysis', 'queue', 'days', 'snow', 'models', 'record', 'climate', 'stations', 'how'] : ['map']);
   const sec = (id, title, body, cls = 'dt-card') => { const o = unfolded.has(id); return `<section class="dt-sec ${cls}${o ? ' open' : ''}" data-sec="${id}"><h2><button type="button" class="dt-fold" data-fold="${id}" aria-expanded="${o}">${title}<i aria-hidden="true"></i></button></h2><div class="dt-peek"><div class="dt-in">${body}</div></div><button type="button" class="dt-more" data-fold="${id}">Show all</button></section>` };
   function fit() {
     el.querySelectorAll('.dt-sec').forEach(s => {
