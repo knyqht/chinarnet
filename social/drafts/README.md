@@ -2,7 +2,36 @@
 
 Posting is ON.
 
-## 2026-12-30 19:51 · ready reel · published · [open](https://www.instagram.com/reel/Dhk29kMqY6i/)
+## 2026-12-30 20:24 · ready reel · failed
+
+![](202612302024-ready_reel.jpg)
+
+```
+You opened your phone for one exam notice. Forty minutes later, you were still scrolling.
+
+ChinarNet is built for every JK aspirant who wants the news without the junk.
+
+One feed: 85 sources read in one update, repeats merged, junk and off-topic headlines left out
+Easy to use: stories to tap, posts to swipe, nothing new to learn
+Analysis: see what each outlet says about the same story, and why world news matters to Kashmir
+Recruitment, exams, answer keys, results and interviews, sorted: JKSSB, JKPSC and university notices, with official links for J&K Police, JKBOSE, UPSC, SSC and bank exams
+Disturbance Tracker: live satellite clouds and the next rain or snow for Kashmir
+Situation Room: news, highways and temperatures across J&K on one live map
+Follow a post, such as Constable or Patwari, and see its notices together
+
+Always confirm dates, eligibility and fees in the official notice.
+
+Website and app launching soon.
+Save this and share it with someone preparing for an exam
+
+Screens and figures: ChinarNet, 30 December 2026. ChinarNet is independent and not connected with any recruitment board or government body.
+Photos in the app, from Wikimedia Commons: SerCrappucino (CC BY-SA 4.0), Paul La Porte (CC BY-SA 3.0).
+Satellite pictures: EUMETSAT and NASA. Map: © OpenStreetMap contributors, OpenFreeMap.
+
+#ChinarNet #JKAspirants #JKSSB #JKPSC #Kashmir
+```
+
+## 2026-12-30 19:51 · ready reel · deleted · [open](https://www.instagram.com/reel/Dhk29kMqY6i/)
 
 ![](202612301951-ready_reel.jpg)
 
@@ -481,24 +510,4 @@ Source: Kashmir Observer, The New Indian Express and 6 more. Checked against 8 r
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-26 10:26 · news reel · published · [open](https://www.instagram.com/reel/DhZi540MQ6d/)
-
-![](202612261017-news_reel.jpg)
-
-```
-26 December 2026 | At least four tourists from Odisha were killed and four others, including the local driver, injured after a massive boulder rolled down a hillside and crushed their cab on the Jammu-Srinagar National Highway near Banihal in Ramban district on Saturday morning.
-
-The Jammu–Srinagar highway (NH-44) is the main road into the Kashmir valley. Its Ramban–Banihal stretch is prone to landslides and falling stones in rain and snow, and a closure there holds up both travellers and supplies.
-
-Next days in Jammu: Sunday 9.8°C to 16.9°C, rain 7 mm; Monday 6.3°C to 14.5°C; Tuesday 2.3°C to 14.9°C. Forecast: Open-Meteo.
-
-Source: Kashmir Life, Hindustan Times and 5 more. Checked against 7 reports.
-
-🎥 Video: slava_film on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#Jammu #JammuKashmir #KashmirNews #JKSSB #JKPSC
 ```
