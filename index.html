@@ -733,7 +733,7 @@ html{-webkit-tap-highlight-color:transparent}
 #sov.on #sv.enter{animation:svIn .22s cubic-bezier(.2,.75,.25,1)}
 @keyframes svIn{from{transform:scale(.86);opacity:0}}
 </style>
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="theme.css?v=2">
 <script>/* the white theme, if chosen, before anything is drawn */try{if(localStorage.getItem("cn-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelectorAll("meta[name=theme-color]").forEach(m=>m.content="#f3f5f8")}}catch(e){}</script>
 <script>/* open in the last season's colours before the data arrives */{let s='';try{s=localStorage.getItem('cn-season')||''}catch(e){}s=s||['winter','winter','spring','spring','spring','summer','summer','summer','summer','autumn','autumn','winter'][new Date().getMonth()];if(s!=='autumn')document.documentElement.dataset.season=s}</script>
 <script>/* loading screen: only when there is no saved news from the last 12 hours to open with. At least 1.5 s so the drawing finishes, never more than 4 s, a tap skips it */
@@ -751,10 +751,10 @@ setTimeout(bootDone,4000,true)}</script>
 <div class="app">
   <nav class="side" aria-label="Main">
     <a class="logo" href="#/home" aria-label="ChinarNet home"><img data-logo alt=""><span class="lt"><b>Chinar<span>Net</span></b><small class="ed"></small></span></a>
+    <button class="side-sun" type="button" data-theme-btn aria-label="White theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="moony" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/><path class="sunny" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
     <div id="sidenav" style="display:grid;gap:2px"></div>
     <div class="grow"></div>
     <div class="upd"><i class="dot" aria-hidden="true"></i><span id="upd1">Loading</span></div>
-    <button class="nav-i" type="button" data-theme-btn aria-label="White theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="moony" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/><path class="sunny" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="lbl">White theme</span></button>
     <button class="nav-i" type="button" data-refresh><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg><span class="lbl">Refresh</span></button>
   </nav>
 
@@ -1907,7 +1907,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 /* hover labels for icon-only buttons (mouse and keyboard; phones use the visible layout) */
-const TIP_SEL='.tabbar a,.topbar button,.acts button,.acts a,.car .nv,.nav-i,.side .logo,.racts a,.racts button,.pm .x,[data-tip]';
+const TIP_SEL='.side-sun,.tabbar a,.topbar button,.acts button,.acts a,.car .nv,.nav-i,.side .logo,.racts a,.racts button,.pm .x,[data-tip]';
 const tipEl=document.createElement('div');tipEl.className='tipbox';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl);
 let tipFor=null;
 function showTip(el){
@@ -2328,10 +2328,12 @@ async function notifyMe(){
     showUp('We will tell you',{plain:true,ms:7000,msg:'One notification will come when the next update is ready, even if you close ChinarNet.'});
   }catch(e){lsSet('cn-next',0);showUp('We will tell you',{plain:true,ms:7000,msg:'A notification will come when the update is ready. Keep ChinarNet open in the background.'})}
 }
-// the Home tab: always the top of Home, freshly loaded
+// the Home tab: always the top of Home, freshly loaded. The update popup comes only with the first tap of a visit; later taps load quietly
+let homeTold=false;
 function goHome(){
   const was=view;cls=prefs()?'foryou':'all';if(data)renderFeed(true);
-  if(was!=='home'){location.hash='#/home';load()}else refreshAll();
+  if(was!=='home')location.hash='#/home';
+  if(was==='home'&&!homeTold){homeTold=true;refreshAll()}else load();
   $('storyrow').scrollLeft=0;$('chips').scrollLeft=0;scrollTo(0,0);
 }
 

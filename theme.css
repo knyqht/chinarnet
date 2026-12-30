@@ -173,3 +173,9 @@ html[data-theme=light] .sit-pop .maplibregl-popup-content{background:#fff;color:
 @media (prefers-reduced-motion:reduce){.ops *,.up{animation:none!important}.ops-dial path{stroke-dashoffset:0}}
 html[data-theme=light] .sit :is(.an-tile b,.an-row>b,.an-keys button b,.an-road b,.sf-dist b){filter:brightness(.58) saturate(1.4)}
 html[data-theme=light] .eq-svg line[stroke^="#2"],html[data-theme=light] .eq-svg line[stroke^="#3"],html[data-theme=light] .eq-svg line[stroke^="rgba(255"]{stroke:rgba(18,32,48,.13)}
+/* desktop: the sun or moon sits beside the name, always in sight; the menu scrolls on short screens */
+.side{overflow-y:auto;scrollbar-width:none}.side::-webkit-scrollbar{display:none}.side>*{flex-shrink:0}.side .grow{flex:1 0 0}
+.side-sun{position:absolute;right:14px;top:27px;z-index:2;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--glass-b);background:var(--chip);color:var(--ink)}
+.side-sun:hover{background:var(--hover);border-color:var(--link)}.side-sun svg.i{width:19px;height:19px}
+@media (max-width:1260px) and (min-width:768px){.side-sun{position:static;align-self:center;margin:-14px 0 12px}}
+body.mapview .side-sun{position:static;align-self:center;margin:-14px 0 12px}
