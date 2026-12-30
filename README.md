@@ -41,9 +41,11 @@ In PowerShell, inside this folder:
 
 ## Good to know
 
-- Headlines link to the original publishers. Photos are shown from the publisher's own server with credit, not copied. Remove a newspaper from `$feeds` if it objects.
+- Headlines link to the original publishers. Photos are shown from the publisher's own server with credit, not copied.
 - The map deliberately shows no boundary lines.
-- Road status is guessed from the latest headlines. It is not an official traffic feed.
-- Labels are automatic. Review the feed daily, especially stories marked "One source".
-- If a repository has no activity for 60 days, GitHub may pause scheduled runs. Check the Actions tab now and then.
-- Before calling it a news service publicly, read up on the IT Rules 2021 for digital news publishers.
+- Road status is worked out automatically from the latest headlines. It is not an official traffic feed.
+- Labels are automatic. "One source" means no other outlet has confirmed the story yet.
+
+## Copyright
+
+© 2026 ChinarNet. All rights reserved. This is not an open-source project: please do not copy, change or republish it without written permission. News, photos, maps and data from others belong to their owners. See [LICENSE](LICENSE).
