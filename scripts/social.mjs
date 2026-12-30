@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { spawn, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import * as L from '../social/lib.mjs';
 import * as W from '../social/wide.mjs';
 
@@ -54,7 +55,7 @@ async function notify(title, message, { tags = [], click = '', priority = 3 } = 
     if (!r.ok) log('notification not sent:', r.status);
   } catch (e) { log('notification not sent:', e.message) }
 }
-const KIND = t => ({ track_reel: 'Forecast map reel', explainer_reel: 'Explainer reel', intro_reel: 'Introduction reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', alert_reel: 'Weather alert reel', region_reel: 'Region forecast reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
+const KIND = t => ({ ready_reel: 'Ready-made reel', track_reel: 'Forecast map reel', explainer_reel: 'Explainer reel', intro_reel: 'Introduction reel', news_reel: 'News reel', district_reel: 'District reel', weather_reel: 'Weather reel', alert_reel: 'Weather alert reel', region_reel: 'Region forecast reel', imd_reel: 'IMD data reel', morning_brief: 'Morning brief', brief_reel: 'Morning brief reel', agromet_reel: 'Farm advisory reel', jobs_card: 'Exams & jobs', roads_card: 'Roads status', startup_card: 'Startups & jobs', tomorrow_card: 'Tomorrow\'s weather', ca_carousel: 'Round-up carousel', weekly_roundup: 'Weekly round-up', exam_alert: 'Exam alert', idea_card: 'Startup idea', idea_reel: 'Startup idea reel' }[t] || t);
 
 /* ---------- YouTube Shorts: the same reels, uploaded with the YouTube Data API ---------- */
 // Needs the YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN secrets and config.youtube.enabled.
@@ -189,8 +190,8 @@ async function postImages(acc, urls, caption) {
   await waitReady(container, 180e3);
   return publish(acc, container, caption);
 }
-async function postReel(acc, file, caption) {
-  return uploadVideo(acc, file, { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', thumb_offset: '6000' });
+async function postReel(acc, file, caption, coverMs = 6000) {
+  return uploadVideo(acc, file, { media_type: 'REELS', upload_type: 'resumable', caption, share_to_feed: 'true', thumb_offset: String(coverMs) });
 }
 // the same post shared to the account's story too: the reel's video, or a card post's first picture
 async function postStory(acc, it, urls) {
@@ -574,6 +575,21 @@ async function addPictures(it) {
   }
 }
 
+// a finished video (social/ready.json), kept as a GitHub release file of this repository, never in git; it must be exactly the approved one
+async function fetchReady(it) {
+  const R = it.ready, dir = path.join(ROOT, 'out/social', it.id), f = path.join(dir, 'reel.mp4');
+  if (!R.video.startsWith(`https://github.com/${REPO}/releases/download/`)) throw new Error('ready reel: the video must be a release file of this repository');
+  fs.mkdirSync(dir, { recursive: true });
+  const r = await fetch(R.video); if (!r.ok) throw new Error('ready reel: video not found, HTTP ' + r.status);
+  const buf = Buffer.from(await r.arrayBuffer());
+  if (createHash('sha256').update(buf).digest('hex') !== R.sha256) throw new Error('ready reel: not the approved video');
+  fs.writeFileSync(f, buf); it.files = [f]; it.cover = path.join(dir, 'cover.jpg');
+  const small = path.join(dir, 'small.jpg'), at = String((R.coverMs ?? 6000) / 1000);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', at, '-i', f, '-frames:v', '1', it.cover]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', it.cover, '-vf', 'scale=360:-2', small]);
+  it.thumb = fs.readFileSync(small); log('ready video', buf.length, 'bytes');
+}
+
 /* ---------- drawing posts in Chrome ---------- */
 function staticServer() {
   const types = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.geojson': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webm': 'video/webm' };
@@ -691,22 +707,24 @@ async function main() {
     }
     state.season = season;
     // social/request.json {"date": "YYYY-MM-DD", "types": [...]}: posts asked for by the owner that day, made one per run, each once
+    const lastPost = Math.max(0, ...state.posts.filter(p => !p.ytOnly).map(p => Date.parse(p.time)));
+    const tooSoon = t => t === 'ready_reel' && now - lastPost < ((cfg.pacing || {}).minGapMinutes ?? 180) * 60e3;   // a ready reel keeps the usual gap
     let force = arg.type && arg.type !== true ? arg.type : '', requested = false;
     const req = readJSON('social/request.json', {});
-    if (!force && req.date === L.istDate(now) && Array.isArray(req.types) && L.istHour(now) < 22) {
+    if (!force && req.date === L.istDate(now) && Array.isArray(req.types) && L.istHour(now) < (req.until ?? 22)) {
       // a type listed twice is made twice: count what was already made for the request today
       // (made once, failed or not: a platform that failed gets its own single retry, below)
       const made = {}; state.posts.filter(p => L.istDate(p.time) === req.date && p.requested).forEach(p => { made[p.type] = (made[p.type] || 0) + 1 });
-      const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && seen[t] > (made[t] || 0) }) || '';
+      const seen = {}; force = req.types.find(t => { seen[t] = (seen[t] || 0) + 1; return L.TYPES.includes(t) && !((req.after || {})[t] > istTime(now).slice(6, 11)) && !tooSoon(t) && seen[t] > (made[t] || 0) }) || '';
       if (force) { log('Asked for by the owner today:', force); requested = true }
     }
     // the big stories from the rest of India, the subcontinent and the world (social/wide.mjs), read only when a post could go out now
-    const lastPost = Math.max(0, ...state.posts.filter(p => !p.ytOnly).map(p => Date.parse(p.time))), hr = L.istHour(now);
+    const hr = L.istHour(now);
     if ((cfg.wide || {}).enabled && (requested || hr >= 7 && hr < 23 && (now - lastPost) / 60e3 >= ((cfg.pacing || {}).minGapMinutes ?? 180))) {
       try { data.wide = W.unposted(W.wideStories(await W.readFeeds(fetch, log), now, { minOutlets: cfg.wide.minOutlets ?? 3 }), state, now); log('Big stories outside J&K:', data.wide.length, data.wide.slice(0, 3).map(s => s.title).join(' | ')) }
       catch (e) { log('wider news not read:', e.message) }
     }
-    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '', again: requested && !!req.again, districtName: requested && force === 'district_reel' ? req.district : null });
+    const { items, note } = L.plan({ data, ca, state, config: cfg, now, force, ideas: readJSON('social/ideas.json', { ideas: [] }).ideas, storyMatch: requested && force === 'news_reel' ? req.story : '', again: requested && !!req.again, ready: requested && force === 'ready_reel' ? readJSON('social/ready.json', null) : null, districtName: requested && force === 'district_reel' ? req.district : null });
     if (requested) items.forEach(i => { i.requested = true; if (req.clip && i.type === 'news_reel') i.clip = req.clip; if (req.photo && i.type === 'news_reel') i.reqPhoto = req.photo; const o = req.only && (typeof req.only === 'string' ? req.only : req.only[i.type]); if (o === 'instagram' || o === 'youtube') i.only = o });
     if (note) log(note);
     // Instagram and YouTube are separate: a platform that failed gets ONE more try on a later run the same day,
@@ -768,9 +786,9 @@ async function main() {
     if (it.type === 'roads_card') it.title = 'Highway status · ' + L.niceDate(it.date);
     if (it.type === 'startup_card') it.title = 'Startups & jobs in J&K · ' + L.niceDate(it.date);
     if (it.type === 'tomorrow_card') it.title = 'Tomorrow’s weather · ' + L.niceDate(it.fc.date);
-    await addPictures(it);
+    if (it.type !== 'ready_reel') await addPictures(it);
     it.caption = L.caption(it, cfg, data, now);
-    await render(it);
+    await (it.type === 'ready_reel' ? fetchReady(it) : render(it));
     const rec = retryRec || { id: it.id, type: it.type, time: new Date().toISOString(), title: it.title || (it.story && it.story.title) || (it.idea && it.idea.title) || (it.weather && it.weather.title) || '', caption: it.caption, status: 'draft', requested: !!it.requested, ...(it.ytOnly ? { ytOnly: true } : {}), ...(it.story && it.story.scope ? { scope: it.story.scope } : {}) };
     // preview and caption kept in the repository (social/drafts); full files in the run's download
     const dd = path.join(ROOT, 'social/drafts'); fs.mkdirSync(dd, { recursive: true });
@@ -806,7 +824,7 @@ async function main() {
             Object.assign(rec, { status: 'published', mediaType: 'STORY', story: { ids } }); delete rec.igError; ok++;
             log('story posted', it.type, ids.length, 'frame(s)'); lines.push(`Instagram story: ${ids.length} of ${hosted.storyUrls.length} frame(s) posted`);
           } else {
-            const res = hosted ? await postImages(acc, hosted.urls, it.caption) : await postReel(acc, it.files[0], it.caption);
+            const res = hosted ? await postImages(acc, hosted.urls, it.caption) : await postReel(acc, it.files[0], it.caption, it.ready && it.ready.coverMs);
             Object.assign(rec, res, { status: 'published' }); delete rec.igError; ok++;
             if (res.igWarning && BLOCKED.test(res.igWarning)) { state.igPauseUntil = new Date(Date.now() + 24 * 3600e3).toISOString(); lines.push('Instagram flagged the account: Instagram posting is on hold for 24 hours.') }
             log('posted', it.type, res.permalink); lines.push(res.igWarning ? 'Instagram: posted (Instagram answered with an error, but the post is up)' : 'Instagram: posted');

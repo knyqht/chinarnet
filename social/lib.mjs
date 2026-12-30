@@ -590,8 +590,8 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel', 'intro_reel', 'alert_reel', 'region_reel', 'track_reel'];
-export function plan({ data, ca, state, config, now, force, storyMatch, again = false, ideas = [], districtName = null }) {
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel', 'intro_reel', 'alert_reel', 'region_reel', 'track_reel', 'ready_reel'];
+export function plan({ data, ca, state, config, now, force, storyMatch, again = false, ideas = [], districtName = null, ready = null }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
   const today = istDate(now), h = istHour(now), dow = istDow(now);
@@ -602,7 +602,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ track_reel: 0, explainer_reel: 0, intro_reel: 0, alert_reel: 2, region_reel: 6, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
+  const limits = Object.assign({ ready_reel: 0, track_reel: 0, explainer_reel: 0, intro_reel: 0, alert_reel: 2, region_reel: 6, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -624,6 +624,8 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
     // the forecast map reel, on request: only the headline is planned, the figures are read again when it is made (scripts/social.mjs)
     track_reel: () => { const T = (again || !state.used.weather.includes('track-' + today)) && trackBrief(data, now); return T && { type: 'track_reel', key: 'track-' + today, title: T.title } },
+    // a finished video of the owner's (social/ready.json: title, video, sha256, caption), on request only; each video once
+    ready_reel: () => ready && ready.video && ready.sha256 && ready.caption && !state.used.weather.includes('ready-' + ready.sha256.slice(0, 16)) && { type: 'ready_reel', key: 'ready-' + ready.sha256.slice(0, 16), title: ready.title, ready },
     // a one-off explainer, made only when the owner asks for it (social/request.json); each topic once
     explainer_reel: () => (again || !state.used.weather.includes('explain-dhajji')) && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
     // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
@@ -693,7 +695,7 @@ export function ytNews(data, state, now, config) {
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = it.ytOnly ? 'ytStories' : { track_reel: 'weather', explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', region_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = it.ytOnly ? 'ytStories' : { ready_reel: 'weather', track_reel: 'weather', explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', region_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather', 'ytStories'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
@@ -816,6 +818,7 @@ export function spec(item) {
       { k: 'itext', tag: 'HELP AVAILABLE', title: 'Where help comes from', items: [...i.help, ...i.watch], warnFrom: i.help.length, sub: null,
         foot: 'CONFIRM CURRENT TERMS WITH THE OFFICE NAMED' }] };
   }
+  if (item.type === 'ready_reel') return { kind: 'reel', title: item.title };
   if (item.type === 'track_reel') return { kind: 'reel', place: PLACES[0], intro: 'COMING UP', title: item.title, hi: highlightIndex(item.title || ''), track: item.track, sound: 'weather' };
   // a 3D explainer (social/render.html with social/explain.js): old Kashmiri building and the same idea in new houses
   if (item.type === 'explainer_reel') return { kind: 'reel', place: PLACES[0], explain: item.topic || 'dhajji', intro: 'DHAJJI DEWARI', title: item.title, hi: 4, sound: 'news' };
@@ -973,6 +976,8 @@ export function caption(item, config, data = null, now = Date.now()) {
     c = `☀️ Morning brief · J&K · ${niceDate(b.date)}\n\nToday's weather (lowest / highest):\n${wx}${imd}${b.top.length ? '\n\nIn the news:\n' + b.top.map((t, i) => `${i + 1}. ${t}`).join('\n') : ''}${b.jobs.length ? '\n\nExams & jobs:\n' + b.jobs.map(j => `• ${j.org} ${j.label}: ${j.text}`).join('\n') : ''}\n\nSources: Open-Meteo forecast${m ? ', IMD Meteorological Centre Srinagar' : ''}, official notices and news reports.\n\n${bio}`;
   } else if (item.type === 'jobs_card') {
     c = `📝 Exams & jobs · ${niceDate(item.date)}\n\n${item.jobs.slice(0, 5).map(j => `• ${j.org} ${j.label} (${shortDay(j.date)}): ${j.text}`).join('\n')}\n\nFull notices on each organisation's official website.\n\nSave this and share it with someone preparing 📌\n\n${bio}`;
+  } else if (item.type === 'ready_reel') {
+    c = item.ready.caption;
   } else if (item.type === 'track_reel') {
     c = trackCaption(item.track, item, bio);
   } else if (item.type === 'intro_reel') {
