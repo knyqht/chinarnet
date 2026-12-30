@@ -4,5 +4,5 @@
  "types": ["ready_reel", "ready_reel"],
  "now": true,
  "until": 23,
- "stop": ["explainer_reel"]
+ "stop": ["explainer_reel", "ready_reel"]
 }
