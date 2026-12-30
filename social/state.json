@@ -2891,10 +2891,10 @@
     "id": "taA__lH835E",
     "url": "https://youtube.com/shorts/taA__lH835E",
     "privacy": "public",
-    "views": 1,
+    "views": 4,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T14:54:37.120Z"
+    "metricsAt": "2026-12-30T21:06:19.549Z"
    }
   },
   {
@@ -3265,7 +3265,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-30T20:45:08.496Z",
+  "at": "2026-12-30T21:06:19.371Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
