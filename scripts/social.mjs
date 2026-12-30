@@ -226,7 +226,8 @@ async function uploadVideo(acc, file, params) {
     try { container = await sendVideo(acc, safe, params) }
     catch (e2) {
       log('Instagram refused the re-encoded video too:', e2.message, '· letting Instagram fetch it from a link');
-      try { container = await sendByLink(acc, safe, params) }
+      // the re-encoded copy can come out over the link limit when the original is not: then the original is shared
+      try { container = await sendByLink(acc, fs.statSync(safe).size > 19e6 && fs.statSync(file).size <= 19e6 ? file : safe, params) }
       catch (e3) { throw new Error(`${e.message} · re-encoded: ${e2.message} · by link: ${e3.message}`) }
     }
   }
