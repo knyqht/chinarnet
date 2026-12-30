@@ -2646,7 +2646,7 @@
     "views": 30,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T23:36:27.928Z"
+    "metricsAt": "2026-12-30T05:54:45.120Z"
    }
   },
   {
@@ -2829,6 +2829,24 @@
     "comments": 0,
     "metricsAt": "2026-12-30T03:54:40.581Z"
    }
+  },
+  {
+   "id": "202612301124-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-30T05:58:13.738Z",
+   "title": "Srinagar records season’s coldest night at minus 8.3°C",
+   "caption": "30 December 2026 | Srinagar recorded the season’s coldest night as the minimum temperature plunged to minus 8.3 degrees Celsius, while an intense cold wave continued to grip Kashmir Valley, with temperatures dipping several degrees below the freezing point across the region.\n\nNext days in Srinagar: Thursday −8.9°C to −0.1°C; Friday −12.2°C to −0.3°C; Saturday −10.4°C to −0.3°C. Forecast: Open-Meteo.\n\nSend this to family and friends back home ❄️\n\nSource: Greater Kashmir, Kashmir Life and 3 more. Checked against 5 reports.\n\n📷 Photo: Fulvio Spada from Torino,, CC BY-SA 2.0, via Wikimedia Commons\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 9,
+   "mediaId": "17911999320673025",
+   "permalink": "https://www.instagram.com/reel/Dhj9NoaB00I/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "Xy9Ia0QQGkA",
+    "url": "https://youtube.com/shorts/Xy9Ia0QQGkA",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2878,7 +2896,8 @@
    "https://kashmirreader.com/2026/12/28/srinagar-airport-resumes-flight-operations-after-three-day-disruption/",
    "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
    "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQ2RnUEtaWVE3TVlEdHd2NGlQUUpYVkJBMG1kdFJzTUNIdjYxM01ZVTh2SXNjbmdwNGV5WU5sT09XSmNfa0VJTDVvcjJLQmJDU1FBR0Z4aF9uVkl4OElqRURBMlFhYVJNcEVHb3NSTUNGa1VLdW5laE5aVE81TlVDamktZ1RqXy1kMTZFcDB2enZkZFJhaVlJ?oc=5",
-   "https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss"
+   "https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss",
+   "https://www.greaterkashmir.com/videos/srinagar-records-seasons-coldest-night-at-minus-83c-12962505"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -3153,7 +3172,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-30T05:35:52.341Z",
+  "at": "2026-12-30T06:06:02.787Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2026-12-30 11:28 · news reel · published · [open](https://www.instagram.com/reel/Dhj9NoaB00I/)
+
+![](202612301124-news_reel.jpg)
+
+```
+30 December 2026 | Srinagar recorded the season’s coldest night as the minimum temperature plunged to minus 8.3 degrees Celsius, while an intense cold wave continued to grip Kashmir Valley, with temperatures dipping several degrees below the freezing point across the region.
+
+Next days in Srinagar: Thursday −8.9°C to −0.1°C; Friday −12.2°C to −0.3°C; Saturday −10.4°C to −0.3°C. Forecast: Open-Meteo.
+
+Send this to family and friends back home ❄️
+
+Source: Greater Kashmir, Kashmir Life and 3 more. Checked against 5 reports.
+
+📷 Photo: Fulvio Spada from Torino,, CC BY-SA 2.0, via Wikimedia Commons
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC
+```
+
 ## 2026-12-30 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhjfrFdOobb/)
 
 ![](202612300706-alert_reel.jpg)
@@ -460,24 +480,4 @@ Source: Greater Kashmir, The Hindu and 4 more. Checked against 6 reports.
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-25 10:34 · news reel · published · [open](https://www.instagram.com/reel/DhW--15sQp_/)
-
-![](202612251026-news_reel.jpg)
-
-```
-Heavy Snowfall Grounds 10 Flights At Srinagar Airport, Several Services Cancelled
-
-Share this with anyone planning to travel 🚗
-
-All scheduled flights to and from Srinagar International Airport have been cancelled for Friday due to heavy snowfall and adverse weather conditions, airport authorities said.
-
-Source: Kashmir Reader, Kashmir Life and 4 more. Checked against 6 reports.
-
-🎥 Video: RoyBuri on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC
 ```
