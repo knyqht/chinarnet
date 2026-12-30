@@ -6,8 +6,8 @@
 const Disturb = { make(H) {
   const { esc, agoLong } = H;
   const HR = 36e5, H6 = 6 * HR, DAY = 24 * HR, IST = 5.5 * HR;
-  const ML = 'https://unpkg.com/maplibre-gl@4.7.1/dist/';
-  const ML_SRI = { js: 'sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj', css: 'sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V' };
+  const ML = 'https://unpkg.com/maplibre-gl@5.24.2/dist/';
+  const ML_SRI = { js: 'sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF', css: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK' };
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
   const OFM = 'https://tiles.openfreemap.org/planet';
   const GIBS = (l, lv, ext, d) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${l}/default/${d}/GoogleMapsCompatible_Level${lv}/{z}/{y}/{x}.${ext}`;

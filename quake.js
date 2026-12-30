@@ -8,8 +8,8 @@ const Quake = { make(H) {
   const BOX = { minlatitude: 30, maxlatitude: 38, minlongitude: 68.5, maxlongitude: 81 };
   const API = 'https://earthquake.usgs.gov/fdsnws/event/1/query';
   const url = o => API + '?' + new URLSearchParams(Object.assign({ format: 'csv', orderby: 'time', eventtype: 'earthquake' }, BOX, o));
-  const ML = 'https://unpkg.com/maplibre-gl@4.7.1/dist/';
-  const ML_SRI = { js: 'sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj', css: 'sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V' };
+  const ML = 'https://unpkg.com/maplibre-gl@5.24.2/dist/';
+  const ML_SRI = { js: 'sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF', css: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK' };
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
   const TERR = 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
   const OFM = 'https://tiles.openfreemap.org';
@@ -371,7 +371,7 @@ const Quake = { make(H) {
     if (window.maplibregl) return Promise.resolve();
     if (loadP) return loadP;
     loadP = new Promise((ok, fail) => {
-      const old = document.querySelector('script[src*="maplibre-gl@4.7.1"]');
+      const old = document.querySelector('script[src*="maplibre-gl@5.24.2"]');
       if (old) { old.addEventListener('load', ok); old.addEventListener('error', fail); setTimeout(() => window.maplibregl ? ok() : 0, 50); return }
       const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = ML + 'maplibre-gl.css'; css.integrity = ML_SRI.css; css.crossOrigin = 'anonymous'; document.head.appendChild(css);
       const js = document.createElement('script'); js.src = ML + 'maplibre-gl.js'; js.integrity = ML_SRI.js; js.crossOrigin = 'anonymous'; js.onload = ok; js.onerror = () => { loadP = null; fail(new Error('map')) }; document.head.appendChild(js);
@@ -470,7 +470,7 @@ const Quake = { make(H) {
       if (M) M.triggerRepaint();
     };
     L.onAdd = (map, gl) => { L.r = new T.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: true }); L.r.autoClear = false };
-    L.render = (gl, matrix) => { cam.projectionMatrix = new T.Matrix4().fromArray(matrix).multiply(base);
+    L.render = (gl, args) => { cam.projectionMatrix = new T.Matrix4().fromArray(args.defaultProjectionData.mainMatrix).multiply(base);
       const cv = M.getCanvas(), w = cv.clientWidth, h = cv.clientHeight;
       for (const [d, p] of labs) { v3.copy(p).applyMatrix4(cam.projectionMatrix); const ok = v3.z < 1 && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1; d.style.display = ok ? '' : 'none'; if (ok) d.style.transform = `translate(${((v3.x + 1) / 2 * w).toFixed(0)}px,${((1 - v3.y) / 2 * h).toFixed(0)}px)` } L.r.resetState(); L.r.render(scene, cam) };
     return L;

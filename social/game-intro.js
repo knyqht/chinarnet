@@ -6,7 +6,7 @@
    No borders are drawn, on purpose. Every figure comes from data.json, disturb.json or the USGS catalogue. */
 window.GI=(()=>{
 const DUR=41,B0=3.4,C0=10.8,D0=16.2,E0=25.4,F0=30.6,G0=36.2,W=1080,H=1920;
-const ML='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',ML_SRI='sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj';
+const ML='https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js',ML_SRI='sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF';
 const GIBS=(l,d,lv,ext)=>`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${l}/default/${d}/GoogleMapsCompatible_Level${lv}/{z}/{y}/{x}.${ext}`;
 const HLS='HLS_S30_Nadir_BRDF_Adjusted_Reflectance';
 // tiles are kept in memory (NASA's server is slow, and each tile is needed for many frames); a missing tile is simply empty
@@ -67,7 +67,7 @@ async function setup(){
   maplibregl.addProtocol('cn',async q=>{const b=await tile(q.url.slice(5));if(!b&&q.url.includes('terrarium'))throw new Error('no height tile');return{data:(b||EMPTY).slice(0)}});
   const el=document.createElement('div');el.style.cssText=`position:absolute;left:0;top:3000px;width:${W}px;height:${H}px`;document.body.append(el);
   const ras=(u,mz,o={})=>({type:'raster',tiles:['cn://'+u],tileSize:256,maxzoom:mz,...o});
-  map=new maplibregl.Map({container:el,interactive:false,attributionControl:false,preserveDrawingBuffer:true,pixelRatio:1,fadeDuration:0,maxPitch:85,center:[74.86,34.1],zoom:12,
+  map=new maplibregl.Map({container:el,interactive:false,attributionControl:false,canvasContextAttributes:{preserveDrawingBuffer:true},pixelRatio:1,fadeDuration:0,maxPitch:85,center:[74.86,34.1],zoom:12,
     style:{version:8,sources:{
       bm:ras(GIBS('BlueMarble_NextGeneration','2004-12-01',8,'jpeg'),8),
       hls:ras('hls/{z}/{x}/{y}',12,{bounds:[73.2,32.6,76.6,35.4]}),
