@@ -1,6 +1,5 @@
-/* ChinarNet disturbance tracker (#/disturb): always dark, like the Situation Room and Earthquake Watch. The .dtc card sits on the Weather page. */
+/* ChinarNet disturbance tracker (#/disturb): dark; the white theme is in theme.css. The .dtc card sits on the Weather page. */
 .dtc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr);gap:14px 22px;padding:16px 18px;border-radius:16px;color:#efefef;text-decoration:none;background:linear-gradient(135deg,#0d2a33,#0f151d 70%);border:1px solid rgba(95,217,192,.28)}
-.dtc .go{text-decoration:none}.dtc .go:hover{background:#d6fff5}
 .dtc-a{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}.dtc-a summary{cursor:pointer;font:700 16px 'Space Grotesk',sans-serif}.dtc .dtc-a small{display:inline;font:400 12px Inter,sans-serif;margin-left:6px}
 .dtc-a>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 24px;margin-top:12px}.dtc-a h3{font:600 14px/1.3 Inter,sans-serif;color:#5fd9c0;margin:0 0 4px;padding:0;border:0}.dtc-a p{margin:0;font-size:14px;line-height:1.55;color:#dfe5e7}
 .dtc small{display:block;color:#a8b3b8;font-size:12px}
@@ -8,7 +7,6 @@
 .dtc-t>b{font:700 21px/1.2 'Space Grotesk',sans-serif}
 .dtc-t>span{font-size:14px;color:#cfd6d9}
 .dtc-t em{font-style:normal;font-weight:600;font-size:13px;color:#ffb48a}
-.dtc .go{grid-column:1/-1;justify-self:start;background:#5fd9c0;color:#06201c;font-weight:700;font-size:13px;padding:7px 14px;border-radius:99px}
 .dts{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px;text-align:center}
 .dts i{display:flex;align-items:flex-end;height:44px;margin:4px 0;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden}
 .dts u{display:block;width:100%;background:#338ced}
@@ -32,9 +30,7 @@
 .dt-facts div{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:9px 13px}
 .dt-facts dt{font-size:12px;color:var(--i2)}
 .dt-facts dd{margin:0;font:700 19px 'Space Grotesk',sans-serif}
-.dt-warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px;margin-bottom:16px}
-.dt-warn h2,.dt-warn>.dt-note{grid-column:1/-1}
-.dt-warn h2{font-size:15px}
+.dt-warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px}.dt-warn>.dt-note{grid-column:1/-1}
 .dt-w{padding:10px 14px;border-radius:12px;background:#2a2410;border:1px solid #6b5a1c}
 .dt-w.o{background:#2d1c0e;border-color:#8a4a1c}.dt-w.r{background:#301315;border-color:#97353a}
 .dt-w p{font-size:13.5px;margin:3px 0}.dt-w small{color:#c4b8b0;font-size:12px}
@@ -71,12 +67,12 @@
 .dt-time button:focus-visible{outline:2px solid #5fd9c0;outline-offset:2px}
 .dt-time input{flex:1;min-width:0;accent-color:#5fd9c0;height:28px}
 .dt-time output{flex:none;min-width:190px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
-.dt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 .dt-card{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:16px 18px;min-width:0}
 .dt-card.w2{grid-column:span 2}
-.dt-card>h2{font-size:16px;margin-bottom:10px}
-.dt-card>h3{font-size:14px;margin:12px 0 2px;color:#5fd9c0}.dt-card>h2+h3{margin-top:0}
-.dt-card>p{max-width:72ch}
+.dt-sec>h2{font-size:16px;margin-bottom:10px}
+.dt-in>h3{font-size:14px;margin:12px 0 2px;color:#5fd9c0}.dt-in>h3:first-child{margin-top:0}
+.dt-in>p{max-width:72ch}
 .dt-card .dt-note{margin-top:10px}
 .dt .dt-q{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:11px;align-items:center;width:100%;padding:8px 0;border-top:1px solid var(--l)}
 .dt .dt-q:first-child{border-top:0;padding-top:0}
@@ -117,8 +113,8 @@
 .dt-cl b{font-weight:600;font-size:13px}.dt-cl p{color:var(--i2);font-size:13px}
 .dt-st b{font:700 15px 'Space Grotesk',sans-serif}
 .dt-st em{font-style:normal;font-size:12.5px;color:var(--i2);width:122px;text-align:right}.dt-st .f{color:#ffb48a;font-weight:600}
-.dt-how{margin-top:14px;padding:14px 18px;border-radius:16px;background:var(--s);border:1px solid var(--l)}
-.dt-how summary{cursor:pointer;font-weight:600}.dt-how p{margin-top:10px;max-width:80ch;color:#c6c6c6}
+.dt-how{margin-top:12px}
+.dt-how .dt-in>p{max-width:80ch;color:#c6c6c6}.dt-how .dt-in>p+p{margin-top:10px}
 @media (max-width:1100px){.dt-grid{grid-template-columns:1fr 1fr}.dt-card.w2{grid-column:1/-1}}
 @media (max-width:720px){
   .dt{padding:16px 14px 90px}.dt-hero,.dt-grid,.dt-cl,.dtc{grid-template-columns:minmax(0,1fr)}.dt-card.w2{grid-column:auto}.dt-card{padding:14px}
@@ -126,3 +122,18 @@
   .dt-time{flex-wrap:wrap}.dt-time output{order:-1;width:100%;text-align:left}
   .dt-days{gap:4px}.dt-d em{font-size:11px}.dt-d>span small{display:none}.dt-lg{max-width:170px;font-size:11px}
 }
+/* folding sections: closed, the first quarter shows and fades out */
+.dt-sec{scroll-margin-top:70px}.dt-sec>h2{display:block}
+.dt .dt-fold{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:28px}
+.dt .dt-fold:focus-visible{outline:2px solid #5fd9c0;outline-offset:3px;border-radius:6px}
+.dt-fold i{flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid var(--i2);border-bottom:2px solid var(--i2);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.dt-sec.open .dt-fold i{transform:rotate(-135deg) translate(-2px,-2px)}
+.dt-peek{overflow:hidden}
+.dt-sec:not(.open):not(.small)>.dt-peek{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.dt-sec[data-sec=warn]:not(.open):not(.small)>.dt-peek{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.dt .dt-more{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:6px;padding:8px 0 2px;text-align:center;font-size:13px;font-weight:600;color:var(--a,#5fd9c0)}
+.dt .dt-more:hover{text-decoration:underline}.dt .dt-more:focus-visible{outline:2px solid #5fd9c0;border-radius:8px}
+.dt-sec.open>.dt-more,.dt-sec.small>.dt-more,.dt-sec.small .dt-fold i{display:none}.dt-sec.small .dt-fold{cursor:default}
+.dt-sec[data-sec=warn]{margin-bottom:12px}
+.dt .dt-alert{all:unset;cursor:pointer;margin-top:12px;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;color:#ffd9c4;background:rgba(231,102,36,.16);border:1px solid rgba(231,102,36,.5)}
+.dt .dt-alert:hover{background:rgba(231,102,36,.28)}

@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="sit.css?v=13">
-<link rel="stylesheet" href="quake.css?v=3">
-<link rel="stylesheet" href="disturb.css?v=2">
+<link rel="stylesheet" href="sit.css?v=14">
+<link rel="stylesheet" href="quake.css?v=4">
+<link rel="stylesheet" href="disturb.css?v=3">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#000000);--bg2:light-dark(#fafafa,#121212);--el:light-dark(#ffffff,#121212);--ink:light-dark(#0a0a0a,#f5f5f5);--soft:light-dark(#737373,#a8a8a8);
@@ -298,7 +298,7 @@ main{min-width:0}
 .nimg img{width:100%;height:100%;object-fit:cover}
 .nimg.noph{background:color-mix(in srgb,var(--cc) 22%,var(--chip));color:var(--cc)}.nimg.noph svg.i{width:34px;height:34px}
 @media(max-width:480px){.nimg{width:88px;height:88px}.ntitle{font-size:15.5px}}
-#wdist{scroll-margin-top:16px}#wdist+.wxmap{margin-top:16px}
+#wdist{scroll-margin-top:16px}
 .wjump{display:flex;gap:8px;overflow-x:auto;margin:14px 0 4px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
 .wjump a{flex:none;padding:7px 14px;border-radius:999px;background:var(--chip);font-weight:600;font-size:14px}
 @media(max-width:767px){.wjump{top:56px}}
@@ -612,7 +612,7 @@ main{min-width:0}
 .lf{font-size:12.5px;font-weight:600;color:var(--cc,var(--link))}.lf i{font-style:normal;font-weight:500;color:var(--soft);margin-left:8px}
 .lcard .lwhy{color:var(--ink);background:color-mix(in srgb,var(--cc) 12%,transparent);border-radius:12px;padding:10px 12px}.lwhy b{display:block;font-size:12.5px;color:var(--cc)}
 .lsrc{font-size:12.5px;color:var(--soft)}.lsrc a{color:var(--link)}.lsrc span{margin-left:8px}
-.lworld{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}.lworld li{display:flex;gap:14px}.ln{flex:none;min-width:26px;font:200 28px/1 var(--disp);color:var(--soft)}
+.lworld{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}.lworld li{display:flex;gap:14px}.lworld .ln{flex:none;min-width:26px;font:200 28px/1 var(--disp);color:var(--soft)}
 .lfoot{font-size:12.5px;margin:16px 0 0}
 .exrow{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--el)}
 .exrow:hover{background:var(--hover)}
@@ -733,6 +733,8 @@ html{-webkit-tap-highlight-color:transparent}
 #sov.on #sv.enter{animation:svIn .22s cubic-bezier(.2,.75,.25,1)}
 @keyframes svIn{from{transform:scale(.86);opacity:0}}
 </style>
+<link rel="stylesheet" href="theme.css?v=1">
+<script>/* the white theme, if chosen, before anything is drawn */try{if(localStorage.getItem("cn-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelectorAll("meta[name=theme-color]").forEach(m=>m.content="#f3f5f8")}}catch(e){}</script>
 <script>/* open in the last season's colours before the data arrives */{let s='';try{s=localStorage.getItem('cn-season')||''}catch(e){}s=s||['winter','winter','spring','spring','spring','summer','summer','summer','summer','autumn','autumn','winter'][new Date().getMonth()];if(s!=='autumn')document.documentElement.dataset.season=s}</script>
 <script>/* loading screen: only when there is no saved news from the last 12 hours to open with. At least 1.5 s so the drawing finishes, never more than 4 s, a tap skips it */
 {let at=0;try{at=+localStorage.getItem('cn-at')||0}catch(e){}if(Date.now()-at>432e5)document.documentElement.classList.add('boot')}
@@ -752,6 +754,7 @@ setTimeout(bootDone,4000,true)}</script>
     <div id="sidenav" style="display:grid;gap:2px"></div>
     <div class="grow"></div>
     <div class="upd"><i class="dot" aria-hidden="true"></i><span id="upd1">Loading</span></div>
+    <button class="nav-i" type="button" data-theme-btn aria-label="White theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="moony" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/><path class="sunny" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="lbl">White theme</span></button>
     <button class="nav-i" type="button" data-refresh><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg><span class="lbl">Refresh</span></button>
   </nav>
 
@@ -760,6 +763,7 @@ setTimeout(bootDone,4000,true)}</script>
       <a class="logo" href="#/home" aria-label="ChinarNet home"><img data-logo alt=""><span class="lt"><b>Chinar<span>Net</span></b><small class="ed"></small></span></a><script>{const s=document.documentElement.dataset.season;document.querySelectorAll('img[data-logo]').forEach(i=>i.src='icons/logo'+(s?'-'+s:'')+'.svg?v=5')}</script>
       <button type="button" data-go="reports" aria-label="Official reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></button>
       <button type="button" data-go="saved" aria-label="Saved posts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+      <button type="button" data-theme-btn aria-label="White theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="moony" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/><path class="sunny" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
       <button type="button" data-refresh aria-label="Refresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
     </header>
     <div class="offline" id="offline"></div>
@@ -803,7 +807,10 @@ setTimeout(bootDone,4000,true)}</script>
       <h1 class="ptitle">Weather &amp; safety</h1>
       <p class="soft" style="margin:0">What weather is coming and why, then alerts, roads, forecasts, hazards and emergency numbers for Jammu, Kashmir and Ladakh.</p>
       <section id="wdist" class="wsec"></section>
-      <a class="wxmap" href="#/map"><i class="dotl" aria-hidden="true"></i><span><b>SITUATION ROOM</b><small>Live 3D map: news, weather, snow, roads and quakes across J&amp;K and Ladakh</small></span><span class="go">Open map</span></a><a class="wxmap eqlink" href="#/quakes"><i class="dotl" aria-hidden="true"></i><span><b>EARTHQUAKE WATCH</b><small>Ten years of quakes in the region, the latest ones, and why the ground shakes here</small></span><span class="go">Open</span></a>
+      <div class="ops-row">
+        <a class="ops ops-sit" href="#/map"><span class="ops-dial" aria-hidden="true"><i style="left:38px;top:16px"></i><i style="left:20px;top:36px;animation-delay:1.2s"></i></span><span class="ops-tx"><small><i class="ops-led"></i>Live 3D map</small><b>Situation Room</b><em>News, snow and roads on one map</em></span><span class="ops-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="ops ops-eq" href="#/quakes"><span class="ops-dial" aria-hidden="true"><svg viewBox="0 0 62 62"><path pathLength="1" d="M3 31h12l4-7 5 17 5-31 6 40 5-24 4 9 3-4h12"/></svg></span><span class="ops-tx"><small><i class="ops-led"></i>Live quake data</small><b>Earthquake Watch</b><em>Latest tremors, ten-year record</em></span><span class="ops-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
       <nav class="wjump" aria-label="Jump to"><a href="#wdist" data-jump>Tracker</a><a href="#walerts" data-jump>Alerts</a><a href="#wroads" data-jump>Roads</a><a href="#wwx" data-jump>Weather</a><a href="#whaz" data-jump>Hazards</a><a href="#wsos" data-jump>Emergency</a></nav>
       <section id="walerts" class="wsec"></section>
       <section id="wroads" class="wsec"></section>
@@ -868,7 +875,7 @@ setTimeout(bootDone,4000,true)}</script>
 <script src="sit.js?v=12"></script>
 <script src="safebuild.js?v=2"></script>
 <script src="quake.js?v=3"></script>
-<script src="disturb.js?v=2"></script>
+<script src="disturb.js?v=3"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -880,6 +887,7 @@ const shortDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return 
 const dayName=(s,i)=>{if(i===0)return'Today';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'short'})};
 const codeText=c=>c===0?'Clear':c<=1?'Mostly clear':c===2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Thunderstorm';
 const tCol=t=>t<=-10?'#7cc4ff':t<=0?'#2bb7e6':t<=10?'#1fbf9a':t<=22?'#e9a400':'#ff7a45';
+const isLight=()=>document.documentElement.dataset.theme==='light';
 const deg=t=>Math.round(t)+'°';
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)};
 
@@ -891,7 +899,7 @@ const P={quakes:'M2 12h4l2-5 3 11 3-14 3 10 2-2h3',reels:'M4 4h16v16H4zM4 9h16M9
  agri:'M12 21V9M12 9c0-3 2-6 6-6 0 4-2 6-6 6zM12 13c0-3-2-5-6-5 0 4 2 5 6 5z',education:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v5',prep:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v5',flame:'M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.4-4 2.5-5 .2 2 1.2 3 2.5 3-1-3 0-6 0-8.5z',
  employment:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',life:'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',global:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
  alerts:'M12 4 2 20h20zM12 10v4M12 17v.5',account:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c.6-4 4-6 8-6s7.4 2 8 6'};
-Object.assign(P,{bell:P.bell||'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',close:P.close||'M6 6l12 12M18 6L6 18'});
+Object.assign(P,{sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',moon:'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z',bell:P.bell||'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',close:P.close||'M6 6l12 12M18 6L6 18'});
 const ic=(n,cls)=>`<svg class="i${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.news}"/></svg>`;
 const tick='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z" fill="var(--link)"/><path d="M8 12.2l2.6 2.6L16 9.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -1967,11 +1975,11 @@ function wxFrame(t){
       if(snow){
         p.y+=(10+p.s*14+L*4)*dt;p.x+=Math.sin(p.ph+t/1100)*(6+L*3)*dt;
         if(p.y>h+3){p.y=-3;p.x=Math.random()*w}if(p.x<-3)p.x=w+2;if(p.x>w+3)p.x=-2;
-        g.globalAlpha=.35+p.s*.5;g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,.9+p.s*(1+L*.4),0,6.3);g.fill();
+        g.globalAlpha=.35+p.s*.5;g.fillStyle=isLight()?'#7fa6d8':'#fff';g.beginPath();g.arc(p.x,p.y,.9+p.s*(1+L*.4),0,6.3);g.fill();
       }else{
         const v=150+p.s*90+L*40;p.y+=v*dt;p.x-=v*.18*dt;
         if(p.y>h+8){p.y=-8;p.x=Math.random()*(w+20)}
-        g.globalAlpha=.22+p.s*.3;g.strokeStyle='#a9c9ff';g.lineWidth=.8+L*.2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+2+L,p.y-(6+L*3));g.stroke();
+        g.globalAlpha=.22+p.s*.3;g.strokeStyle=isLight()?'#3f78c9':'#a9c9ff';g.lineWidth=.8+L*.2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+2+L,p.y-(6+L*3));g.stroke();
       }
     }
     g.globalAlpha=1;
@@ -2000,11 +2008,11 @@ function liveChart(w){
   const acc=getComputedStyle(document.documentElement).getPropertyValue('--w3').trim()||'#ef7a2c';
   const day=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'});
   return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Srinagar temperature, next five days">
-    <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.28)" stroke-dasharray="4 5"/>
+    <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--cl0)" stroke-dasharray="4 5"/>
     <text x="${W-2}" y="${Y(0)-5}" text-anchor="end" fill="#8b9199" font-size="10" font-family="Inter">0°</text>
-    <path d="${line('max')}" fill="none" stroke="#fff" stroke-width="1.4"/><path d="${line('min')}" fill="none" stroke="${acc}" stroke-width="1.4"/>
-    ${D.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.max)}" r="2.6" fill="#fff"/><circle cx="${X(i)}" cy="${Y(x.min)}" r="2.6" fill="${acc}"/>
-      <text x="${X(i)}" y="${Y(x.max)-7}" text-anchor="middle" fill="#fff" font-size="10.5" font-family="Inter">${Math.round(x.max)}°</text>
+    <path d="${line('max')}" fill="none" stroke="var(--cl1)" stroke-width="1.4"/><path d="${line('min')}" fill="none" stroke="${acc}" stroke-width="1.4"/>
+    ${D.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.max)}" r="2.6" fill="var(--cl1)"/><circle cx="${X(i)}" cy="${Y(x.min)}" r="2.6" fill="${acc}"/>
+      <text x="${X(i)}" y="${Y(x.max)-7}" text-anchor="middle" fill="var(--cl1)" font-size="10.5" font-family="Inter">${Math.round(x.max)}°</text>
       <text x="${X(i)}" y="${H-6}" text-anchor="${i?(i===D.length-1?'end':'middle'):'start'}" fill="#8b9199" font-size="10" font-family="Inter">${i?day(x.date):'Today'}</text>`).join('')}
   </svg>`;
 }
@@ -2046,7 +2054,7 @@ function renderLive(d){
     if(w.lat==null||w.lon==null)return;
     L.marker([w.lat,w.lon],{interactive:false,icon:L.divIcon({className:'',html:`<span class="lpin"><i></i><b>${esc(w.place)} ${deg(w.temp)}</b></span>`,iconSize:[0,0]})}).addTo(livePins)});
 }
-async function load(){
+async function load(){load.ok=false;
   document.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=true);
   // saved news first, so the app opens at once; the newest replaces it as soon as it arrives
   let shownAt=data&&data.updated;
@@ -2057,7 +2065,7 @@ async function load(){
   try{
     const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
     const d=await r.json();try{localStorage.setItem('vb-data',JSON.stringify(d));localStorage.setItem('cn-at',String(+new Date(d.updated)||0))}catch(e){}
-    $('offline').className='offline';if(d.updated!==shownAt)render(d,!!shownAt);
+    load.ok=true;$('offline').className='offline';if(d.updated!==shownAt)render(d,!!shownAt);
   }catch(e){
     let c=null;try{c=JSON.parse(localStorage.getItem('vb-data'))}catch(_){}
     if(c&&c.weather){if(!shownAt)render(c);$('offline').textContent='No connection. Showing updates saved on this device from '+agoLong(c.updated)+'.';$('offline').className='offline on'}
@@ -2069,7 +2077,7 @@ async function load(){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const t=e.target;
-  const r=t.closest('[data-refresh]');if(r){load();return}
+  const r=t.closest('[data-refresh]');if(r){refreshAll();return}
   const jp=t.closest('[data-jump]');if(jp){e.preventDefault();const el=document.querySelector(jp.getAttribute('href'));if(el)el.scrollIntoView({behavior:'smooth'});return}
   const go=t.closest('[data-go]');if(go){location.hash='#/'+go.dataset.go;return}
   const pt=t.closest('[data-prep]');if(pt){prepTab=pt.dataset.prep;history.replaceState(null,'','#/prep/'+prepTab);renderPrep();return}
@@ -2200,29 +2208,36 @@ function appCard(){
   let pu;
   if(!pushOK())pu=isIOS&&!standalone()?'<p class="soft" style="margin:0;font-size:14px">Alerts work on iPhone once ChinarNet is added to your home screen.</p>':'<p class="soft" style="margin:0;font-size:14px">This browser cannot receive alerts.</p>';
   else if(Notification.permission==='denied')pu='<p class="soft" style="margin:0;font-size:14px">Notifications are blocked for ChinarNet. Allow them in your browser’s site settings, then come back here.</p>';
-  else{const on=!!pushSub,tp=pushTopics();
+  else{const on=!!pushSub&&!nextOnly(),tp=pushTopics();
     pu=`<div class="ptopics">${PUSH_TOPICS.map(([k,n])=>`<label><input type="checkbox" data-ptopic="${k}" ${tp.includes(k)?'checked':''}><span>${esc(n)}</span></label>`).join('')}</div>
       <div class="btns"><button type="button" class="btn${on?' ghost':''}" data-push="${on?'off':'on'}">${on?'Turn off alerts':'Turn on alerts'}</button>${on?'<span class="soft" style="font-size:13px;align-self:center">Alerts are on for this device.</span>':''}</div>`}
-  return`<div class="card" id="appcard"><h2>${ic('bell')}App and alerts</h2>${ins}<hr class="sep">${pu}</div>`;
+  return`<div class="card"><h2>${ic("sun")}Look and guide</h2><div class="thpick" role="group" aria-label="Theme">${themePick()}</div><div><button type="button" class="linkbtn" data-guide>Show the short guide again</button></div></div>
+    <div class="card" id="appcard"><h2>${ic("bell")}App and alerts</h2>${ins}<hr class="sep">${pu}</div>`;
+}
+async function pushSubscribe(){
+  if(!swReg)swReg=await navigator.serviceWorker.ready;
+  const key=Uint8Array.from(atob(VAPID_PUBLIC.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+  return await swReg.pushManager.getSubscription()||swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
 }
 async function pushOn(){
   try{
     if(!swReg)swReg=await navigator.serviceWorker.ready;
     const perm=await Notification.requestPermission();if(perm!=='granted'){renderAccount();return}
-    const key=Uint8Array.from(atob(VAPID_PUBLIC.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-    pushSub=await swReg.pushManager.getSubscription()||await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
-    await savePush();toast('Alerts are on');
+    pushSub=await pushSubscribe();
+    localStorage.removeItem('cn-next-only');    await savePush();toast('Alerts are on');
   }catch(e){toast('Could not turn on alerts: '+(e.message||e))}
   renderAccount();
 }
+const nextOnly=()=>lsGet("cn-next-only",false);      // this device asked only about the next update, not for alerts
 async function savePush(){
+  const nx=lsGet('cn-next',0),topics=(nextOnly()?[]:pushTopics()).concat(nx&&Date.now()-nx<2*36e5?['next:'+nx]:[]);
   if(!pushSub)return;const j=pushSub.toJSON(),p=prefs();
   const r=await fetch(SB_URL+'/rest/v1/rpc/save_push_sub',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},
-    body:JSON.stringify({p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_topics:pushTopics(),p_district:p&&p.district||null})});
+    body:JSON.stringify({p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_topics:topics,p_district:p&&p.district||null})});
   if(!r.ok)throw new Error('the server did not accept it');
 }
 async function pushOff(){
-  try{if(pushSub){const ep=pushSub.endpoint;await pushSub.unsubscribe();pushSub=null;
+  try{localStorage.removeItem('cn-next-only');if(pushSub){const ep=pushSub.endpoint;await pushSub.unsubscribe();pushSub=null;
     fetch(SB_URL+'/rest/v1/rpc/delete_push_sub',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_endpoint:ep})}).catch(()=>{})}
     toast('Alerts are off')}catch(e){toast('Could not turn off alerts')}
   renderAccount();
@@ -2236,10 +2251,125 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{
   const c=e.target.closest('[data-ptopic]');if(!c)return;
   const tp=[...document.querySelectorAll('[data-ptopic]:checked')].map(x=>x.dataset.ptopic);
-  localStorage.setItem('cn-push-topics',JSON.stringify(tp));if(pushSub)savePush().then(()=>toast('Alert topics saved')).catch(()=>toast('Could not save alert topics'));
+  localStorage.setItem('cn-push-topics',JSON.stringify(tp));if(pushSub&&!nextOnly())savePush().then(()=>toast('Alert topics saved')).catch(()=>toast('Could not save alert topics'));
 });
 
-route();load().finally(()=>bootDone());
+/* ---------- white or dark theme (theme.css), kept on this device ---------- */
+function setTheme(t){
+  if(t==='light')document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;
+  try{localStorage.setItem('cn-theme',t)}catch(e){}
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=t==='light'?'#f3f5f8':'#000000');
+  syncTheme();
+}
+function syncTheme(){
+  const l=isLight();
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>{b.setAttribute('aria-label',l?'Dark theme':'White theme');const s=b.querySelector('.lbl');if(s)s.textContent=l?'Dark theme':'White theme'});
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.themeSet==='light')===l));
+}
+function themePick(){return['dark','light'].map(t=>`<button type="button" data-theme-set="${t}" aria-pressed="${(t==='light')===isLight()}">${ic(t==='light'?'sun':'moon')}${t==='light'?'White':'Dark'}</button>`).join('')}
+syncTheme();
+
+/* ---------- the next update ----------
+   The updater starts at :00 and :30 and its news is on the site about 6 to 7 minutes later. */
+const HALF=18e5,LAND=7*6e4;
+function nextUpdate(){
+  const now=Date.now(),s=Math.floor(now/HALF)*HALF;
+  if(data&&+new Date(data.updated)>=s-6e4)return s+HALF+LAND;      // this half hour's update is already here
+  return s+LAND;                                                    // may be in the past: then it is running late
+}
+let upTimer=0,upHide=0;
+function closeUp(){clearInterval(upTimer);clearTimeout(upHide);const b=$('upop');if(b)b.remove()}
+function upText(){
+  const t=nextUpdate(),m=Math.ceil((t-Date.now())/6e4);
+  return m<=0?'The next update should arrive any moment now.':`Next update around ${new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}, in about ${m} minute${m===1?'':'s'}.`;
+}
+function showUp(head,o={}){
+  closeUp();
+  document.body.insertAdjacentHTML('beforeend',`<div class="up" id="upop" role="status"><b>${esc(head)}</b><button type="button" class="up-x" data-up-x aria-label="Close">${ic('close')}</button><span>${esc(o.msg||upText())}</span>${o.plain?'':`<button type="button" class="up-n" data-up-n>${ic('bell')}Notify me</button>`}</div>`);
+  if(!o.msg)upTimer=setInterval(()=>{const s=document.querySelector('#upop span');if(s)s.textContent=upText()},15000);
+  const hide=()=>{const b=$('upop');if(b&&b.matches(':hover,:focus-within'))upHide=setTimeout(hide,3000);else closeUp()};
+  upHide=setTimeout(hide,o.ms||9000);
+}
+// after a refresh: is this the newest, and when does the next one come
+async function refreshAll(){
+  const was=data&&data.updated;await load();
+  if(load.ok)showUp(was&&data.updated!==was?'New update loaded':'You have the latest');
+  else showUp('No connection',{plain:true,msg:'Showing the news saved on this device.'});
+}
+// "Notify me": this page watches for the update while it is open; if the reader allows notifications, the updater also tells the phone once
+let watchT=0;
+function watchUpdate(){
+  clearInterval(watchT);const from=data&&data.updated,due=Math.max(Date.now(),nextUpdate()),end=due+60*6e4;let busy=false,tag=null;
+  const mark=async()=>{const r=await fetch('data.json?'+Date.now(),{method:'HEAD',cache:'no-store'});return r.headers.get('etag')||r.headers.get('last-modified')||''};
+  mark().then(t=>tag=t).catch(()=>{});
+  watchT=setInterval(async()=>{
+    if(Date.now()>end){clearInterval(watchT);return}
+    if(data&&data.updated!==from){clearInterval(watchT);updateIn();return}      // arrived by itself, for example by a refresh
+    if(busy||Date.now()<due-6e4)return;busy=true;
+    try{const t=await mark();if(!t||t!==tag){await load();if(load.ok)tag=t}if(data&&data.updated!==from){clearInterval(watchT);updateIn()}}catch(e){}
+    busy=false;
+  },45000);
+}
+function updateIn(){
+  const pushed=lsGet('cn-next',0)&&pushSub;lsSet('cn-next',0);
+  showUp('The new update is here',{plain:true,msg:'You are now reading the newest news.'});
+  if(!pushed&&swReg&&'Notification'in window&&Notification.permission==='granted')swReg.showNotification('ChinarNet is updated',{body:'The newest news, weather and roads are ready.',icon:'icons/icon-192.png',badge:'icons/favicon-32.png',tag:'update',data:{url:'./#/home'}}).catch(()=>{});
+}
+async function notifyMe(){
+  const b=document.querySelector('[data-up-n]');if(b)b.disabled=true;watchUpdate();
+  const here={plain:true,ms:7000,msg:isIOS&&!standalone()?'Keep this page open and a message will show here. For a notification on iPhone, first add ChinarNet to your home screen.':'Keep this page open and a message will show here the moment it arrives.'};
+  if(!('Notification'in window)){showUp('We will tell you',here);return}
+  let ok=false;try{ok=await Notification.requestPermission()==='granted'}catch(e){}
+  if(!ok){showUp('We will tell you',here);return}
+  try{
+    if(!pushOK()||!swReg)throw new Error('no push');
+    if(!pushSub){pushSub=await pushSubscribe();lsSet('cn-next-only',true)}
+    lsSet('cn-next',Date.now());await savePush();
+    showUp('We will tell you',{plain:true,ms:7000,msg:'One notification will come when the next update is ready, even if you close ChinarNet.'});
+  }catch(e){lsSet('cn-next',0);showUp('We will tell you',{plain:true,ms:7000,msg:'A notification will come when the update is ready. Keep ChinarNet open in the background.'})}
+}
+// the Home tab: always the top of Home, freshly loaded
+function goHome(){
+  const was=view;cls=prefs()?'foryou':'all';if(data)renderFeed(true);
+  if(was!=='home'){location.hash='#/home';load()}else refreshAll();
+  $('storyrow').scrollLeft=0;$('chips').scrollLeft=0;scrollTo(0,0);
+}
+
+/* ---------- first visit: a short guide (again from Account) ---------- */
+const GUIDE=[
+  ['news','Welcome to ChinarNet','Kashmir Live and checked! Every story shows how many sources confirm it. Pick the look you like:'],
+  ['home','Home','Tap the circles at the top for quick stories, then scroll for the news. Tap Home again to jump to the top and refresh.'],
+  ['weather','Weather & safety','Alerts, roads and every district’s forecast. From there, open the Disturbance Tracker, the Situation Room map and Earthquake Watch.'],
+  ['prep','JK Aspirants','Recruitment, exam dates, answer keys and results from the official websites. Turn on alerts in Account, and you are set.']];
+let gdAt=0,gdFrom=null;
+function showGuide(i=0){
+  gdAt=i;const [k,h,p]=GUIDE[i],last=i===GUIDE.length-1;let g=$('guide');
+  if(!g){gdFrom=document.activeElement;g=document.createElement('div');g.className='gd';g.id='guide';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-labelledby','gdh');document.body.appendChild(g);
+    document.querySelectorAll('.app,.tabbar').forEach(x=>x.inert=true)}
+  g.innerHTML=`<div class="gd-box"><span class="gd-ic">${ic(k)}</span><h2 id="gdh">${esc(h)}</h2><p>${esc(p)}</p>${i?'':`<div class="gd-th">${themePick()}</div>`}
+    <div class="gd-ft"><span class="gd-dots" aria-label="Step ${i+1} of ${GUIDE.length}" role="img">${GUIDE.map((_,n)=>`<i class="${n===i?'on':''}"></i>`).join('')}</span>${last?'':'<button type="button" data-gd="x">Skip</button>'}<button type="button" class="gd-next" data-gd="next">${last?'Start reading':'Next'}</button></div></div>`;
+  g.querySelector('.gd-next').focus({preventScroll:true});
+}
+function closeGuide(){
+  const g=$('guide');if(!g)return;g.remove();document.querySelectorAll('.app,.tabbar').forEach(x=>x.inert=false);
+  try{localStorage.setItem('cn-guide','done')}catch(e){}if(gdFrom&&gdFrom.focus)gdFrom.focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('guide'))closeGuide();else closeUp()}});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('[data-theme-btn]')){setTheme(isLight()?'dark':'light');return}
+  const ts=t.closest('[data-theme-set]');if(ts){setTheme(ts.dataset.themeSet);return}
+  const gd=t.closest('[data-gd]');if(gd){gd.dataset.gd==='next'&&gdAt<GUIDE.length-1?showGuide(gdAt+1):closeGuide();return}
+  if(t.closest('[data-guide]')){showGuide();return}
+  if(t.closest('[data-up-x]')){closeUp();return}
+  if(t.closest('[data-up-n]')){notifyMe();return}
+  const hm=t.closest('a[href="#/home"]');
+  if(hm&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.button){e.preventDefault();goHome()}
+});
+
+const firstVisit=localStorage.getItem('cn-guide')!=='done'&&(+localStorage.getItem('cn-visits')||0)<=1;
+const reloaded=(performance.getEntriesByType('navigation')[0]||{}).type==='reload';
+route();load().finally(()=>{bootDone();if(firstVisit)setTimeout(showGuide,document.documentElement.classList.contains('boot')?1900:500);else if(reloaded&&load.ok)showUp('You have the latest')});
 setInterval(()=>{if(data)$('upd1').textContent='Updated '+agoLong(data.updated)},60000);
 }
 </script>

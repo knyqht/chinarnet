@@ -259,13 +259,6 @@ body.mapview .side .lbl,body.mapview .side .logo .lt,body.mapview .side .upd spa
 body.mapview .side .logo{padding:6px 8px 26px}
 body.mapview .side .nav-i{justify-content:center}
 .sithost:empty{display:none}
-/* Weather tab: a link to the map */
-.wxmap{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:16px 18px;border-radius:18px;color:#e7edf3;text-decoration:none;
-  background:linear-gradient(115deg,rgba(3,8,12,.92),rgba(7,30,45,.86)),radial-gradient(circle at 85% 30%,#1d6a8a,#03080c);border:1px solid rgba(242,184,75,.3);box-shadow:0 14px 40px -18px rgba(79,227,255,.5)}
-.wxmap b{display:block;font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.06em}
-.wxmap small{display:block;color:#9fb0bf;font-size:12.5px;margin-top:2px}
-.wxmap .go{margin-left:auto;padding:8px 14px;border-radius:99px;background:#f2b84b;color:#140d02;font-weight:700;font-size:13px;white-space:nowrap}
-.wxmap .dotl{width:10px;height:10px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 4px rgba(255,77,77,.2);flex:none}
 
 /* tablets */
 @media (max-width:1180px){.dock-r{width:370px}.dock-b{width:min(440px,calc(100% - 460px))}}

@@ -1,5 +1,4 @@
 /* ChinarNet Earthquake Watch (#/quakes). Always dark, like the Situation Room. */
-.eqlink .dotl{background:#338ced;box-shadow:0 0 0 4px rgba(51,140,237,.22)}
 .eq{--eqs:#15181c;--eqp:#0b0d10;--eqi:#efefef;--eqi2:#9c9c9c;--eql:rgba(255,255,255,.08);color-scheme:dark;
   background:var(--eqp);color:var(--eqi);padding:22px 22px 40px;min-height:100vh;font-size:14px;line-height:1.5}
 .eq h1,.eq h2,.eq h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0}

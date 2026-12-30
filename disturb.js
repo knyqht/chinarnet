@@ -142,11 +142,34 @@ const Disturb = { make(H) {
     load().then(() => {
       if (!D) { box.innerHTML = ''; return }
       const v = verdict(), n = (N && N.warnings || []).filter(w => !w.to || w.to > Date.now()).length;
+      // redrawn only when something changed, so an open report stays open and the film does not start over
+      const key = [D.at, N && N.at, Math.floor(Date.now() / 6e5)].join(); if (box.dataset.key === key && box.firstChild) return; box.dataset.key = key;
+      const was = box.querySelector('.dtc-a'), open = was && was.open ? ' open' : '';
       box.innerHTML = `<h2>Disturbance tracker</h2><div class="dtc"><span class="dtc-t"><small>Next weather for Kashmir</small><b>${esc(v.h)}</b><span>${esc(v.p)}</span>${n ? `<em>${n} official warning${n > 1 ? 's' : ''} in force for J&amp;K and Ladakh</em>` : ''}</span>
         <span class="dtc-s"><small>Chance of rain or snow, Srinagar</small>${strip('valley')}</span>
-        <details class="dtc-a" open><summary>Analysis report <small>made ${esc(agoLong(new Date(D.at).toISOString()))}, renewed every 6 hours</small></summary>${Date.now() - D.at > 15 * HR ? '<p><b>This analysis is older than usual, so treat it with care.</b></p>' : ''}<div>${analysis(Date.now()).map(([h, p]) => `<section><h3>${esc(h)}</h3><p>${esc(p)}</p></section>`).join('')}</div></details>
-        <a class="go" href="#/disturb">Open the live tracker: satellite, forecast map, day by day</a></div>`;
+        <details class="dtc-a"${open}><summary>Analysis report <small>made ${esc(agoLong(new Date(D.at).toISOString()))}, renewed every 6 hours</small></summary>${Date.now() - D.at > 15 * HR ? '<p><b>This analysis is older than usual, so treat it with care.</b></p>' : ''}<div>${analysis(Date.now()).map(([h, p]) => `<section><h3>${esc(h)}</h3><p>${esc(p)}</p></section>`).join('')}</div></details></div>
+        <a class="ops ops-sat" href="#/disturb"><span class="ops-sky" aria-hidden="true"><i></i><video muted playsinline preload="none" tabindex="-1"></video></span>
+          <span class="ops-tx"><small><i class="ops-led"></i>Satellite view</small><b>Open Live Disturbance Tracker</b><em>Live clouds, forecast map, day by day</em></span><span class="ops-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="ops-cr">Film: NASA, from the Space Station, 2025</span></a>`;
+      film(box.querySelector('.ops-sat video'));
     }).catch(e => console.error('tracker card', e));
+  }
+  /* The film behind the button: Hurricane Erin from the International Space Station, 19 Aug 2025 (NASA, free to use), streamed from
+     NASA's own server. It plays only while the button is on screen, and not at all for people who save data or prefer no motion:
+     they see the drawn Earth that lies under it. */
+  let filmIO = null;
+  function film(v) {
+    if (filmIO) filmIO.disconnect();
+    const c = navigator.connection || {};
+    if (!v || !window.IntersectionObserver || c.saveData || /2g/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const NASA = 'https://images-assets.nasa.gov/video/jsc2025m000148-Hurricane_Erin_Seen_From_International_Space_Station/jsc2025m000148-Hurricane_Erin_Seen_From_International_Space_Station~', END = 40;
+    v.muted = true;
+    v.addEventListener('timeupdate', () => { v.classList.toggle('on', v.currentTime > .1 && v.currentTime < END - .8); if (v.currentTime >= END) v.currentTime = 0 });
+    v.addEventListener('error', () => v.classList.remove('on'));
+    filmIO = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!v.src) v.src = NASA + (innerWidth < 720 ? 'mobile' : 'preview') + '.mp4'; v.play().catch(() => { }) } else v.pause();
+    }, { rootMargin: '80px' });
+    filmIO.observe(v.closest('.ops'));
   }
 
   /* ---------- the page ---------- */
@@ -163,30 +186,46 @@ const Disturb = { make(H) {
   const live = () => !!SAT.find(s => s[0] === sat)[2];
   const times = () => mode === 'sat' ? (live() ? satTimes() : [Date.now()]) : fcTimes();
 
+  /* Every section folds. Folded, it shows the first quarter of itself (a warning is never cut in half); the map starts open. */
+  const unfolded = new Set(['map']);
+  const sec = (id, title, body, cls = 'dt-card') => { const o = unfolded.has(id); return `<section class="dt-sec ${cls}${o ? ' open' : ''}" data-sec="${id}"><h2><button type="button" class="dt-fold" data-fold="${id}" aria-expanded="${o}">${title}<i aria-hidden="true"></i></button></h2><div class="dt-peek"><div class="dt-in">${body}</div></div><button type="button" class="dt-more" data-fold="${id}">Show all</button></section>` };
+  function fit() {
+    el.querySelectorAll('.dt-sec').forEach(s => {
+      const p = s.querySelector('.dt-peek'), full = s.querySelector('.dt-in').offsetHeight; if (!full) return;
+      const w = s.querySelector('.dt-w'), h = Math.max(72, full * .25, w ? w.offsetHeight + 12 : 0), small = full <= h + 24, o = s.classList.contains('open');
+      s.classList.toggle('small', small); p.style.maxHeight = o || small ? '' : Math.round(h) + 'px';
+    });
+  }
+  function fold(id, open = !unfolded.has(id)) {
+    const s = $q(`[data-sec="${id}"]`); if (!s) return; open ? unfolded.add(id) : unfolded.delete(id);
+    s.classList.toggle('open', open); s.querySelector('.dt-fold').setAttribute('aria-expanded', open); s.querySelector('.dt-peek').scrollTop = 0;
+    fit(); if (!open && s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: 'start' });
+  }
+  const goTo = id => { fold(id, true); $q(`[data-sec="${id}"]`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }) };
+
   function html() {
     const now = Date.now(), v = verdict(now), old = now - D.at > 15 * HR;
     const W = (N && N.warnings || []).filter(w => !w.to || w.to > now);
     return `<header class="dt-hero"><div><p class="dt-kick"><i class="dt-dot"></i>DISTURBANCE TRACKER</p><h1>${esc(v.h)}</h1><p class="dt-sub">${esc(v.p)}</p>
-      <p class="dt-upd">Analysis made ${esc(agoLong(new Date(D.at).toISOString()))}, renewed every 6 hours. Satellite pictures are live.${old ? ' <b>This analysis is older than usual, so treat it with care.</b>' : ''}</p></div>
+      <p class="dt-upd">Analysis made ${esc(agoLong(new Date(D.at).toISOString()))}, renewed every 6 hours. Satellite pictures are live.${old ? ' <b>This analysis is older than usual, so treat it with care.</b>' : ''}</p>${W.length ? `<button type="button" class="dt-alert" data-to="warn">${W.length} official warning${W.length > 1 ? 's' : ''} in force. Read ${W.length > 1 ? 'them' : 'it'}</button>` : ''}</div>
       ${v.s ? `<dl class="dt-facts"><div><dt>Strength</dt><dd>${cap(v.s.grade)}</dd></div><div><dt>Confidence</dt><dd>${v.c}</dd></div><div><dt>Snow above</dt><dd>${v.sl ? (v.sl.hi - v.sl.lo > 150 ? `${v.sl.lo.toLocaleString('en-IN')}–${v.sl.hi.toLocaleString('en-IN')} m` : `${v.sl.hi.toLocaleString('en-IN')} m`) : '–'}</dd></div><div><dt>Centres agreeing</dt><dd>${v.ag ? `${v.ag.yes} of ${v.ag.of}` : '–'}</dd></div></dl>` : ''}</header>
-    ${W.length ? `<section class="dt-warn" aria-label="Official warnings"><h2>Official warnings in force</h2>${W.map(w => `<div class="dt-w ${/red/i.test(w.colour) ? 'r' : /orange/i.test(w.colour) ? 'o' : ''}"><b>${esc(w.type)} · ${esc(w.area)}</b><p dir="auto">${esc(w.text)}</p><small>${esc(w.by)}${w.to ? ` · until ${esc(clock(w.to))}` : ''}</small></div>`).join('')}<p class="dt-note">From NDMA SACHET, the Government of India's alert system. Follow these before anything else on this page.</p></section>` : ''}${!N || !N.warnings || now - N.at > 6 * HR ? '<p class="dt-upd" style="margin-bottom:14px!important"><b>Official warnings could not be read just now. Check the India Meteorological Department or your district administration.</b></p>' : ''}
-    <section class="dt-mapcard"><div class="dt-bar"><div class="dt-seg" role="group" aria-label="Map"><button type="button" data-mode="sat">Live satellite</button><button type="button" data-mode="fc">Forecast</button></div><div class="dt-chips" id="dtchips" role="group" aria-label="Layer"></div></div>
+    ${sec('map', 'Satellite and forecast map', `<div class="dt-bar"><div class="dt-seg" role="group" aria-label="Map"><button type="button" data-mode="sat">Live satellite</button><button type="button" data-mode="fc">Forecast</button></div><div class="dt-chips" id="dtchips" role="group" aria-label="Layer"></div></div>
       <div class="dt-mapw" id="dtmapw"><div id="dtmap" class="dt-map"></div><p class="dt-mload">Loading the map…</p><div class="dt-lg" id="dtlg"></div><div class="dt-busy" id="dtbusy" hidden>Loading picture…</div></div>
       <div class="dt-time"><button type="button" id="dtplay" aria-label="Play">▶</button><input type="range" id="dtr" min="0" max="1" step="1" aria-label="Time"><output id="dtt"></output></div>
-      <p class="dt-note" id="dtcap"></p></section>
-    <section class="dt-grid"><div class="dt-card w2"><h2>The analysis</h2>${analysis(now).map(([h, p]) => `<h3>${esc(h)}</h3><p>${esc(p)}</p>`).join('')}</div>
-      <div class="dt-card"><h2>Disturbances lined up</h2><div id="dtq">${queueHTML(now)}</div></div>
-      <div class="dt-card w2"><h2>Day by day</h2><div class="dt-chips" id="dtpl" role="group" aria-label="Place">${D.places.map(p => `<button type="button" data-pl="${p.id}" aria-pressed="${p.id === place}">${esc(p.name)}</button>`).join('')}</div><div id="dtdays"></div></div>
-      <div class="dt-card"><h2>Where it falls as snow</h2>${snowHTML(v)}</div>
-      <div class="dt-card w2"><h2>Do the forecast centres agree?</h2>${modelsHTML()}</div>
-      <div class="dt-card"><h2>How often is it right?</h2>${recordHTML()}</div>
-      <div class="dt-card w2"><h2>What drives our weather from afar</h2>${climateHTML()}</div>
-      <div class="dt-card"><h2>On the ground, west to east</h2>${stationsHTML()}</div></section>
-    <details class="dt-how"><summary>How this works, and where the data comes from</summary>
-      <p>Most winter rain and snow in Kashmir comes from western disturbances: troughs of cold, spinning air that start near the Mediterranean and are carried east by the jet stream. They pick up moisture on the way and drop it when they meet the Himalaya. In summer the monsoon adds its own moisture.</p>
+      <p class="dt-note" id="dtcap"></p>`, 'dt-mapcard')}
+    ${W.length ? sec('warn', `Official warnings in force (${W.length})`, `<div class="dt-warn">${W.map(w => `<div class="dt-w ${/red/i.test(w.colour) ? 'r' : /orange/i.test(w.colour) ? 'o' : ''}"><b>${esc(w.type)} · ${esc(w.area)}</b><p dir="auto">${esc(w.text)}</p><small>${esc(w.by)}${w.to ? ` · until ${esc(clock(w.to))}` : ''}</small></div>`).join('')}<p class="dt-note">From NDMA SACHET, the Government of India's alert system. Follow these before anything else on this page.</p></div>`) : ''}${!N || !N.warnings || now - N.at > 6 * HR ? '<p class="dt-upd" style="margin-bottom:14px!important"><b>Official warnings could not be read just now. Check the India Meteorological Department or your district administration.</b></p>' : ''}
+    <div class="dt-grid">${sec('analysis', 'The analysis', analysis(now).map(([h, p]) => `<h3>${esc(h)}</h3><p>${esc(p)}</p>`).join(''), 'dt-card w2')}
+      ${sec('queue', 'Disturbances lined up', `<div id="dtq">${queueHTML(now)}</div>`)}
+      ${sec('days', 'Day by day', `<div class="dt-chips" id="dtpl" role="group" aria-label="Place">${D.places.map(p => `<button type="button" data-pl="${p.id}" aria-pressed="${p.id === place}">${esc(p.name)}</button>`).join('')}</div><div id="dtdays"></div>`, 'dt-card w2')}
+      ${sec('snow', 'Where it falls as snow', snowHTML(v))}
+      ${sec('models', 'Do the forecast centres agree?', modelsHTML(), 'dt-card w2')}
+      ${sec('record', 'How often is it right?', recordHTML())}
+      ${sec('climate', 'What drives our weather from afar', climateHTML(), 'dt-card w2')}
+      ${sec('stations', 'On the ground, west to east', stationsHTML())}</div>
+    ${sec('how', 'How this works, and where the data comes from', `<p>Most winter rain and snow in Kashmir comes from western disturbances: troughs of cold, spinning air that start near the Mediterranean and are carried east by the jet stream. They pick up moisture on the way and drop it when they meet the Himalaya. In summer the monsoon adds its own moisture.</p>
       <p>Every 6 hours our robot reads the ECMWF forecast on a grid from Greece to Tibet, finds the peaks of spin in the upper air (500 and 300 hPa), and follows each from one time to the next. It also counts how many of ${D.members || 'about 120'} separate forecast runs give Kashmir rain or snow. Strength of a wet spell is our own scale: weak under 4 mm, moderate under 20, strong under 50, very strong above.</p>
       <p>This is a computer analysis, not an official forecast, and mountains make local amounts uncertain. For decisions on travel and safety, follow the India Meteorological Department and your district administration.</p>
-      <p><b>Satellites:</b> EUMETSAT Meteosat over the Indian Ocean; NASA GIBS (GPM IMERG, NOAA-20 VIIRS, MUR sea temperature). <b>Forecasts:</b> ECMWF, NOAA, DWD, Met Office, Environment Canada, JMA and CMA, through Open-Meteo (CC BY 4.0). <b>Warnings:</b> NDMA SACHET, GDACS. <b>Stations:</b> airport reports through NOAA Aviation Weather Center. <b>Climate signals:</b> NOAA Climate Prediction Center and Physical Sciences Laboratory. <b>Map:</b> Esri World Imagery, OpenFreeMap, OpenStreetMap.</p>${D.errors.length || (N && N.errors.length) ? `<p>Not available at the last update: ${esc([...D.errors, ...(N ? N.errors : [])].map(e => e.split(':')[0]).join(', '))}.</p>` : ''}</details>`;
+      <p><b>Satellites:</b> EUMETSAT Meteosat over the Indian Ocean; NASA GIBS (GPM IMERG, NOAA-20 VIIRS, MUR sea temperature). <b>Forecasts:</b> ECMWF, NOAA, DWD, Met Office, Environment Canada, JMA and CMA, through Open-Meteo (CC BY 4.0). <b>Warnings:</b> NDMA SACHET, GDACS. <b>Stations:</b> airport reports through NOAA Aviation Weather Center. <b>Climate signals:</b> NOAA Climate Prediction Center and Physical Sciences Laboratory. <b>Map:</b> Esri World Imagery, OpenFreeMap, OpenStreetMap.</p>${D.errors.length || (N && N.errors.length) ? `<p>Not available at the last update: ${esc([...D.errors, ...(N ? N.errors : [])].map(e => e.split(':')[0]).join(', '))}.</p>` : ''}`, 'dt-card dt-how')}`;
   }
   function queueHTML(now) {
     const q = queue(now); if (!q.length) return '<p>No disturbance is on its way at the moment.</p>';
@@ -361,16 +400,21 @@ const Disturb = { make(H) {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.mode) { stop(); mode = d.mode; k = mode === 'sat' ? 1e9 : 0; draw() }
     else if (d.ly) { if (d.ly === 'lines') lines = +!lines; else if (mode === 'sat') { stop(); const was = live(); sat = d.ly; if (!was || !live()) k = 1e9 } else shade = d.ly; draw() }
-    else if (d.pl) { place = d.pl; el.querySelectorAll('[data-pl]').forEach(x => x.setAttribute('aria-pressed', x.dataset.pl === place)); $q('#dtdays').innerHTML = daysHTML() }
+    else if (d.pl) { place = d.pl; el.querySelectorAll('[data-pl]').forEach(x => x.setAttribute('aria-pressed', x.dataset.pl === place)); $q('#dtdays').innerHTML = daysHTML(); fit() }
+    else if (d.fold) fold(d.fold);
+    else if (d.to) goTo(d.to);
     else if (d.track) {
       stop(); focus = +d.track; mode = 'fc'; const T = fcTimes(), P = D.tracks[focus].pts, a = tOf(P[0][0]); k = Math.max(0, T.findIndex(t => t >= a)); draw();
-      $q('.dt-mapcard').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      goTo('map');
     } else if (b.id === 'dtplay') play();
   }
   function mount() {
     if (!el) {
       el = document.getElementById('dtroot'); el.addEventListener('click', onClick);
       el.addEventListener('input', e => { if (e.target.id === 'dtr') { stop(); k = +e.target.value; draw() } });
+      // tabbing into the hidden part of a folded section opens it
+      el.addEventListener('focusin', e => { const p = e.target.closest('.dt-sec:not(.open):not(.small) .dt-peek'); if (p && e.target.getBoundingClientRect().bottom > p.getBoundingClientRect().bottom + 2) fold(p.closest('.dt-sec').dataset.sec, true) });
+      new ResizeObserver(() => fit()).observe(el);
       setInterval(() => { if (H.view === 'disturb' && !document.hidden && !playT) refresh() }, 10 * 6e4);
     }
     if (!D) el.innerHTML = '<p class="dt-wait">Reading the sky from Greece to Tibet…</p>';
@@ -383,7 +427,7 @@ const Disturb = { make(H) {
     const stamp = D.at + (N ? N.at : 0);
     if (stamp !== builtFor) {
       stop(); if (M) { marks = []; M.remove(); M = null; mready = false } focus = null; el.classList.remove('dt-mapok');
-      if (first) k = 1e9; builtFor = stamp; el.innerHTML = html(); $q('#dtdays').innerHTML = daysHTML(); draw();
+      if (first) k = 1e9; builtFor = stamp; el.innerHTML = html(); $q('#dtdays').innerHTML = daysHTML(); draw(); fit();
       loadML().then(() => { if (!M) initMap() }).catch(() => { $q('.dt-mload').textContent = 'The map could not be loaded. The analysis below still works.' });
     } else { if (mode === 'sat' && k >= times().length - 2) k = 1e9; draw(); if (M) M.resize() }
   }

@@ -1,0 +1,175 @@
+/* ChinarNet: the live buttons, the first-visit guide, the update popup, and the white glass theme (html[data-theme=light], chosen by the reader) */
+
+/* ---------- live buttons: Situation Room, Earthquake Watch, Disturbance Tracker. Dark consoles in both themes ---------- */
+.ops-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.ops{--a:#4fe3ff;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:16px;min-height:104px;padding:16px 18px;border-radius:20px;color:#eef4f8;text-decoration:none;
+  background:radial-gradient(120% 160% at 0 0,color-mix(in srgb,var(--a) 20%,transparent),transparent 58%),linear-gradient(160deg,#0b141c,#060a0f);
+  border:1px solid color-mix(in srgb,var(--a) 34%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 16px 36px -22px var(--a);transition:border-color .2s,box-shadow .2s,transform .2s}
+.ops::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.55;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/22px 22px;-webkit-mask-image:linear-gradient(90deg,transparent 20%,#000);mask-image:linear-gradient(90deg,transparent 20%,#000)}
+.ops:hover{border-color:var(--a);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 44px -18px var(--a)}
+.ops:active{transform:scale(.985)}
+.ops:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:20px}
+.ops-eq{--a:#ff8a5c}
+.ops-tx{flex:1;min-width:0;display:grid;gap:3px}
+.ops-tx small{display:flex;align-items:center;gap:7px;font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--a)}
+.ops-led{flex:none;width:7px;height:7px;border-radius:50%;background:var(--a);animation:opsled 1.8s ease-in-out infinite}
+@keyframes opsled{50%{opacity:.25}}
+.ops-tx b{font:500 20px/1.15 var(--disp);letter-spacing:-.005em}
+.ops-tx em{font-style:normal;font-size:13px;line-height:1.35;color:#a9b8c4}
+.ops-go{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--a);background:color-mix(in srgb,var(--a) 13%,transparent);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);transition:background .2s,color .2s}
+.ops-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ops:hover .ops-go{background:var(--a);color:#061018}
+/* the instrument on the left: a radar sweep, or a seismograph */
+.ops-dial{position:relative;flex:none;width:62px;height:62px;border-radius:50%;overflow:hidden;border:1px solid color-mix(in srgb,var(--a) 50%,transparent);background:repeating-radial-gradient(circle,transparent 0 9px,color-mix(in srgb,var(--a) 24%,transparent) 9px 10px),#050b10}
+.ops-sit .ops-dial::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0 68%,color-mix(in srgb,var(--a) 70%,transparent) 99%,transparent);animation:opssweep 3.6s linear infinite}
+@keyframes opssweep{to{transform:rotate(360deg)}}
+.ops-dial i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 7px 1px var(--a);animation:opsled 3.6s infinite}
+.ops-dial svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--a);stroke-width:1.8;stroke-linejoin:round}
+.ops-dial path{stroke-dasharray:1;animation:opsseis 3.2s linear infinite}
+@keyframes opsseis{0%{stroke-dashoffset:1}65%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* the tracker button: Earth from the Space Station */
+.ops-sat{--a:#7fe6ff;margin-top:14px;min-height:168px;align-items:flex-end;padding:18px 20px 34px;background:#02050a}
+.ops-sat::before{z-index:0;inset:0;opacity:1;background:linear-gradient(0deg,rgba(2,5,10,.9),rgba(2,5,10,.35) 60%,transparent);-webkit-mask-image:none;mask-image:none}
+.ops-sat .ops-tx,.ops-sat .ops-go,.ops-cr{position:relative;z-index:1}
+.ops-sat .ops-tx b{font-size:clamp(21px,3.4vw,28px)}
+.ops-sat .ops-tx em{color:#d5e0e8}
+.ops-sat .ops-go{background:rgba(6,16,24,.6)}
+.ops-cr{position:absolute!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;left:20px;right:20px;bottom:12px;font-size:11px;color:#b4c1cb}
+.ops-sky{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 31% 12%,#cfe6ff,transparent),radial-gradient(1.4px 1.4px at 54% 18%,#fff,transparent),radial-gradient(1px 1px at 72% 9%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 24%,#cfe6ff,transparent),#02050a}
+.ops-sky>i{position:absolute;left:50%;top:34%;width:max(1300px,190%);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.22) 0 1.4deg,transparent 4deg 7deg,rgba(255,255,255,.12) 9deg 10deg,transparent 13deg),radial-gradient(circle,#0a3a78 0 88%,#2f7fd0 98%,#a9dcff);box-shadow:0 0 34px 5px rgba(110,190,255,.65);animation:opsorbit 90s linear infinite}
+@keyframes opsorbit{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
+.ops-sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.36);opacity:0;transition:opacity .7s;pointer-events:none}
+.ops-sky video.on{opacity:1}
+@media (max-width:767px){
+  .ops-row{grid-template-columns:1fr;gap:10px}
+  .ops{min-height:84px;gap:13px;padding:12px 14px;border-radius:18px}
+  .ops-dial{width:52px;height:52px}
+  .ops-tx b{font-size:18px}.ops-tx em{font-size:12.5px}
+  .ops-go{width:34px;height:34px}
+  .ops-sat{min-height:176px;padding:16px 16px 34px}.ops-cr{left:16px;right:16px}
+}
+
+/* ---------- first visit: a short guide ---------- */
+.gd{position:fixed;inset:0;z-index:4000;display:grid;place-items:center;padding:18px;background:rgba(4,6,9,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gd-box{width:min(400px,100%);max-height:calc(100dvh - 36px);overflow:auto;padding:24px 22px 18px;border-radius:26px;color:var(--ink);background:var(--pop);border:1px solid var(--glass-b);box-shadow:0 30px 80px rgba(0,0,0,.45);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3)}
+.gd-box h2{font:300 27px/1.15 var(--disp);margin:14px 0 8px}
+.gd-box p{margin:0;font-size:15px;line-height:1.5;min-height:4.5em}
+.gd-ic{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--w1),var(--w4))}
+.gd-th{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.gd-th button,.thpick button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--chip);font-weight:600;font-size:14px}
+.gd-th [aria-pressed=true],.thpick [aria-pressed=true]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+.gd-ft{display:flex;align-items:center;gap:8px;margin-top:20px}
+.gd-dots{display:flex;gap:6px;margin-right:auto}.gd-dots i{width:7px;height:7px;border-radius:50%;background:var(--soft);opacity:.4}.gd-dots i.on{opacity:1;background:var(--link)}
+.gd-ft button{min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;font-size:14.5px}
+.gd-ft .gd-next{background:var(--ink);color:var(--bg)}
+.thpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ---------- after a refresh: when the next update comes ---------- */
+.up{position:fixed;z-index:1500;right:20px;top:20px;width:min(350px,calc(100vw - 20px));padding:14px 14px 14px 16px;border-radius:20px;color:var(--ink);background:var(--pop);border:1px solid var(--glass-b);box-shadow:0 18px 50px rgba(0,0,0,.35);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);display:grid;grid-template-columns:1fr auto;gap:2px 10px;animation:upin .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes upin{from{transform:translateY(-14px);opacity:0}}
+.up b{font:500 16px/1.3 var(--disp)}.up span{grid-column:1/-1;font-size:13.5px;line-height:1.45;color:var(--soft)}
+.up .up-x{width:32px;height:32px;margin:-6px -6px 0 0;display:grid;place-items:center;border-radius:50%}.up .up-x svg{width:18px;height:18px}
+.up .up-n{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:7px;margin-top:9px;min-height:38px;padding:0 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:13.5px}.up-n svg.i{width:16px;height:16px}
+.up .up-n:disabled{opacity:.6}
+@media (max-width:767px){.up{left:10px;right:10px;top:64px;width:auto}}
+[data-theme-btn] .sunny{display:none}
+
+/* ================= The white theme: the same glass, on a bright page ================= */
+:root{--pop:rgba(24,27,32,.88);--cl0:rgba(255,255,255,.28);--cl1:#fff}
+html[data-theme=light]{color-scheme:light;--bg:#f3f5f8;--bg2:#e9edf2;--el:rgba(255,255,255,.6);--ink:#141a21;--soft:#5b6672;--line:rgba(18,32,48,.13);--hover:rgba(18,32,48,.055);--chip:rgba(18,32,48,.06);
+  --link:#0f66a8;--glass:rgba(255,255,255,.66);--glass-b:rgba(18,32,48,.11);--pop:rgba(255,255,255,.9);--cl0:rgba(18,32,48,.32);--cl1:#141a21;--green:#157a44;--amber:#9a5b00}
+html[data-theme=light] [data-theme-btn] .sunny{display:inline}html[data-theme=light] [data-theme-btn] .moony{display:none}
+html[data-theme=light] body{background:radial-gradient(900px 560px at 88% -6%,color-mix(in srgb,var(--w4) 24%,transparent),transparent 66%),radial-gradient(760px 560px at 4% 38%,color-mix(in srgb,var(--w3) 12%,transparent),transparent 68%),#fff;background-attachment:fixed}
+html[data-theme=light] :is(.mod,.card,.tbrief,.wsec,.rsec,.wcard,.jcard,.sosn,.lcard,.lworld li,.ptiles a){box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 32px -22px rgba(18,40,66,.35)}
+html[data-theme=light] .side{background:rgba(255,255,255,.7)}
+html[data-theme=light] .topbar,html[data-theme=light] .tabbar{background:rgba(255,255,255,.86);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+html[data-theme=light] .logo .ed{color:#5b6672}
+html[data-theme=light] .nav-i{color:#37424d}html[data-theme=light] .nav-i[aria-current=page]{background:rgba(18,32,48,.08);color:#141a21}
+html[data-theme=light] .chip{background:rgba(255,255,255,.6);color:#37424d}
+html[data-theme=light] :is(.chip,.seg button)[aria-pressed=true]{background:#141a21;color:#fff;border-color:#141a21}
+html[data-theme=light] .seg{background:rgba(18,32,48,.05)}
+html[data-theme=light] .wjump{background:rgba(255,255,255,.8)}html[data-theme=light] .wjump a{background:rgba(18,32,48,.05)}
+html[data-theme=light] .wcard:hover{border-color:rgba(18,32,48,.28)}
+html[data-theme=light] :is(.wcard .now b,.pbig b){color:color-mix(in srgb,var(--t) 55%,#0c1621)}
+html[data-theme=light] .snowtx{color:#0b6b8f}
+html[data-theme=light] .walert{background:rgba(245,165,36,.13);border-color:rgba(190,120,10,.4)}html[data-theme=light] .walert.lv-high{background:rgba(229,72,77,.1)}
+html[data-theme=light] .brief .lead{color:#26303a}
+html[data-theme=light] :is(.wst,.rrow small,.jchip,.lf,.lwhy b,.pdates em,.tbrief li::before){filter:brightness(.68) saturate(1.25)}
+html[data-theme=light] .sosn b,html[data-theme=light] .jrow em{color:#c0272d}
+html[data-theme=light] .me img{background:#fff}
+html[data-theme=light] .shs{background:#fff;color:#141a21;border-color:var(--line)}
+html[data-theme=light] .shs :is(.sht,h3 button){color:#5b6672}html[data-theme=light] .shs :is(.sha a,.sha button){color:#26303a}
+html[data-theme=light] .shs .shl input{background:#f1f4f7;border-color:var(--line);color:#141a21}html[data-theme=light] .shs .shl button{background:#141a21;color:#fff}
+html[data-theme=light] .pm{background:#fff}
+/* the picture panel on top of Home */
+html[data-theme=light] .live{background:#e6ebf0}
+html[data-theme=light] .live .lmap{background:#e6ebf0;filter:saturate(.9) brightness(1.12) contrast(.95)}
+html[data-theme=light] .live::after{background:linear-gradient(90deg,rgba(247,249,251,.95) 0%,rgba(247,249,251,.62) 30%,rgba(247,249,251,0) 58%),linear-gradient(0deg,rgba(247,249,251,.85) 0%,rgba(247,249,251,0) 42%)}
+html[data-theme=light] .lmark{color:#45515d;border-bottom-color:rgba(18,32,48,.2)}
+html[data-theme=light] :is(.lttl,.lst b,.lbig b){color:#141a21}html[data-theme=light] :is(.lttl em,.lbig b i){color:#5b6672}
+html[data-theme=light] .gl{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.85);box-shadow:0 10px 30px -18px rgba(18,40,66,.5)}
+html[data-theme=light] :is(.lst small,.lchart h4,.lbig h4){color:#37424d}html[data-theme=light] :is(.lchart h4 span,.lbig h4 span,.lbig small){color:#5b6672}
+@media (max-width:760px){html[data-theme=light] .live::after{background:linear-gradient(0deg,rgba(247,249,251,.98) 0%,rgba(247,249,251,.92) 48%,rgba(247,249,251,0) 72%)}}
+
+/* Disturbance Tracker: its card and its page (the picture itself keeps dark labels) */
+html[data-theme=light] .dtc{color:#141a21;background:linear-gradient(135deg,rgba(0,140,116,.1),rgba(255,255,255,.5) 70%);border-color:rgba(0,112,91,.25)}
+html[data-theme=light] :is(.dtc small){color:#55616c}html[data-theme=light] .dtc-t>span,html[data-theme=light] .dtc-a p{color:#2d3843}html[data-theme=light] .dtc-t em{color:#a5430c}
+html[data-theme=light] .dtc-a{border-color:var(--line)}html[data-theme=light] .dtc-a h3{color:#00705b}html[data-theme=light] .dts i{background:rgba(18,32,48,.08)}
+html[data-theme=light] .dt{--s:rgba(255,255,255,.68);--p:transparent;--i:#141a21;--i2:#55616c;--l:rgba(18,32,48,.13);--a:#00705b;color-scheme:light}
+html[data-theme=light] .dt :is(.dt-card,.dt-facts div){backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 12px 32px -22px rgba(18,40,66,.35)}
+html[data-theme=light] .dt-mapw{--i:#efefef;--i2:#b4bcc4;--l:rgba(255,255,255,.09);color:#efefef;color-scheme:dark}
+html[data-theme=light] .dt :is(.dt-sub,.dt-how .dt-in>p){color:#2d3843}html[data-theme=light] .dt :is(.dt-upd b,.dt-st .f){color:#a5430c}
+html[data-theme=light] .dt-in>h3{color:#00705b}
+html[data-theme=light] .dt .dt-alert{color:#8a350a;background:rgba(231,102,36,.12)}
+html[data-theme=light] .dt-w{background:#fff7da;border-color:#d8b93f}html[data-theme=light] .dt-w.o{background:#ffeddd;border-color:#e08a4a}html[data-theme=light] .dt-w.r{background:#ffe5e6;border-color:#d9666b}html[data-theme=light] .dt-w small{color:#5f5348}
+html[data-theme=light] .dt :is(.dt-seg button,.dt-chips button)[aria-pressed=true]{background:#141a21;color:#fff;border-color:#141a21}
+html[data-theme=light] .dt-time button{background:#141a21;color:#fff}html[data-theme=light] .dt-time input{accent-color:#00806a}
+html[data-theme=light] .dt-q i{color:#8a350a;border-color:#e08a4a}html[data-theme=light] .dt-q.on i{color:#fff}
+html[data-theme=light] :is(.dt-col,.dt-rec i){background:rgba(18,32,48,.08)}html[data-theme=light] .dt-col .rg{background:#8fbcee}html[data-theme=light] .dt-col .md{background:#0d3c7c}
+html[data-theme=light] .dt-tab .c0{background:rgba(18,32,48,.04)}html[data-theme=light] .dt-tab .c1{background:#d6e6f8;color:#123}html[data-theme=light] .dt-tab .c2{background:#8fbcee;color:#0a1c33}html[data-theme=light] .dt-tab .c3{background:#1757ac;color:#fff}html[data-theme=light] .dt-tab .c4{background:#0b2546;color:#fff}
+html[data-theme=light] .dt-cl h3 span{color:#fff;background:#5b6672}html[data-theme=light] .dt-cl h3 .t-h{background:#00705b}html[data-theme=light] .dt-cl h3 .t-a{background:#8f3c10}
+html[data-theme=light] .dt-snow .s{box-shadow:inset 0 0 0 1px #a9c6e2}
+
+/* Earthquake Watch and Build safe (maps and the 3D stage keep their dark labels) */
+html[data-theme=light] .eq{--eqs:rgba(255,255,255,.7);--eqp:transparent;--eqi:#141a21;--eqi2:#55616c;--eql:rgba(18,32,48,.13);color-scheme:light}
+html[data-theme=light] :is(.eq-mapw,.sb-stage){--eqi:#efefef;--eqi2:#b4bcc4;--eql:rgba(255,255,255,.09);color:#efefef;color-scheme:dark}
+html[data-theme=light] .eq a,html[data-theme=light] .sb-link{color:#0f66a8}
+html[data-theme=light] .eq-last{background:linear-gradient(135deg,#dcebfb,rgba(255,255,255,.75))}
+html[data-theme=light] .eq-filt{background:linear-gradient(rgba(247,249,251,.96) 80%,transparent)}
+html[data-theme=light] .eq :is(.eq-seg button)[aria-pressed=true]{background:#141a21;color:#fff}
+html[data-theme=light] .eq-svg .ax{fill:#55616c}html[data-theme=light] .eq-svg .hl{fill:#141a21}
+html[data-theme=light] .eq :is(.eq-w p,.eq-c p,.eq-safe p,.sb-info p,.sb-cards p,.sb-tips,.sb-rules span){color:#2d3843}
+html[data-theme=light] .eq :is(.eq-c small::after,.sb .chip,.sb-stepnav button:first-child,.sb-steps button b){background:#e3e8ed;color:#141a21}html[data-theme=light] .eq-c small::after{background:#e3e8ed;color:#141a21}
+html[data-theme=light] .eq-row .m{background:#fff;color:#141a21}
+html[data-theme=light] .sb-pick[aria-pressed=true]{background:#fff;border-color:#141a21;box-shadow:inset 0 0 0 1px #141a21}html[data-theme=light] .sb-hl button:hover{background:rgba(18,32,48,.06)}
+html[data-theme=light] .sb-stepnav button{background:#141a21;color:#fff}html[data-theme=light] .sb-meter{background:#dde3e9}
+html[data-theme=light] .sb-steps button[aria-current=step] b{background:#f2b84b}
+html[data-theme=light] .dk{backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+html[data-theme=light] .dk :is(.eq-tile,.eq-w,.eq-c,.eq-safe div,.sb-cards article,.sb-rules div,.sb-steps button,.dk-tabs,.sb-info){background:rgba(255,255,255,.65)}
+html[data-theme=light] .dk-tabs{background:rgba(18,32,48,.05)}html[data-theme=light] .dk-tabs button:hover{color:#141a21}html[data-theme=light] .dk-tabs button[aria-selected=true]{background:#fff;color:#141a21;box-shadow:inset 0 -2px 0 #1c6fc4,0 2px 8px rgba(18,40,66,.12)}
+html[data-theme=light] .dk-nav button:hover{background:rgba(18,32,48,.07);color:#141a21}html[data-theme=light] .dk .eq-row:not(.h):hover{background:rgba(18,32,48,.05)}
+html[data-theme=light] .eq-und{color:#8a5a00}
+
+/* Situation Room: white glass panels over the map */
+html[data-theme=light] .sit{--g:#a86a00;--cy:#0b7f9c;--glass:rgba(255,255,255,.86);--edge:rgba(18,32,48,.13);--tx:#141a21;--mute:#55616c}
+html[data-theme=light] .sit-top{background:rgba(255,255,255,.88);border-color:rgba(168,106,0,.3);box-shadow:0 10px 30px rgba(18,40,66,.18)}
+html[data-theme=light] .sit-clock b{text-shadow:none}
+html[data-theme=light] .sit-stats .hi b{color:#c0272d}html[data-theme=light] .sit-stats .cold b{color:#1757ac}html[data-theme=light] .sit-stats .wa b{color:#a5430c}
+html[data-theme=light] .sit :is(.sit-bar button,.dock-tab,.sit-base b,.lg-in,.sf-m i,.an-tile em,.sd-wx span,.sd-l,.sd-src a,.sit-lg2){color:#2d3843}
+html[data-theme=light] .sit-bar button:hover{background:rgba(18,32,48,.07);color:#141a21}html[data-theme=light] .sit .sit-bar button[aria-pressed=true]{color:#fff;box-shadow:none}
+html[data-theme=light] .sit .dock-tab:is(:hover,[aria-pressed=true]),html[data-theme=light] .sit .sit-base input:checked~b{color:var(--g)}
+html[data-theme=light] .sit-ph>button:hover,html[data-theme=light] :is(.sf-row,.sf-dist,.an-row,.sit-sw):hover{background:rgba(18,32,48,.05)}
+html[data-theme=light] .sit :is(.sf-row,.sf-al,.sf-dist){border-bottom-color:rgba(18,32,48,.1)}
+html[data-theme=light] .sit :is(.sf-tabs button i,.sf-m em,.an-tile,.an-bar,.an-q div,.sd-days div,.sd-wx dl div,.sd-src a,.sf-opts select){background:rgba(18,32,48,.06)}
+html[data-theme=light] .sit-sw>i{background:rgba(18,32,48,.2)}html[data-theme=light] .sit-sw>i::after{background:#fff}html[data-theme=light] .sit-sw input:checked+i{background:var(--g)}
+html[data-theme=light] .sf-opts select option{background:#fff}
+html[data-theme=light] .sf-m em.off{color:#0f6b3a}html[data-theme=light] .sf-m em.unv,html[data-theme=light] .an-q b{color:#a5430c}html[data-theme=light] .sf-al.lv-high p{color:#a51f25}
+html[data-theme=light] .sd-days em{color:#0b6b8f}html[data-theme=light] .sd-days em.rn{color:#1757ac}
+html[data-theme=light] .sit [style*="#c8f2ff"]{color:#0b6b8f!important}
+html[data-theme=light] .sit .sd-read{color:#fff!important}
+html[data-theme=light] .sit-coord{background:rgba(255,255,255,.8);color:#0b5f76;border-color:var(--edge)}
+html[data-theme=light] .sit-ticker{background:rgba(255,255,255,.9)}html[data-theme=light] .tk-in span{color:#2d3843}
+html[data-theme=light] .sit-pop .maplibregl-popup-content{background:#fff;color:#141a21}html[data-theme=light] .sit-pop .maplibregl-popup-tip{border-top-color:#fff!important;border-bottom-color:#fff!important}
+@media (prefers-reduced-motion:reduce){.ops *,.up{animation:none!important}.ops-dial path{stroke-dashoffset:0}}
+html[data-theme=light] .sit :is(.an-tile b,.an-row>b,.an-keys button b,.an-road b,.sf-dist b){filter:brightness(.58) saturate(1.4)}
+html[data-theme=light] .eq-svg line[stroke^="#2"],html[data-theme=light] .eq-svg line[stroke^="#3"],html[data-theme=light] .eq-svg line[stroke^="rgba(255"]{stroke:rgba(18,32,48,.13)}
