@@ -2,6 +2,42 @@
 
 Posting is ON.
 
+## 2026-12-30 18:10 · weather reel · published · [open](https://www.instagram.com/reel/DhkrM81hnn1/)
+
+![](202612301805-weather_reel.jpg)
+
+```
+❄️ Snow continues tonight in Sonamarg
+
+At 18:00, snow was light in Sonamarg. Coldest by morning: Leh −16.2°C, Kargil −16.1°C, Anantnag −10.6°C. Tomorrow in Srinagar −10°C to −0.7°C, Jammu 6°C to 15.1°C. Snow tomorrow: Sonamarg 2.9 cm, Gurez 0.6 cm, Kargil 0.6 cm. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
+
+⚠️ Official warnings:
+Avalanche danger high above 2,200 m in Bandipora and Ganderbal (Jammu and Kashmir SDMA).
+Avalanche danger high above 2,800 m in Kargil (DGRE Chandigarh).
+Avalanche danger medium above 2,200 m in Baramulla, Doda, Kishtwar, Kupwara, Poonch and Ramban (Jammu and Kashmir SDMA).
+
+📅 Days ahead: Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate. In the valley: about 5 to 26 mm, counted as water. Moisture comes from the Arabian Sea.
+Chance of rain or snow in the valley: Thu 1%, Fri 0%, Sat 38%, Sun 94%, Mon 75%, Tue 15%, Wed 11% (up to 122 forecast runs of ECMWF, NOAA and DWD).
+
+District forecast, lowest / highest (Thu, Fri, Sat):
+Kupwara: −4°/5° · −7°/7° · −5°/8°
+Bandipora: −5°/3° · −9°/5° · −8°/5°
+Baramulla: −8°/2° · −8°/4° · −5°/2° ❄️0.6cm
+Ganderbal: −6°/3° · −8°/4° · −5°/5°
+Srinagar: −10°/−1° · −12°/0° · −10°/1°
+Budgam: −10°/0° · −10°/0° · −7°/1°
+Pulwama: −9°/1° · −8°/1° · −6°/1°
+Shopian: −6°/2° · −7°/4° · −3°/5° ❄️1.6cm
+Kulgam: −6°/2° · −6°/3° · −4°/3°
+Anantnag: −11°/1° · −10°/2° · −8°/−2°
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (30 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-30 12:14 · track reel · published · [open](https://www.instagram.com/reel/DhkClAXgbKM/)
 
 ![](202612301205-track_reel.jpg)
@@ -463,26 +499,6 @@ Kulgam: 2°/3° 🌧️118.6mm · 2°/5° 🌧️87.8mm · −8°/3° ❄️2.4c
 Anantnag: −2°/1° ❄️10.5cm · −1°/4° ❄️11.9cm · −11°/0° ❄️3cm
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (25 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-25 16:55 · news reel · deleted · [open](https://www.instagram.com/reel/DhXqlPXKWwF/)
-
-![](202612251647-news_reel.jpg)
-
-```
-Heavy Snowfall Disrupts Normal Life Across Kashmir; Flights Cancelled, NH-44 Traffic Slows Down
-
-Send this to someone planning a journey 🚗
-
-The Tribune: “Snowfall disrupts Kashmir connectivity, flights cancelled and highway traffic halted.” Confirmed by 7 reports (Greater Kashmir, Kashmir Life and 5 more), first on Friday, 25 December at 11:07 am.
-
-Source: Greater Kashmir, Kashmir Life and 5 more. Checked against 7 reports.
-
-🎥 Video: slava_film on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

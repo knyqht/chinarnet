@@ -2874,6 +2874,24 @@
     "comments": 0,
     "metricsAt": "2026-12-30T09:06:25.434Z"
    }
+  },
+  {
+   "id": "202612301805-weather_reel",
+   "type": "weather_reel",
+   "time": "2026-12-30T12:40:04.545Z",
+   "title": "Snow continues tonight in Sonamarg",
+   "caption": "❄️ Snow continues tonight in Sonamarg\n\nAt 18:00, snow was light in Sonamarg. Coldest by morning: Leh −16.2°C, Kargil −16.1°C, Anantnag −10.6°C. Tomorrow in Srinagar −10°C to −0.7°C, Jammu 6°C to 15.1°C. Snow tomorrow: Sonamarg 2.9 cm, Gurez 0.6 cm, Kargil 0.6 cm. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.\n\n⚠️ Official warnings:\nAvalanche danger high above 2,200 m in Bandipora and Ganderbal (Jammu and Kashmir SDMA).\nAvalanche danger high above 2,800 m in Kargil (DGRE Chandigarh).\nAvalanche danger medium above 2,200 m in Baramulla, Doda, Kishtwar, Kupwara, Poonch and Ramban (Jammu and Kashmir SDMA).\n\n📅 Days ahead: Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate. In the valley: about 5 to 26 mm, counted as water. Moisture comes from the Arabian Sea.\nChance of rain or snow in the valley: Thu 1%, Fri 0%, Sat 38%, Sun 94%, Mon 75%, Tue 15%, Wed 11% (up to 122 forecast runs of ECMWF, NOAA and DWD).\n\nDistrict forecast, lowest / highest (Thu, Fri, Sat):\nKupwara: −4°/5° · −7°/7° · −5°/8°\nBandipora: −5°/3° · −9°/5° · −8°/5°\nBaramulla: −8°/2° · −8°/4° · −5°/2° ❄️0.6cm\nGanderbal: −6°/3° · −8°/4° · −5°/5°\nSrinagar: −10°/−1° · −12°/0° · −10°/1°\nBudgam: −10°/0° · −10°/0° · −7°/1°\nPulwama: −9°/1° · −8°/1° · −6°/1°\nShopian: −6°/2° · −7°/4° · −3°/5° ❄️1.6cm\nKulgam: −6°/2° · −6°/3° · −4°/3°\nAnantnag: −11°/1° · −10°/2° · −8°/−2°\n\nLive readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (30 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 9,
+   "mediaId": "18121904267147127",
+   "permalink": "https://www.instagram.com/reel/DhkrM81hnn1/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "taA__lH835E",
+    "url": "https://youtube.com/shorts/taA__lH835E",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -3008,7 +3026,8 @@
    "2026-12-28:eve",
    "alert-2026-12-29:snow",
    "alert-2026-12-30:cold",
-   "track-2026-12-30"
+   "track-2026-12-30",
+   "2026-12-30:eve"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -3200,7 +3219,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-30T12:16:28.226Z",
+  "at": "2026-12-30T12:35:48.862Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
