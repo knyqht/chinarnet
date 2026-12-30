@@ -2255,7 +2255,7 @@
     "views": 17,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T08:06:53.867Z"
+    "metricsAt": "2026-12-30T14:21:30.349Z"
    }
   },
   {
@@ -2274,7 +2274,7 @@
     "views": 63,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T08:06:53.867Z"
+    "metricsAt": "2026-12-30T14:21:30.349Z"
    }
   },
   {
@@ -2692,7 +2692,7 @@
     "views": 130,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T08:06:53.867Z"
+    "metricsAt": "2026-12-30T14:21:30.350Z"
    }
   },
   {
@@ -2846,10 +2846,10 @@
     "id": "Xy9Ia0QQGkA",
     "url": "https://youtube.com/shorts/Xy9Ia0QQGkA",
     "privacy": "public",
-    "views": 2,
+    "views": 3,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T08:06:53.867Z"
+    "metricsAt": "2026-12-30T14:21:30.350Z"
    },
    "deletedSeen": "2026-12-30T06:35:57.927Z"
   },
@@ -2890,6 +2890,24 @@
    "youtube": {
     "id": "taA__lH835E",
     "url": "https://youtube.com/shorts/taA__lH835E",
+    "privacy": "public"
+   }
+  },
+  {
+   "id": "202612301951-ready_reel",
+   "type": "ready_reel",
+   "time": "2026-12-30T14:21:55.310Z",
+   "title": "News and exam notices for JK aspirants, minus the brainrot",
+   "caption": "You opened your phone for one exam notice. Forty minutes later, you were still scrolling. 📱\n\nChinarNet is built for every JK aspirant who wants the news without the junk.\n\n📰 One feed: 104 sources read in one update, repeats merged, junk and off-topic headlines left out\n👆 Easy to use: stories to tap, posts to swipe, nothing new to learn\n🔎 Analysis: see what each outlet says about the same story, and why world news matters to Kashmir\n📝 Recruitment, exams, answer keys, results and interviews, sorted: JKSSB, JKPSC and university notices, with official links for J&K Police, JKBOSE, UPSC, SSC and bank exams\n🔔 Follow a post, such as Constable or Patwari, and see its notices together\n\nAlways confirm dates, eligibility and fees in the official notice.\n\nWebsite and app launching soon.\nSave this and share it with someone preparing for an exam 📌\n\nScreens and figures: ChinarNet, 30 December 2026. ChinarNet is independent and not connected with any recruitment board or government body.\nPhotos in the app, from Wikimedia Commons: Celebindiaworld (CC BY-SA 4.0), Abid Sidiq Ahanger (CC BY 4.0), Paul La Porte (CC BY-SA 3.0).\n\nMuhammad Suhaib, Grievance Officer: chinarnetkashmir@gmail.com\n\n#ChinarNet #JKAspirants #JKSSB #JKPSC #Kashmir",
+   "status": "published",
+   "requested": true,
+   "followersAtPost": 9,
+   "mediaId": "18041704088851256",
+   "permalink": "https://www.instagram.com/reel/Dhk29kMqY6i/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "vOXl2fTNgEo",
+    "url": "https://youtube.com/shorts/vOXl2fTNgEo",
     "privacy": "public"
    }
   }
@@ -3027,7 +3045,8 @@
    "alert-2026-12-29:snow",
    "alert-2026-12-30:cold",
    "track-2026-12-30",
-   "2026-12-30:eve"
+   "2026-12-30:eve",
+   "ready-63887051dc80af14"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -3219,7 +3238,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-30T14:06:13.167Z",
+  "at": "2026-12-30T14:21:30.112Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

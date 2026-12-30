@@ -2,6 +2,34 @@
 
 Posting is ON.
 
+## 2026-12-30 19:51 · ready reel · published · [open](https://www.instagram.com/reel/Dhk29kMqY6i/)
+
+![](202612301951-ready_reel.jpg)
+
+```
+You opened your phone for one exam notice. Forty minutes later, you were still scrolling. 📱
+
+ChinarNet is built for every JK aspirant who wants the news without the junk.
+
+📰 One feed: 104 sources read in one update, repeats merged, junk and off-topic headlines left out
+👆 Easy to use: stories to tap, posts to swipe, nothing new to learn
+🔎 Analysis: see what each outlet says about the same story, and why world news matters to Kashmir
+📝 Recruitment, exams, answer keys, results and interviews, sorted: JKSSB, JKPSC and university notices, with official links for J&K Police, JKBOSE, UPSC, SSC and bank exams
+🔔 Follow a post, such as Constable or Patwari, and see its notices together
+
+Always confirm dates, eligibility and fees in the official notice.
+
+Website and app launching soon.
+Save this and share it with someone preparing for an exam 📌
+
+Screens and figures: ChinarNet, 30 December 2026. ChinarNet is independent and not connected with any recruitment board or government body.
+Photos in the app, from Wikimedia Commons: Celebindiaworld (CC BY-SA 4.0), Abid Sidiq Ahanger (CC BY 4.0), Paul La Porte (CC BY-SA 3.0).
+
+Muhammad Suhaib, Grievance Officer: chinarnetkashmir@gmail.com
+
+#ChinarNet #JKAspirants #JKSSB #JKPSC #Kashmir
+```
+
 ## 2026-12-30 18:10 · weather reel · published · [open](https://www.instagram.com/reel/DhkrM81hnn1/)
 
 ![](202612301805-weather_reel.jpg)
@@ -473,34 +501,4 @@ Source: Kashmir Life, Hindustan Times and 5 more. Checked against 7 reports.
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #Jammu #JammuKashmir #KashmirNews #JKSSB #JKPSC
-```
-
-## 2026-12-26 07:09 · alert reel · published · [open](https://www.instagram.com/reel/DhZMWJ5y0Zj/)
-
-![](202612260705-alert_reel.jpg)
-
-```
-⚠️ Weather alert: Heavy snow forecast in 48 hours: Srinagar 18 cm, Budgam 26 cm
-
-Heavy snow forecast in the next two days: Srinagar (18 cm), Budgam (26 cm), Baramulla (43 cm), Pulwama (57 cm), Shopian (65 cm), Anantnag (22 cm) and 4 more.
-
-At 07:00, snow was heavy in Srinagar, Budgam, Baramulla, Pulwama, Shopian, Anantnag, Gulmarg and Kargil and light in Leh. Coldest tonight: Leh −9.2°C, Kargil −8.1°C, Gulmarg −5.1°C. Srinagar −0.2°C to 2.3°C, Jammu 12.3°C to 16.4°C. Snow expected: Shopian 65.3 cm, Pulwama 57.1 cm, Gulmarg 48.2 cm, Baramulla 43.5 cm.
-
-District forecast, lowest / highest (Sat, Sun, Mon):
-Kupwara: 1°/5° 🌧️33mm · −5°/7° 🌧️8.8mm · −11°/6°
-Bandipora: 1°/3° 🌧️55.9mm · 1°/4° 🌧️7.4mm · −12°/4°
-Baramulla: 0°/1° ❄️34.4cm · −4°/3° ❄️9.1cm · −11°/1°
-Ganderbal: 0°/3° 🌧️67.3mm · 0°/5° 🌧️9.1mm · −12°/3°
-Srinagar: 0°/2° ❄️17.5cm · −1°/4° ❄️0.5cm · −14°/3°
-Budgam: 0°/1° ❄️24.5cm · −1°/3° ❄️1.1cm · −9°/2°
-Pulwama: −1°/0° ❄️47.1cm · −5°/0° ❄️10cm · −11°/−1°
-Shopian: 2°/4° ❄️46.6cm · 1°/5° ❄️18.7cm · −11°/3° ❄️1.1cm
-Kulgam: 2°/3° 🌧️118.6mm · 2°/5° 🌧️87.8mm · −8°/3° ❄️2.4cm
-Anantnag: −2°/1° ❄️10.5cm · −1°/4° ❄️11.9cm · −11°/0° ❄️3cm
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (25 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```
