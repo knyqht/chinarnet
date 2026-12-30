@@ -2401,7 +2401,7 @@
     "views": 120,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T00:06:38.851Z"
+    "metricsAt": "2026-12-30T06:36:03.838Z"
    }
   },
   {
@@ -2446,7 +2446,7 @@
     "views": 76,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T00:06:38.851Z"
+    "metricsAt": "2026-12-30T06:36:03.838Z"
    },
    "deletedSeen": "2026-12-25T12:06:01.561Z"
   },
@@ -2535,7 +2535,7 @@
     "views": 103,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T00:06:38.851Z"
+    "metricsAt": "2026-12-30T06:36:03.838Z"
    }
   },
   {
@@ -2557,7 +2557,7 @@
     "views": 18,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T00:06:38.851Z"
+    "metricsAt": "2026-12-30T06:36:03.838Z"
    }
   },
   {
@@ -2801,10 +2801,10 @@
     "id": "Zmxpm8Lg5xU",
     "url": "https://youtube.com/shorts/Zmxpm8Lg5xU",
     "privacy": "public",
-    "views": 47,
+    "views": 48,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T00:06:38.851Z"
+    "metricsAt": "2026-12-30T06:36:03.838Z"
    },
    "deletedSeen": "2026-12-29T16:06:05.618Z"
   },
@@ -2836,7 +2836,7 @@
    "time": "2026-12-30T05:58:13.738Z",
    "title": "Srinagar records season’s coldest night at minus 8.3°C",
    "caption": "30 December 2026 | Srinagar recorded the season’s coldest night as the minimum temperature plunged to minus 8.3 degrees Celsius, while an intense cold wave continued to grip Kashmir Valley, with temperatures dipping several degrees below the freezing point across the region.\n\nNext days in Srinagar: Thursday −8.9°C to −0.1°C; Friday −12.2°C to −0.3°C; Saturday −10.4°C to −0.3°C. Forecast: Open-Meteo.\n\nSend this to family and friends back home ❄️\n\nSource: Greater Kashmir, Kashmir Life and 3 more. Checked against 5 reports.\n\n📷 Photo: Fulvio Spada from Torino,, CC BY-SA 2.0, via Wikimedia Commons\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC",
-   "status": "published",
+   "status": "deleted",
    "requested": false,
    "followersAtPost": 9,
    "mediaId": "17911999320673025",
@@ -2845,6 +2845,25 @@
    "youtube": {
     "id": "Xy9Ia0QQGkA",
     "url": "https://youtube.com/shorts/Xy9Ia0QQGkA",
+    "privacy": "public"
+   },
+   "deletedSeen": "2026-12-30T06:35:57.927Z"
+  },
+  {
+   "id": "202612301205-track_reel",
+   "type": "track_reel",
+   "time": "2026-12-30T06:44:50.434Z",
+   "title": "Rain or snow likely in Kashmir from Saturday morning",
+   "caption": "🛰️ 30 December 2026 | A western disturbance now over Türkiye is on its way to Kashmir. Rain or snow is likely from Saturday morning (2 Jan) to Monday night (4 Jan), with the peak around Sunday afternoon, 3 January.\n\n📊 The chances\n96% chance of rain or snow in Kashmir at the peak, from 122 forecast runs.\nFor 3 January (1 mm or more): Srinagar and the valley 96%, Gulmarg and Pir Panjal 98%, Zojila and Drass 100%, Banihal and Ramban 84%, Jammu 38%, Leh 47%.\n\n❄️ How much: about 8 to 28 mm in the valley and 11 to 38 mm at Gulmarg over the whole spell, counted as water (1 mm is roughly 1 cm of fresh snow). Snow above about 2,700 m. Lower down, Srinagar included, it can be rain or snow.\n\n✅ How sure is it\n7 of 8 forecast centres agree (NOAA GFS stays mostly dry). Over the last 90 days, when the ECMWF forecast called a wet day in Srinagar 4 days ahead, it came true 14 of 16 times, checked against its own later runs, not rain gauges. Timing and amounts can still change.\n\n🔭 After that: another wet spell is possible around Thursday, 7 Jan (59%).\n\nPlanning a journey? Save this, and follow IMD and the traffic police for official warnings.\n\nForecast: ECMWF, NOAA, DWD and other centres, through Open-Meteo. Map picture: NASA.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": true,
+   "followersAtPost": 9,
+   "mediaId": "17984383503178464",
+   "permalink": "https://www.instagram.com/reel/DhkClAXgbKM/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "eQTPC7fuimk",
+    "url": "https://youtube.com/shorts/eQTPC7fuimk",
     "privacy": "public"
    }
   }
@@ -2980,7 +2999,8 @@
    "alert-2026-12-28:snow",
    "2026-12-28:eve",
    "alert-2026-12-29:snow",
-   "alert-2026-12-30:cold"
+   "alert-2026-12-30:cold",
+   "track-2026-12-30"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -3172,7 +3192,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-30T06:06:02.787Z",
+  "at": "2026-12-30T06:36:03.653Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

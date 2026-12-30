@@ -2,7 +2,34 @@
 
 Posting is ON.
 
-## 2026-12-30 11:28 · news reel · published · [open](https://www.instagram.com/reel/Dhj9NoaB00I/)
+## 2026-12-30 12:14 · track reel · published · [open](https://www.instagram.com/reel/DhkClAXgbKM/)
+
+![](202612301205-track_reel.jpg)
+
+```
+🛰️ 30 December 2026 | A western disturbance now over Türkiye is on its way to Kashmir. Rain or snow is likely from Saturday morning (2 Jan) to Monday night (4 Jan), with the peak around Sunday afternoon, 3 January.
+
+📊 The chances
+96% chance of rain or snow in Kashmir at the peak, from 122 forecast runs.
+For 3 January (1 mm or more): Srinagar and the valley 96%, Gulmarg and Pir Panjal 98%, Zojila and Drass 100%, Banihal and Ramban 84%, Jammu 38%, Leh 47%.
+
+❄️ How much: about 8 to 28 mm in the valley and 11 to 38 mm at Gulmarg over the whole spell, counted as water (1 mm is roughly 1 cm of fresh snow). Snow above about 2,700 m. Lower down, Srinagar included, it can be rain or snow.
+
+✅ How sure is it
+7 of 8 forecast centres agree (NOAA GFS stays mostly dry). Over the last 90 days, when the ECMWF forecast called a wet day in Srinagar 4 days ahead, it came true 14 of 16 times, checked against its own later runs, not rain gauges. Timing and amounts can still change.
+
+🔭 After that: another wet spell is possible around Thursday, 7 Jan (59%).
+
+Planning a journey? Save this, and follow IMD and the traffic police for official warnings.
+
+Forecast: ECMWF, NOAA, DWD and other centres, through Open-Meteo. Map picture: NASA.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
+## 2026-12-30 11:28 · news reel · deleted · [open](https://www.instagram.com/reel/Dhj9NoaB00I/)
 
 ![](202612301124-news_reel.jpg)
 
@@ -456,26 +483,6 @@ The Tribune: “Snowfall disrupts Kashmir connectivity, flights cancelled and hi
 Source: Greater Kashmir, Kashmir Life and 5 more. Checked against 7 reports.
 
 🎥 Video: slava_film on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-25 13:42 · news reel · deleted · [open](https://www.instagram.com/reel/DhXUh_-vFHV/)
-
-![](202612251336-news_reel.jpg)
-
-```
-Massive fire engulfs houseboats, huts at Dal Lake’s Ghat No. 10; all tourists rescued safely
-
-Save this for current affairs revision 📌
-
-A massive fire damaged houseboats and adjoining huts at Ghat No. 10 of Dal Lake during the early hours of Friday, triggering an extensive firefighting and rescue operation by the Fire and Emergency Services (F&ES) while all tourists present in the affected houseboats were safely evacuated, officials said.
-
-Source: Greater Kashmir, The Hindu and 4 more. Checked against 6 reports.
-
-🎥 Video: xat-ch on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
