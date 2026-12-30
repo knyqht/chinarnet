@@ -2,6 +2,44 @@
 
 Posting is ON.
 
+## 2026-12-30 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhjfrFdOobb/)
+
+![](202612300706-alert_reel.jpg)
+
+```
+⚠️ Weather alert: Severe cold at night: Kargil -26°C, Gurez -23°C
+
+Severe cold at night: Kargil -26°C, Gurez -23°C, Sonamarg -22°C, Leh -21°C, Pahalgam -16°C, Kishtwar -16°C and 12 more. Protect water pipes and take care with heaters.
+
+Coldest tonight: Kargil −26.5°C, Gurez −23.2°C, Sonamarg −21.7°C. Srinagar −16.5°C to −4.3°C, Jammu 2.3°C to 14.3°C. Snow expected: Sonamarg 1.8 cm, Gurez 1.3 cm, Kargil 1.2 cm, Gulmarg 0.7 cm.
+
+⚠️ Official warnings:
+Avalanche danger high above 2,200 m in Bandipora, Doda, Ganderbal, Kishtwar, Kupwara, Poonch and Ramban (Jammu and Kashmir SDMA).
+Avalanche danger medium above 2,200 m in Anantnag, Baramulla, Kulgam, Rajouri and Reasi (Jammu and Kashmir SDMA).
+Avalanche danger high above 2,800 m in Kargil (Ladakh SDMA).
+
+📅 Days ahead: Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate. In the valley: about 8 to 28 mm, counted as water. Moisture comes from the Arabian Sea.
+Chance of rain or snow in the valley: Wed 0%, Thu 0%, Fri 0%, Sat 28%, Sun 96%, Mon 83%, Tue 16% (up to 122 forecast runs of ECMWF, NOAA and DWD).
+
+District forecast, lowest / highest (Wed, Thu, Fri):
+Kupwara: −11°/2° · −6°/5° · −6°/7°
+Bandipora: −14°/0° · −6°/4° · −10°/5°
+Baramulla: −12°/−1° · −6°/3° · −7°/3°
+Ganderbal: −11°/−1° · −6°/3° · −8°/4°
+Srinagar: −16°/−4° · −9°/0° · −12°/0°
+Budgam: −13°/−4° · −9°/0° · −10°/0°
+Pulwama: −11°/−2° · −7°/2° · −8°/2°
+Shopian: −10°/0° · −4°/2° · −6°/4°
+Kulgam: −10°/−1° · −6°/2° · −6°/3°
+Anantnag: −13°/−1° · −10°/1° · −9°/2°
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (29 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-29 21:09 · news reel · deleted · [open](https://www.instagram.com/reel/Dhia12AIUQg/)
 
 ![](202612292106-news_reel.jpg)
@@ -442,34 +480,4 @@ Source: Kashmir Reader, Kashmir Life and 4 more. Checked against 6 reports.
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC
-```
-
-## 2026-12-25 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhWnoFVgiOl/)
-
-![](202612250705-alert_reel.jpg)
-
-```
-⚠️ Weather alert: Heavy snow forecast in 48 hours: Baramulla 34 cm, Pulwama 36 cm
-
-Heavy snow forecast in the next two days: Baramulla (34 cm), Pulwama (36 cm), Shopian (46 cm), Anantnag (23 cm), Gulmarg (37 cm), Sonamarg (12 cm) and 3 more.
-
-At 07:00, snow was heavy in Shopian and Anantnag, moderate in Pahalgam, Sonamarg and Kargil and light in Pulwama. Coldest tonight: Leh −17.8°C, Kargil −17.6°C, Gurez −9.8°C. Srinagar −3.3°C to 5.6°C, Jammu 10.3°C to 16.4°C. Snow expected: Shopian 46.5 cm, Gulmarg 36.5 cm, Pulwama 35.8 cm, Baramulla 34.4 cm.
-
-District forecast, lowest / highest (Fri, Sat, Sun):
-Kupwara: −3°/12° 🌧️3.4mm · 0°/3° 🌧️43.6mm · −7°/5°
-Bandipora: −5°/6° · 1°/3° 🌧️29.9mm · −6°/4° 🌧️11.6mm
-Baramulla: −1°/7° · −1°/1° ❄️34.4cm · −9°/2° ❄️1.1cm
-Ganderbal: −3°/5° ❄️0.6cm · 0°/3° 🌧️56.3mm · −1°/2° 🌧️18.2mm
-Srinagar: −3°/6° ❄️0.9cm · 0°/2° ❄️5cm · −2°/2° ❄️12.1cm
-Budgam: 0°/7° 🌧️3.1mm · 0°/2° ❄️9.6cm · −3°/1° ❄️5.7cm
-Pulwama: −2°/2° ❄️2.9cm · −3°/1° ❄️32.9cm · −5°/−1° ❄️19.1cm
-Shopian: 0°/5° ❄️16.9cm · 1°/3° ❄️29.6cm · 1°/4° ❄️12.5cm
-Kulgam: 0°/3° 🌧️46.7mm · 2°/3° 🌧️82.5mm · 1°/4° 🌧️92.9mm
-Anantnag: −3°/0° ❄️17.8cm · −1°/1° ❄️5cm · −2°/4° ❄️17.7cm
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (24 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```

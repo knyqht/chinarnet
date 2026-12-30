@@ -38,6 +38,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-30 | 07:10 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhjfrFdOobb/) |
 | 2026-12-29 | 17:56 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhiE-iyyo30/) |
 | 2026-12-29 | 12:11 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhhdQuqJ3vV/) |
 | 2026-12-29 | 07:11 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dhg7ExCRA09/) |
@@ -77,12 +78,12 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-21 | 10:08 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhMo24uATzr/) |
 | 2026-12-21 | 08:09 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhMbMdyS4wP/) |
 | 2026-12-21 | 07:07 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhMUJ-UKMj4/) |
-| 2026-12-20 | 21:08 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhLPjESCxnj/) |
 
 ## YouTube Shorts
 
 | Date | Type | Status | Views | Likes | Comments | Link |
 |---|---|---|---|---|---|---|
+| 2026-12-30 | alert reel | public |  |  |  | [open](https://youtube.com/shorts/bDIja126prE) |
 | 2026-12-29 | news reel | public | 47 | 0 | 0 | [open](https://youtube.com/shorts/Zmxpm8Lg5xU) |
 | 2026-12-29 | news reel | public | 41 | 0 | 0 | [open](https://youtube.com/shorts/WhFAPgYaaTI) |
 | 2026-12-29 | news reel | public | 31 | 0 | 0 | [open](https://youtube.com/shorts/oxmqai5uZ6U) |
@@ -102,7 +103,6 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-25 | news reel | public | 76 | 0 | 0 | [open](https://youtube.com/shorts/nnbnAsgCeug) |
 | 2026-12-25 | news reel | public | 51 | 0 | 0 | [open](https://youtube.com/shorts/QJFugl8WukU) |
 | 2026-12-25 | news reel | public | 120 | 0 | 0 | [open](https://youtube.com/shorts/KY_FehyZrcg) |
-| 2026-12-25 | alert reel | public | 146 | 0 | 0 | [open](https://youtube.com/shorts/1dEkPXYdf5s) |
 
 ## Held back by the checks (not posted)
 

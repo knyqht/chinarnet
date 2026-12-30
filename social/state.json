@@ -2255,7 +2255,7 @@
     "views": 17,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T19:07:10.968Z"
+    "metricsAt": "2026-12-30T01:36:33.604Z"
    }
   },
   {
@@ -2274,7 +2274,7 @@
     "views": 63,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-29T19:07:10.968Z"
+    "metricsAt": "2026-12-30T01:36:33.604Z"
    }
   },
   {
@@ -2807,6 +2807,24 @@
     "metricsAt": "2026-12-30T00:06:38.851Z"
    },
    "deletedSeen": "2026-12-29T16:06:05.618Z"
+  },
+  {
+   "id": "202612300706-alert_reel",
+   "type": "alert_reel",
+   "time": "2026-12-30T01:40:09.292Z",
+   "title": "Severe cold at night: Kargil -26°C, Gurez -23°C",
+   "caption": "⚠️ Weather alert: Severe cold at night: Kargil -26°C, Gurez -23°C\n\nSevere cold at night: Kargil -26°C, Gurez -23°C, Sonamarg -22°C, Leh -21°C, Pahalgam -16°C, Kishtwar -16°C and 12 more. Protect water pipes and take care with heaters.\n\nColdest tonight: Kargil −26.5°C, Gurez −23.2°C, Sonamarg −21.7°C. Srinagar −16.5°C to −4.3°C, Jammu 2.3°C to 14.3°C. Snow expected: Sonamarg 1.8 cm, Gurez 1.3 cm, Kargil 1.2 cm, Gulmarg 0.7 cm.\n\n⚠️ Official warnings:\nAvalanche danger high above 2,200 m in Bandipora, Doda, Ganderbal, Kishtwar, Kupwara, Poonch and Ramban (Jammu and Kashmir SDMA).\nAvalanche danger medium above 2,200 m in Anantnag, Baramulla, Kulgam, Rajouri and Reasi (Jammu and Kashmir SDMA).\nAvalanche danger high above 2,800 m in Kargil (Ladakh SDMA).\n\n📅 Days ahead: Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate. In the valley: about 8 to 28 mm, counted as water. Moisture comes from the Arabian Sea.\nChance of rain or snow in the valley: Wed 0%, Thu 0%, Fri 0%, Sat 28%, Sun 96%, Mon 83%, Tue 16% (up to 122 forecast runs of ECMWF, NOAA and DWD).\n\nDistrict forecast, lowest / highest (Wed, Thu, Fri):\nKupwara: −11°/2° · −6°/5° · −6°/7°\nBandipora: −14°/0° · −6°/4° · −10°/5°\nBaramulla: −12°/−1° · −6°/3° · −7°/3°\nGanderbal: −11°/−1° · −6°/3° · −8°/4°\nSrinagar: −16°/−4° · −9°/0° · −12°/0°\nBudgam: −13°/−4° · −9°/0° · −10°/0°\nPulwama: −11°/−2° · −7°/2° · −8°/2°\nShopian: −10°/0° · −4°/2° · −6°/4°\nKulgam: −10°/−1° · −6°/2° · −6°/3°\nAnantnag: −13°/−1° · −10°/1° · −9°/2°\n\nForecast: Open-Meteo. Snow cover from NASA satellite imagery (29 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 8,
+   "mediaId": "18136891786801772",
+   "permalink": "https://www.instagram.com/reel/DhjfrFdOobb/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "bDIja126prE",
+    "url": "https://youtube.com/shorts/bDIja126prE",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -2938,7 +2956,8 @@
    "alert-2026-12-27:snow",
    "alert-2026-12-28:snow",
    "2026-12-28:eve",
-   "alert-2026-12-29:snow"
+   "alert-2026-12-29:snow",
+   "alert-2026-12-30:cold"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -3130,7 +3149,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-30T01:06:00.044Z",
+  "at": "2026-12-30T01:36:33.418Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
