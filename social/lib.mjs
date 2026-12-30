@@ -942,6 +942,11 @@ const dot = t => /[.!?…]["”’]?$/.test(t) ? t : t.replace(/[\s,;:]+$/, '') 
 /** False when all we have is the headline: such a story makes a caption with nothing in it, so others go first. */
 export const hasBriefing = s => briefing(s) !== dot(cleanTitle(s.title));
 
+/** Every caption passes through here (owner, 30 Dec 2026): no emojis and no Grievance Officer line, whatever the text or the headline brought. */
+const EMOJI = '(?:(?![©®™])[\\p{Extended_Pictographic}\\u{2600}-\\u{27BF}\\u{1F1E6}-\\u{1F1FF}\\u{1F3FB}-\\u{1F3FF}][\\u{FE0F}\\u{200D}\\u{20E3}]*)';
+export const plain = s => String(s || '').replace(/^.*Suhaib, Grievance Officer.*(\n+|$)/gm, '')
+  .replace(new RegExp(`^${EMOJI}+[ \\t]*`, 'gmu'), '').replace(new RegExp(`[ \\t]*${EMOJI}+`, 'gu'), '').trim();
+
 export function caption(item, config, data = null, now = Date.now()) {
   const bio = 'Follow ' + (config.handle ? '@' + config.handle.replace(/^@/, '') : 'ChinarNet') + ' for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.';
   const r = seeded('cap' + item.date + item.type + (item.key || ''));
@@ -1007,23 +1012,23 @@ export function caption(item, config, data = null, now = Date.now()) {
     c = `🌾 Farm advisory for J&K · ${day(A.from)}–${shortDay(A.to)}\n\nWhat this week's weather means for your fields, orchards and animals, from the latest agromet bulletin of IMD and SKUAST.\n\n${(A.caption || []).join('\n\n')}\n\nSource: ${A.source}, Agromet Advisory Bulletin No. ${A.no}, ${niceDate(A.issued)}. For advice on your own farm, ask your nearest Krishi Vigyan Kendra.\n\n${bio}`;
   } else if (item.type === 'region_reel') {
     const w = item.weather, dg = v => { v = Math.round(v); return (v < 0 ? '−' : '') + Math.abs(v) + '°' }, wd = d => WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()].slice(0, 3);
-    const dl = `3-day forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? ` ❄️${x.snow}cm` : x.rain >= 1 ? ` 🌧️${x.rain}mm` : ''}`).join(' · ')}`).join('\n')}`;
+    const dl = `3-day forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? `, snow ${x.snow} cm` : x.rain >= 1 ? `, rain ${x.rain} mm` : ''}`).join(' · ')}`).join('\n')}`;
     const tag = '#' + w.name.replace(/\W/g, '');
     c = `🌦️ ${w.title}\n\n${w.body}\n\n${dl}\n\nForecast: Open-Meteo. Every region of J&K and Ladakh gets its own forecast. ${tag}Weather\n\n${bio}`;
   } else if (item.type === 'alert_reel') {
     // a weather alert from the website: the alert in full, the rest of the forecast, the district panel's figures
     const w = item.weather, dg = v => { v = Math.round(v); return (v < 0 ? '−' : '') + Math.abs(v) + '°' }, wd = d => WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()].slice(0, 3);
-    const dl = (w.districts || []).length ? `District forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? ` ❄️${x.snow}cm` : x.rain >= 1 ? ` 🌧️${x.rain}mm` : ''}`).join(' · ')}`).join('\n')}\n\n` : '';
+    const dl = (w.districts || []).length ? `District forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? `, snow ${x.snow} cm` : x.rain >= 1 ? `, rain ${x.rain} mm` : ''}`).join(' · ')}`).join('\n')}\n\n` : '';
     const rest = trimRepeats(w.body.slice(w.alert.length).trim(), w.alert);
     c = `⚠️ Weather alert: ${w.title}\n\n${w.alert}${rest ? '\n\n' + rest : ''}\n\n${aheadText(w.ahead)}${dl}Forecast: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
   } else if (item.type === 'weather_reel') {
     const w = item.weather, dg = v => { v = Math.round(v); return (v < 0 ? '−' : '') + Math.abs(v) + '°' }, wd = d => WEEKDAYS[new Date(d + 'T00:00:00Z').getUTCDay()].slice(0, 3);
-    const dl = (w.districts || []).length ? `District forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? ` ❄️${x.snow}cm` : x.rain >= 1 ? ` 🌧️${x.rain}mm` : ''}`).join(' · ')}`).join('\n')}\n\n` : '';
+    const dl = (w.districts || []).length ? `District forecast, lowest / highest (${w.districts[0].days.map(d => wd(d.date)).join(', ')}):\n${w.districts.map(d => `${d.name}: ${d.days.map(x => `${dg(x.min)}/${dg(x.max)}${x.snow >= 0.5 ? `, snow ${x.snow} cm` : x.rain >= 1 ? `, rain ${x.rain} mm` : ''}`).join(' · ')}`).join('\n')}\n\n` : '';
     c =`${w.intro === 'SNOW' ? '❄️' : w.intro === 'COLD' ? '🥶' : w.intro === 'TONIGHT' ? '🌙' : w.intro === 'COMING UP' ? '🌨️' : w.intro === 'NOW' ? '🌡️' : '🌤️'} ${w.title}\n\n${w.body}\n\n${aheadText(w.ahead)}${dl}${w.now ? 'Live readings and forecast' : 'Forecast'}: Open-Meteo.${w.snowDate ? ` Snow cover from NASA satellite imagery (${niceDate(w.snowDate)}).` : ''}\n\n${bio}`;
   } else if (item.type === 'ca_carousel' || item.type === 'weekly_roundup') {
     const weekly = item.type === 'weekly_roundup';
     const list = weekly ? item.week.map(x => cleanTitle(x.t)) : item.stories.map(s => cleanTitle(s.title));
-    c = `${weekly ? 'This week in J&K' : 'J&K current affairs · ' + niceDate(item.date)} 📚\n\n${list.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\nSave this for revision 📌 Swipe for details.${photoCredits(item)}\n\n${bio}`;
+    c = `${weekly ? 'This week in J&K' : 'J&K current affairs · ' + niceDate(item.date)} 📚\n\n${list.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\nSave this for revision. Swipe for details.${photoCredits(item)}\n\n${bio}`;
   } else if (item.type === 'idea_card' || item.type === 'idea_reel') {
     // a startup idea, explained in full: no questions to the reader
     const i = item.startup;
@@ -1051,7 +1056,7 @@ export function caption(item, config, data = null, now = Date.now()) {
   if (wide) config = { ...config, hashtags: [wide === 'india' ? '#IndiaNews' : wide === 'subcontinent' ? '#SouthAsia' : '#WorldNews', '#CurrentAffairs', '#JKSSB', '#KashmirNews'] };
   const tags = [...(place ? ['#' + place.name.replace(/\W/g, '')] : []), ...(config.hashtags || [])]
     .filter((t, i, a) => !has.includes(t.toLowerCase()) && a.findIndex(x => x.toLowerCase() === t.toLowerCase()) === i).slice(0, Math.max(0, 5 - has.length)).join(' ');
-  return (c + (tags ? '\n\n' + tags : '')).slice(0, 2150);
+  return plain(c + (tags ? '\n\n' + tags : '')).slice(0, 2150);
 }
 /** YouTube is searched: the title says where the news is from when the headline does not, and the tags fit the story. */
 export function ytMeta(item, title) {
@@ -1077,6 +1082,7 @@ export function check(item, caption, state = {}, now = Date.now()) {
   const all = texts.concat(caption);
   // our own links, and "link in bio", are never posted
   if (/knyqht|github|link in bio|https?:\/\/|www\./i.test(caption)) out.push('caption has a link or "link in bio"');
+  if (plain(caption) !== caption.trim()) out.push('caption has an emoji or the Grievance Officer line');
   for (const t of all) {
     if (/&(amp|quot|apos|nbsp|lt|gt|#\d+|#x[0-9a-f]+);/i.test(t)) out.push(`leftover code in text: "${t.slice(0, 80)}"`);
     if (/�|â€|Ã[\u0080-¿]/.test(t)) out.push(`broken characters in text: "${t.slice(0, 80)}"`);
