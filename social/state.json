@@ -2954,6 +2954,24 @@
     "comments": 0,
     "metricsAt": "2026-12-31T03:53:01.716Z"
    }
+  },
+  {
+   "id": "202612311036-aspirant_reel",
+   "type": "aspirant_reel",
+   "time": "2026-12-31T05:09:48.941Z",
+   "title": "4 new JKSSB job adverts since 28 December",
+   "caption": "31 December 2026 | 4 new JKSSB job adverts since 28 December\n\n• New posts: Divisional/District Cadre posts in various departments (JKSSB · Advert 18 of 2026 · notice of 30 Dec)\n• New posts: Constable (Telecommunication and Photographer) in J&K Police (JKSSB · Advert 17 of 2026 · notice of 28 Dec)\n• New posts: Constable (Armed and SDRF) in J&K Police (JKSSB · Advert 16 of 2026 · notice of 28 Dec)\n• New posts: Constable (Executive) in J&K Police (JKSSB · Advert 15 of 2026 · notice of 28 Dec)\n• Exam postponed: Constable (Photographer) and Constable (Telecommunication) (JKSSB · notice of 29 Dec)\n\nEach notice gives the posts, eligibility, fee and last date. Read it in full on jkssb.nic.in before you apply.\n\nSend this to someone preparing in J&K.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 10,
+   "mediaId": "18122936264128167",
+   "permalink": "https://www.instagram.com/reel/Dhmcd_zlXrf/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "rwLfTnToyok",
+    "url": "https://youtube.com/shorts/rwLfTnToyok",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -3013,7 +3031,12 @@
    "https://jkssb.nic.in/Pdf/DV_Health_07OF2025_16122026.pdf",
    "https://jkssb.nic.in/Pdf/Supplementary_Junior_Assistant_16122026.pdf",
    "https://jkssb.nic.in/Pdf/Final_ASO_Chem_Toxicology_16122026.pdf",
-   "https://jkssb.nic.in/Pdf/Waiting Veterinary_16122026.pdf"
+   "https://jkssb.nic.in/Pdf/Waiting Veterinary_16122026.pdf",
+   "https://jkssb.nic.in/Pdf/Advertisement_18OF2026_30122026.pdf",
+   "https://jkssb.nic.in/Pdf/Advertisement_17OF2026_28122026.pdf",
+   "https://jkssb.nic.in/Pdf/Advertisement_16OF2026_28122026.pdf",
+   "https://jkssb.nic.in/Pdf/Advertisement_15OF2026_28122026.pdf",
+   "https://jkssb.nic.in/Pdf/POSTPONEMENT_NOTICE_COSNTABLE_29122026.pdf"
   ],
   "ideas": [
    "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yWGN6bWdCUTROU3lmcTVwU3RsbHY0UktXOVBvSXpYZUEwZTBpRFkyZHIySmY3QVE0TjhTN2k3T1djT0Z2WHBHOTJyVTNESnhsLWk5Nzk4NDhhbWVYWEh5VlVYcWZZYXczUzY0?oc=5",
@@ -3288,7 +3311,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-31T04:57:44.185Z",
+  "at": "2026-12-31T05:06:15.060Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

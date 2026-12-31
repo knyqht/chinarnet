@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2026-12-31 10:39 · aspirant reel · published · [open](https://www.instagram.com/reel/Dhmcd_zlXrf/)
+
+![](202612311036-aspirant_reel.jpg)
+
+```
+31 December 2026 | 4 new JKSSB job adverts since 28 December
+
+• New posts: Divisional/District Cadre posts in various departments (JKSSB · Advert 18 of 2026 · notice of 30 Dec)
+• New posts: Constable (Telecommunication and Photographer) in J&K Police (JKSSB · Advert 17 of 2026 · notice of 28 Dec)
+• New posts: Constable (Armed and SDRF) in J&K Police (JKSSB · Advert 16 of 2026 · notice of 28 Dec)
+• New posts: Constable (Executive) in J&K Police (JKSSB · Advert 15 of 2026 · notice of 28 Dec)
+• Exam postponed: Constable (Photographer) and Constable (Telecommunication) (JKSSB · notice of 29 Dec)
+
+Each notice gives the posts, eligibility, fee and last date. Read it in full on jkssb.nic.in before you apply.
+
+Send this to someone preparing in J&K.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-31 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhmEaozzaVZ/)
 
 ![](202612310706-alert_reel.jpg)
@@ -500,34 +522,6 @@ Kulgam: 2°/3° 🌧️91.8mm · −9°/3° ❄️0.8cm · −10°/−1°
 Anantnag: −2°/1° ❄️27.6cm · −11°/0° · −15°/−2°
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (26 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-26 18:09 · weather reel · published · [open](https://www.instagram.com/reel/DhaX2WxTlpD/)
-
-![](202612261805-weather_reel.jpg)
-
-```
-❄️ Snow continues tonight in Srinagar, Budgam and Baramulla
-
-At 18:00, snow was heavy in Srinagar, Budgam, Baramulla, Pulwama and Gulmarg, moderate in Kargil and light in Shopian. Coldest by morning: Gulmarg −12.3°C, Kargil −9.9°C, Leh −8.6°C. Tomorrow in Srinagar −1.7°C to 2.3°C, Jammu 9.5°C to 16.4°C. Snow tomorrow: Sonamarg 23.9 cm, Shopian 16.2 cm, Kargil 15.1 cm, Pulwama 11.6 cm. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
-
-District forecast, lowest / highest (Sun, Mon, Tue):
-Kupwara: −4°/6° ❄️2.4cm · −12°/5° · −14°/2°
-Bandipora: −1°/4° 🌧️8.2mm · −10°/4° · −15°/1°
-Baramulla: −3°/2° ❄️6.4cm · −11°/1° · −11°/−1°
-Ganderbal: −1°/4° 🌧️13.9mm · −10°/3° · −12°/0°
-Srinagar: −2°/2° ❄️3.4cm · −13°/3° · −17°/−2°
-Budgam: −2°/2° ❄️1cm · −9°/3° · −13°/−2°
-Pulwama: −3°/0° ❄️11.6cm · −12°/−2° ❄️0.7cm · −13°/−2°
-Shopian: 2°/4° ❄️16.2cm · −10°/4° ❄️1.5cm · −11°/0°
-Kulgam: 2°/5° 🌧️55.6mm · −8°/3° ❄️1.9cm · −10°/−1°
-Anantnag: −1°/4° ❄️2.2cm · −11°/0° ❄️3.6cm · −14°/−1°
-
-Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (26 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
