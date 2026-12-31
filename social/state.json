@@ -3289,6 +3289,10 @@
   {
    "d": "2026-12-31",
    "n": 10
+  },
+  {
+   "d": "2027-01-01",
+   "n": 10
   }
  ],
  "errors": [
@@ -3384,7 +3388,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-31T18:06:05.976Z",
+  "at": "2026-12-31T18:35:49.211Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
