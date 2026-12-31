@@ -30,7 +30,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 6:00–9:00 | 13 | 81.5 |
 | 9:00–12:00 | 17 | 89.5 |
 | 12:00–15:00 | 20 | 131.2 |
-| 15:00–18:00 | 11 | 76.6 |
+| 15:00–18:00 | 11 | 76.7 |
 | 18:00–21:00 | 4 | 160.5 |
 | 21:00–24:00 | 3 | 137.7 |
 
@@ -85,17 +85,17 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|---|---|---|---|
 | 2026-12-31 | weather reel | public |  |  |  | [open](https://youtube.com/shorts/9CCHkDcWwLY) |
 | 2026-12-31 | news reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/iZbIsduL8WM) |
-| 2026-12-31 | explained reel | public | 1 | 0 | 0 | [open](https://youtube.com/shorts/0asUNPCJWXs) |
+| 2026-12-31 | explained reel | public | 12 | 0 | 0 | [open](https://youtube.com/shorts/0asUNPCJWXs) |
 | 2026-12-31 | aspirant reel | public | 228 | 1 | 0 | [open](https://youtube.com/shorts/rwLfTnToyok) |
-| 2026-12-31 | alert reel | public | 19 | 0 | 0 | [open](https://youtube.com/shorts/nvY3nCJghs0) |
+| 2026-12-31 | alert reel | public | 20 | 0 | 0 | [open](https://youtube.com/shorts/nvY3nCJghs0) |
 | 2026-12-30 | ready reel | public |  |  |  | [open](https://youtube.com/shorts/GmsVkHsS3Ok) |
 | 2026-12-30 | ready reel | public |  |  |  | [open](https://youtube.com/shorts/vOXl2fTNgEo) |
-| 2026-12-30 | weather reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/taA__lH835E) |
-| 2026-12-30 | track reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/eQTPC7fuimk) |
+| 2026-12-30 | weather reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/taA__lH835E) |
+| 2026-12-30 | track reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/eQTPC7fuimk) |
 | 2026-12-30 | news reel | public | 2 | 0 | 0 | [open](https://youtube.com/shorts/Xy9Ia0QQGkA) |
 | 2026-12-30 | alert reel | public | 15 | 0 | 0 | [open](https://youtube.com/shorts/bDIja126prE) |
 | 2026-12-29 | news reel | public | 46 | 0 | 0 | [open](https://youtube.com/shorts/Zmxpm8Lg5xU) |
-| 2026-12-29 | news reel | public | 59 | 0 | 0 | [open](https://youtube.com/shorts/WhFAPgYaaTI) |
+| 2026-12-29 | news reel | public | 60 | 0 | 0 | [open](https://youtube.com/shorts/WhFAPgYaaTI) |
 | 2026-12-29 | news reel | public | 32 | 0 | 0 | [open](https://youtube.com/shorts/oxmqai5uZ6U) |
 | 2026-12-29 | alert reel | public | 65 | 0 | 0 | [open](https://youtube.com/shorts/u_Z4kS8ztBM) |
 | 2026-12-28 | weather reel | public | 35 | 1 | 0 | [open](https://youtube.com/shorts/Uj8gzvHS0FA) |
