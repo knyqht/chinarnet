@@ -2998,6 +2998,24 @@
     "comments": 0,
     "metricsAt": "2026-12-31T10:24:12.083Z"
    }
+  },
+  {
+   "id": "202612311706-news_reel",
+   "type": "news_reel",
+   "time": "2026-12-31T11:41:30.277Z",
+   "title": "Gurez Avalanche: Around 60 Feared Dead in GG Sheikh Village, Says Omar Abdullah",
+   "caption": "31 December 2026 | Kashmir avalanche: At least 60 feared dead, 40 missing after village buried in Bandipora.\n\nGreater Kashmir reports: The wall of snow came hurtling down the slopes surrounding the high altitude village of Gund Gul Sheikh, about 200 km from Srinagar, swamping homes as the snow fell relentlessly.\n\nDeccan Herald: “Many feared killed as avalanche buries Gurez village near LoC in Kashmir.”\n\nNext days in Gurez: Friday −15.9°C to 2.6°C; Saturday −15.3°C to 2.9°C, snow 2 cm; Sunday −5.2°C to 2.8°C, snow 12 cm. Forecast: Open-Meteo.\n\nOfficial warning: Avalanche danger high above 2,800 m in Kargil (DGRE Chandigarh). Official warning: Avalanche danger high above 2,200 m in Bandipora, Baramulla, Ganderbal and Kupwara (Jammu and Kashmir SDMA). Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate.\n\nSource: Kashmir Life, Greater Kashmir and 19 more. Checked against 21 reports.\n\nVideo: NickyPe on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Gurez #JammuKashmir #KashmirNews #JKSSB #JKPSC",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 10,
+   "mediaId": "18113983139249937",
+   "permalink": "https://www.instagram.com/reel/DhnJScIt7Mw/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "iZbIsduL8WM",
+    "url": "https://youtube.com/shorts/iZbIsduL8WM",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -3048,7 +3066,8 @@
    "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
    "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQ2RnUEtaWVE3TVlEdHd2NGlQUUpYVkJBMG1kdFJzTUNIdjYxM01ZVTh2SXNjbmdwNGV5WU5sT09XSmNfa0VJTDVvcjJLQmJDU1FBR0Z4aF9uVkl4OElqRURBMlFhYVJNcEVHb3NSTUNGa1VLdW5laE5aVE81TlVDamktZ1RqXy1kMTZFcDB2enZkZFJhaVlJ?oc=5",
    "https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss",
-   "https://www.greaterkashmir.com/videos/srinagar-records-seasons-coldest-night-at-minus-83c-12962505"
+   "https://www.greaterkashmir.com/videos/srinagar-records-seasons-coldest-night-at-minus-83c-12962505",
+   "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNnpVbzlRQXJmOXZxYlppWjVQMnhmOGVvc3VfRF9JWXlxekN2LXF1ckxWZm9rdHdqN2J2SDdPMG9OcUh6djQtdFBYaHVHSUpjajhaaDJxZ3RCMnRreEVjWUlWSlBoRDVFZU50cTdiU3lieHJpMkZJNDhTMVVXck1JcUtzT1dWQWExc3kwT2NnM3pVU1hGWE02cEwyNGhxOFhULXNKNDFSM0tUeEVSWHc?oc=5"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -3338,7 +3357,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-31T11:19:51.956Z",
+  "at": "2026-12-31T11:36:12.110Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

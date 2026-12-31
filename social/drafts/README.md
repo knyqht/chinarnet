@@ -2,6 +2,30 @@
 
 Posting is ON.
 
+## 2026-12-31 17:11 · news reel · published · [open](https://www.instagram.com/reel/DhnJScIt7Mw/)
+
+![](202612311706-news_reel.jpg)
+
+```
+31 December 2026 | Kashmir avalanche: At least 60 feared dead, 40 missing after village buried in Bandipora.
+
+Greater Kashmir reports: The wall of snow came hurtling down the slopes surrounding the high altitude village of Gund Gul Sheikh, about 200 km from Srinagar, swamping homes as the snow fell relentlessly.
+
+Deccan Herald: “Many feared killed as avalanche buries Gurez village near LoC in Kashmir.”
+
+Next days in Gurez: Friday −15.9°C to 2.6°C; Saturday −15.3°C to 2.9°C, snow 2 cm; Sunday −5.2°C to 2.8°C, snow 12 cm. Forecast: Open-Meteo.
+
+Official warning: Avalanche danger high above 2,800 m in Kargil (DGRE Chandigarh). Official warning: Avalanche danger high above 2,200 m in Bandipora, Baramulla, Ganderbal and Kupwara (Jammu and Kashmir SDMA). Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate.
+
+Source: Kashmir Life, Greater Kashmir and 19 more. Checked against 21 reports.
+
+Video: NickyPe on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Gurez #JammuKashmir #KashmirNews #JKSSB #JKPSC
+```
+
 ## 2026-12-31 13:50 · explained reel · published · [open](https://www.instagram.com/reel/DhmyOLkhBN0/)
 
 ![](202612311347-explained_reel.jpg)
@@ -496,26 +520,4 @@ Source: DD News and Kashmir Life. Official.
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-27 12:09 · news reel · published · [open](https://www.instagram.com/reel/DhcTexHNnH3/)
-
-![](202612271206-news_reel.jpg)
-
-```
-27 December 2026 | In the first such strike under Prime Minister Gadi Eisenkot, Israel struck Hezbollah's Abu Issa in the south of Beirut. Hezbollah confirmed his death early Sunday.
-
-Hindustan Times reports: Hezbollah chief of staff Mohammad Ali Sharaf died in “a treacherous Israeli attack”, the group said.
-
-Al Jazeera reports: An Israeli strike targeting Hezbollah commander Bilal Abu Issa threatens to break Lebanon’s fragile truce.
-
-France 24 reports: A senior Hezbollah military commander, Mohammad Ali Sharaf also known as 'Hajj Abu Issa', was killed in an Israeli strike south of Beirut, the group confirmed on Sunday.
-
-Source: DW, Hindustan Times and 4 more. Checked against 6 reports.
-
-🛰️ Satellite picture: NASA
-
-Follow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#Israel #WorldNews #CurrentAffairs #JKSSB #KashmirNews
 ```
