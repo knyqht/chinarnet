@@ -2,6 +2,44 @@
 
 Posting is ON.
 
+## 2026-12-31 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhmEaozzaVZ/)
+
+![](202612310706-alert_reel.jpg)
+
+```
+Weather alert: Snow likely in 48 hours: Sonamarg 4.8 cm
+
+Snow likely in the next two days: Sonamarg (4.8 cm).
+
+At 07:00, snow was moderate in Sonamarg and light in Gurez and Kargil. Coldest tonight: Kargil −17.2°C, Leh −16.3°C, Gurez −11.6°C. Srinagar −9.8°C to −0.9°C, Jammu 6.7°C to 15.4°C. Snow expected: Sonamarg 4.8 cm, Kargil 1.3 cm, Gurez 0.7 cm.
+
+Official warnings:
+Avalanche danger high above 2,200 m in Bandipora and Ganderbal (Jammu and Kashmir SDMA).
+Avalanche danger high above 2,800 m in Kargil (DGRE Chandigarh).
+Avalanche danger medium above 2,200 m in Baramulla, Doda, Kishtwar, Kupwara, Poonch and Ramban (Jammu and Kashmir SDMA).
+
+Days ahead: Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday evening (4 Jan); the spell looks moderate. In the valley: about 6 to 24 mm, counted as water. Moisture comes from the Arabian Sea.
+Chance of rain or snow in the valley: Thu 0%, Fri 0%, Sat 35%, Sun 96%, Mon 80%, Tue 2%, Wed 17% (up to 122 forecast runs of ECMWF, NOAA and DWD).
+
+District forecast, lowest / highest (Thu, Fri, Sat):
+Kupwara: −4°/4° · −6°/7° · −6°/7°, rain 2.7 mm
+Bandipora: −4°/3° · −8°/5° · −8°/5°, rain 1.1 mm
+Baramulla: −8°/2° · −8°/3° · −6°/2°, snow 0.9 cm
+Ganderbal: −7°/3° · −9°/4° · −5°/4°
+Srinagar: −10°/−1° · −13°/0° · −10°/0°
+Budgam: −10°/−1° · −11°/0° · −7°/1°, snow 0.6 cm
+Pulwama: −8°/1° · −8°/1° · −7°/1°
+Shopian: −5°/1° · −5°/4° · −3°/5°
+Kulgam: −5°/2° · −6°/3° · −4°/3°
+Anantnag: −10°/1° · −10°/2° · −8°/−2°
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (30 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-30 20:24 · ready reel · failed
 
 ![](202612302024-ready_reel.jpg)
@@ -490,22 +528,6 @@ Kulgam: 2°/5° 🌧️55.6mm · −8°/3° ❄️1.9cm · −10°/−1°
 Anantnag: −1°/4° ❄️2.2cm · −11°/0° ❄️3.6cm · −14°/−1°
 
 Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (26 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-26 13:33 · news reel · published · [open](https://www.instagram.com/reel/DhZ4VY6C5sM/)
-
-![](202612261326-news_reel.jpg)
-
-```
-26 December 2026 | At least four tourists from Odisha were killed and four others, including a local driver, injured after a massive boulder rolled down a hillside and crushed their Innova cab on the Jammu-Srinagar National Highway near Banihal early Saturday.
-
-Source: Kashmir Observer, The New Indian Express and 6 more. Checked against 8 reports.
-
-🎥 Video: xBriantcx on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

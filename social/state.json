@@ -2401,7 +2401,7 @@
     "views": 120,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T19:36:31.018Z"
+    "metricsAt": "2026-12-31T01:36:53.983Z"
    }
   },
   {
@@ -2446,7 +2446,7 @@
     "views": 76,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T19:36:31.018Z"
+    "metricsAt": "2026-12-31T01:36:53.983Z"
    },
    "deletedSeen": "2026-12-25T12:06:01.561Z"
   },
@@ -2535,7 +2535,7 @@
     "views": 103,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T19:36:31.018Z"
+    "metricsAt": "2026-12-31T01:36:53.983Z"
    }
   },
   {
@@ -2557,7 +2557,7 @@
     "views": 18,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T19:36:31.018Z"
+    "metricsAt": "2026-12-31T01:36:53.983Z"
    }
   },
   {
@@ -2804,7 +2804,7 @@
     "views": 46,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2026-12-30T19:36:31.018Z"
+    "metricsAt": "2026-12-31T01:36:53.983Z"
    },
    "deletedSeen": "2026-12-29T16:06:05.618Z"
   },
@@ -2930,6 +2930,24 @@
    "youtube": {
     "id": "GmsVkHsS3Ok",
     "url": "https://youtube.com/shorts/GmsVkHsS3Ok",
+    "privacy": "public"
+   }
+  },
+  {
+   "id": "202612310706-alert_reel",
+   "type": "alert_reel",
+   "time": "2026-12-31T01:40:22.608Z",
+   "title": "Snow likely in 48 hours: Sonamarg 4.8 cm",
+   "caption": "Weather alert: Snow likely in 48 hours: Sonamarg 4.8 cm\n\nSnow likely in the next two days: Sonamarg (4.8 cm).\n\nAt 07:00, snow was moderate in Sonamarg and light in Gurez and Kargil. Coldest tonight: Kargil −17.2°C, Leh −16.3°C, Gurez −11.6°C. Srinagar −9.8°C to −0.9°C, Jammu 6.7°C to 15.4°C. Snow expected: Sonamarg 4.8 cm, Kargil 1.3 cm, Gurez 0.7 cm.\n\nOfficial warnings:\nAvalanche danger high above 2,200 m in Bandipora and Ganderbal (Jammu and Kashmir SDMA).\nAvalanche danger high above 2,800 m in Kargil (DGRE Chandigarh).\nAvalanche danger medium above 2,200 m in Baramulla, Doda, Kishtwar, Kupwara, Poonch and Ramban (Jammu and Kashmir SDMA).\n\nDays ahead: Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday evening (4 Jan); the spell looks moderate. In the valley: about 6 to 24 mm, counted as water. Moisture comes from the Arabian Sea.\nChance of rain or snow in the valley: Thu 0%, Fri 0%, Sat 35%, Sun 96%, Mon 80%, Tue 2%, Wed 17% (up to 122 forecast runs of ECMWF, NOAA and DWD).\n\nDistrict forecast, lowest / highest (Thu, Fri, Sat):\nKupwara: −4°/4° · −6°/7° · −6°/7°, rain 2.7 mm\nBandipora: −4°/3° · −8°/5° · −8°/5°, rain 1.1 mm\nBaramulla: −8°/2° · −8°/3° · −6°/2°, snow 0.9 cm\nGanderbal: −7°/3° · −9°/4° · −5°/4°\nSrinagar: −10°/−1° · −13°/0° · −10°/0°\nBudgam: −10°/−1° · −11°/0° · −7°/1°, snow 0.6 cm\nPulwama: −8°/1° · −8°/1° · −7°/1°\nShopian: −5°/1° · −5°/4° · −3°/5°\nKulgam: −5°/2° · −6°/3° · −4°/3°\nAnantnag: −10°/1° · −10°/2° · −8°/−2°\n\nForecast: Open-Meteo. Snow cover from NASA satellite imagery (30 December).\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 9,
+   "mediaId": "18082214744470724",
+   "permalink": "https://www.instagram.com/reel/DhmEaozzaVZ/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "nvY3nCJghs0",
+    "url": "https://youtube.com/shorts/nvY3nCJghs0",
     "privacy": "public"
    }
   }
@@ -3069,7 +3087,8 @@
    "track-2026-12-30",
    "2026-12-30:eve",
    "ready-63887051dc80af14",
-   "ready-4aed3b44080bcc47"
+   "ready-4aed3b44080bcc47",
+   "alert-2026-12-31:snow"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -3265,7 +3284,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-31T01:06:27.493Z",
+  "at": "2026-12-31T01:36:53.760Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
