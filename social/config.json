@@ -26,6 +26,7 @@
   "perDay": 1,
   "quietDay": 2,
   "minOutlets": 3,
+  "examOnly": true,
   "note": "Owner, 2026-12-25: Kashmir stays main; big stories from the rest of India, the subcontinent and the world are added (social/wide.mjs). Of the 4 places a day, Kashmir opens the day and perDay goes to a wider story; up to quietDay in the evening when there is no Kashmir story worth posting. A story counts as big when at least minOutlets of our trusted outlets carry it. Set enabled to false to go back to Kashmir only."
  },
  "pacing": {
@@ -43,7 +44,9 @@
   "minStoryScore": 90,
   "pushScore": 90,
   "newsSingle": true,
-  "perType": { "news_reel": 4, "weather_reel": 1, "alert_reel": 1, "region_reel": 0, "imd_reel": 0, "district_reel": 0, "idea_reel": 0, "brief_reel": 0, "agromet_reel": 0, "exam_alert": 0, "ca_carousel": 0, "idea_card": 0, "weekly_roundup": 0, "morning_brief": 0, "jobs_card": 0, "roads_card": 0, "startup_card": 0, "tomorrow_card": 0 }
+  "alertLevel": "high",
+  "mixNote": "Owner, 2026-12-31: the day's 4 are the aspirant reel (new JKSSB/JKPSC and other notices, only when there are any), checked Kashmir news, Kashmir explained (12:00-18:00) and the weather. Alert reels only for level high (heavy snow). Wider stories only when they touch Kashmir or have a background line (wide.examOnly).",
+  "perType": { "aspirant_reel": 1, "explained_reel": 1, "news_reel": 4, "weather_reel": 1, "alert_reel": 1, "region_reel": 0, "imd_reel": 0, "district_reel": 0, "idea_reel": 0, "brief_reel": 0, "agromet_reel": 0, "exam_alert": 0, "ca_carousel": 0, "idea_card": 0, "weekly_roundup": 0, "morning_brief": 0, "jobs_card": 0, "roads_card": 0, "startup_card": 0, "tomorrow_card": 0 }
  },
  "hashtags": ["#JammuKashmir", "#KashmirNews", "#JKSSB", "#JKPSC", "#KashmirCurrentAffairs"]
 }

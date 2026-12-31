@@ -199,6 +199,7 @@ function closing(cx,cy,a,t,title){
 }
 
 /* ---------- reel ---------- */
+const ENDL=['Follow ChinarNet','Kashmir Live and checked!'];   // the same last words on every daily reel (owner, 31 Dec 2026)
 let RS=null,RM=null;const RW=1080,RH=1920,SX=540,SY=640;
 const JK={name:'J&K',lon:75.35,lat:33.95},WY=700,WPK=2.25;
 // a place outside J&K: NASA's satellite picture, toned to our colours, no borders and none of our own towns or roads
@@ -210,7 +211,7 @@ async function geoMap(G,place){const c=document.createElement('canvas');c.width=
 function geoPin(t,x,y,a){if(a<=0)return;g.save();for(const k of [0,.5]){const p=(t*.55+k)%1;g.globalAlpha=a*(1-p)*.8;g.strokeStyle=GOLD;g.lineWidth=3;g.beginPath();g.arc(x,y,12+p*70,0,7);g.stroke()}
   g.globalAlpha=a;g.fillStyle=GOLD;g.beginPath();g.arc(x,y,11,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x,y,4.5,0,7);g.fill();
   g.shadowColor='rgba(0,0,0,.9)';g.shadowBlur=14;g.font='600 30px Poppins';g.fillStyle='#fff';spaced(RS.place.name.toUpperCase(),x,y-34,5,'center');g.restore()}
-R.reel=async spec=>{if(spec.track)return trackSetup(spec);if(spec.seasons)return introSetup(spec);if(spec.agro)return agroSetup(spec);if(spec.idea)return ideaSetup(spec);if(spec.explain)return exSetup(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
+R.reel=async spec=>{if(spec.board)return boardSetup(spec);if(spec.track)return trackSetup(spec);if(spec.seasons)return introSetup(spec);if(spec.agro)return agroSetup(spec);if(spec.idea)return ideaSetup(spec);if(spec.explain)return exSetup(spec);RS=spec;cv.width=RW;cv.height=RH;const wx=!!spec.weather;
   // a district reel (spec.mapAt) zooms the weather map onto its district
   RM=spec.mapAt?makeMap(RW,RH,1,spec.mapAt,SX,spec.mapAt.cy||WY,spec.mapAt.pk):wx||spec.imd||spec.brief?makeMap(RW,RH,1,JK,SX,WY,WPK):spec.geo?await geoMap(spec.geo,spec.place):makeMap(RW,RH,1.25,spec.place,SX,SY);
   if(spec.imd&&!(spec.imd.stations||[]).length)R.issue('no IMD stations to draw');
@@ -279,7 +280,7 @@ function reelFrame(t){
   const W=RW,H=RH;g.fillStyle='#000';g.fillRect(0,0,W,H);
   if(RS.seasons){introScene(t);return}   // the introduction reel opens with its own ring, not the wipe
   let bx;if(t<.15)bx=-40;else if(t<.72)bx=lerp(-40,W*.86,eio((t-.15)/.57));else if(t<1.12)bx=lerp(W*.86,W*.05,eio((t-.72)/.4));else bx=lerp(W*.05,W+40,eio(clamp((t-1.12)/.45)));
-  const scene=RS.track?TRK.scene:RS.agro?agroScene:RS.idea?ideaScene:RS.explain?exScene:reelScene;if(t>=1.6){scene(t);return}
+  const scene=RS.board?BRD.scene:RS.track?TRK.scene:RS.agro?agroScene:RS.idea?ideaScene:RS.explain?exScene:reelScene;if(t>=1.6){scene(t);return}
   g.save();g.globalAlpha=.32*ss(.1,.5,t);g.drawImage(RS.satL?RS.satL.tc:RM.canvas,0,0,RM.canvas.width,RM.canvas.height,0,0,W,H);g.restore();
   g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H);
   const cl=t<.72?[0,bx]:[bx,W];g.save();g.beginPath();g.rect(cl[0],0,Math.max(0,cl[1]-cl[0]),H);g.clip();
@@ -476,8 +477,8 @@ function reelScene(t){
   closing(cx,cy,clamp(p*2),t-15.8);
   g.save();g.globalAlpha=clamp(p*2);g.beginPath();g.roundRect(cx-sz/2,cy-sz/2,sz,sz,sz*.22);g.clip();g.drawImage(ICON,cx-sz/2,cy-sz/2,sz,sz);g.restore();g.globalAlpha=1;
   const ta=ss(16.3,16.8,t);if(!ta)return;g.globalAlpha=ta;g.textAlign='center';
-  g.font='700 58px "Space Grotesk"';g.fillStyle='#fff';g.fillText(RS.outro||'ChinarNet',cx,SY+255+(1-ta)*14);
-  g.font='500 32px Poppins';g.fillStyle='#e6e9ee';g.fillText(RS.strap||'J&K news, weather and exam updates',cx,SY+312+(1-ta)*14);g.textAlign='left';
+  g.font='700 58px "Space Grotesk"';g.fillStyle='#fff';g.fillText(ENDL[0],cx,SY+255+(1-ta)*14);
+  g.font='500 32px Poppins';g.fillStyle='#e6e9ee';g.fillText(ENDL[1],cx,SY+312+(1-ta)*14);g.textAlign='left';
   g.globalAlpha=ss(16.7,17.2,t);g.font='600 24px Poppins';g.fillStyle=GOLD;spaced('WEBSITE & APP LAUNCHING SOON',cx,SY+384,4,'center');g.globalAlpha=1;
 }
 /* ---------- farm advisory reel (90 s): the IMD + SKUAST agromet bulletin, explained with maps, charts and diagrams ----------
@@ -1130,6 +1131,7 @@ function introScene(t){
   useSeason(null);
 }
 /* ---------- forecast map reel (social/track.js): a disturbance's way to Kashmir, the chances, how often forecasts came true ---------- */
+async function boardSetup(spec){if(!window.BRD)await loadJS('board.js?v=1');return BRD.setup(spec)}   // the aspirant reel and "Kashmir explained"
 async function trackSetup(spec){if(!window.TRK)await loadJS('track.js?v=1');return TRK.setup(spec)}
 
 /* ---------- explainer reel (about 52 s): 3D houses drawn by social/explain.js, the words drawn here ----------

@@ -590,7 +590,7 @@ export function typeLimit(type, base, stats) {
 }
 
 /* ---------- the plan for one run (called after every data update) ---------- */
-export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel', 'intro_reel', 'alert_reel', 'region_reel', 'track_reel', 'ready_reel'];
+export const TYPES = ['exam_alert', 'news_reel', 'weather_reel', 'imd_reel', 'ca_carousel', 'idea_card', 'idea_reel', 'weekly_roundup', 'morning_brief', 'jobs_card', 'roads_card', 'startup_card', 'tomorrow_card', 'brief_reel', 'agromet_reel', 'district_reel', 'explainer_reel', 'intro_reel', 'alert_reel', 'region_reel', 'track_reel', 'ready_reel', 'aspirant_reel', 'explained_reel'];
 export function plan({ data, ca, state, config, now, force, storyMatch, again = false, ideas = [], districtName = null, ready = null }) {
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather'].forEach(k => state.used[k] = state.used[k] || []);
   const P = config.pacing || {};
@@ -602,7 +602,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   const countToday = t => todays.filter(p => p.type === t).length;
   const last = posts.length ? Math.max(...posts.map(p => Date.parse(p.time))) : 0;
   const stats = typeStats(state, now);
-  const limits = Object.assign({ ready_reel: 0, track_reel: 0, explainer_reel: 0, intro_reel: 0, alert_reel: 2, region_reel: 6, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
+  const limits = Object.assign({ aspirant_reel: 0, explained_reel: 0, ready_reel: 0, track_reel: 0, explainer_reel: 0, intro_reel: 0, alert_reel: 2, region_reel: 6, exam_alert: 3, news_reel: 6, weather_reel: 3, imd_reel: 1, ca_carousel: 1, idea_card: 1, idea_reel: 1, weekly_roundup: 1, morning_brief: 1, jobs_card: 1, roads_card: 1, startup_card: 1, tomorrow_card: 1, brief_reel: 1, agromet_reel: 1, district_reel: 1 }, P.perType || {});
   const can = t => countToday(t) < typeLimit(t, limits[t], stats);
   const quiet = h >= (P.quietFrom ?? 23) || h < (P.quietTo ?? 7);
   const gapMin = (now - last) / 60e3;
@@ -620,12 +620,16 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     // never two region reels in a row, so news and other posts come in between
     region_reel: () => { if (posts.length && posts[posts.length - 1].type === 'region_reel' && !force) return null; for (const R of REGIONS) { const k = `region-${today}-${R.id}`; if (state.used.weather.includes(k)) continue; const w = regionBrief(data, R, now); if (w) return { type: 'region_reel', weather: w, key: k, title: w.title } } return null },
     // a weather alert from the website (snow, severe cold, rain; never roads): the weather reel's map with the alert as headline
-    alert_reel: () => { const a = alertCandidates(data, state, today)[0], w = a && weatherBrief(data, 'am', { roads: false }); return w && { type: 'alert_reel', alert: a, key: a.key, weather: withAhead(alertWeather(w, a), ah) } },
+    // pacing.alertLevel "high": only heavy snow and the like, not a cold night or light snow (the weather reel has those)
+    alert_reel: () => { const a = alertCandidates(data, state, today).filter(x => force || P.alertLevel !== 'high' || x.level === 'high')[0], w = a && weatherBrief(data, 'am', { roads: false }); return w && { type: 'alert_reel', alert: a, key: a.key, weather: withAhead(alertWeather(w, a), ah) } },
     agromet_reel: () => !state.used.weather.includes('agromet-' + today) && { type: 'agromet_reel', key: 'agromet-' + today },
     // the forecast map reel, on request: only the headline is planned, the figures are read again when it is made (scripts/social.mjs)
     track_reel: () => { const T = (again || !state.used.weather.includes('track-' + today)) && trackBrief(data, now); return T && { type: 'track_reel', key: 'track-' + today, title: T.title } },
     // a finished video of the owner's (social/ready.json: title, video, sha256, caption), on request only; each video once
     ready_reel: () => ready && ready.video && ready.sha256 && ready.caption && !state.used.weather.includes('ready-' + ready.sha256.slice(0, 16)) && { type: 'ready_reel', key: 'ready-' + ready.sha256.slice(0, 16), title: ready.title, ready },
+    // the day's notices for aspirants, and one subject in the news explained for revision (owner, 31 Dec 2026)
+    aspirant_reel: () => { const b = aspirantBoard(data, again ? {} : state, now); return b && { type: 'aspirant_reel', key: b.rows[0].url, title: b.title, board: b } },
+    explained_reel: () => { const x = explainPick(data, state, now, again); return x && { type: 'explained_reel', key: `explained-${x.topic.id}-${today}`, title: x.topic.head, topic: { id: x.topic.id, head: x.topic.head, facts: x.topic.facts }, story: x.story } },
     // a one-off explainer, made only when the owner asks for it (social/request.json); each topic once
     explainer_reel: () => (again || !state.used.weather.includes('explain-dhajji')) && { type: 'explainer_reel', topic: 'dhajji', key: 'explain-dhajji', title: 'Why old Kashmiri houses stood through earthquakes: dhajji dewari and taq' },
     // storyMatch (social/request.json "story"): the owner's chosen story, matched by words in its headline
@@ -636,8 +640,8 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
     news_reel: () => { const C = storyCandidates(data, state, now, { minScore: storyMatch ? 0 : gapMin >= (P.pushAfterMinutes ?? 180) ? (P.pushScore ?? 70) : P.minStoryScore ?? 85, again: !!(storyMatch && again), hours: storyMatch && again ? 72 : 8, single: P.newsSingle !== false }) /* single-outlet stories on Instagram too (owner, 20 Dec 2026) */, m = storyMatch && new RegExp(String(storyMatch).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); const s = m ? C.concat(data.wide || []).filter(x => m.test(x.title))[0] : C.map(x => [pull(x, now), x]).filter(x => x[0] >= (P.minPull ?? -5)).sort((a, b) => b[0] - a[0])[0]?.[1]; const reel = x => x && Object.assign({ type: 'news_reel', story: x, key: x.link, title: x.title }, storyMatch && again ? { again: true } : {});
       // the wider picture (owner, 25 Dec 2026; config "wide"): Kashmir opens the day, then one big story from India, the subcontinent or
       // the world gets a place; a second one only in the evening, when there is no Kashmir story worth posting
-      const V = config.wide || {}, w = V.enabled && !force && !held && (data.wide || [])[0], nw = todays.filter(p => p.scope).length, home = todays.length - nw;
-      if (w && home >= 1 && (nw < (V.perDay ?? 1) || !s && nw < (V.quietDay ?? 2) && h >= 18)) return reel(w);
+      const V = config.wide || {}, w = V.enabled && !force && !held && (data.wide || []).find(x => !V.examOnly || JK_WORDS.test(x.title) || background(x.title, true)), nw = todays.filter(p => p.scope).length, home = todays.filter(p => p.type === 'news_reel' && !p.scope).length;
+      if (w && (home >= 1 && nw < (V.perDay ?? 1) || !s && nw < (V.quietDay ?? 2) && h >= 18)) return reel(w);   // examOnly: only what touches Kashmir or has a background line worth revising
       return reel(s) },
     exam_alert: () => { const e = examCandidates(data, state, now)[0]; return e && { type: 'exam_alert', exam: e, key: e.url } },
     // startup ideas from social/ideas.json: each once before any repeats; a card post most days, an animated reel on Wednesdays and Sundays
@@ -667,7 +671,7 @@ export function plan({ data, ca, state, config, now, force, storyMatch, again = 
   const held = (P.maxBefore || []).find(([hour, n]) => h < hour && todays.length >= n);
   const [wFrom, wTo] = P.weatherHours || [18, 21];
   const alertLately = posts.some(p => p.type === 'alert_reel' && now - Date.parse(p.time) < 6 * 3600e3);   // it carries the same forecast
-  const WINDOWS = [['exam_alert', 0, 24], ['alert_reel', 7, 21], ['region_reel', 8, 21], ...(alertLately ? [] : [['weather_reel', wFrom, wTo]]), ['imd_reel', 12, 16], ['ca_carousel', 18, 22],
+  const WINDOWS = [['exam_alert', 0, 24], ['alert_reel', 7, 21], ['aspirant_reel', 7, 23], ['explained_reel', 12, 18], ['region_reel', 8, 21], ...(alertLately ? [] : [['weather_reel', wFrom, wTo]]), ['imd_reel', 12, 16], ['ca_carousel', 18, 22],
     ['weekly_roundup', 19, 22.5], [dow === 3 || dow === 0 ? 'idea_reel' : 'idea_card', 12, 17], ['news_reel', 0, 24]];
   // IMD late with its bulletin: the robot waits an hour before trying again (state.imdWait) and posts something else meanwhile
   const imdWait = t => t === 'imd_reel' && state.imdWait && now < Date.parse(state.imdWait);
@@ -695,14 +699,90 @@ export function ytNews(data, state, now, config) {
 }
 /** Mark a planned item as done so it is not made again. */
 export function markUsed(state, it) {
-  const k = it.ytOnly ? 'ytStories' : { ready_reel: 'weather', track_reel: 'weather', explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', region_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
+  const k = it.ytOnly ? 'ytStories' : { explained_reel: 'weather', ready_reel: 'weather', track_reel: 'weather', explainer_reel: 'weather', intro_reel: 'weather', alert_reel: 'weather', region_reel: 'weather', news_reel: 'stories', exam_alert: 'exams', idea_card: 'ideas', idea_reel: 'ideas', weather_reel: 'weather', imd_reel: 'weather', brief_reel: 'weather', district_reel: 'weather', agromet_reel: 'weather', startup_card: 'weather', morning_brief: 'weather', jobs_card: 'weather', roads_card: 'weather', tomorrow_card: 'weather' }[it.type];
   state.used = state.used || {}; ['stories', 'exams', 'ideas', 'weather', 'ytStories'].forEach(x => state.used[x] = state.used[x] || []);
   if (k && it.key) { state.used[k].push(it.key); state.used[k] = state.used[k].slice(-400) }
+  if (it.type === 'aspirant_reel') { for (const r of it.board.rows) state.used.exams.push(r.url); state.used.exams = state.used.exams.slice(-400) }
   if (it.type === 'jobs_card') { for (const j of it.jobs || []) state.used.exams.push(j.url); state.used.exams = state.used.exams.slice(-400) }
   if (it.type === 'district_reel') { for (const s of it.district.stories || []) state.used.stories.push(s.link); state.used.stories = state.used.stories.slice(-400) }   // not made into a news reel of its own later
   if (it.type === 'startup_card') { for (const s of it.stories || []) state.used.stories.push(s.link); state.used.stories = state.used.stories.slice(-400) }   // no separate alert for these later
 }
 
+
+/* ---------- the aspirant reel and "Kashmir explained" (owner, 31 Dec 2026): both are drawn by social/board.js ---------- */
+export const MOTTO = 'Kashmir Live and checked!';
+// what an aspirant acts on comes first; old waiting and selection lists last
+const NOTICE = { new: ['NEW POSTS', '#2fbf71', 0], postponed: ['EXAM POSTPONED', '#ff6b5a', 1], extended: ['LAST DATE EXTENDED', '#f5a524', 2], rescheduled: ['NEW DATES', '#f5a524', 2], admit: ['ADMIT CARD', '#4f9dff', 3], exam: ['EXAM DATES', '#4f9dff', 3], key: ['ANSWER KEY', '#b58cff', 4], interview: ['DOCUMENT CHECK', '#b58cff', 5], result: ['RESULT', '#9fdcff', 6] };
+const noticeTitle = t => { t = clean(t).replace(/\s*Advertisement Notification No\..*$/i, '').replace(/[\s-]*regarding\.?$/i, '').replace(/,?\s*advertised under Notification.*$/i, '')
+  .replace(/^(postponement|re-?scheduling|extension)\b.*?\b(for the posts? of|for)\s+/i, '').replace(/,\s*Home Department$/i, ''); t = t.charAt(0).toUpperCase() + t.slice(1); return t.length > 105 ? words(t.replace(/…$/, ''), 15) : t };
+export function aspirantBoard(data, state, now, days = 3) {
+  const used = new Set((state.used && state.used.exams) || []), cut = istDate(now - days * 864e5), today = istDate(now);
+  const rows = [
+    ...(data.jobs || []).flatMap(j => (j.updates || []).map(u => ({ org: j.org || 'JKSSB', kind: u.kind, title: noticeTitle(j.posts), ref: `Advert ${j.advert}`, date: u.date, url: u.url }))),
+    ...(data.exams || []).map(e => ({ org: e.org, kind: /postpon/i.test(e.title) ? 'postponed' : e.kind, title: noticeTitle(e.title), ref: '', date: e.date, url: e.url })),
+    ...(data.instJobs || []).filter(x => !x.last || x.last >= today).map(x => ({ org: x.short, kind: 'new', title: noticeTitle(x.title), ref: '', date: x.date, url: x.url, last: x.last }))
+  ].filter(r => NOTICE[r.kind] && r.title && r.date >= cut && r.date <= today && !used.has(r.url));
+  const seen = new Set(), L = rows.filter(r => !seen.has(r.url) && seen.add(r.url)).sort((a, b) => NOTICE[a.kind][2] - NOTICE[b.kind][2] || b.date.localeCompare(a.date)).slice(0, 5);
+  if (!L.some(r => NOTICE[r.kind][2] < 5)) return null;   // only old lists and document checks: not worth a reel
+  const N = L.filter(r => r.kind === 'new'), one = L[0], orgs = [...new Set(N.map(r => r.org))], since = N.map(r => r.date).sort()[0];
+  const title = N.length > 1 ? `${N.length} new ${orgs.length === 1 ? orgs[0] + ' ' : ''}job adverts since ${niceDate(since)}` : `${one.org} ${{ new: 'has new posts', postponed: 'has postponed an exam', extended: 'gives more time to apply', rescheduled: 'has changed its dates', admit: 'admit cards are out', exam: 'has announced exam dates', key: 'answer key is out' }[one.kind]}`;
+  return { title, hi: N.length > 1 ? 0 : -1, rows: L.map(r => ({ ...r, chip: NOTICE[r.kind][0], col: NOTICE[r.kind][1], note: [r.org, r.ref, `notice of ${shortDay(r.date)}`, r.last && `apply by ${shortDay(r.last)}`].filter(Boolean).join(' · ') })) };
+}
+// One subject in the news and what an exam could ask about it. Settled, checked facts only: nothing here may go out of date in a season.
+export const EXPLAIN = [
+  { id: 'nh44', re: /jammu[- –]srinagar|srinagar[- –]jammu|nh[- ]?44\b/i, head: 'The highway Kashmir depends on: NH-44', facts: [
+    ['The longest', 'NH-44 runs from Srinagar to Kanniyakumari. It is India’s longest national highway.'],
+    ['The weak link', 'The Ramban–Banihal stretch is prone to landslides and falling stones, above all in rain and snow.'],
+    ['Two tunnels to know', 'Chenani–Nashri, about 9 km, opened in 2017. Banihal–Qazigund, about 8.5 km, opened in 2021.']] },
+  { id: 'zojila', re: /zoji-?la|srinagar[- –]leh|leh[- –]srinagar|z-?morh|sonamarg tunnel/i, head: 'Zojila: the pass between Kashmir and Ladakh', facts: [
+    ['The pass', 'Zojila, at about 3,500 metres, lies on the Srinagar–Leh highway between Sonamarg and Drass.'],
+    ['Why it shuts', 'Heavy snow and avalanches regularly cut the road in winter.'],
+    ['Two tunnels to know', 'Sonamarg (Z-Morh), 6.5 km, from Gagangir to Sonamarg, and Zojila, about 14 km, under the pass.']] },
+  { id: 'mughal', re: /mughal road|pir ki gali/i, head: 'Mughal Road: the other way into the valley', facts: [
+    ['What it links', 'Shopian in south Kashmir with Poonch and Rajouri, over the Pir Panjal mountains.'],
+    ['Its highest point', 'Pir Ki Gali, at about 3,500 metres. Snow usually shuts it for part of the winter.'],
+    ['Its name', 'It follows an old mountain route that the Mughals used to reach Kashmir.']] },
+  { id: 'rail', re: /\busbrl\b|vande bharat|chenab (rail(way)? )?bridge|anji (khad )?bridge|kashmir rail|srinagar.*\btrains?\b/i, head: 'The railway that reached Kashmir', facts: [
+    ['The line', 'Udhampur–Srinagar–Baramulla, 272 km. Its last section opened in June 2025.'],
+    ['Chenab bridge', 'About 359 metres above the river in Reasi: the world’s highest railway arch bridge.'],
+    ['Anji bridge', 'India’s first cable-stayed railway bridge, also in Reasi.']] },
+  { id: 'avalanche', re: /avalanche/i, head: 'Avalanches: when the danger is highest', facts: [
+    ['When', 'During and just after heavy snowfall, before the fresh snow has settled.'],
+    ['Where', 'On steep mountain slopes, and in the gullies and valleys right below them.'],
+    ['Who warns', 'The Defence Geoinformatics Research Establishment (DGRE), a DRDO laboratory in Chandigarh.']] },
+  { id: 'chillai', re: /chillai|record cold|coldest|cold ?wave|freez|sub-?zero|minimum temperature/i, head: 'Chillai Kalan: Kashmir’s harshest 40 days', facts: [
+    ['Chillai Kalan', 'The hardest 40 days of the winter, from 21 December to 30 January.'],
+    ['Chillai Khurd', 'The next 20 days, when the cold begins to ease. Khurd means small.'],
+    ['Chillai Bachha', 'The last 10 days, before spring begins to arrive.']] },
+  { id: 'snow', re: /snow(fall)?\b|wet spell|western disturbance/i, head: 'Where Kashmir’s snow comes from', facts: [
+    ['The cause', 'Western disturbances: weather systems that form around the Mediterranean and travel east.'],
+    ['When', 'They bring most of their rain and snow to the western Himalaya in winter.'],
+    ['Why it matters', 'Snow stored on the mountains feeds rivers and springs through the summer.']] },
+  { id: 'saffron', re: /saffron|\bkesar\b/i, head: 'Kashmir saffron: what makes it special', facts: [
+    ['Where', 'Mainly on the karewas, the raised fields around Pampore in Pulwama district.'],
+    ['When', 'The flowers are picked by hand in autumn.'],
+    ['GI tag', 'Kashmir saffron carries a Geographical Indication tag, which protects its name.']] },
+  { id: 'wular', re: /\bwular\b/i, head: 'Wular: one of Asia’s great freshwater lakes', facts: [
+    ['Where', 'In Bandipora district, north Kashmir. The Jhelum flows through it.'],
+    ['Status', 'A wetland protected under the Ramsar Convention since 1990.'],
+    ['Why it matters', 'It takes in the Jhelum’s high water, which eases floods.']] },
+  { id: 'hangul', re: /\bhangul\b|kashmir stag/i, head: 'Hangul: Kashmir’s own deer', facts: [
+    ['What', 'The hangul, or Kashmir stag, is a critically endangered deer.'],
+    ['Where', 'Its main home is Dachigam National Park near Srinagar.'],
+    ['How many', 'A 2023 count found only 289 of them.']] },
+  { id: 'boards', re: /\bjkpsc\b|\bjkssb\b/i, head: 'JKPSC and JKSSB: who recruits for what', facts: [
+    ['JKPSC', 'Selects for gazetted posts, including the Combined Competitive Examination.'],
+    ['JKSSB', 'Recruits for non-gazetted posts in J&K government departments.'],
+    ['In the Constitution', 'Public service commissions are set up under Article 315. JKSSB is not one of them.']] }
+];
+// the subject of a confirmed story of the last two days, never a tragedy; the same subject not again for two weeks
+export function explainPick(data, state, now, again = false) {
+  const used = (state.used && state.used.weather) || [], cut = istDate(now - 14 * 864e5);
+  const C = (data.stories || []).filter(s => (s.label === 'official' || s.label === 'corroborated') && !s.sensitive && !SAD.test(s.title) && !NOT_NEWS.test(s.title) && !TRIVIAL.test(s.title) && now - Date.parse(s.first) < 48 * 3600e3)
+    .sort((a, b) => b.score - a.score || Date.parse(b.first) - Date.parse(a.first));
+  for (const s of C) { const x = EXPLAIN.find(e => e.re.test(cleanTitle(s.title))); if (x && (again || !used.some(k => k.startsWith(`explained-${x.id}-`) && k.slice(-10) > cut))) return { topic: x, story: s } }
+  return null;
+}
 /* ---------- what each post looks like (read by social/render.html) ---------- */
 const ORGS = { JKSSB: 'jkssb.nic.in', JKPSC: 'jkpsc.nic.in' };
 export function spec(item) {
@@ -819,6 +899,16 @@ export function spec(item) {
         foot: 'CONFIRM CURRENT TERMS WITH THE OFFICE NAMED' }] };
   }
   if (item.type === 'ready_reel') return { kind: 'reel', title: item.title };
+  if (item.type === 'aspirant_reel') {
+    const b = item.board, sites = [...new Set(b.rows.map(r => ORGS[r.org]).filter(Boolean))];
+    return { kind: 'reel', place: PLACES[0], intro: 'ASPIRANTS', title: b.title, hi: b.hi, sound: 'news', strap: MOTTO,
+      board: { tag: `FOR JK ASPIRANTS · ${shortDay(item.date).toUpperCase()}`, rows: b.rows.map(r => ({ chip: r.chip, col: r.col, text: r.title, note: r.note })), foot: ('Official notices' + (sites.length ? ': ' + sites.join(' · ') : '')).toUpperCase() } };
+  }
+  if (item.type === 'explained_reel') {
+    const x = item.topic, s = item.story;
+    return { kind: 'reel', place: findPlace(cleanTitle(s.title)), intro: 'EXPLAINED', title: x.head, hi: highlightIndex(x.head), sound: 'news', strap: MOTTO,
+      board: { tag: 'KASHMIR EXPLAINED', news: { label: `IN THE NEWS · ${shortDay(istDate(s.first)).toUpperCase()}`, text: cleanTitle(s.title) }, rows: x.facts.map(([h, t]) => ({ head: h, text: t })), foot: 'SAVE THIS FOR REVISION' } };
+  }
   if (item.type === 'track_reel') return { kind: 'reel', place: PLACES[0], intro: 'COMING UP', title: item.title, hi: highlightIndex(item.title || ''), track: item.track, sound: 'weather' };
   // a 3D explainer (social/render.html with social/explain.js): old Kashmiri building and the same idea in new houses
   if (item.type === 'explainer_reel') return { kind: 'reel', place: PLACES[0], explain: item.topic || 'dhajji', intro: 'DHAJJI DEWARI', title: item.title, hi: 4, sound: 'news' };
@@ -981,6 +1071,12 @@ export function caption(item, config, data = null, now = Date.now()) {
     c = `☀️ Morning brief · J&K · ${niceDate(b.date)}\n\nToday's weather (lowest / highest):\n${wx}${imd}${b.top.length ? '\n\nIn the news:\n' + b.top.map((t, i) => `${i + 1}. ${t}`).join('\n') : ''}${b.jobs.length ? '\n\nExams & jobs:\n' + b.jobs.map(j => `• ${j.org} ${j.label}: ${j.text}`).join('\n') : ''}\n\nSources: Open-Meteo forecast${m ? ', IMD Meteorological Centre Srinagar' : ''}, official notices and news reports.\n\n${bio}`;
   } else if (item.type === 'jobs_card') {
     c = `📝 Exams & jobs · ${niceDate(item.date)}\n\n${item.jobs.slice(0, 5).map(j => `• ${j.org} ${j.label} (${shortDay(j.date)}): ${j.text}`).join('\n')}\n\nFull notices on each organisation's official website.\n\nSave this and share it with someone preparing 📌\n\n${bio}`;
+  } else if (item.type === 'aspirant_reel') {
+    const b = item.board, sites = [...new Set(b.rows.map(r => ORGS[r.org]).filter(Boolean))];
+    c = `${niceDate(item.date)} ${item.date.slice(0, 4)} | ${b.title}\n\n${b.rows.map(r => `• ${r.chip.charAt(0) + r.chip.slice(1).toLowerCase()}: ${r.title} (${r.note})`).join('\n')}\n\nEach notice gives the posts, eligibility, fee and last date. Read it in full${sites.length ? ' on ' + sites.join(' or ') : ' on the official website'} before you apply.\n\nSend this to someone preparing in J&K.\n\n${bio}`;
+  } else if (item.type === 'explained_reel') {
+    const s = item.story;
+    c = `${niceDate(item.date)} ${item.date.slice(0, 4)} | ${item.topic.head}\n\nIn the news on ${niceDate(istDate(s.first))}: ${dot(cleanTitle(s.title))}\n\n${item.topic.facts.map(([h, t], i) => `${i + 1}. ${h}: ${t}`).join('\n')}\n\nSave this for current affairs revision.\n\nNews source: ${sourcesLine(s)}.\n\n${bio}`;
   } else if (item.type === 'ready_reel') {
     c = item.ready.caption;
   } else if (item.type === 'track_reel') {
@@ -1065,7 +1161,7 @@ export function ytMeta(item, title) {
     tags: [...new Set([S.at.name, S.at.name + ' news', S.scope === 'india' ? 'India news' : 'world news', 'current affairs', 'JKSSB current affairs', 'JKPSC', 'Kashmir news'])] };
   const place = findPlace(t, false);
   const named = /kashmir|jammu|j&k|ladakh|srinagar/i.test(t), full = named || t.length > 90 ? t : `${t} | ${/kargil|\bleh\b|drass|zanskar|nubra/i.test(t) ? 'Ladakh' : 'J&K News'}`;
-  const kind = /snow|cold|rain|weather|°/i.test(t) || /weather|alert_|region|imd/.test(item.type) ? ['Kashmir weather', 'Kashmir snowfall', 'weather forecast'] : /highway|tunnel|road|flight|train/i.test(t) ? ['Srinagar Jammu highway', 'Kashmir travel'] : ['JKSSB current affairs', 'JKPSC', 'current affairs'];
+  const kind = item.type === 'aspirant_reel' ? ['JKSSB', 'JKPSC', 'JKSSB new posts', 'JK jobs', 'J&K government jobs'] : item.type === 'explained_reel' ? ['Kashmir explained', 'JKSSB current affairs', 'JKPSC', 'J&K general knowledge'] : /snow|cold|rain|weather|°/i.test(t) || /weather|alert_|region|imd/.test(item.type) ? ['Kashmir weather', 'Kashmir snowfall', 'weather forecast'] : /highway|tunnel|road|flight|train/i.test(t) ? ['Srinagar Jammu highway', 'Kashmir travel'] : ['JKSSB current affairs', 'JKPSC', 'current affairs'];
   return { title: full, tags: [...new Set([...(place ? [place.name, place.name + ' news'] : []), 'Kashmir news', 'Jammu Kashmir', 'J&K news', ...kind])] };
 }
 
@@ -1118,6 +1214,13 @@ export function check(item, caption, state = {}, now = Date.now()) {
       for (const s of m.stations || []) if (s.min < -35 || s.min > 35 || (s.minN != null && Math.abs(s.min - s.minN) > 15)) out.push(`odd IMD reading: ${s.name} ${s.min}°C`);
     }
   }
+  // aspirant reel: fresh notices with real words in them; explained reel: the news behind it must still be new
+  if (item.type === 'aspirant_reel') for (const r of item.board.rows) {
+    if (r.date < istDate(now - 4 * 864e5)) out.push(`notice is old: "${r.title}"`);
+    if (r.title.split(' ').length < 2) out.push(`notice says too little: "${r.title}"`);
+    if (r.last && r.last < istDate(now)) out.push(`last date has passed: "${r.title}"`);
+  }
+  if (item.type === 'explained_reel' && now - Date.parse(item.story.first) > 72 * 3600e3) out.push('the news behind this explainer is more than 3 days old');
   // forecast map reel: the tracker's figures must be there, fresh and possible, and the spell still ahead
   if (item.type === 'track_reel') {
     const T = item.track;
