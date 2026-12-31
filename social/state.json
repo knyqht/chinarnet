@@ -2976,6 +2976,24 @@
     "comments": 0,
     "metricsAt": "2026-12-31T07:36:18.663Z"
    }
+  },
+  {
+   "id": "202612311347-explained_reel",
+   "type": "explained_reel",
+   "time": "2026-12-31T08:20:38.408Z",
+   "title": "Avalanches: when the danger is highest",
+   "caption": "31 December 2026 | Avalanches: when the danger is highest\n\nIn the news on 31 December: Major avalanche hits Gurez village, casualties feared.\n\n1. When: During and just after heavy snowfall, before the fresh snow has settled.\n2. Where: On steep mountain slopes, and in the gullies and valleys right below them.\n3. Who warns: The Defence Geoinformatics Research Establishment (DGRE), a DRDO laboratory in Chandigarh.\n\nSave this for current affairs revision.\n\nNews source: Greater Kashmir, Deccan Chronicle and 4 more.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 10,
+   "mediaId": "18110273843368860",
+   "permalink": "https://www.instagram.com/reel/DhmyOLkhBN0/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "0asUNPCJWXs",
+    "url": "https://youtube.com/shorts/0asUNPCJWXs",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -3119,7 +3137,8 @@
    "2026-12-30:eve",
    "ready-63887051dc80af14",
    "ready-4aed3b44080bcc47",
-   "alert-2026-12-31:snow"
+   "alert-2026-12-31:snow",
+   "explained-avalanche-2026-12-31"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -3315,7 +3334,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-31T08:06:26.105Z",
+  "at": "2026-12-31T08:17:51.363Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
