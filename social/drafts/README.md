@@ -2,6 +2,42 @@
 
 Posting is ON.
 
+## 2026-12-31 20:29 · weather reel · published · [open](https://www.instagram.com/reel/DhngGWlBZfI/)
+
+![](202612312026-weather_reel.jpg)
+
+```
+Snow continues tonight in Kargil
+
+At 20:19, snow was light in Kargil. Coldest by morning: Kargil −20.4°C, Sonamarg −17.6°C, Leh −17.6°C. Tomorrow in Srinagar −13.5°C to 0.1°C, Jammu 5.4°C to 17.1°C. No snow expected tomorrow. Mughal Road: latest report says closed or disrupted.
+
+Official warnings:
+Avalanche danger high above 2,800 m in Kargil (DGRE Chandigarh).
+Avalanche danger high above 2,200 m in Bandipora, Baramulla, Ganderbal and Kupwara (Jammu and Kashmir SDMA).
+Avalanche danger high above 4,200 m in Leh Ladakh (DGRE Chandigarh).
+
+Days ahead: Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate. In the valley: about 7 to 26 mm, counted as water. Moisture comes from the Arabian Sea.
+Chance of rain or snow in the valley: Fri 0%, Sat 28%, Sun 99%, Mon 68%, Tue 2%, Wed 17%, Thu 71% (up to 122 forecast runs of ECMWF, NOAA and DWD).
+
+District forecast, lowest / highest (Fri, Sat, Sun):
+Kupwara: −7°/7° · −5°/7°, rain 1.2 mm · −2°/6°, snow 2.7 cm
+Bandipora: −8°/5° · −7°/5° · 0°/4°, rain 26.1 mm
+Baramulla: −7°/4° · −5°/1°, snow 0.8 cm · −2°/2°, snow 6.3 cm
+Ganderbal: −8°/4° · −5°/4°, rain 1.2 mm · −2°/4°, snow 7.1 cm
+Srinagar: −13°/0° · −9°/0° · −5°/1°, snow 3.4 cm
+Budgam: −10°/0° · −7°/0°, snow 0.8 cm · −5°/1°, snow 3.2 cm
+Pulwama: −8°/1° · −7°/1°, snow 0.6 cm · −5°/0°, snow 3.1 cm
+Shopian: −5°/4° · −3°/5°, snow 1.5 cm · −1°/4°, snow 24.1 cm
+Kulgam: −5°/3° · −3°/3° · −3°/3°, snow 1 cm
+Anantnag: −9°/2° · −8°/−3° · −7°/−1°, snow 1.9 cm
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (31 December).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-31 17:11 · news reel · published · [open](https://www.instagram.com/reel/DhnJScIt7Mw/)
 
 ![](202612311706-news_reel.jpg)
@@ -494,26 +530,6 @@ Next days in Srinagar: Monday −10.5°C to 2.8°C; Tuesday −15.6°C to −2.9
 Send this to family and friends back home ❄️
 
 Source: Greater Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
-
-🎥 Video: Kanenori on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-27 17:43 · news reel · published · [open](https://www.instagram.com/reel/Dhc5uvYRC_H/)
-
-![](202612271735-news_reel.jpg)
-
-```
-27 December 2026 | Survey for Two New Railway Lines in Jammu Kashmir Being Sanctioned: Jitendra Singh. The proposed railway lines aim to connect Bilawar, Basohli, Bani and Bhaderwah, addressing a longstanding demand for railway connectivity in the…
-
-The 272 km Udhampur–Srinagar–Baramulla railway links the Kashmir valley with the rest of the country. Its last section opened in June 2025.
-
-Share this with anyone planning to travel 🚗
-
-Source: DD News and Kashmir Life. Official.
 
 🎥 Video: Kanenori on Pixabay
 
