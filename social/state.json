@@ -2971,10 +2971,10 @@
     "id": "rwLfTnToyok",
     "url": "https://youtube.com/shorts/rwLfTnToyok",
     "privacy": "public",
-    "views": 227,
+    "views": 228,
     "likes": 1,
     "comments": 0,
-    "metricsAt": "2026-12-31T07:36:18.663Z"
+    "metricsAt": "2026-12-31T14:06:26.680Z"
    }
   },
   {
@@ -3014,7 +3014,11 @@
    "youtube": {
     "id": "iZbIsduL8WM",
     "url": "https://youtube.com/shorts/iZbIsduL8WM",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2026-12-31T14:06:26.680Z"
    }
   }
  ],
@@ -3357,7 +3361,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2026-12-31T13:36:03.331Z",
+  "at": "2026-12-31T14:06:26.432Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
