@@ -2,6 +2,42 @@
 
 Posting is ON.
 
+## 2027-01-01 19:09 · weather reel · published · [open](https://www.instagram.com/reel/Dhp7imrBKCu/)
+
+![](202701011906-weather_reel.jpg)
+
+```
+Tonight: Kargil set to drop to −19.7°C
+
+Coldest by morning: Kargil −19.7°C, Leh −16.1°C, Gurez −14.9°C. Tomorrow in Srinagar −9.1°C to −0.3°C, Jammu 7.4°C to 16°C. Snow tomorrow: Gulmarg 4.8 cm, Sonamarg 3 cm, Gurez 2.3 cm, Shopian 1.3 cm. Mughal Road: latest report says closed or disrupted.
+
+Official warnings:
+Avalanche danger high above 2,200 m in Bandipora and Ganderbal (Jammu and Kashmir SDMA).
+Avalanche danger high above 2,800 m in Kargil (DGRE Chandigarh).
+Avalanche danger high above 4,200 m in Leh Ladakh (DGRE Chandigarh).
+
+Days ahead: Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate. In the valley: about 6 to 23 mm, counted as water. Moisture comes from the Arabian Sea.
+Chance of rain or snow in the valley: Sat 44%, Sun 94%, Mon 85%, Tue 3%, Wed 11%, Thu 50%, Fri 20% (up to 122 forecast runs of ECMWF, NOAA and DWD).
+
+District forecast, lowest / highest (Sat, Sun, Mon):
+Kupwara: −5°/7°, rain 3.2 mm · −1°/5°, snow 9.4 cm · −7°/4°, snow 4.5 cm
+Bandipora: −8°/4°, rain 1.2 mm · −2°/4°, snow 9.4 cm · −7°/4°, snow 8.1 cm
+Baramulla: −5°/1°, snow 1.1 cm · −3°/2°, snow 3.8 cm · −4°/1°, snow 5.7 cm
+Ganderbal: −5°/4°, snow 1 cm · −2°/3°, snow 23.3 cm · −8°/4°, snow 17.9 cm
+Srinagar: −9°/0° · −6°/0°, snow 0.9 cm · −10°/2°, snow 4 cm
+Budgam: −7°/0°, snow 0.9 cm · −5°/0°, snow 3.1 cm · −7°/2°, snow 4.8 cm
+Pulwama: −7°/0°, snow 0.5 cm · −5°/0°, snow 1.6 cm · −7°/1°, snow 3.3 cm
+Shopian: −3°/4°, snow 1.3 cm · −2°/5°, snow 16 cm · −6°/3°, snow 21.3 cm
+Kulgam: −4°/3° · −3°/3°, snow 1 cm · −4°/2°, snow 4.8 cm
+Anantnag: −8°/−3° · −8°/−2°, snow 1.3 cm · −8°/0°, snow 3.6 cm
+
+Forecast: Open-Meteo. Snow cover from NASA satellite imagery (1 January).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2027-01-01 15:57 · aspirant reel · deleted · [open](https://www.instagram.com/reel/DhpluKFBbXP/)
 
 ![](202701011555-aspirant_reel.jpg)
@@ -502,28 +538,4 @@ Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-28 15:37 · news reel · published · [open](https://www.instagram.com/reel/DhfQFJbhdHG/)
-
-![](202612281531-news_reel.jpg)
-
-```
-28 December 2026 | Flight operations resumed at Srinagar International Airport on Monday after three days of weather-related disruption, with the first arrival, IndiGo flight from New Delhi, landing safely.
-
-Greater Kashmir reports: Flight operations at Srinagar International Airport are expected to resume from 4 PM on Monday as weather conditions improve and snow-clearance operations continue across the airport premises.
-
-Srinagar airport is the valley’s main air link. In winter, snow on the runway and poor visibility are common reasons for delays and cancellations.
-
-Next days in Srinagar: Tuesday −15.2°C to −2.5°C; Wednesday −17.8°C to −5.6°C; Thursday −9.9°C to −0.5°C. Forecast: Open-Meteo.
-
-Share this with anyone planning to travel 🚗
-
-Source: Kashmir Reader, Daily Excelsior and 6 more. Checked against 8 reports.
-
-🎥 Video: mariohagen on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC
 ```
