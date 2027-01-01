@@ -2,6 +2,26 @@
 
 Posting is ON.
 
+## 2027-01-01 22:26 · news reel · published · [open](https://www.instagram.com/reel/DhqSGOqOzTo/)
+
+![](202701012217-news_reel.jpg)
+
+```
+1 January 2027 | Amid the ongoing evacuation and relief efforts following the devastating avalanche in north Kashmir’s Gurez, Lieutenant Governor Manoj Sinha on Friday visited Srinagar’s Hajj House in Bemina and interacted with people evacuated from the snowbound villages.
+
+Daily Excelsior: “Sagar, Accompanied By Ministers, Visits Hajj House Srinagar; Reviews Arrangements For 79 Persons From Gurez.”
+
+Save this for current affairs revision
+
+Source: Greater Kashmir, Kashmir News Observer and 3 more. Checked against 5 reports.
+
+Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Gurez #JammuKashmir #KashmirNews #JKSSB #JKPSC
+```
+
 ## 2027-01-01 19:09 · weather reel · published · [open](https://www.instagram.com/reel/Dhp7imrBKCu/)
 
 ![](202701011906-weather_reel.jpg)
@@ -506,34 +526,6 @@ Kulgam: −7°/0° ❄️1.4cm · −10°/−1° · −7°/2°
 Anantnag: −11°/−2° · −14°/−2° · −12°/1°
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (28 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-28 19:08 · weather reel · published · [open](https://www.instagram.com/reel/DhfoPidI2F2/)
-
-![](202612281905-weather_reel.jpg)
-
-```
-❄️ Snow continues tonight in Leh and Kargil
-
-At 19:00, snow was heavy in Leh and light in Kargil. Coldest by morning: Gurez −23.3°C, Leh −22.4°C, Kargil −21.9°C. Tomorrow in Srinagar −16.2°C to −1.9°C, Jammu 4.6°C to 13.9°C. Snow tomorrow: Leh 9.5 cm, Kishtwar 6 cm, Kargil 1.9 cm, Kulgam 0.8 cm. Srinagar-Jammu highway (NH-44): latest report says closed or disrupted.
-
-District forecast, lowest / highest (Tue, Wed, Thu):
-Kupwara: −11°/3° · −11°/2° · −4°/4°
-Bandipora: −14°/2° · −15°/0° · −5°/3°
-Baramulla: −13°/−1° · −13°/−1° · −7°/3°
-Ganderbal: −11°/1° · −12°/−1° · −6°/3°
-Srinagar: −16°/−2° · −19°/−5° · −9°/0°
-Budgam: −12°/−1° · −15°/−5° · −9°/0°
-Pulwama: −12°/−2° · −13°/−3° · −8°/1°
-Shopian: −11°/0° · −10°/−1° · −4°/2°
-Kulgam: −9°/−1° ❄️0.8cm · −11°/−1° · −6°/2°
-Anantnag: −14°/−2° · −15°/−2° · −12°/1°
-
-Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (28 December).
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 

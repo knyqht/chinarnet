@@ -3131,6 +3131,24 @@
     "comments": 0,
     "metricsAt": "2027-01-01T15:49:45.124Z"
    }
+  },
+  {
+   "id": "202701012217-news_reel",
+   "type": "news_reel",
+   "time": "2027-01-01T16:56:04.251Z",
+   "title": "LG Sinha visits Hajj House, reviews arrangements for Gurez evacuees",
+   "caption": "1 January 2027 | Amid the ongoing evacuation and relief efforts following the devastating avalanche in north Kashmir’s Gurez, Lieutenant Governor Manoj Sinha on Friday visited Srinagar’s Hajj House in Bemina and interacted with people evacuated from the snowbound villages.\n\nDaily Excelsior: “Sagar, Accompanied By Ministers, Visits Hajj House Srinagar; Reviews Arrangements For 79 Persons From Gurez.”\n\nSave this for current affairs revision\n\nSource: Greater Kashmir, Kashmir News Observer and 3 more. Checked against 5 reports.\n\nVideo: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Gurez #JammuKashmir #KashmirNews #JKSSB #JKPSC",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 9,
+   "mediaId": "18117806591250659",
+   "permalink": "https://www.instagram.com/reel/DhqSGOqOzTo/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "WiUedobTiF4",
+    "url": "https://youtube.com/shorts/WiUedobTiF4",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -3183,7 +3201,8 @@
    "https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss",
    "https://www.greaterkashmir.com/videos/srinagar-records-seasons-coldest-night-at-minus-83c-12962505",
    "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNnpVbzlRQXJmOXZxYlppWjVQMnhmOGVvc3VfRF9JWXlxekN2LXF1ckxWZm9rdHdqN2J2SDdPMG9OcUh6djQtdFBYaHVHSUpjajhaaDJxZ3RCMnRreEVjWUlWSlBoRDVFZU50cTdiU3lieHJpMkZJNDhTMVVXck1JcUtzT1dWQWExc3kwT2NnM3pVU1hGWE02cEwyNGhxOFhULXNKNDFSM0tUeEVSWHc?oc=5",
-   "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcXhqQlZDXzVRUlN1WWFfaXlubWt3X25pMmpFQWhQcVdPRTU3cGpYX3UtclFRQ0JKLWFva0dLWEJVckZDT3V4QjdhWHRzVEdtX0tHcEtUVzlwYlV0eVFJTVBJWFo4R0VtLVhxbzFkbVNGd3ZlT0pfR1VEYmJPcHEyR2dqTUtMaE3SAYsBQVVfeXFMTWt4MXdBLXowbkxBNF9JZk1jV1pWU2c3UEpEN1pzaExVNEpTSlRkSXhZbzlSVFpCcTF6UXRfcHVJZlpaOWJPQk8zMzl1Q2dqNjdDY3lZVGZ1T25STS1veFFnVWxZWVNaRDB0NkdSclYzNzZWLW5CaVpnaWtsdTFhYlFjMFFIcEhLLW9yZw?oc=5"
+   "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcXhqQlZDXzVRUlN1WWFfaXlubWt3X25pMmpFQWhQcVdPRTU3cGpYX3UtclFRQ0JKLWFva0dLWEJVckZDT3V4QjdhWHRzVEdtX0tHcEtUVzlwYlV0eVFJTVBJWFo4R0VtLVhxbzFkbVNGd3ZlT0pfR1VEYmJPcHEyR2dqTUtMaE3SAYsBQVVfeXFMTWt4MXdBLXowbkxBNF9JZk1jV1pWU2c3UEpEN1pzaExVNEpTSlRkSXhZbzlSVFpCcTF6UXRfcHVJZlpaOWJPQk8zMzl1Q2dqNjdDY3lZVGZ1T25STS1veFFnVWxZWVNaRDB0NkdSclYzNzZWLW5CaVpnaWtsdTFhYlFjMFFIcEhLLW9yZw?oc=5",
+   "https://www.greaterkashmir.com/videos/lg-sinha-visits-hajj-house-reviews-arrangements-for-gurez-evacuees-12977027"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -3481,7 +3500,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-01T16:36:08.707Z",
+  "at": "2027-01-01T16:47:45.675Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
