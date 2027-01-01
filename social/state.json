@@ -3509,7 +3509,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-01T22:35:50.882Z",
+  "at": "2027-01-01T23:05:58.017Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
