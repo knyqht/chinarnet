@@ -18,8 +18,8 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | weather reel | 9 | 136.1 |
 | news reel | 38 | 122.9 |
 | imd reel | 3 | 68 |
-| alert reel | 9 | 64.7 |
 | region reel | 5 | 61.6 |
+| alert reel | 10 | 59.9 |
 | agromet reel | 1 | 36 |
 | explainer reel | 1 | 36 |
 | idea reel | 2 | 20 |
@@ -27,7 +27,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | Time (India) | Posts | Average score |
 |---|---|---|
 | 0:00–3:00 | 1 | 80 |
-| 6:00–9:00 | 13 | 81.9 |
+| 6:00–9:00 | 14 | 77.3 |
 | 9:00–12:00 | 17 | 90.4 |
 | 12:00–15:00 | 20 | 132.9 |
 | 15:00–18:00 | 11 | 77.2 |
