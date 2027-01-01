@@ -3125,7 +3125,11 @@
    "youtube": {
     "id": "bVP7OgWhYaY",
     "url": "https://youtube.com/shorts/bVP7OgWhYaY",
-    "privacy": "public"
+    "privacy": "public",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "metricsAt": "2027-01-01T15:49:45.124Z"
    }
   }
  ],
@@ -3477,7 +3481,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-01T15:36:02.603Z",
+  "at": "2027-01-01T15:49:44.903Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
