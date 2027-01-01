@@ -16,7 +16,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 |---|---|---|
 | brief reel | 1 | 143 |
 | weather reel | 9 | 136.1 |
-| news reel | 38 | 122.9 |
+| news reel | 38 | 123 |
 | imd reel | 3 | 68 |
 | region reel | 5 | 61.6 |
 | alert reel | 10 | 59.9 |
@@ -30,7 +30,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 6:00–9:00 | 14 | 77.3 |
 | 9:00–12:00 | 17 | 90.4 |
 | 12:00–15:00 | 20 | 132.9 |
-| 15:00–18:00 | 11 | 77.2 |
+| 15:00–18:00 | 11 | 77.3 |
 | 18:00–21:00 | 4 | 161.3 |
 | 21:00–24:00 | 3 | 137.7 |
 
@@ -92,14 +92,14 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-30 | ready reel | public |  |  |  | [open](https://youtube.com/shorts/vOXl2fTNgEo) |
 | 2026-12-30 | weather reel | public | 5 | 0 | 0 | [open](https://youtube.com/shorts/taA__lH835E) |
 | 2026-12-30 | track reel | public | 7 | 0 | 0 | [open](https://youtube.com/shorts/eQTPC7fuimk) |
-| 2026-12-30 | news reel | public | 2 | 0 | 0 | [open](https://youtube.com/shorts/Xy9Ia0QQGkA) |
+| 2026-12-30 | news reel | public | 3 | 0 | 0 | [open](https://youtube.com/shorts/Xy9Ia0QQGkA) |
 | 2026-12-30 | alert reel | public | 17 | 0 | 0 | [open](https://youtube.com/shorts/bDIja126prE) |
 | 2026-12-29 | news reel | public | 46 | 0 | 0 | [open](https://youtube.com/shorts/Zmxpm8Lg5xU) |
 | 2026-12-29 | news reel | public | 61 | 0 | 0 | [open](https://youtube.com/shorts/WhFAPgYaaTI) |
 | 2026-12-29 | news reel | public | 32 | 0 | 0 | [open](https://youtube.com/shorts/oxmqai5uZ6U) |
 | 2026-12-29 | alert reel | public | 65 | 0 | 0 | [open](https://youtube.com/shorts/u_Z4kS8ztBM) |
 | 2026-12-28 | weather reel | public | 38 | 1 | 0 | [open](https://youtube.com/shorts/Uj8gzvHS0FA) |
-| 2026-12-28 | news reel | public | 139 | 0 | 0 | [open](https://youtube.com/shorts/xBfhi9k3nV4) |
+| 2026-12-28 | news reel | public | 140 | 0 | 0 | [open](https://youtube.com/shorts/xBfhi9k3nV4) |
 | 2026-12-28 | news reel | public | 75 | 0 | 0 | [open](https://youtube.com/shorts/VkATMGcjfUs) |
 | 2026-12-28 | alert reel | public | 33 | 0 | 0 | [open](https://youtube.com/shorts/KJFj8IrUFhg) |
 | 2026-12-27 | news reel | public | 46 | 0 | 0 | [open](https://youtube.com/shorts/4uANTtB5g2I) |
