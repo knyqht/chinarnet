@@ -2643,10 +2643,10 @@
     "id": "KJFj8IrUFhg",
     "url": "https://youtube.com/shorts/KJFj8IrUFhg",
     "privacy": "public",
-    "views": 33,
+    "views": 34,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2027-01-01T14:36:07.431Z"
+    "metricsAt": "2027-01-01T21:05:59.002Z"
    }
   },
   {
@@ -3509,7 +3509,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-01T20:35:59.887Z",
+  "at": "2027-01-01T21:05:58.664Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
