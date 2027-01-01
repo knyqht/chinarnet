@@ -33,7 +33,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 12:00–15:00 | 21 | 128 |
 | 15:00–18:00 | 11 | 77.5 |
 | 18:00–21:00 | 5 | 130.6 |
-| 21:00–24:00 | 3 | 138 |
+| 21:00–24:00 | 3 | 138.3 |
 
 ## Recent posts
 
