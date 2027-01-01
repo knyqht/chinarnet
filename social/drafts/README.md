@@ -2,7 +2,7 @@
 
 Posting is ON.
 
-## 2027-01-01 15:57 · aspirant reel · published · [open](https://www.instagram.com/reel/DhpluKFBbXP/)
+## 2027-01-01 15:57 · aspirant reel · deleted · [open](https://www.instagram.com/reel/DhpluKFBbXP/)
 
 ![](202701011555-aspirant_reel.jpg)
 
