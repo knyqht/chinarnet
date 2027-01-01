@@ -3042,6 +3042,24 @@
     "comments": 0,
     "metricsAt": "2026-12-31T23:35:44.490Z"
    }
+  },
+  {
+   "id": "202701010905-news_reel",
+   "type": "news_reel",
+   "time": "2027-01-01T03:41:18.048Z",
+   "title": "Avalanche Warning Sounded For 12 Districts Of J&K",
+   "caption": "1 January 2027 | Avalanche warning sounded for 12 districts of Jammu and Kashmir.\n\nAvalanches are most likely during and just after heavy snowfall on steep slopes, when fresh snow has not yet settled.\n\nNext days in Srinagar: Saturday −9.4°C to 0.1°C, snow 1 cm; Sunday −5.1°C to 0.4°C, snow 6 cm; Monday −10.8°C to 1.3°C, snow 5 cm. Forecast: Open-Meteo.\n\nOfficial warning: Avalanche danger high above 2,800 m in Kargil (DGRE Chandigarh). Official warning: Avalanche danger high above 2,200 m in Bandipora, Baramulla, Ganderbal and Kupwara (Jammu and Kashmir SDMA). Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate.\n\nSave this for current affairs revision\n\nSource: Daily Excelsior, Deccan Herald and 1 more. Checked against 3 reports.\n\nVideo: Kanenori on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 10,
+   "mediaId": "18035360330864296",
+   "permalink": "https://www.instagram.com/reel/Dho3NZZPbuC/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "X7CQG_8gUEg",
+    "url": "https://youtube.com/shorts/X7CQG_8gUEg",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -3093,7 +3111,8 @@
    "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQ2RnUEtaWVE3TVlEdHd2NGlQUUpYVkJBMG1kdFJzTUNIdjYxM01ZVTh2SXNjbmdwNGV5WU5sT09XSmNfa0VJTDVvcjJLQmJDU1FBR0Z4aF9uVkl4OElqRURBMlFhYVJNcEVHb3NSTUNGa1VLdW5laE5aVE81TlVDamktZ1RqXy1kMTZFcDB2enZkZFJhaVlJ?oc=5",
    "https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss",
    "https://www.greaterkashmir.com/videos/srinagar-records-seasons-coldest-night-at-minus-83c-12962505",
-   "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNnpVbzlRQXJmOXZxYlppWjVQMnhmOGVvc3VfRF9JWXlxekN2LXF1ckxWZm9rdHdqN2J2SDdPMG9OcUh6djQtdFBYaHVHSUpjajhaaDJxZ3RCMnRreEVjWUlWSlBoRDVFZU50cTdiU3lieHJpMkZJNDhTMVVXck1JcUtzT1dWQWExc3kwT2NnM3pVU1hGWE02cEwyNGhxOFhULXNKNDFSM0tUeEVSWHc?oc=5"
+   "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNnpVbzlRQXJmOXZxYlppWjVQMnhmOGVvc3VfRF9JWXlxekN2LXF1ckxWZm9rdHdqN2J2SDdPMG9OcUh6djQtdFBYaHVHSUpjajhaaDJxZ3RCMnRreEVjWUlWSlBoRDVFZU50cTdiU3lieHJpMkZJNDhTMVVXck1JcUtzT1dWQWExc3kwT2NnM3pVU1hGWE02cEwyNGhxOFhULXNKNDFSM0tUeEVSWHc?oc=5",
+   "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcXhqQlZDXzVRUlN1WWFfaXlubWt3X25pMmpFQWhQcVdPRTU3cGpYX3UtclFRQ0JKLWFva0dLWEJVckZDT3V4QjdhWHRzVEdtX0tHcEtUVzlwYlV0eVFJTVBJWFo4R0VtLVhxbzFkbVNGd3ZlT0pfR1VEYmJPcHEyR2dqTUtMaE3SAYsBQVVfeXFMTWt4MXdBLXowbkxBNF9JZk1jV1pWU2c3UEpEN1pzaExVNEpTSlRkSXhZbzlSVFpCcTF6UXRfcHVJZlpaOWJPQk8zMzl1Q2dqNjdDY3lZVGZ1T25STS1veFFnVWxZWVNaRDB0NkdSclYzNzZWLW5CaVpnaWtsdTFhYlFjMFFIcEhLLW9yZw?oc=5"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -3388,7 +3407,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-01T03:06:11.716Z",
+  "at": "2027-01-01T03:35:44.591Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

@@ -2,6 +2,30 @@
 
 Posting is ON.
 
+## 2027-01-01 09:11 · news reel · published · [open](https://www.instagram.com/reel/Dho3NZZPbuC/)
+
+![](202701010905-news_reel.jpg)
+
+```
+1 January 2027 | Avalanche warning sounded for 12 districts of Jammu and Kashmir.
+
+Avalanches are most likely during and just after heavy snowfall on steep slopes, when fresh snow has not yet settled.
+
+Next days in Srinagar: Saturday −9.4°C to 0.1°C, snow 1 cm; Sunday −5.1°C to 0.4°C, snow 6 cm; Monday −10.8°C to 1.3°C, snow 5 cm. Forecast: Open-Meteo.
+
+Official warning: Avalanche danger high above 2,800 m in Kargil (DGRE Chandigarh). Official warning: Avalanche danger high above 2,200 m in Bandipora, Baramulla, Ganderbal and Kupwara (Jammu and Kashmir SDMA). Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate.
+
+Save this for current affairs revision
+
+Source: Daily Excelsior, Deccan Herald and 1 more. Checked against 3 reports.
+
+Video: Kanenori on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2026-12-31 20:29 · weather reel · published · [open](https://www.instagram.com/reel/DhngGWlBZfI/)
 
 ![](202612312026-weather_reel.jpg)
@@ -510,28 +534,6 @@ Kulgam: −8°/3° ❄️0.9cm · −9°/−1° · −11°/−2°
 Anantnag: −10°/1° ❄️1.3cm · −14°/−2° · −16°/−3°
 
 Forecast: Open-Meteo. Snow cover from NASA satellite imagery (27 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-27 21:13 · news reel · published · [open](https://www.instagram.com/reel/DhdRwTZP-IH/)
-
-![](202612272105-news_reel.jpg)
-
-```
-27 December 2026 | CSIR-UGC NET: NTA to hold exam on later date for Srinagar, Baramulla candidates affected by bad weather. The National Testing Authority (NTA) will conduct examinations at a later date for those candidates who could not appear in the CSlR-UGC NET paper at Srinagar and Baramulla centres on Sunday due to heavy snowfall.
-
-Winter snow in Kashmir comes mostly from western disturbances, weather systems that travel in from the Mediterranean region. The snow they leave on the mountains feeds rivers and springs through the summer.
-
-Next days in Srinagar: Monday −10.5°C to 2.8°C; Tuesday −15.6°C to −2.9°C; Wednesday −18.7°C to −5.3°C. Forecast: Open-Meteo.
-
-Send this to family and friends back home ❄️
-
-Source: Greater Kashmir, Kashmir Life and 2 more. Checked against 4 reports.
-
-🎥 Video: Kanenori on Pixabay
 
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
