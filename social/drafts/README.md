@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2027-01-01 15:57 · aspirant reel · published · [open](https://www.instagram.com/reel/DhpluKFBbXP/)
+
+![](202701011555-aspirant_reel.jpg)
+
+```
+1 January 2027 | Kashmir University has new posts
+
+• New posts: Advertisement Notice-I Engagement of Contractual Assistant Professors for Academic Session-2027 Online applications are invited from… (Kashmir University · notice of 1 Jan · apply by 13 Jan)
+
+Each notice gives the posts, eligibility, fee and last date. Read it in full on the official website before you apply.
+
+Send this to someone preparing in J&K.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2027-01-01 12:39 · explained reel · published · [open](https://www.instagram.com/reel/DhpO7qwhp7p/)
 
 ![](202701011235-explained_reel.jpg)
@@ -508,26 +526,4 @@ Source: Kashmir Reader, Daily Excelsior and 6 more. Checked against 8 reports.
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC
-```
-
-## 2026-12-28 12:11 · news reel · deleted · [open](https://www.instagram.com/reel/Dhe4gLgISEJ/)
-
-![](202612281205-news_reel.jpg)
-
-```
-27 December 2026 | Sheikh Hasina addresses the media at India-Bangladesh border. Sheikh Hasina Return Live Updates: The West Bengal government has assured full security to the 79-year-old Awami League leader up to the zero point on the international border.
-
-DW reports: Former Bangladeshi Prime Minister Sheikh Hasina has arrived at the Petrapole-Benapole border on the Indian side.
-
-Hindustan Times: “Sheikh Hasina demands end to Awami League ban, attacks Bangladesh PM Tarique Rahman: ‘They are beating, killing our men.”
-
-Sheikh Hasina led Bangladesh from 2009 until August 2024, when student-led protests forced her out of office and she left for India.
-
-Source: France 24, Hindustan Times and 5 more. Checked against 7 reports.
-
-🛰️ Satellite picture: NASA
-
-Follow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#Bangladesh #SouthAsia #CurrentAffairs #JKSSB #KashmirNews
 ```
