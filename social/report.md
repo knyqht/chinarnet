@@ -90,7 +90,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2027-01-02 | explained reel | public | 0 | 0 | 0 | [open](https://youtube.com/shorts/EZt-CtQhLdE) |
 | 2027-01-02 | aspirant reel | public | 30 | 0 | 0 | [open](https://youtube.com/shorts/xFtA9hxh6cY) |
 | 2027-01-02 | alert reel | public | 21 | 0 | 0 | [open](https://youtube.com/shorts/WNqMVXdJwMM) |
-| 2027-01-01 | news reel | public | 4 | 0 | 0 | [open](https://youtube.com/shorts/WiUedobTiF4) |
+| 2027-01-01 | news reel | public | 10 | 0 | 0 | [open](https://youtube.com/shorts/WiUedobTiF4) |
 | 2027-01-01 | weather reel | public | 43 | 0 | 0 | [open](https://youtube.com/shorts/bVP7OgWhYaY) |
 | 2027-01-01 | aspirant reel | public | 25 | 0 | 0 | [open](https://youtube.com/shorts/wnUozht9m7U) |
 | 2027-01-01 | explained reel | public | 18 | 0 | 0 | [open](https://youtube.com/shorts/RnMp-V5MWSs) |
