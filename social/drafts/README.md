@@ -2,6 +2,30 @@
 
 Posting is ON.
 
+## 2027-01-02 21:43 · news reel · published · [open](https://www.instagram.com/reel/Dhsx-wxAKUK/)
+
+![](202701022136-news_reel.jpg)
+
+```
+2 January 2027 | Massive snow avalanche hits Gurez village in Jammu and Kashmir’s Bandipora.
+
+Avalanches are most likely during and just after heavy snowfall on steep slopes, when fresh snow has not yet settled.
+
+Next days in Gurez: Sunday −6.3°C to 2.5°C, snow 14 cm; Monday −10°C to 1.6°C, snow 12 cm; Tuesday −19.1°C to −0.7°C. Forecast: Open-Meteo.
+
+Official warning: Avalanche danger high above 2,200 m in Bandipora, Baramulla, Ganderbal and Kupwara (Jammu and Kashmir SDMA). Official warning: Avalanche danger high above 2,800 m in Kargil (Ladakh SDMA). Rain or snow at times in Kashmir until Monday night, 4 January; the spell looks strong.
+
+Send this to family and friends back home
+
+Source: News On AIR. Official.
+
+Video: NickyPe on Pixabay
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#Gurez #JammuKashmir #KashmirNews #JKSSB #JKPSC
+```
+
 ## 2027-01-02 18:09 · weather reel · published · [open](https://www.instagram.com/reel/DhsZgmpBm9q/)
 
 ![](202701021805-weather_reel.jpg)
@@ -516,42 +540,4 @@ Source: Greater Kashmir, Kashmir Life and 3 more. Checked against 5 reports.
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #Srinagar #JammuKashmir #KashmirNews #JKSSB #JKPSC
-```
-
-## 2026-12-30 07:10 · alert reel · published · [open](https://www.instagram.com/reel/DhjfrFdOobb/)
-
-![](202612300706-alert_reel.jpg)
-
-```
-⚠️ Weather alert: Severe cold at night: Kargil -26°C, Gurez -23°C
-
-Severe cold at night: Kargil -26°C, Gurez -23°C, Sonamarg -22°C, Leh -21°C, Pahalgam -16°C, Kishtwar -16°C and 12 more. Protect water pipes and take care with heaters.
-
-Coldest tonight: Kargil −26.5°C, Gurez −23.2°C, Sonamarg −21.7°C. Srinagar −16.5°C to −4.3°C, Jammu 2.3°C to 14.3°C. Snow expected: Sonamarg 1.8 cm, Gurez 1.3 cm, Kargil 1.2 cm, Gulmarg 0.7 cm.
-
-⚠️ Official warnings:
-Avalanche danger high above 2,200 m in Bandipora, Doda, Ganderbal, Kishtwar, Kupwara, Poonch and Ramban (Jammu and Kashmir SDMA).
-Avalanche danger medium above 2,200 m in Anantnag, Baramulla, Kulgam, Rajouri and Reasi (Jammu and Kashmir SDMA).
-Avalanche danger high above 2,800 m in Kargil (Ladakh SDMA).
-
-📅 Days ahead: Next rain or snow likely in Kashmir from Saturday morning (2 Jan) to Monday night (4 Jan); the spell looks moderate. In the valley: about 8 to 28 mm, counted as water. Moisture comes from the Arabian Sea.
-Chance of rain or snow in the valley: Wed 0%, Thu 0%, Fri 0%, Sat 28%, Sun 96%, Mon 83%, Tue 16% (up to 122 forecast runs of ECMWF, NOAA and DWD).
-
-District forecast, lowest / highest (Wed, Thu, Fri):
-Kupwara: −11°/2° · −6°/5° · −6°/7°
-Bandipora: −14°/0° · −6°/4° · −10°/5°
-Baramulla: −12°/−1° · −6°/3° · −7°/3°
-Ganderbal: −11°/−1° · −6°/3° · −8°/4°
-Srinagar: −16°/−4° · −9°/0° · −12°/0°
-Budgam: −13°/−4° · −9°/0° · −10°/0°
-Pulwama: −11°/−2° · −7°/2° · −8°/2°
-Shopian: −10°/0° · −4°/2° · −6°/4°
-Kulgam: −10°/−1° · −6°/2° · −6°/3°
-Anantnag: −13°/−1° · −10°/1° · −9°/2°
-
-Forecast: Open-Meteo. Snow cover from NASA satellite imagery (29 December).
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
 ```

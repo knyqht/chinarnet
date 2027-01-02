@@ -2646,7 +2646,7 @@
     "views": 34,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2027-01-02T09:35:51.362Z"
+    "metricsAt": "2027-01-02T16:06:08.913Z"
    }
   },
   {
@@ -3243,6 +3243,24 @@
     "comments": 0,
     "metricsAt": "2027-01-02T15:05:56.209Z"
    }
+  },
+  {
+   "id": "202701022136-news_reel",
+   "type": "news_reel",
+   "time": "2027-01-02T16:13:11.880Z",
+   "title": "Massive snow avalanche hits Gurez village in Jammu and Kashmir’s Bandipora",
+   "caption": "2 January 2027 | Massive snow avalanche hits Gurez village in Jammu and Kashmir’s Bandipora.\n\nAvalanches are most likely during and just after heavy snowfall on steep slopes, when fresh snow has not yet settled.\n\nNext days in Gurez: Sunday −6.3°C to 2.5°C, snow 14 cm; Monday −10°C to 1.6°C, snow 12 cm; Tuesday −19.1°C to −0.7°C. Forecast: Open-Meteo.\n\nOfficial warning: Avalanche danger high above 2,200 m in Bandipora, Baramulla, Ganderbal and Kupwara (Jammu and Kashmir SDMA). Official warning: Avalanche danger high above 2,800 m in Kargil (Ladakh SDMA). Rain or snow at times in Kashmir until Monday night, 4 January; the spell looks strong.\n\nSend this to family and friends back home\n\nSource: News On AIR. Official.\n\nVideo: NickyPe on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Gurez #JammuKashmir #KashmirNews #JKSSB #JKPSC",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 9,
+   "mediaId": "18144296290657974",
+   "permalink": "https://www.instagram.com/reel/Dhsx-wxAKUK/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "3ZxxwrXIsk0",
+    "url": "https://youtube.com/shorts/3ZxxwrXIsk0",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -3296,7 +3314,8 @@
    "https://www.greaterkashmir.com/videos/srinagar-records-seasons-coldest-night-at-minus-83c-12962505",
    "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNnpVbzlRQXJmOXZxYlppWjVQMnhmOGVvc3VfRF9JWXlxekN2LXF1ckxWZm9rdHdqN2J2SDdPMG9OcUh6djQtdFBYaHVHSUpjajhaaDJxZ3RCMnRreEVjWUlWSlBoRDVFZU50cTdiU3lieHJpMkZJNDhTMVVXck1JcUtzT1dWQWExc3kwT2NnM3pVU1hGWE02cEwyNGhxOFhULXNKNDFSM0tUeEVSWHc?oc=5",
    "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcXhqQlZDXzVRUlN1WWFfaXlubWt3X25pMmpFQWhQcVdPRTU3cGpYX3UtclFRQ0JKLWFva0dLWEJVckZDT3V4QjdhWHRzVEdtX0tHcEtUVzlwYlV0eVFJTVBJWFo4R0VtLVhxbzFkbVNGd3ZlT0pfR1VEYmJPcHEyR2dqTUtMaE3SAYsBQVVfeXFMTWt4MXdBLXowbkxBNF9JZk1jV1pWU2c3UEpEN1pzaExVNEpTSlRkSXhZbzlSVFpCcTF6UXRfcHVJZlpaOWJPQk8zMzl1Q2dqNjdDY3lZVGZ1T25STS1veFFnVWxZWVNaRDB0NkdSclYzNzZWLW5CaVpnaWtsdTFhYlFjMFFIcEhLLW9yZw?oc=5",
-   "https://www.greaterkashmir.com/videos/lg-sinha-visits-hajj-house-reviews-arrangements-for-gurez-evacuees-12977027"
+   "https://www.greaterkashmir.com/videos/lg-sinha-visits-hajj-house-reviews-arrangements-for-gurez-evacuees-12977027",
+   "https://news.google.com/rss/articles/CBMipgFBVV95cUxONzBEaGdIOUFpMDhsOXZNNFJQdDYtNWJ0Wl9FY2luX25zZTFTdlhHZWRZa2ZGTkxiQmVnWEJTclFIWGFPMnZ3QzAzWVZCS1QydDMwVWlxU3pGakphTm0zaUlsYVY2ZllZTk9NZzJxU0l1cTUyRE5OVFpyTzVZbUFTS2Z1bFlfTUJlcDQ0Qm1xa3BiSkFiZ1ZfRG90UUR2cHdHcHg1OERn?oc=5"
   ],
   "exams": [
    "https://jkssb.nic.in/Pdf/PROV_ANSKEY_13122026.pdf",
@@ -3602,7 +3621,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-02T15:35:24.147Z",
+  "at": "2027-01-02T16:06:08.661Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
