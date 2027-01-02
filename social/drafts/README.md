@@ -2,7 +2,7 @@
 
 Posting is ON.
 
-## 2027-01-02 13:28 · explained reel · published · [open](https://www.instagram.com/reel/Dhr5anQB7D7/)
+## 2027-01-02 13:28 · explained reel · deleted · [open](https://www.instagram.com/reel/Dhr5anQB7D7/)
 
 ![](202701021324-explained_reel.jpg)
 

@@ -24,6 +24,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | agromet reel | 1 | 36 |
 | explainer reel | 1 | 36 |
 | idea reel | 2 | 20 |
+| explained reel | 1 | 16 |
 | track reel | 1 | 8 |
 
 | Time (India) | Posts | Average score |
@@ -31,7 +32,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 0:00–3:00 | 1 | 82 |
 | 6:00–9:00 | 15 | 74.4 |
 | 9:00–12:00 | 18 | 97.2 |
-| 12:00–15:00 | 21 | 129 |
+| 12:00–15:00 | 22 | 123.9 |
 | 15:00–18:00 | 11 | 78.7 |
 | 18:00–21:00 | 5 | 130.6 |
 | 21:00–24:00 | 3 | 138.7 |
@@ -40,7 +41,6 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2027-01-02 | 13:28 | explained reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dhr5anQB7D7/) |
 | 2027-01-02 | 10:20 | aspirant reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dhrjv_thFKL/) |
 | 2027-01-02 | 07:08 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhrN-sVhgoJ/) |
 | 2027-01-01 | 19:09 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dhp7imrBKCu/) |
@@ -80,6 +80,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-22 | 19:08 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhQLegEsec2/) |
 | 2026-12-22 | 17:54 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhQC9zBKXpo/) |
 | 2026-12-22 | 15:57 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhP1ibZzD5S/) |
+| 2026-12-22 | 08:08 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhO_7BAOAII/) |
 
 ## YouTube Shorts
 

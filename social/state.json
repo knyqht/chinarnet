@@ -3205,7 +3205,7 @@
    "time": "2027-01-02T07:58:17.394Z",
    "title": "The highway Kashmir depends on: NH-44",
    "caption": "2 January 2027 | The highway Kashmir depends on: NH-44\n\nIn the news on 31 December: J&K: Snow clearance operations in progress, Tourists and travellers asked to avoid Srinagar-Jammu NH.\n\n1. The longest: NH-44 runs from Srinagar to Kanniyakumari. It is India’s longest national highway.\n2. The weak link: The Ramban–Banihal stretch is prone to landslides and falling stones, above all in rain and snow.\n3. Two tunnels to know: Chenani–Nashri, about 9 km, opened in 2017. Banihal–Qazigund, about 8.5 km, opened in 2021.\n\nSave this for current affairs revision.\n\nNews source: News On AIR.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
-   "status": "published",
+   "status": "deleted",
    "requested": false,
    "followersAtPost": 9,
    "mediaId": "18129773446933465",
@@ -3215,7 +3215,8 @@
     "id": "EZt-CtQhLdE",
     "url": "https://youtube.com/shorts/EZt-CtQhLdE",
     "privacy": "public"
-   }
+   },
+   "deletedSeen": "2027-01-02T08:35:49.799Z"
   }
  ],
  "used": {
@@ -3574,7 +3575,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-02T08:08:42.386Z",
+  "at": "2027-01-02T08:35:55.029Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
