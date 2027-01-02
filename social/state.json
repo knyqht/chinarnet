@@ -3176,6 +3176,24 @@
     "comments": 0,
     "metricsAt": "2027-01-02T03:47:31.039Z"
    }
+  },
+  {
+   "id": "202701021018-aspirant_reel",
+   "type": "aspirant_reel",
+   "time": "2027-01-02T04:50:23.366Z",
+   "title": "JKSSB has announced exam dates",
+   "caption": "2 January 2027 | JKSSB has announced exam dates\n\n• Exam dates: Advance notice for conduct of OMR Based Written Examination for recruitment to various posts (JKSSB · notice of 1 Jan)\n\nEach notice gives the posts, eligibility, fee and last date. Read it in full on jkssb.nic.in before you apply.\n\nSend this to someone preparing in J&K.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 9,
+   "mediaId": "17985439479140146",
+   "permalink": "https://www.instagram.com/reel/Dhrjv_thFKL/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "xFtA9hxh6cY",
+    "url": "https://youtube.com/shorts/xFtA9hxh6cY",
+    "privacy": "public"
+   }
   }
  ],
  "used": {
@@ -3244,7 +3262,8 @@
    "https://jkssb.nic.in/Pdf/Advertisement_16OF2026_28122026.pdf",
    "https://jkssb.nic.in/Pdf/Advertisement_15OF2026_28122026.pdf",
    "https://jkssb.nic.in/Pdf/POSTPONEMENT_NOTICE_COSNTABLE_29122026.pdf",
-   "https://kashmiruniversity.net/Files/Notification/7cfe1d02-fd58-4edb-938e-b421d23da36b.pdf"
+   "https://kashmiruniversity.net/Files/Notification/7cfe1d02-fd58-4edb-938e-b421d23da36b.pdf",
+   "https://jkssb.nic.in/Pdf/ADVANCE_NOTICE_FEB_2027_01012027.pdf"
   ],
   "ideas": [
    "https://news.google.com/rss/articles/CBMia0FVX3lxTE8yWGN6bWdCUTROU3lmcTVwU3RsbHY0UktXOVBvSXpYZUEwZTBpRFkyZHIySmY3QVE0TjhTN2k3T1djT0Z2WHBHOTJyVTNESnhsLWk5Nzk4NDhhbWVYWEh5VlVYcWZZYXczUzY0?oc=5",
@@ -3532,7 +3551,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-02T04:36:10.326Z",
+  "at": "2027-01-02T04:48:49.859Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

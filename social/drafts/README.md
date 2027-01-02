@@ -2,6 +2,24 @@
 
 Posting is ON.
 
+## 2027-01-02 10:20 · aspirant reel · published · [open](https://www.instagram.com/reel/Dhrjv_thFKL/)
+
+![](202701021018-aspirant_reel.jpg)
+
+```
+2 January 2027 | JKSSB has announced exam dates
+
+• Exam dates: Advance notice for conduct of OMR Based Written Examination for recruitment to various posts (JKSSB · notice of 1 Jan)
+
+Each notice gives the posts, eligibility, fee and last date. Read it in full on jkssb.nic.in before you apply.
+
+Send this to someone preparing in J&K.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2027-01-02 07:08 · alert reel · published · [open](https://www.instagram.com/reel/DhrN-sVhgoJ/)
 
 ![](202701020705-alert_reel.jpg)
@@ -518,24 +536,4 @@ Source: Kashmir Life, India Today and 4 more. Checked against 6 reports.
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #Budgam #JammuKashmir #KashmirNews #JKSSB #JKPSC
-```
-
-## 2026-12-29 12:11 · news reel · published · [open](https://www.instagram.com/reel/DhhdQuqJ3vV/)
-
-![](202612291207-news_reel.jpg)
-
-```
-28 December 2026 | Asia’s stock markets climb, shrugging off US strikes on Cuba. Brazil, Canada and Mexico called on the United States on Monday to avoid further military action against Cuba, urging Washington to respect the island's sovereignty and pursue diplomacy after President Donald Trump announced a strike on a Havana naval shipyard.
-
-The Hindu reports: Before the December 28 strikes, U.S-Cuba relations were already at their lowest point.
-
-The Times of India: “Steady erosion of India's global stature': Congress questions PM Modi over India's response to Cuba strikes.”
-
-Source: Al Jazeera, Hindustan Times and 6 more. Checked against 8 reports.
-
-🛰️ Satellite picture: NASA
-
-Follow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#UnitedStates #WorldNews #CurrentAffairs #JKSSB #KashmirNews
 ```
