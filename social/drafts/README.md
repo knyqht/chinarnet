@@ -2,6 +2,42 @@
 
 Posting is ON.
 
+## 2027-01-02 18:09 · weather reel · published · [open](https://www.instagram.com/reel/DhsZgmpBm9q/)
+
+![](202701021805-weather_reel.jpg)
+
+```
+Snow continues tonight in Budgam
+
+At 18:00, snow was moderate in Gulmarg, Sonamarg and Gurez and light in Budgam and Kargil. Coldest by morning: Kargil −13.3°C, Leh −13.2°C, Anantnag −8.3°C. Tomorrow in Srinagar −6.3°C to 0°C, Jammu 10.6°C to 21.7°C. Snow tomorrow: Shopian 25.3 cm, Gurez 14 cm, Sonamarg 13.4 cm, Ganderbal 13 cm. Mughal Road: latest report says closed or disrupted.
+
+Official warnings:
+Avalanche danger high above 2,200 m in Bandipora, Baramulla, Ganderbal and Kupwara (Jammu and Kashmir SDMA).
+Avalanche danger high above 2,800 m in Kargil (Ladakh SDMA).
+Avalanche danger high above 4,200 m in Leh Ladakh (Ladakh SDMA).
+
+Days ahead: Rain or snow at times in Kashmir until Monday night, 4 January; the spell looks strong. In the valley: about 6 to 30 mm, counted as water. Moisture comes from the Arabian Sea.
+Chance of rain or snow in the valley: Sun 98%, Mon 89%, Tue 3%, Wed 7%, Thu 61%, Fri 17%, Sat 11% (up to 122 forecast runs of ECMWF, NOAA and DWD).
+
+District forecast, lowest / highest (Sun, Mon, Tue):
+Kupwara: −1°/3°, snow 7.3 cm · −8°/4°, snow 5.6 cm · −10°/4°
+Bandipora: −3°/4°, snow 8.1 cm · −5°/3°, snow 10.2 cm · −10°/3°
+Baramulla: −1°/2°, snow 6.3 cm · −4°/1°, snow 5.9 cm · −7°/2°
+Ganderbal: −1°/3°, snow 13 cm · −7°/3°, snow 11.8 cm · −8°/2°
+Srinagar: −6°/0°, snow 7.6 cm · −8°/1°, snow 1.3 cm · −9°/−1°
+Budgam: −5°/0°, snow 6.4 cm · −6°/0°, snow 2.8 cm · −7°/−1°
+Pulwama: −5°/1°, snow 3.4 cm · −6°/1°, snow 1.5 cm · −9°/0°
+Shopian: −1°/4°, snow 25.3 cm · −6°/3°, snow 15.3 cm · −6°/2°
+Kulgam: −3°/3°, snow 0.8 cm · −4°/2°, snow 0.6 cm · −6°/2°
+Anantnag: −8°/−1°, snow 2.7 cm · −7°/−2°, snow 1.4 cm · −8°/1°
+
+Live readings and forecast: Open-Meteo. Snow cover from NASA satellite imagery (2 January).
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2027-01-02 13:28 · explained reel · deleted · [open](https://www.instagram.com/reel/Dhr5anQB7D7/)
 
 ![](202701021324-explained_reel.jpg)
@@ -518,22 +554,4 @@ Forecast: Open-Meteo. Snow cover from NASA satellite imagery (29 December).
 Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
-```
-
-## 2026-12-29 21:09 · news reel · deleted · [open](https://www.instagram.com/reel/Dhia12AIUQg/)
-
-![](202612292106-news_reel.jpg)
-
-```
-29 December 2026 | Protests erupt across US against attack on Cuba. The US State Department issued a Level 3 travel advisory for Cuba, asking its citizens to reconsider heading to the island nation.
-
-NPR reports: U.S. strikes against Cuba drew widespread condemnation and the action has divided opinion on Capitol Hill.
-
-Source: Al Jazeera, Hindustan Times and 5 more. Checked against 7 reports.
-
-🛰️ Satellite picture: NASA
-
-Follow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#UnitedStates #WorldNews #CurrentAffairs #JKSSB #KashmirNews
 ```
