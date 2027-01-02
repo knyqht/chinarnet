@@ -3250,7 +3250,7 @@
    "time": "2027-01-02T16:13:11.880Z",
    "title": "Massive snow avalanche hits Gurez village in Jammu and Kashmir’s Bandipora",
    "caption": "2 January 2027 | Massive snow avalanche hits Gurez village in Jammu and Kashmir’s Bandipora.\n\nAvalanches are most likely during and just after heavy snowfall on steep slopes, when fresh snow has not yet settled.\n\nNext days in Gurez: Sunday −6.3°C to 2.5°C, snow 14 cm; Monday −10°C to 1.6°C, snow 12 cm; Tuesday −19.1°C to −0.7°C. Forecast: Open-Meteo.\n\nOfficial warning: Avalanche danger high above 2,200 m in Bandipora, Baramulla, Ganderbal and Kupwara (Jammu and Kashmir SDMA). Official warning: Avalanche danger high above 2,800 m in Kargil (Ladakh SDMA). Rain or snow at times in Kashmir until Monday night, 4 January; the spell looks strong.\n\nSend this to family and friends back home\n\nSource: News On AIR. Official.\n\nVideo: NickyPe on Pixabay\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#Gurez #JammuKashmir #KashmirNews #JKSSB #JKPSC",
-   "status": "published",
+   "status": "deleted",
    "requested": false,
    "followersAtPost": 9,
    "mediaId": "18144296290657974",
@@ -3260,7 +3260,8 @@
     "id": "3ZxxwrXIsk0",
     "url": "https://youtube.com/shorts/3ZxxwrXIsk0",
     "privacy": "public"
-   }
+   },
+   "deletedSeen": "2027-01-02T16:35:49.926Z"
   }
  ],
  "used": {
@@ -3621,7 +3622,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-02T16:15:06.685Z",
+  "at": "2027-01-02T16:35:54.821Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }

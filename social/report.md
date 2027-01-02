@@ -41,7 +41,6 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 
 | Date | Time | Type | Reach | Views | Likes | Saves | Shares | Comments | Score | Link |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2027-01-02 | 21:43 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dhsx-wxAKUK/) |
 | 2027-01-02 | 18:09 | weather reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhsZgmpBm9q/) |
 | 2027-01-02 | 10:20 | aspirant reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/Dhrjv_thFKL/) |
 | 2027-01-02 | 07:08 | alert reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhrN-sVhgoJ/) |
@@ -81,6 +80,7 @@ Figures used now: YouTube. Instagram gives no figures: Instagram GET /1793954019
 | 2026-12-22 | 22:12 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhQgjthhO8y/) |
 | 2026-12-22 | 19:08 | region reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhQLegEsec2/) |
 | 2026-12-22 | 17:54 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhQC9zBKXpo/) |
+| 2026-12-22 | 15:57 | news reel |  |  |  |  |  |  |  | [open](https://www.instagram.com/reel/DhP1ibZzD5S/) |
 
 ## YouTube Shorts
 
