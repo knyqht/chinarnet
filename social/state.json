@@ -2781,7 +2781,7 @@
     "views": 67,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2027-01-01T23:35:15.492Z"
+    "metricsAt": "2027-01-02T05:36:19.654Z"
    }
   },
   {
@@ -2872,7 +2872,7 @@
     "views": 8,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2027-01-01T23:35:15.492Z"
+    "metricsAt": "2027-01-02T05:36:19.654Z"
    }
   },
   {
@@ -2894,7 +2894,7 @@
     "views": 5,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2027-01-01T23:35:15.492Z"
+    "metricsAt": "2027-01-02T05:36:19.654Z"
    }
   },
   {
@@ -2952,7 +2952,7 @@
     "views": 24,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2027-01-01T23:35:15.492Z"
+    "metricsAt": "2027-01-02T05:36:19.654Z"
    }
   },
   {
@@ -2996,7 +2996,7 @@
     "views": 16,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2027-01-01T23:35:15.492Z"
+    "metricsAt": "2027-01-02T05:36:19.654Z"
    }
   },
   {
@@ -3551,7 +3551,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-02T05:06:01.944Z",
+  "at": "2027-01-02T05:36:19.471Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
