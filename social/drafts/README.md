@@ -2,6 +2,28 @@
 
 Posting is ON.
 
+## 2027-01-02 13:28 · explained reel · published · [open](https://www.instagram.com/reel/Dhr5anQB7D7/)
+
+![](202701021324-explained_reel.jpg)
+
+```
+2 January 2027 | The highway Kashmir depends on: NH-44
+
+In the news on 31 December: J&K: Snow clearance operations in progress, Tourists and travellers asked to avoid Srinagar-Jammu NH.
+
+1. The longest: NH-44 runs from Srinagar to Kanniyakumari. It is India’s longest national highway.
+2. The weak link: The Ramban–Banihal stretch is prone to landslides and falling stones, above all in rain and snow.
+3. Two tunnels to know: Chenani–Nashri, about 9 km, opened in 2017. Banihal–Qazigund, about 8.5 km, opened in 2021.
+
+Save this for current affairs revision.
+
+News source: News On AIR.
+
+Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
+
+#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs
+```
+
 ## 2027-01-02 10:20 · aspirant reel · published · [open](https://www.instagram.com/reel/Dhrjv_thFKL/)
 
 ![](202701021018-aspirant_reel.jpg)
@@ -514,26 +536,4 @@ Source: Al Jazeera, Hindustan Times and 5 more. Checked against 7 reports.
 Follow @chinarnet for Kashmir first, then the big stories from India and the world, plus JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
 
 #UnitedStates #WorldNews #CurrentAffairs #JKSSB #KashmirNews
-```
-
-## 2026-12-29 17:56 · news reel · published · [open](https://www.instagram.com/reel/DhiE-iyyo30/)
-
-![](202612291749-news_reel.jpg)
-
-```
-29 December 2026 | Miracle in Kashmir: Truck Driver Rescued Alive After 96 Hours Under Avalanche Snow.
-
-Winter snow in Kashmir comes mostly from western disturbances, weather systems that travel in from the Mediterranean region. The snow they leave on the mountains feeds rivers and springs through the summer.
-
-Next days in Budgam: Wednesday −14.2°C to −5.3°C; Thursday −8.8°C to 0°C; Friday −11°C to 0.2°C. Forecast: Open-Meteo.
-
-Send this to family and friends back home ❄️
-
-Source: Kashmir Life, India Today and 4 more. Checked against 6 reports.
-
-🎥 Video: NickyPe on Pixabay
-
-Follow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.
-
-#Budgam #JammuKashmir #KashmirNews #JKSSB #JKPSC
 ```

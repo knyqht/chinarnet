@@ -3151,7 +3151,7 @@
     "views": 4,
     "likes": 0,
     "comments": 0,
-    "metricsAt": "2027-01-02T01:35:50.072Z"
+    "metricsAt": "2027-01-02T07:54:50.993Z"
    },
    "deletedSeen": "2027-01-01T17:35:44.866Z"
   },
@@ -3197,6 +3197,24 @@
     "likes": 0,
     "comments": 0,
     "metricsAt": "2027-01-02T06:53:04.080Z"
+   }
+  },
+  {
+   "id": "202701021324-explained_reel",
+   "type": "explained_reel",
+   "time": "2027-01-02T07:58:17.394Z",
+   "title": "The highway Kashmir depends on: NH-44",
+   "caption": "2 January 2027 | The highway Kashmir depends on: NH-44\n\nIn the news on 31 December: J&K: Snow clearance operations in progress, Tourists and travellers asked to avoid Srinagar-Jammu NH.\n\n1. The longest: NH-44 runs from Srinagar to Kanniyakumari. It is India’s longest national highway.\n2. The weak link: The Ramban–Banihal stretch is prone to landslides and falling stones, above all in rain and snow.\n3. Two tunnels to know: Chenani–Nashri, about 9 km, opened in 2017. Banihal–Qazigund, about 8.5 km, opened in 2021.\n\nSave this for current affairs revision.\n\nNews source: News On AIR.\n\nFollow @chinarnet for J&K news, weather and JKSSB/JKPSC updates. The ChinarNet website and app are launching soon.\n\n#JammuKashmir #KashmirNews #JKSSB #JKPSC #KashmirCurrentAffairs",
+   "status": "published",
+   "requested": false,
+   "followersAtPost": 9,
+   "mediaId": "18129773446933465",
+   "permalink": "https://www.instagram.com/reel/Dhr5anQB7D7/",
+   "mediaType": "VIDEO",
+   "youtube": {
+    "id": "EZt-CtQhLdE",
+    "url": "https://youtube.com/shorts/EZt-CtQhLdE",
+    "privacy": "public"
    }
   }
  ],
@@ -3351,7 +3369,8 @@
    "2026-12-31:eve",
    "explained-snow-2027-01-01",
    "2027-01-01:eve",
-   "alert-2027-01-02:snow"
+   "alert-2027-01-02:snow",
+   "explained-nh44-2027-01-02"
   ],
   "ytStories": [
    "https://kashmirobserver.net/2026/12/20/kashmir-braces-for-40-harsh-days-as-chillai-kalan-begins-tomorrow/",
@@ -3555,7 +3574,7 @@
  "imdWait": "2026-12-23T08:31:39.897Z",
  "insights": {
   "ok": false,
-  "at": "2027-01-02T07:35:54.433Z",
+  "at": "2027-01-02T07:54:50.815Z",
   "error": "Instagram GET /17939540199147286/insights: (#10) Application does not have permission for this action"
  }
 }
